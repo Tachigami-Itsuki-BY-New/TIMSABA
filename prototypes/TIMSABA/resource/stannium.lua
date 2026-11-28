@@ -130,18 +130,18 @@ TIMSABA.functions.create_recipes
         name = dust_stannium,
         categories = {angels_ore_refining_T2},
         subgroup = is_tin_item,
-        icons = TWO_D_I(sludge_stannium, sodium_angels, dust_stannium, sodium_nitrate_solution),
+        icons = TWO_D_I(sludge_stannium, sodium_nitrate_angels, dust_stannium, water_red_waste),
         order = c,
         energy_required = 8,
         ingredients =
         {
-            {type = item, name = sodium_angels, amount = 16},
+            {type = item, name = sodium_nitrate_angels, amount = 16},
             {type = fluid, name = sludge_stannium, amount = 240}
         },
         results =
         {
             {type = item, name = dust_stannium, amount = 16},
-            {type = fluid, name = sodium_nitrate_solution, amount = 240}
+            {type = fluid, name = water_red_waste, amount = 240}
         },
         main_product = dust_stannium
     },

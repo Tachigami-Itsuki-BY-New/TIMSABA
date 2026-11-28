@@ -333,17 +333,17 @@ data_item[dust_ferrium].subgroup = is_iron_item
 data_item[dust_ferrium].order = c
 data_recipe[dust_ferrium].subgroup = is_iron_item
 data_recipe[dust_ferrium].order = c
-data_recipe[dust_ferrium].icons = TWO_D_I(sludge_ferrium, sodium_angels, dust_ferrium, sodium_sulfate_solution)
+data_recipe[dust_ferrium].icons = TWO_D_I(sludge_ferrium, sulfur, dust_ferrium, water_yellow_waste)
 data_recipe[dust_ferrium].energy_required = 8
 data_recipe[dust_ferrium].ingredients =
 {
-    {type = item, name = sodium_angels, amount = 16},
+    {type = item, name = sulfur, amount = 16},
     {type = fluid, name = sludge_ferrium, amount = 240}
 }
 data_recipe[dust_ferrium].results =
 {
     {type = item, name = dust_ferrium, amount = 16},
-    {type = fluid, name = sodium_sulfate_solution, amount = 240}
+    {type = fluid, name = water_yellow_waste, amount = 240}
 }
 
 data_item[crystal_ferrium].localised_description = {"item-description.ferrium-crystal"}
@@ -508,11 +508,11 @@ data_item[dust_cuprium].subgroup = is_copper_item
 data_item[dust_cuprium].order = c
 data_recipe[dust_cuprium].subgroup = is_copper_item
 data_recipe[dust_cuprium].order = c
-data_recipe[dust_cuprium].icons = TWO_D_I(sludge_cuprium, sodium_angels, dust_cuprium, water_greenyellow_waste)
+data_recipe[dust_cuprium].icons = TWO_D_I(sludge_cuprium, fluorite_angels, dust_cuprium, water_greenyellow_waste)
 data_recipe[dust_cuprium].energy_required = 8
 data_recipe[dust_cuprium].ingredients =
 {
-    {type = item, name = sodium_angels, amount = 16},
+    {type = item, name = fluorite_angels, amount = 16},
     {type = fluid, name = sludge_cuprium, amount = 240}
 }
 data_recipe[dust_cuprium].results =
@@ -683,215 +683,42 @@ data_recipe[hybride_catalyst].ingredients[1].amount = 16
 data_recipe[hybride_catalyst].ingredients[2].amount = 16
 data_recipe[hybride_catalyst].results[1].amount = 16
 
-local iron_ore_recipe = "angels-ore-crushed-mix1-processing"
-data_recipe[iron_ore_recipe].subgroup = is_ore_sorting_advanced_1
-data_recipe[iron_ore_recipe].icons = AR_FOUR_I(mineral_catalyst, crushed_saphirite, crushed_jivolite, iron_ore)
-data_recipe[iron_ore_recipe].order = a
-data_recipe[iron_ore_recipe].energy_required = 8
-data_recipe[iron_ore_recipe].ingredients =
-{
-    {type = item, name = mineral_catalyst, amount = 4},
-    {type = item, name = crushed_saphirite, amount = 8},
-    {type = item, name = crushed_jivolite, amount = 8}
-}
-data_recipe[iron_ore_recipe].results[1].amount = 16
+local function update_ore_recipe(name, subgroup, order, catalyst, ore_1, ore_2, ore)
+    data_recipe[name].subgroup = subgroup
+    data_recipe[name].icons = AR_FOUR_I(catalyst, ore_1, ore_2, ore)
+    data_recipe[name].order = order
+    data_recipe[name].energy_required = 8
+    data_recipe[name].ingredients =
+    {
+        {type = item, name = catalyst, amount = 8},
+        {type = item, name = ore_1, amount = 16},
+        {type = item, name = ore_2, amount = 16}
+    }
+    data_recipe[name].results = {{type = item, name = ore, amount = 32}}
+end
+update_ore_recipe(iron_ore_recipe, is_ore_sorting_advanced_1, a, mineral_catalyst, crushed_saphirite, crushed_jivolite, iron_ore)
+update_ore_recipe(copper_ore_recipe, is_ore_sorting_advanced_1, b, mineral_catalyst, crushed_stiratite, crushed_crotinnium, copper_ore)
+update_ore_recipe(lead_ore_recipe, is_ore_sorting_advanced_1, c, mineral_catalyst, crushed_rubyte, crushed_senaite, lead_ore_bob)
+update_ore_recipe(tin_ore_recipe, is_ore_sorting_advanced_1, d, mineral_catalyst, crushed_bobmonium, crushed_franckeite, tin_ore_bob)
+--
+--
 
-local copper_ore_recipe = "angels-ore-crushed-mix2-processing"
-data_recipe[copper_ore_recipe].subgroup = is_ore_sorting_advanced_1
-data_recipe[copper_ore_recipe].icons = AR_FOUR_I(mineral_catalyst, crushed_stiratite, crushed_crotinnium, copper_ore)
-data_recipe[copper_ore_recipe].order = b
-data_recipe[copper_ore_recipe].energy_required = 8
-data_recipe[copper_ore_recipe].ingredients =
-{
-    {type = item, name = mineral_catalyst, amount = 4},
-    {type = item, name = crushed_stiratite, amount = 8},
-    {type = item, name = crushed_crotinnium, amount = 8}
-}
-data_recipe[copper_ore_recipe].results[1].amount = 16
+update_ore_recipe(silicon_ore_recipe, is_ore_sorting_advanced_2, a, crystal_catalyst, chunk_saphirite, chunk_stiratite, silicon_ore_bob)
+update_ore_recipe(nickel_ore_recipe, is_ore_sorting_advanced_2, b, crystal_catalyst, chunk_jivolite, chunk_senaite, nickel_ore_bob)
+update_ore_recipe(aluminium_ore_recipe, is_ore_sorting_advanced_2, c, crystal_catalyst, chunk_crotinnium, chunk_franckeite, aluminium_ore_bob)
+update_ore_recipe(zinc_ore_recipe, is_ore_sorting_advanced_2, d, crystal_catalyst, chunk_jivolite, chunk_rubyte, zinc_ore_bob)
+update_ore_recipe(silver_ore_recipe, is_ore_sorting_advanced_2, e, crystal_catalyst, chunk_crotinnium, chunk_bobmonium, silver_ore_bob)
+--
 
-local lead_ore_recipe = "angels-ore-crushed-mix3-processing"
-data_recipe[lead_ore_recipe].subgroup = is_ore_sorting_advanced_1
-data_recipe[lead_ore_recipe].icons = AR_FOUR_I(mineral_catalyst, crushed_rubyte, crushed_senaite, lead_ore_bob)
-data_recipe[lead_ore_recipe].order = c
-data_recipe[lead_ore_recipe].energy_required = 8
-data_recipe[lead_ore_recipe].ingredients =
-{
-    {type = item, name = mineral_catalyst, amount = 4},
-    {type = item, name = crushed_rubyte, amount = 8},
-    {type = item, name = crushed_senaite, amount = 8}
-}
-data_recipe[lead_ore_recipe].results[1].amount = 16
-
-local tin_ore_recipe = "angels-ore-crushed-mix4-processing"
-data_recipe[tin_ore_recipe].subgroup = is_ore_sorting_advanced_1
-data_recipe[tin_ore_recipe].icons = AR_FOUR_I(mineral_catalyst, crushed_bobmonium, crushed_franckeite, tin_ore_bob)
-data_recipe[tin_ore_recipe].order = d
-data_recipe[tin_ore_recipe].energy_required = 8
-data_recipe[tin_ore_recipe].ingredients =
-{
-    {type = item, name = mineral_catalyst, amount = 4},
-    {type = item, name = crushed_bobmonium, amount = 8},
-    {type = item, name = crushed_franckeite, amount = 8}
-}
-data_recipe[tin_ore_recipe].results[1].amount = 16
-
-local silicon_ore_recipe = "angels-ore-chunk-mix1-processing"
-data_recipe[silicon_ore_recipe].localised_name = {"item-name." .. silicon_ore_bob}
-data_recipe[silicon_ore_recipe].subgroup = is_ore_sorting_advanced_2
-data_recipe[silicon_ore_recipe].icons = AR_FOUR_I(crystal_catalyst, chunk_saphirite, chunk_stiratite, silicon_ore_bob)
-data_recipe[silicon_ore_recipe].order = a
-data_recipe[silicon_ore_recipe].energy_required = 8
-data_recipe[silicon_ore_recipe].ingredients =
-{
-    {type = item, name = crystal_catalyst, amount = 4},
-    {type = item, name = chunk_saphirite, amount = 8},
-    {type = item, name = chunk_stiratite, amount = 8}
-}
-data_recipe[silicon_ore_recipe].results[1].amount = 16
-
-local nickel_ore_recipe = "angels-ore-chunk-mix2-processing"
-data_recipe[nickel_ore_recipe].subgroup = is_ore_sorting_advanced_2
-data_recipe[nickel_ore_recipe].icons = AR_FOUR_I(crystal_catalyst, chunk_jivolite, chunk_senaite, nickel_ore_bob)
-data_recipe[nickel_ore_recipe].order = b
-data_recipe[nickel_ore_recipe].energy_required = 8
-data_recipe[nickel_ore_recipe].ingredients =
-{
-    {type = item, name = crystal_catalyst, amount = 4},
-    {type = item, name = chunk_jivolite, amount = 8},
-    {type = item, name = chunk_senaite, amount = 8}
-}
-data_recipe[nickel_ore_recipe].results[1].amount = 16
-
-local aluminium_ore_recipe = "angels-ore-chunk-mix3-processing"
-data_recipe[aluminium_ore_recipe].localised_name = {"item-name." .. aluminium_ore_bob}
-data_recipe[aluminium_ore_recipe].subgroup = is_ore_sorting_advanced_2
-data_recipe[aluminium_ore_recipe].icons = AR_FOUR_I(crystal_catalyst, chunk_crotinnium, chunk_franckeite, aluminium_ore_bob)
-data_recipe[aluminium_ore_recipe].order = c
-data_recipe[aluminium_ore_recipe].energy_required = 8
-data_recipe[aluminium_ore_recipe].ingredients =
-{
-    {type = item, name = crystal_catalyst, amount = 4},
-    {type = item, name = chunk_crotinnium, amount = 8},
-    {type = item, name = chunk_franckeite, amount = 8}
-}
-data_recipe[aluminium_ore_recipe].results[1].amount = 16
-
-local zinc_ore_recipe = "angels-ore-chunk-mix4-processing"
-data_recipe[zinc_ore_recipe].subgroup = is_ore_sorting_advanced_2
-data_recipe[zinc_ore_recipe].icons = AR_FOUR_I(crystal_catalyst, chunk_jivolite, chunk_rubyte, zinc_ore_bob)
-data_recipe[zinc_ore_recipe].order = d
-data_recipe[zinc_ore_recipe].energy_required = 8
-data_recipe[zinc_ore_recipe].ingredients =
-{
-    {type = item, name = crystal_catalyst, amount = 4},
-    {type = item, name = chunk_jivolite, amount = 8},
-    {type = item, name = chunk_rubyte, amount = 8}
-}
-data_recipe[zinc_ore_recipe].results[1].amount = 16
-
-local silver_ore_recipe = "angels-ore-chunk-mix5-processing"
-data_recipe[silver_ore_recipe].subgroup = is_ore_sorting_advanced_2
-data_recipe[silver_ore_recipe].icons = AR_FOUR_I(crystal_catalyst, chunk_crotinnium, chunk_bobmonium, silver_ore_bob)
-data_recipe[silver_ore_recipe].order = e
-data_recipe[silver_ore_recipe].energy_required = 8
-data_recipe[silver_ore_recipe].ingredients =
-{
-    {type = item, name = crystal_catalyst, amount = 4},
-    {type = item, name = chunk_crotinnium, amount = 8},
-    {type = item, name = chunk_bobmonium, amount = 8}
-}
-data_recipe[silver_ore_recipe].results[1].amount = 16
-
-data_recipe[titanium_ore_recipe].localised_name = {"item-name." .. titanium_ore_bob}
-data_recipe[titanium_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[titanium_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, crystal_saphirite, crystal_senaite, titanium_ore_bob)
-data_recipe[titanium_ore_recipe].order = a
-data_recipe[titanium_ore_recipe].energy_required = 8
-data_recipe[titanium_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = crystal_saphirite, amount = 8},
-    {type = item, name = crystal_senaite, amount = 8}
-}
-data_recipe[titanium_ore_recipe].results[1].amount = 16
-
-data_recipe[gold_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[gold_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, crystal_stiratite, crystal_franckeite, gold_ore_bob)
-data_recipe[gold_ore_recipe].order = b
-data_recipe[gold_ore_recipe].energy_required = 8
-data_recipe[gold_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = crystal_stiratite, amount = 8},
-    {type = item, name = crystal_franckeite, amount = 8}
-}
-data_recipe[gold_ore_recipe].results[1].amount = 16
-
-data_recipe[cobalt_ore_recipe].localised_name = {"item-name." .. cobalt_ore_bob}
-data_recipe[cobalt_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[cobalt_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, crystal_jivolite, crystal_rubyte, cobalt_ore_bob)
-data_recipe[cobalt_ore_recipe].order = c
-data_recipe[cobalt_ore_recipe].energy_required = 8
-data_recipe[cobalt_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = crystal_jivolite, amount = 8},
-    {type = item, name = crystal_rubyte, amount = 8}
-}
-data_recipe[cobalt_ore_recipe].results[1].amount = 16
-
---data_recipe["angels-ore-crystal-mix4-processing"].subgroup = is_ore_sorting_advanced_3
---data_recipe["angels-ore-crystal-mix4-processing"].icons = AR_FOUR_I(hybride_catalyst, , , , )
---data_recipe["angels-ore-crystal-mix4-processing"].order = d
-
-data_recipe[uranium_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[uranium_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, crystal_crotinnium, crystal_bobmonium, uranium_ore)
-data_recipe[uranium_ore_recipe].order = d
-data_recipe[uranium_ore_recipe].energy_required = 8
-data_recipe[uranium_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = crystal_crotinnium, amount = 8},
-    {type = item, name = crystal_bobmonium, amount = 8}
-}
-data_recipe[uranium_ore_recipe].results = {{type = item, name = uranium_ore, amount = 16}}
-
-data_recipe[thorium_ore_recipe].categories = {angels_ore_sorting_5}
-data_recipe[thorium_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[thorium_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, purified_crotinnium, purified_bobmonium, thorium_ore_bob)
-data_recipe[thorium_ore_recipe].order = e
-data_recipe[thorium_ore_recipe].energy_required = 8
-data_recipe[thorium_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = purified_crotinnium, amount = 8},
-    {type = item, name = purified_bobmonium, amount = 8}
-}
-data_recipe[thorium_ore_recipe].results = {{type = item, name = thorium_ore_bob, amount = 16}}
-
-data_recipe[tungsten_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[tungsten_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, purified_jivolite, purified_rubyte, tungsten_ore_bob)
-data_recipe[tungsten_ore_recipe].order = g
-data_recipe[tungsten_ore_recipe].energy_required = 8
-data_recipe[tungsten_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = purified_jivolite, amount = 8},
-    {type = item, name = purified_rubyte, amount = 8}
-}
-data_recipe[tungsten_ore_recipe].results = {{type = item, name = tungsten_ore_bob, amount = 16}}
-
-data_recipe[platinum_ore_recipe].subgroup = is_ore_sorting_advanced_3
-data_recipe[platinum_ore_recipe].icons = AR_FOUR_I(hybride_catalyst, purified_stiratite, purified_franckeite, platinum_ore_angels)
-data_recipe[platinum_ore_recipe].order = h
-data_recipe[platinum_ore_recipe].energy_required = 8
-data_recipe[platinum_ore_recipe].ingredients =
-{
-    {type = item, name = hybride_catalyst, amount = 4},
-    {type = item, name = purified_stiratite, amount = 8},
-    {type = item, name = purified_franckeite, amount = 8}
-}
-data_recipe[platinum_ore_recipe].results[1].amount = 16
+update_ore_recipe(titanium_ore_recipe, is_ore_sorting_advanced_3, a, hybride_catalyst, crystal_saphirite, crystal_senaite, titanium_ore_bob)
+update_ore_recipe(gold_ore_recipe, is_ore_sorting_advanced_3, b, hybride_catalyst, crystal_stiratite, crystal_franckeite, gold_ore_bob)
+update_ore_recipe(cobalt_ore_recipe, is_ore_sorting_advanced_3, c, hybride_catalyst, crystal_jivolite, crystal_rubyte, cobalt_ore_bob)
+--update_ore_recipe(, is_ore_sorting_advanced_3, d, hybride_catalyst, , , )
+update_ore_recipe(uranium_ore_recipe, is_ore_sorting_advanced_3, d, hybride_catalyst, crystal_crotinnium, crystal_bobmonium, uranium_ore)
+update_ore_recipe(thorium_ore_recipe, is_ore_sorting_advanced_3, e, hybride_catalyst, purified_crotinnium, purified_bobmonium, thorium_ore_bob)
+--
+update_ore_recipe(tungsten_ore_recipe, is_ore_sorting_advanced_3, g, hybride_catalyst, purified_jivolite, purified_rubyte, tungsten_ore_bob)
+update_ore_recipe(platinum_ore_recipe, is_ore_sorting_advanced_3, h, hybride_catalyst, purified_stiratite, purified_franckeite, platinum_ore_angels)
 
 local is_catalysts_filters = "angels-catalysts-filters"
 data_item_subgroup[is_catalysts_filters].order = g
@@ -1010,8 +837,8 @@ if not mods[lignumis_mods] then
     data_recipe[stone_crushed_angels].enabled = true
 end
 data_recipe[stone_crushed_angels].energy_required = 4
-data_recipe[stone_crushed_angels].ingredients = {{type = item, name = stone, amount = 4}}
-data_recipe[stone_crushed_angels].results = {{type = item, name = stone_crushed_angels, amount = 8}}
+data_recipe[stone_crushed_angels].ingredients = {{type = item, name = stone, amount = 2}}
+data_recipe[stone_crushed_angels].results = {{type = item, name = stone_crushed_angels, amount = 4}}
 
 data_item_subgroup[is_geode_processing_2].order = i_a
 
@@ -1146,7 +973,7 @@ data_recipe[slag_processing_filtering_1].ingredients =
 data_recipe[slag_processing_filtering_1].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
-    {type = fluid, name = water_yellow_waste, amount = 120}, -- 240
+    {type = fluid, name = water_yellow_waste, amount = 240},
     {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
     {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
 }
@@ -1165,7 +992,7 @@ data_recipe[slag_processing_filtering_2].ingredients =
 data_recipe[slag_processing_filtering_2].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
-    {type = fluid, name = water_yellow_waste, amount = 120}, -- 240
+    {type = fluid, name = water_yellow_waste, amount = 240},
     {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
     {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
 }
@@ -1184,7 +1011,7 @@ data_recipe[crystal_slurry_filtering_conversion_1].ingredients =
 data_recipe[crystal_slurry_filtering_conversion_1].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
-    {type = fluid, name = water_yellow_waste, amount = 120}, -- 240
+    {type = fluid, name = water_yellow_waste, amount = 240},
     {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
     {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
 }
@@ -1203,7 +1030,7 @@ data_recipe[crystal_slurry_filtering_conversion_2].ingredients =
 data_recipe[crystal_slurry_filtering_conversion_2].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
-    {type = fluid, name = water_yellow_waste, amount = 120}, -- 240
+    {type = fluid, name = water_yellow_waste, amount = 240},
     {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
     {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
 }
@@ -1287,7 +1114,7 @@ data_recipe[crystal_slurry_filtering_1].ingredients =
 data_recipe[crystal_slurry_filtering_1].results =
 {
     {type = fluid, name = seedling_crystal, amount = 240},
-    {type = fluid, name = water_yellow_waste, amount = 120}, -- 240
+    {type = fluid, name = water_yellow_waste, amount = 240},
     {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
     {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
 }
@@ -1306,7 +1133,7 @@ data_recipe[crystal_slurry_filtering_2].ingredients =
 data_recipe[crystal_slurry_filtering_2].results =
 {
     {type = fluid, name = seedling_crystal, amount = 240},
-    {type = fluid, name = water_yellow_waste, amount = 120}, -- 240
+    {type = fluid, name = water_yellow_waste, amount = 240},
     {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
     {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
 }
