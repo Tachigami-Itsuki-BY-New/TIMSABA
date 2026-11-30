@@ -213,7 +213,7 @@ TIMSABA.functions.create_recipes
         name = fluoroketone_cold,
         categories = {cryogenics},
         subgroup = is_aquilo_fluorine,
-        icons = CORNER_I(_C6F12O_, nil, ice, cooling_png, steam),
+        icons = CORNER_I(C6F12O_png, nil, ice, cooling_png, steam),
         order = i,
         -- C₆F₁₂O(hot) -H₂O-> C₆F₁₂O(cold)
         ingredients =

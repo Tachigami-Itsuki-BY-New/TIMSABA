@@ -6,6 +6,10 @@ Date: ??.12.2026
 
   Balancing:
     - [All] Balanced the Argon Gas recipe.
+    - [Mods] Reworked the Lumber Mill (Lignumis).
+
+  Locale:
+    - [All] Renamed the Lumber Mills.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.11
 Date: 30.11.2026

@@ -275,7 +275,7 @@ TIMSABA.functions.create_recipes
         name = fluoroketone_liquid,
         categories = {cryogenics},
         subgroup = is_space_processing_2,
-        icons = THREE_I(hexafluoropropylene_gas, oxygen_fluoride_gas, _C6F12O_),
+        icons = THREE_I(hexafluoropropylene_gas, oxygen_fluoride_gas, C6F12O_png),
         order = d,
         -- 2C₃F₆(g) + OF₂(g) --> C₆F₁₂O(l) + F₂(g)
         ingredients =

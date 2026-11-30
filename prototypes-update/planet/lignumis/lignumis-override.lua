@@ -488,17 +488,17 @@ if mods[lignumis_mods] then
     data_assembling[burner_assembling_machine].fluid_boxes_off_when_no_fluid_recipe = true
     data_assembling[burner_assembling_machine].crafting_categories = util.table.deepcopy(data_assembling[assembling_machine_2].crafting_categories)
 
-    data_item[burner_lumber_mill].subgroup = is_lignumis_building
-    data_item[burner_lumber_mill].order = e
-    data_item[burner_lumber_mill].stack_size = 32
-    data_item[burner_lumber_mill].weight = 31250
+    data_item[lumber_mill_lignumis].subgroup = is_lignumis_building
+    data_item[lumber_mill_lignumis].order = e
+    data_item[lumber_mill_lignumis].stack_size = 32
+    data_item[lumber_mill_lignumis].weight = 31250
     if mods[muluna_mods] then
-        data_recipe[burner_lumber_mill].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
+        data_recipe[lumber_mill_lignumis].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
     end
-    data_recipe[burner_lumber_mill].subgroup = is_lignumis_building
-    data_recipe[burner_lumber_mill].order = e
-    data_recipe[burner_lumber_mill].energy_required = 64
-    data_recipe[burner_lumber_mill].ingredients =
+    data_recipe[lumber_mill_lignumis].subgroup = is_lignumis_building
+    data_recipe[lumber_mill_lignumis].order = e
+    data_recipe[lumber_mill_lignumis].energy_required = 64
+    data_recipe[lumber_mill_lignumis].ingredients =
     {
         {type = item, name = wooden_gear_wheel, amount = 64},
         {type = item, name = basic_circuit_board, amount = 16},
@@ -507,26 +507,25 @@ if mods[lignumis_mods] then
         {type = item, name = gold_plate_bob, amount = 16},
         {type = item, name = burner_assembling_machine, amount = 2}
     }
-    data_assembling[burner_lumber_mill].subgroup = is_lignumis_building
-    data_assembling[burner_lumber_mill].order = e
-    data_assembling[burner_lumber_mill].crafting_speed = 1
-    data_assembling[burner_lumber_mill].module_slots = 2
-    data_assembling[burner_lumber_mill].energy_usage = 960 .. kW
-    data_assembling[burner_lumber_mill].energy_source.emissions_per_minute.pollution = 8
+    data_assembling[lumber_mill_lignumis].subgroup = is_lignumis_building
+    data_assembling[lumber_mill_lignumis].order = e
+    data_assembling[lumber_mill_lignumis].crafting_speed = 1
+    data_assembling[lumber_mill_lignumis].module_slots = 2
+    data_assembling[lumber_mill_lignumis].energy_usage = (960 - 60) .. kW
+    data_assembling[lumber_mill_lignumis].effect_receiver.base_effect.productivity = 1
     if mods[muluna_mods] then
-        data_assembling[burner_lumber_mill].next_upgrade = lumber_mill
+        data_assembling[lumber_mill_lignumis].next_upgrade = lumber_mill_muluna
     end
-    data_assembling[burner_lumber_mill].energy_source.fuel_inventory_size = 1
 
-    local burner_lumber_mill_copper = burner_lumber_mill .. "-copper"
+    local lumber_mill_lignumis_copper = lumber_mill_lignumis .. "-copper"
     if mods[muluna_mods] then
-        data_recipe[burner_lumber_mill_copper].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
+        data_recipe[lumber_mill_lignumis_copper].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
     end
-    data_recipe[burner_lumber_mill_copper].subgroup = is_lignumis_building
-    data_recipe[burner_lumber_mill_copper].icons = BUILDING_R_I(burner_lumber_mill, copper_plate)
-    data_recipe[burner_lumber_mill_copper].order = e_a
-    data_recipe[burner_lumber_mill_copper].energy_required = 64
-    data_recipe[burner_lumber_mill_copper].ingredients =
+    data_recipe[lumber_mill_lignumis_copper].subgroup = is_lignumis_building
+    data_recipe[lumber_mill_lignumis_copper].icons = BUILDING_R_I(lumber_mill_lignumis, copper_plate)
+    data_recipe[lumber_mill_lignumis_copper].order = e_a
+    data_recipe[lumber_mill_lignumis_copper].energy_required = 64
+    data_recipe[lumber_mill_lignumis_copper].ingredients =
     {
         {type = item, name = wooden_gear_wheel, amount = 64},
         {type = item, name = basic_circuit_board, amount = 16},
@@ -748,7 +747,7 @@ if mods[lignumis_mods] then
         deep_miner,
         burner_agricultural_tower,
         burner_assembling_machine,
-        lumber_mill,
+        lumber_mill_muluna,
         wood_lab,
         quality_assembler,
         provisional_rocket_silo,
@@ -794,7 +793,7 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = crushed_stiratite},
         {type = unlock_recipe, recipe = copper_plate},
         {type = unlock_recipe, recipe = burner_agricultural_tower_copper},
-        {type = unlock_recipe, recipe = burner_lumber_mill_copper},
+        {type = unlock_recipe, recipe = lumber_mill_lignumis_copper},
         {type = unlock_recipe, recipe = basic_gun_turret_copper}
     }
     data_technology[tech_copper_processing].research_trigger = {type = craft_item, item = crushed_stiratite}

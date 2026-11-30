@@ -1,15 +1,15 @@
 if mods[muluna_mods] then
     local item_sounds = require("__base__.prototypes.item_sounds")
-    lumber_mill = "lumber-mill-muluna"
+    lumber_mill_muluna = "lumber-mill-muluna"
     data:extend
     ({
         {
             type = item,
-            name = lumber_mill,
+            name = lumber_mill_muluna,
             subgroup = is_muluna_recipe_tree,
             icon = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png",
             order = z_a,
-            place_result = lumber_mill,
+            place_result = lumber_mill_muluna,
             stack_size = 32,
             weight = 31250,
             drop_sound = item_sounds.mechanical_large_inventory_move,
@@ -18,7 +18,7 @@ if mods[muluna_mods] then
         },
         {
             type = recipe,
-            name = lumber_mill,
+            name = lumber_mill_muluna,
             categories = {crafting},
             subgroup = is_muluna_recipe_tree,
             icon = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png",
@@ -38,18 +38,18 @@ if mods[muluna_mods] then
                 {type = item, name = reinforced_graphene_concrete_brick, amount = 32},
                 {type = item, name = saw_crystal_full, amount = 32}
             },
-            results = {{type = item, name = lumber_mill, amount = 1}},
-            main_product = lumber_mill
+            results = {{type = item, name = lumber_mill_muluna, amount = 1}},
+            main_product = lumber_mill_muluna
         },
         {
             type = assembling_machine,
-            name = lumber_mill,
+            name = lumber_mill_muluna,
             subgroup = is_muluna_recipe_tree,
             icon = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png",
             order = z_a,
-            minable = {mining_time = 1, result = lumber_mill},
+            minable = {mining_time = 1, result = lumber_mill_muluna},
             flags = {flag_placeable_neutral, flag_placeable_player, flag_player_creation},
-            fast_replaceable_group = burner_lumber_mill,
+            fast_replaceable_group = lumber_mill_lignumis,
             max_health = 1000,
             corpse = "big-remnants",
             dying_explosion = "medium-explosion",
@@ -137,8 +137,8 @@ if mods[muluna_mods] then
     })
 
     if mods[lignumis_mods] then
-        data_recipe[lumber_mill].surface_conditions = {{property = pressure, min = 900, max = 900}, {property = gravity, min = 4, max = 4}}
+        data_recipe[lumber_mill_muluna].surface_conditions = {{property = pressure, min = 900, max = 900}, {property = gravity, min = 4, max = 4}}
     else
-        data_recipe[lumber_mill].surface_conditions = {{property = gravity, min = 2, max = 2}, {property = oxygen, min = 0, max = 0}}
+        data_recipe[lumber_mill_muluna].surface_conditions = {{property = gravity, min = 2, max = 2}, {property = oxygen, min = 0, max = 0}}
     end
 end
