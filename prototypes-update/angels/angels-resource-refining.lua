@@ -793,24 +793,6 @@ data_recipe[filter_lime_used_cleaning].main_product = water_yellow_waste
 data_item[filter_lime_used].subgroup = is_catalysts_filters
 data_item[filter_lime_used].order = f
 
-local sulfur_air_scrubbing = "angels-sulfur-air-scrubbing"
-data_recipe[sulfur_air_scrubbing].subgroup = is_catalysts_filters
-data_recipe[sulfur_air_scrubbing].icons = TWO_I(compressed_air, acid_angels)
-data_recipe[sulfur_air_scrubbing].order = f_a
-data_recipe[sulfur_air_scrubbing].energy_required = 8
-data_recipe[sulfur_air_scrubbing].ingredients =
-{
-    {type = item, name = filter_lime, amount = 1},
-    {type = fluid, name = compressed_air, amount = 240}
-}
-data_recipe[sulfur_air_scrubbing].results =
-{
-    {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125},
-    {type = fluid, name = acid_angels, amount = 240}
-}
-data_recipe[sulfur_air_scrubbing].main_product = acid_angels
-
 data_item_subgroup[is_ore_sorting_fluid].order = h_a
 
 TIMSABA.barreling.add_simple_fluid(slurry_slag)

@@ -307,7 +307,7 @@ data_recipe[engine_unit].energy_required = 4
 data_recipe[engine_unit].ingredients =
 {
     {type = item, name = iron_gear_wheel, amount = 2},
-    {type = item, name = iron_bearing, amount = 2},
+    {type = item, name = iron_bearing, amount = 1},
     {type = item, name = iron_plate, amount = 4}
 }
 

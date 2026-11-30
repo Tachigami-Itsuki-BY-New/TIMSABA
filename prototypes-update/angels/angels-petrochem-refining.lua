@@ -912,19 +912,17 @@ data_item_subgroup[is_sulfur_fluids].order = f_a
 data_fluid[acid_angels].order = a
 TIMSABA.barreling.add_gas(acid_angels)
 
-local acid_gas_catalyst = "angels-gas-acid-catalyst"
-data_recipe[acid_gas_catalyst].subgroup = is_sulfur_fluids
-data_recipe[acid_gas_catalyst].icons = FOUR_R_I(acid_angels, methane_angels, hydrogen_sulfide_angels, carbon_dioxide_angels)
-data_recipe[acid_gas_catalyst].order = a_a
-data_recipe[acid_gas_catalyst].energy_required = 8 -- CH₄(70-90%) + H₂S(0.1-30%) + CO₂(2-15%)
-data_recipe[acid_gas_catalyst].ingredients[1].amount = 240
-data_recipe[acid_gas_catalyst].results =
+local acid_gas_separation = "angels-gas-acid-catalyst"
+data_recipe[acid_gas_separation].subgroup = is_sulfur_fluids
+data_recipe[acid_gas_separation].icons = FOUR_R_I(acid_angels, methane_angels, hydrogen_sulfide_angels, carbon_dioxide_angels)
+data_recipe[acid_gas_separation].order = a_a
+data_recipe[acid_gas_separation].energy_required = 8 -- Acid Gas --> CH₄(70-90%) + H₂S(0.1-30%) + CO₂(2-15%)
+data_recipe[acid_gas_separation].ingredients = {{type = fluid, name = acid_angels, amount = 240}}
+data_recipe[acid_gas_separation].results =
 {
-    {type = fluid, name = methane_angels, amount = 180},
+    {type = fluid, name = methane_angels, amount = 240},
     {type = fluid, name = hydrogen_sulfide_angels, amount = 60},
-    {type = fluid, name = carbon_dioxide_angels, amount = 30},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = carbon_dioxide_angels, amount = 30}
 }
 
 data_fluid[hydrogen_sulfide_angels].order = b

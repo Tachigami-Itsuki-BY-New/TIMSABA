@@ -16,21 +16,23 @@ if mods[muria_mods] then
         {type = fluid, name = hydronium_solution, amount = 15}
     }
 
-    data_fluid[hydronium_solution].localised_description = show_formula and {chemical_formula, "(H[font=default-tiny-bold]3[/font]O + OH)"} or nil
+    data_fluid[hydronium_solution].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]3[/font]O[font=default-tiny-bold](aq)[/font]"} or nil
     data_fluid[hydronium_solution].subgroup = is_muria_recipe
     data_fluid[hydronium_solution].order = b
     TIMSABA.barreling.add_dangerous_fluid(hydronium_solution)
 
     local hydronium_destruction = "hydronium-destruction"
+    data_recipe[hydronium_destruction].categories = {angels_advanced_chemistry}
     data_recipe[hydronium_destruction].subgroup = is_muria_recipe
-    data_recipe[hydronium_destruction].icons = THREE_R_I(hydronium_solution, hydrogen_angels, oxygen_angels)
+    data_recipe[hydronium_destruction].icons = FOUR_R_I(hydronium_solution, hydrogen_angels, water, oxygen_angels)
     data_recipe[hydronium_destruction].order = b_a
-    -- (H₃O + OH)(l/aq) --> 2H₂(g) + O₂(g)
-    data_recipe[hydronium_destruction].ingredients[1].amount = 30
+    data_recipe[hydronium_destruction].energy_required = 8 -- 2H₃O(aq) --> 3H₂(g) + 2H₂O(l) + O₂(g)
+    data_recipe[hydronium_destruction].ingredients[1].amount = 240
     data_recipe[hydronium_destruction].results =
     {
-        {type = fluid, name = hydrogen_angels, amount = 60},
-        {type = fluid, name = oxygen_angels, amount = 30}
+        {type = fluid, name = hydrogen_angels, amount = 360},
+        {type = fluid, name = water, amount = 240},
+        {type = fluid, name = oxygen_angels, amount = 120}
     }
 
     local oxyhydrogen_combustion = "oxyhydrogen-combustion"

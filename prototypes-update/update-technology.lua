@@ -2144,8 +2144,14 @@ data_technology[tech_sulfur_processing_1].effects =
     {type = unlock_recipe, recipe = sulfuric_acid_angels}
 }
 
-table.insert(data_technology[tech_sulfur_processing_3].effects, {type = unlock_recipe, recipe = peroxydisulfuric_acid})
-table.insert(data_technology[tech_sulfur_processing_3].effects, {type = unlock_recipe, recipe = hydrogen_peroxide})
+data_technology[tech_sulfur_processing_3].effects =
+{
+    {type = unlock_recipe, recipe = filter_lime},
+    {type = unlock_recipe, recipe = methane_angels},
+    {type = unlock_recipe, recipe = filter_lime_used},
+    {type = unlock_recipe, recipe = peroxydisulfuric_acid},
+    {type = unlock_recipe, recipe = hydrogen_peroxide}
+}
 
 data_technology[tech_chlorine_processing_1].effects =
 {

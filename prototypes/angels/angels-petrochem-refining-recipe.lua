@@ -3,14 +3,18 @@ TIMSABA.functions.create_recipes
 ({
     {
         name = argon_gas,
-        categories = {chemistry},
+        categories = {angels_gas_refining},
         subgroup = is_basic_fluids,
-        icons = TWO_I(compressed_air, argon_gas),
+        icons = FOUR_R_I(compressed_air, nitrogen_angels, oxygen_angels, argon_gas),
         order = h,
         energy_required = 8,
-        ingredients = {{type = fluid, name = compressed_air, amount = 960}},
-        results = {{type = fluid, name = argon_gas, amount = (15 / 2)}},
-        main_product = argon_gas
+        ingredients = {{type = fluid, name = compressed_air, amount = 240}},
+        results =
+        {
+            {type = fluid, name = nitrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = fluid, name = argon_gas, amount = 7.5}
+        }
     },
     {
         name = hydrogen_liquid,
@@ -2032,6 +2036,26 @@ methane_and_propene_from_butane = "methane-and-propene-from-butane"
 methane_from_acetylene_gas = "methane-from-acetylene-gas"
 TIMSABA.functions.create_recipes
 ({
+    {
+        name = methane_angels,
+        categories = {chemistry},
+        subgroup = is_methane,
+        icons = TWO_I(acid_angels, methane_angels),
+        order = a,
+        -- Acid Gas -Filter Lime-> CH₄(g)
+        ingredients =
+        {
+            {type = fluid, name = acid_angels, amount = 60},
+            {type = item, name = filter_lime, amount = 1},
+        },
+        results =
+        {
+            {type = fluid, name = methane_angels, amount = 60},
+            {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
+            {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125}
+        },
+        main_product = methane_angels
+    },
     {
         name = methane_from_ethane,
         categories = {chemistry},
