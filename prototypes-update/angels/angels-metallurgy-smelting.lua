@@ -895,8 +895,8 @@ data_recipe[aluminium_oxide_2].order = e_a
 data_recipe[aluminium_oxide_2].energy_required = 8 -- 2AlCl₃(aq) + H₂O(l) --> Al₂O₃(s) + 6HCl(g)
 data_recipe[aluminium_oxide_2].ingredients =
 {
-    {type = fluid, name = aluminium_chloride_solution, amount = 16},
-    {type = fluid, name = water_purified_angels, amount = 240}
+    {type = fluid, name = aluminium_chloride_solution, amount = 240},
+    {type = fluid, name = water_purified_angels, amount = 120}
 }
 data_recipe[aluminium_oxide_2].results =
 {
