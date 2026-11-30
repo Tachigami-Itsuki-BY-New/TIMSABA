@@ -52,8 +52,8 @@ local function sortiong_ore_recipe_true(ingredient, order)
             enabled = true,
             allow_productivity = true,
             energy_required = 8,
-            ingredients = {{type = item, name = ingredient, amount = 16}},
-            results = {{type = item, name = slag_angels, amount = 4}},
+            ingredients = {{type = item, name = ingredient, amount = 32}},
+            results = {{type = item, name = slag_angels, amount = 8}},
             main_product = slag_angels
         }
     })
@@ -78,8 +78,8 @@ local function sortiong_ore_recipe_false(ingredient, order)
             order = order,
             allow_productivity = true,
             energy_required = 8,
-            ingredients = {{type = item, name = ingredient, amount = 16}},
-            results = {{type = item, name = slag_angels, amount = 4}},
+            ingredients = {{type = item, name = ingredient, amount = 32}},
+            results = {{type = item, name = slag_angels, amount = 8}},
             main_product = slag_angels
         }
     })
@@ -133,11 +133,11 @@ local function ore_crushed_recipe(name, order, ingredient_1, ingredient_2, resul
             energy_required = 8,
             ingredients =
             {
-                {type = item, name = purified_catalyst, amount = 4},
-                {type = item, name = ingredient_1, amount = 8},
-                {type = item, name = ingredient_2, amount = 8}
+                {type = item, name = purified_catalyst, amount = 8},
+                {type = item, name = ingredient_1, amount = 16},
+                {type = item, name = ingredient_2, amount = 16}
             },
-            results = {{type = item, name = result, amount = 2}},
+            results = {{type = item, name = result, amount = 4}},
             main_product = result,
             hide_from_signal_gui = false
         }
@@ -196,11 +196,11 @@ local function ore_chunks_recipe(name, order, ingredient_1, ingredient_2, result
             energy_required = 8,
             ingredients =
             {
-                {type = item, name = purified_catalyst, amount = 4},
-                {type = item, name = ingredient_1, amount = 8},
-                {type = item, name = ingredient_2, amount = 8}
+                {type = item, name = purified_catalyst, amount = 8},
+                {type = item, name = ingredient_1, amount = 16},
+                {type = item, name = ingredient_2, amount = 16}
             },
-            results = {{type = item, name = result, amount = 4}},
+            results = {{type = item, name = result, amount = 8}},
             main_product = result,
             hide_from_signal_gui = false
         }
@@ -259,11 +259,11 @@ local function ore_crystals_recipe(name, order, ingredient_1, ingredient_2, resu
             energy_required = 8,
             ingredients =
             {
-                {type = item, name = purified_catalyst, amount = 4},
-                {type = item, name = ingredient_1, amount = 8},
-                {type = item, name = ingredient_2, amount = 8}
+                {type = item, name = purified_catalyst, amount = 8},
+                {type = item, name = ingredient_1, amount = 16},
+                {type = item, name = ingredient_2, amount = 16}
             },
-            results = {{type = item, name = result, amount = 8}},
+            results = {{type = item, name = result, amount = 16}},
             main_product = result,
             hide_from_signal_gui = false
         }
@@ -322,11 +322,11 @@ local function ore_purified_recipe(name, order, ingredient_1, ingredient_2, resu
             energy_required = 8,
             ingredients =
             {
-                {type = item, name = purified_catalyst, amount = 4},
-                {type = item, name = ingredient_1, amount = 8},
-                {type = item, name = ingredient_2, amount = 8}
+                {type = item, name = purified_catalyst, amount = 8},
+                {type = item, name = ingredient_1, amount = 16},
+                {type = item, name = ingredient_2, amount = 16}
             },
-            results = {{type = item, name = result, amount = 16}},
+            results = {{type = item, name = result, amount = 32}},
             main_product = result,
             hide_from_signal_gui = false
         }

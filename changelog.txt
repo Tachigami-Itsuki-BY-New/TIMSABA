@@ -1,8 +1,24 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.11
+Date: 30.11.2026
+  Balancing:
+    - [All] Reworked the branch "T3 Steel".
+    - [All] Reduced the cost of all Locomotives.
+
+  Bugfixes:
+    - [All] Fixed errors described in the issue #409.
+    - [All] Fixed errors described in the issue #410.
+
+  Modding:
+    - [All] Updated "Planet Paracelsin" mod dependency to version 1.13.2.
+    - [All] Updated "Planet Muria" mod dependency to version 1.11.6.
+    - [All] Updated "Apia-Carnova planet system" mod dependency to version 0.5.2.
+    - [All] Updated "Aegis & Bellicos" mod dependency to version 0.4.1.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.10
 Date: 26.11.2026
   Balancing:
-    - [All] Balanced recipes from the branch "Water Processing.
+    - [All] Balanced recipes from the branch "Water Processing".
     - [All] Replaced with "Sn" and "Fe" in the branches "Cuprium" and "Plumbium" to "Mg" and "Mn".
     - [All] Increased the speed of pumping fluid through itself from 960 units to 3840 units for all Valves.
     - [All] Reduced the cost of all Transport Belts, Underground Belts, and Splitters.

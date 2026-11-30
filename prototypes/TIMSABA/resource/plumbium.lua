@@ -130,18 +130,18 @@ TIMSABA.functions.create_recipes
         name = dust_plumbium,
         categories = {angels_ore_refining_T2},
         subgroup = is_lead_item,
-        icons = TWO_D_I(sludge_plumbium, sodium_angels, dust_plumbium, sodium_chloride_solution),
+        icons = TWO_D_I(sludge_plumbium, salt_angels, dust_plumbium, water_green_waste),
         order = c,
         energy_required = 8,
         ingredients =
         {
-            {type = item, name = sodium_angels, amount = 16},
+            {type = item, name = salt_angels, amount = 16},
             {type = fluid, name = sludge_plumbium, amount = 240}
         },
         results =
         {
             {type = item, name = dust_plumbium, amount = 16},
-            {type = fluid, name = sodium_chloride_solution, amount = 240}
+            {type = fluid, name = water_green_waste, amount = 240}
         },
         main_product = dust_plumbium
     },

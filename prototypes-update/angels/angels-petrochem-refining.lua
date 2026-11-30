@@ -965,7 +965,7 @@ data_recipe[sulfur_gas_calcium_sulfate].results =
 {
     {type = fluid, name = sulfur_dioxide_angels, amount = 60},
     {type = item, name = calcium_oxide, amount = 4},
-    {type = fluid, name = carbon_dioxide_angels, amount = 60}
+    {type = fluid, name = carbon_dioxide_angels, amount = 30}
 }
 data_recipe[sulfur_gas_calcium_sulfate].main_product = sulfur_dioxide_angels
 

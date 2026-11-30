@@ -17,11 +17,11 @@ TIMSABA.functions.create_recipes
         energy_required = 8,
         ingredients =
         {
-            {type = item, name = mineral_catalyst, amount = 4},
-            {type = item, name = crushed_ferrium, amount = 8},
-            {type = item, name = crushed_plumbium, amount = 8}
+            {type = item, name = mineral_catalyst, amount = 8},
+            {type = item, name = crushed_ferrium, amount = 16},
+            {type = item, name = crushed_plumbium, amount = 16}
         },
-        results = {{type = item, name = manganese_ore_angels, amount = 16}},
+        results = {{type = item, name = manganese_ore_angels, amount = 32}},
         main_product = manganese_ore_angels,
         hide_from_signal_gui = false
     },
@@ -36,11 +36,11 @@ TIMSABA.functions.create_recipes
         energy_required = 8,
         ingredients =
         {
-            {type = item, name = mineral_catalyst, amount = 4},
-            {type = item, name = crushed_cuprium, amount = 8},
-            {type = item, name = crushed_stannium, amount = 8}
+            {type = item, name = mineral_catalyst, amount = 8},
+            {type = item, name = crushed_cuprium, amount = 16},
+            {type = item, name = crushed_stannium, amount = 16}
         },
-        results = {{type = item, name = magnesium_ore, amount = 16}},
+        results = {{type = item, name = magnesium_ore, amount = 32}},
         main_product = magnesium_ore,
         hide_from_signal_gui = false
     },
@@ -56,11 +56,11 @@ TIMSABA.functions.create_recipes
         energy_required = 8,
         ingredients =
         {
-            {type = item, name = crystal_catalyst, amount = 4},
-            {type = item, name = chunk_rubyte, amount = 8},
-            {type = item, name = chunk_bobmonium, amount = 8}
+            {type = item, name = crystal_catalyst, amount = 8},
+            {type = item, name = chunk_rubyte, amount = 16},
+            {type = item, name = chunk_bobmonium, amount = 16}
         },
-        results = {{type = item, name = sodium_angels, amount = 16}},
+        results = {{type = item, name = sodium_angels, amount = 32}},
         main_product = sodium_angels,
         hide_from_signal_gui = false
     },
@@ -76,11 +76,11 @@ TIMSABA.functions.create_recipes
         energy_required = 8,
         ingredients =
         {
-            {type = item, name = hybride_catalyst, amount = 4},
-            {type = item, name = purified_saphirite, amount = 8},
-            {type = item, name = purified_senaite, amount = 8}
+            {type = item, name = hybride_catalyst, amount = 8},
+            {type = item, name = purified_saphirite, amount = 16},
+            {type = item, name = purified_senaite, amount = 16}
         },
-        results = {{type = item, name = chromium_ore_angels, amount = 16}},
+        results = {{type = item, name = chromium_ore_angels, amount = 32}},
         main_product = chromium_ore_angels,
         hide_from_signal_gui = false
     }
