@@ -14,7 +14,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = nitrogen_angels, amount = 240},
             {type = fluid, name = oxygen_angels, amount = 120},
             {type = fluid, name = argon_gas, amount = 7.5}
-        }
+        },
+        main_product = argon_gas
     },
     {
         name = hydrogen_liquid,
