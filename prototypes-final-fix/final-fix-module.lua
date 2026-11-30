@@ -409,10 +409,7 @@ data_furnace[clarifier].allowed_effects = {speed, consumption, pollution}
 data_furnace[clarifier].allowed_module_categories = {speed, efficiency, pollution_clean}
 
 -- ANGELS PETROCHEM REFINING
-local electrolysers =
-{
-    electrolyser_1, electrolyser_2, electrolyser_3, electrolyser_4
-}
+local electrolysers = {electrolyser_1, electrolyser_2, electrolyser_3, electrolyser_4}
 for _, name in ipairs(electrolysers) do
     if mods[quality_mods] then
         data_assembling[name].allowed_effects = {speed, productivity, quality}
@@ -489,7 +486,6 @@ local bioprocessing_with_agricultural =
     temperate_farm_1, temperate_farm_2, temperate_farm_3, temperate_farm_4,
     swamp_farm_1, swamp_farm_2, swamp_farm_3, swamp_farm_4,
     desert_farm_1, desert_farm_2, desert_farm_3, desert_farm_4,
-    seed_extractor_1, seed_extractor_2, seed_extractor_3, seed_extractor_4,
     fish_refugium_1, fish_refugium_2, fish_refugium_3, fish_refugium_4,
     puffer_refugium_1, puffer_refugium_2, puffer_refugium_3, puffer_refugium_4,
     biter_refugium_1, biter_refugium_2, biter_refugium_3, biter_refugium_4
@@ -497,6 +493,17 @@ local bioprocessing_with_agricultural =
 for _, name in ipairs(bioprocessing_with_agricultural) do
     data_assembling[name].allowed_effects = {speed, consumption, productivity, pollution}
     data_assembling[name].allowed_module_categories = {speed, efficiency, pollution_create, agricultural}
+end
+
+local seed_extractors = {seed_extractor_1, seed_extractor_2, seed_extractor_3, seed_extractor_4}
+for _, name in ipairs(seed_extractors) do
+    if mods[quality_mods] then
+        data_assembling[name].allowed_effects = {speed, consumption, productivity, pollution, quality}
+        data_assembling[name].allowed_module_categories = {speed, efficiency, pollution_create, agricultural, quality}
+    else
+        data_assembling[name].allowed_effects = {speed, consumption, productivity, pollution}
+        data_assembling[name].allowed_module_categories = {speed, efficiency, pollution_create, agricultural}
+    end
 end
 
 local bioprocessing_without_agricultural =
