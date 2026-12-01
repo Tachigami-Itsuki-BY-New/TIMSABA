@@ -22,6 +22,7 @@ if mods[lignumis_mods] then
         "basic-portable-generator-equipment-copper",
         "basic-personal-roboport-equipment-copper",
         "basic-construction-robotics-copper",
+        lumber_mill_lignumis .. "-copper",
 		burner .. "-" .. L2_inserter,
         steam .. "-" .. inserter,
         steam .. "-" .. inserter .. "-iron",
