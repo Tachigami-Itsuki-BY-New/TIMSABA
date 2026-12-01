@@ -78,18 +78,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_coal,
         icons = FOUR_THREE_R_I(coal_tar_liquid, nil, steam, pitch, phenol, benzene_angels, hydrogen_angels),
         order = g,
-        -- 2C₁₀H₈(l) + 2H₂O(g) --> 2C(s) + 2C₆H₅OH(s) + C₆H₆(l) + H₂(g)
+        -- 2C₁₀H₈(l) + 2H₂O(g) --> 2C(s) + 2C₆H₆O(s) + C₆H₆(l) + H₂(g)
         ingredients =
         {
-            {type = fluid, name = coal_tar_liquid, amount = 120},
+            {type = fluid, name = coal_tar_liquid, amount = 60},
             {type = fluid, name = steam, amount = 60}
         },
         results =
         {
-            {type = item, name = pitch, amount = 2},
-            {type = item, name = phenol, amount = 2},
-            {type = fluid, name = benzene_angels, amount = 15},
-            {type = fluid, name = hydrogen_angels, amount = 15}
+            {type = item, name = pitch, amount = 4},
+            {type = item, name = phenol, amount = 4},
+            {type = fluid, name = benzene_angels, amount = 30},
+            {type = fluid, name = hydrogen_angels, amount = 30}
         },
         main_product = pitch
     },
@@ -129,7 +129,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_coal,
         icons = TWO_I(raw_graphite_block, graphite_block),
         order = i,
-        energy_required = 16, -- Raw graphite block --> Graphite block
+        -- Raw graphite block --> Graphite block
         ingredients = {{type = item, name = raw_graphite_block, amount = 4}},
         results = {{type = item, name = graphite_block, amount = 4}},
         main_product = graphite_block

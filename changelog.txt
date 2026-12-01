@@ -13,6 +13,7 @@ Date: 01.12.2026
     - [Mods] Reworked the Lumber Mill (Lignumis).
     - [All] Reworked the "Algaes" recipes.
     - [All] Fixed with sulfur shortages described in the issue #415.
+    - [All] Balanced the some recipes.
 
   Modding:
     - [Mods] Adapted the "Warehousing" mod.

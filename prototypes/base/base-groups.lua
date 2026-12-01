@@ -1,4 +1,6 @@
 -- LOGISTICS
+is_storehouse = "is-storehouse"
+is_warehouse = "is-warehouse"
 is_medium_electric_pole = "is-medium-electric-pole"
 is_big_electric_pole = "is-big-electric-pole"
 is_substation = "is-substation"
@@ -6,6 +8,8 @@ is_pipe = "bob-pipe"
 is_pipe_to_ground = "bob-pipe-to-ground"
 TIMSABA.functions.create_subgroups("logistics",
 {
+    {name = is_storehouse,           order = a..f},
+    {name = is_warehouse,            order = a..g},
     {name = is_medium_electric_pole, order = d_a},
     {name = is_big_electric_pole,    order = d_b},
     {name = is_substation,           order = d_c}

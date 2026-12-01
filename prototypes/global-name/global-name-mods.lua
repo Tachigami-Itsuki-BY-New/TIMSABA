@@ -668,3 +668,6 @@ asphalt_roads_patched_mods = "AsphaltRoadsPatched"
 -- Rocket-Silo-Construction
 rocket_silo_construction_mods = "Rocket-Silo-Construction"
 excavation_site = "rsc-excavation-site"
+
+-- Warehousing Mod
+warehousing_mods = "Warehousing"

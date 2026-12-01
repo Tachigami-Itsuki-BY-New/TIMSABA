@@ -165,7 +165,7 @@ data_recipe[silo].energy_required = 4
 data_recipe[silo].ingredients =
 {
     {type = item, name = iron_plate, amount = 16},
-    {type = item, name = steel_plate, amount = 8},
+    {type = item, name = steel_plate, amount = 16},
     {type = item, name = stone_brick, amount = 16},
     {type = item, name = steel_chest, amount = 4}
 }
@@ -197,9 +197,8 @@ end
 local function silos_recipe(name, circuit)
     data_recipe[name].ingredients =
     {
-        {type = item, name = circuit, amount = 8},
-        {type = item, name = silo, amount = 1},
-        {type = item, name = steel_plate, amount = 8}
+        {type = item, name = circuit, amount = 16},
+        {type = item, name = silo, amount = 1}
     }
 end
 silos_recipe(silo_active_provider,  advanced_circuit)
@@ -208,6 +207,7 @@ silos_recipe(silo_passive_provider, electronic_circuit)
 silos_recipe(silo_requester,        advanced_circuit)
 silos_recipe(silo_storage,          electronic_circuit)
 
+local is_silo = "angels-silo"
 local silo_ore_saphirite  = "angels-silo-ore1"
 local silo_ore_jivolite  = "angels-silo-ore2"
 local silo_ore_stiratite  = "angels-silo-ore3"
@@ -218,20 +218,23 @@ local silo_coal  = "angels-silo-coal"
 if settings.startup["angels-enable-oresilos"].value then
     local silos =
     {
-        {name = silo_ore_saphirite,  order = a},
-        {name = silo_ore_jivolite,   order = b},
-        {name = silo_ore_stiratite,  order = c},
-        {name = silo_ore_crotinnium, order = d},
-        {name = silo_ore_rubyte,     order = e},
-        {name = silo_ore_bobmonium,  order = f},
-        {name = silo_coal,           order = g}
+        {name = silo_ore_saphirite,  order = g},
+        {name = silo_ore_jivolite,   order = h},
+        {name = silo_ore_stiratite,  order = i},
+        {name = silo_ore_crotinnium, order = j},
+        {name = silo_ore_rubyte,     order = k},
+        {name = silo_ore_bobmonium,  order = l},
+        {name = silo_coal,           order = m}
     }
     for _, BUILD in pairs(silos) do
+        data_item[BUILD.name].subgroup = is_silo
         data_item[BUILD.name].order = BUILD.order
         data_item[BUILD.name].stack_size = 32
         data_item[BUILD.name].weight = 31250
+        data_recipe[BUILD.name].subgroup = is_silo
         data_recipe[BUILD.name].order = BUILD.order
-        data_recipe[BUILD.name].energy_required = 4
+        data_recipe[BUILD.name].energy_required = 1
+        data_container[BUILD.name].subgroup = is_silo
         data_container[BUILD.name].order = BUILD.order
         data_container[BUILD.name].inventory_size = 240
     end
@@ -267,12 +270,12 @@ data_item[warehouse].order = a
 data_item[warehouse].stack_size = 32
 data_item[warehouse].weight = 31250
 data_recipe[warehouse].order = a
-data_recipe[warehouse].energy_required = 8
+data_recipe[warehouse].energy_required = 16
 data_recipe[warehouse].ingredients =
 {
-    {type = item, name = iron_plate, amount = 128},
+    {type = item, name = iron_plate, amount = 64},
     {type = item, name = steel_plate, amount = 64},
-    {type = item, name = stone_brick, amount = 128},
+    {type = item, name = stone_brick, amount = 64},
     {type = item, name = steel_chest, amount = 16}
 }
 data_container[warehouse].order = a
@@ -285,34 +288,165 @@ local warehouse_requester = "angels-warehouse-requester"
 local warehouse_storage = "angels-warehouse-storage"
 local warehouses =
 {
-    {name = warehouse_active_provider, order = b},
-    {name = warehouse_buffer, order = c},
+    {name = warehouse_active_provider,  order = b},
+    {name = warehouse_buffer,           order = c},
     {name = warehouse_passive_provider, order = d},
-    {name = warehouse_requester, order = e},
-    {name = warehouse_storage, order = f}
+    {name = warehouse_requester,        order = e},
+    {name = warehouse_storage,          order = f}
 }
 for _, BUILD in pairs(warehouses) do
     data_item[BUILD.name].order = BUILD.order
     data_item[BUILD.name].stack_size = 32
     data_item[BUILD.name].weight = 31250
     data_recipe[BUILD.name].order = BUILD.order
-    data_recipe[BUILD.name].energy_required = 8
+    data_recipe[BUILD.name].energy_required = 16
     data_logistic_container[BUILD.name].order = BUILD.order
     data_logistic_container[BUILD.name].inventory_size = 960
 end
 local function warehouses_recipe(name, circuit, plate)
     data_recipe[name].ingredients =
     {
-        {type = item, name = circuit, amount = 16},
-        {type = item, name = warehouse, amount = 1},
-        {type = item, name = plate, amount = 16},
+        {type = item, name = circuit, amount = 64},
+        {type = item, name = warehouse, amount = 1}
     }
 end
-warehouses_recipe(warehouse_active_provider, advanced_circuit, steel_plate)
-warehouses_recipe(warehouse_buffer, advanced_circuit, steel_plate)
+warehouses_recipe(warehouse_active_provider,    advanced_circuit, steel_plate)
+warehouses_recipe(warehouse_buffer,             advanced_circuit, steel_plate)
 warehouses_recipe(warehouse_passive_provider, electronic_circuit, steel_plate)
-warehouses_recipe(warehouse_requester, advanced_circuit, steel_plate)
-warehouses_recipe(warehouse_storage, electronic_circuit, steel_plate)
+warehouses_recipe(warehouse_requester,          advanced_circuit, steel_plate)
+warehouses_recipe(warehouse_storage,          electronic_circuit, steel_plate)
+
+if mods[warehousing_mods] then
+    local storehouse_mods = "storehouse-basic"
+    data_item[storehouse_mods].subgroup = is_storehouse
+    data_item[storehouse_mods].order = a
+    data_item[storehouse_mods].stack_size = 32
+    data_item[storehouse_mods].weight = 31250
+    data_recipe[storehouse_mods].subgroup = is_storehouse
+    data_recipe[storehouse_mods].order = a
+    data_recipe[storehouse_mods].energy_required = 2
+    data_recipe[storehouse_mods].ingredients =
+    {
+        {type = item, name = iron_plate, amount = 8},
+        {type = item, name = steel_plate, amount = 8},
+        {type = item, name = stone_brick, amount = 8},
+        {type = item, name = steel_chest, amount = 2}
+    }
+    data_container[storehouse_mods].subgroup = is_storehouse
+    data_container[storehouse_mods].order = a
+    data_container[storehouse_mods].inventory_size = 120
+
+    local storehouse_active_provider_mods = "storehouse-active-provider"
+    local storehouse_buffer_mods = "storehouse-buffer"
+    local storehouse_passive_provider_mods = "storehouse-passive-provider"
+    local storehouse_requester_mods = "storehouse-requester"
+    local storehouse_storage_mods = "storehouse-storage"
+    local storehouses_mods =
+    {
+        {name = storehouse_active_provider_mods,  order = b},
+        {name = storehouse_buffer_mods,           order = c},
+        {name = storehouse_passive_provider_mods, order = d},
+        {name = storehouse_requester_mods,        order = e},
+        {name = storehouse_storage_mods,          order = f}
+    }
+    for _, BUILD in pairs(storehouses_mods) do
+        data_item[BUILD.name].subgroup = is_storehouse
+        data_item[BUILD.name].order = BUILD.order
+        data_item[BUILD.name].stack_size = 32
+        data_item[BUILD.name].weight = 31250
+        data_recipe[BUILD.name].subgroup = is_storehouse
+        data_recipe[BUILD.name].order = BUILD.order
+        data_recipe[BUILD.name].energy_required = 2
+        data_logistic_container[BUILD.name].subgroup = is_storehouse
+        data_logistic_container[BUILD.name].order = BUILD.order
+        data_logistic_container[BUILD.name].inventory_size = 120
+    end
+    local function storehouses_mods_recipe(name, circuit)
+        data_recipe[name].ingredients =
+        {
+            {type = item, name = circuit, amount = 8},
+            {type = item, name = storehouse_mods, amount = 1}
+        }
+    end
+    storehouses_mods_recipe(storehouse_active_provider_mods,  advanced_circuit)
+    storehouses_mods_recipe(storehouse_buffer_mods,           advanced_circuit)
+    storehouses_mods_recipe(storehouse_passive_provider_mods, electronic_circuit)
+    storehouses_mods_recipe(storehouse_requester_mods,        advanced_circuit)
+    storehouses_mods_recipe(storehouse_storage_mods,          electronic_circuit)
+
+    local warehouse_mods = "warehouse-basic"
+    data_item[warehouse_mods].subgroup = is_warehouse
+    data_item[warehouse_mods].order = a
+    data_item[warehouse_mods].stack_size = 32
+    data_item[warehouse_mods].weight = 31250
+    data_recipe[warehouse_mods].subgroup = is_warehouse
+    data_recipe[warehouse_mods].order = a
+    data_recipe[warehouse_mods].energy_required = 8
+    data_recipe[warehouse_mods].ingredients =
+    {
+        {type = item, name = iron_plate, amount = 32},
+        {type = item, name = steel_plate, amount = 32},
+        {type = item, name = stone_brick, amount = 32},
+        {type = item, name = steel_chest, amount = 8}
+    }
+    data_container[warehouse_mods].subgroup = is_warehouse
+    data_container[warehouse_mods].order = a
+    data_container[warehouse_mods].inventory_size = 480
+
+    local warehouse_active_provider_mods = "warehouse-active-provider"
+    local warehouse_buffer_mods = "warehouse-buffer"
+    local warehouse_passive_provider_mods = "warehouse-passive-provider"
+    local warehouse_requester_mods = "warehouse-requester"
+    local warehouse_storage_mods = "warehouse-storage"
+    local warehouses_mods =
+    {
+        {name = warehouse_active_provider_mods,  order = b},
+        {name = warehouse_buffer_mods,           order = c},
+        {name = warehouse_passive_provider_mods, order = d},
+        {name = warehouse_requester_mods,        order = e},
+        {name = warehouse_storage_mods,          order = f}
+    }
+    for _, BUILD in pairs(warehouses_mods) do
+        data_item[BUILD.name].subgroup = is_warehouse
+        data_item[BUILD.name].order = BUILD.order
+        data_item[BUILD.name].stack_size = 32
+        data_item[BUILD.name].weight = 31250
+        data_item[BUILD.name].subgroup = is_warehouse
+        data_recipe[BUILD.name].order = BUILD.order
+        data_recipe[BUILD.name].energy_required = 8
+        data_logistic_container[BUILD.name].subgroup = is_warehouse
+        data_logistic_container[BUILD.name].order = BUILD.order
+        data_logistic_container[BUILD.name].inventory_size = 480
+    end
+    local function warehouses_mods_recipe(name, circuit, plate)
+        data_recipe[name].ingredients =
+        {
+            {type = item, name = circuit, amount = 32},
+            {type = item, name = warehouse_mods, amount = 1}
+        }
+    end
+    warehouses_mods_recipe(warehouse_active_provider_mods,    advanced_circuit, steel_plate)
+    warehouses_mods_recipe(warehouse_buffer_mods,             advanced_circuit, steel_plate)
+    warehouses_mods_recipe(warehouse_passive_provider_mods, electronic_circuit, steel_plate)
+    warehouses_mods_recipe(warehouse_requester_mods,          advanced_circuit, steel_plate)
+    warehouses_mods_recipe(warehouse_storage_mods,          electronic_circuit, steel_plate)
+
+    bobmods.lib.recipe.update_recycling_recipe
+    ({
+        storehouse_mods,
+        storehouse_active_provider_mods,
+        storehouse_buffer_mods,
+        storehouse_passive_provider_mods,
+        storehouse_requester_mods,
+        storehouse_storage_mods,
+        warehouse_mods,
+        warehouse_active_provider_mods,
+        warehouse_buffer_mods,
+        warehouse_passive_provider_mods,
+        warehouse_requester_mods,
+        warehouse_storage_mods,
+    })
+end
 
 local simulations = require("prototypes.factoriopedia-simulations")
 local entities =

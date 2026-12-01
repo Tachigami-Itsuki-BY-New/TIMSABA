@@ -188,6 +188,21 @@ data_technology[tech_robo_modular_1].effects =
     {type = unlock_recipe, recipe = roboport_door_1}
 }
 
+if mods[warehousing_mods] then
+    data_technology["warehouse-logistics-research-gate"].prerequisites = {tech_robo_modular_1}
+
+    local tech_warehouse_logistics_research_2 = "warehouse-logistics-research-2"
+    data_technology[tech_warehouse_logistics_research_2].unit.ingredients =
+    {
+        {automation_science_pack, 1},
+        {logistic_science_pack, 1},
+        {chemical_science_pack, 1}
+    }
+    if mods[bobtech] then
+        table.insert(data_technology[tech_warehouse_logistics_research_2].unit.ingredients, {transport_science_pack, 1})
+    end
+end
+
 if mods[bobwarfare] then
     data_technology[artillery_wagon_2].localised_name = {"entity-name.artillery-wagon-2"}
     data_technology[artillery_wagon_2].prerequisites = {tech_artillery, space_science_pack}
