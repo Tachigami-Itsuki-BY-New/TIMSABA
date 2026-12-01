@@ -4,7 +4,7 @@ data_recipe[T1_transport_belt].enabled = false
 data_lamp[small_lamp].next_upgrade = nil
 
 if mods[bobwarfare] then
-    data_recipe["bob-gun-cotton"].ingredients =
+    data_recipe[gun_cotton].ingredients =
     {
         {type = item, name = cellulose_fiber_angels, amount = 4},
         {type = fluid, name = nitric_acid_angels, amount = 60},
@@ -23,9 +23,9 @@ if mods[bobwarfare] then
     data_recipe[nitroglycerin_bob].order = d
     data_recipe[nitroglycerin_bob].ingredients =
     {
-        {type = fluid, name = glycerol_angels, amount = 30},
-        {type = fluid, name = nitric_acid_angels, amount = 30},
-        {type = fluid, name = sulfuric_acid_angels, amount = 30}
+        {type = fluid, name = glycerol_angels, amount = 240},
+        {type = fluid, name = nitric_acid_angels, amount = 240},
+        {type = fluid, name = sulfuric_acid_angels, amount = 240}
     }
 end
 

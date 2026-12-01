@@ -461,13 +461,13 @@ if mods[bobwarfare] then
     data_item[gun_cotton].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]6[/font]H[font=default-tiny-bold]7[/font]N[font=default-tiny-bold]3[/font]O[font=default-tiny-bold]11[/font]"} or nil
     data_recipe[gun_cotton].categories = {chemistry}
     data_recipe[gun_cotton].icons = TWO_D_I(cellulose_fiber_angels, nitric_acid_angels, gun_cotton, water_purified_angels)
-    data_recipe[gun_cotton].energy_required = 4 -- (C₆H₁₀O₅)n + HNO₃ -H₂SO₄-> C₆H₇N₃O₁₁ + H₂O / n = 1
+    data_recipe[gun_cotton].energy_required = 4 -- (C₆H₁₀O₅)n + HNO₃ -H₂SO₄-> C₆H₇N₃O₁₁ + H₂O
     -- data_recipe[gun_cotton].ingredients --> "mods-final-fix/final-fix-mods"
     data_recipe[gun_cotton].results =
     {
         {type = item, name = gun_cotton, amount = 4},
-        {type = fluid, name = sulfuric_acid_angels, amount = 30, ignored_by_productivity = 30},
-        {type = fluid, name = water_purified_angels, amount = 60, ignored_by_productivity = 60}
+        {type = fluid, name = sulfuric_acid_angels, amount = 30, ignored_by_productivity = 30}, -- 60
+        {type = fluid, name = water_purified_angels, amount = 30, ignored_by_productivity = 30} -- 60
     }
     data_recipe[gun_cotton].main_product = gun_cotton
 

@@ -2220,13 +2220,13 @@ if mods[bobwarfare] then
     {
         {type = fluid, name = glycerol_angels, amount = 240},
         {type = fluid, name = nitric_acid_angels, amount = 240},
-        {type = fluid, name = sulfuric_acid_angels, amount = 60}
+        {type = fluid, name = sulfuric_acid_angels, amount = 240}
     }
     data_recipe[nitroglycerin_bob].results =
     {
         {type = fluid, name = nitroglycerin_bob, amount = 240},
         {type = fluid, name = water_purified_angels, amount = 240},
-        {type = fluid, name = sulfuric_acid_angels, amount = 15}
+        {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
     }
     data_recipe[nitroglycerin_bob].main_product = nitroglycerin_bob
 end

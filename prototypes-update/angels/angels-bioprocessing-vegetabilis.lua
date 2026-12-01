@@ -742,14 +742,14 @@ local ethylene_from_ethanol = "angels-ethanol-to-ethylene-synthesis"
 data_recipe[ethylene_from_ethanol].categories = {angels_advanced_chemistry}
 data_recipe[ethylene_from_ethanol].icons = THREE_R_I(ethanol_angels, ethylene_angels, steam)
 data_recipe[ethylene_from_ethanol].order = e_a
--- C₂H₆O -H₂SO₄-> C₂H₄ + H₂O
-data_recipe[ethylene_from_ethanol].ingredients[1].amount = 60
-data_recipe[ethylene_from_ethanol].ingredients[2].amount = 60
+data_recipe[ethylene_from_ethanol].energy_required = 8 -- C₂H₆O(l) -H₂SO₄(l)-> C₂H₄(g) + H₂O(g)
+data_recipe[ethylene_from_ethanol].ingredients[1].amount = 240
+data_recipe[ethylene_from_ethanol].ingredients[2].amount = 240
 data_recipe[ethylene_from_ethanol].results =
 {
-    {type = fluid, name = ethylene_angels, amount = 60},
-    {type = fluid, name = steam, amount = 30},
-    {type = fluid, name = sulfuric_acid_angels, amount = 30},
+    {type = fluid, name = ethylene_angels, amount = 240},
+    {type = fluid, name = steam, amount = 120}, -- 240
+    {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
 }
 
 data_item_subgroup["angels-bio-plastic"].order = e_d
