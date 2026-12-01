@@ -1465,15 +1465,15 @@ data_item_subgroup[is_stone_casting].order = x
 data_item[concrete].order = a
 data_recipe[concrete].icons = R_P_I(concrete, nil, nil, number_1)
 data_recipe[concrete].order = a
-data_recipe[concrete].energy_required = 8
+data_recipe[concrete].energy_required = 4
 data_recipe[concrete].ingredients =
 {
-    {type = item, name = lime_angels, amount = 8},
+    {type = item, name = lime_angels, amount = 4},
     {type = item, name = stone_crushed_angels, amount = 4},
     {type = item, name = sand_angels, amount = 4},
-    {type = fluid, name = water, amount = 120}
+    {type = fluid, name = water, amount = 60}
 }
-data_recipe[concrete].results[1].amount = 8
+data_recipe[concrete].results[1].amount = 4
 
 data_recipe[concrete_2].icons = R_P_I(concrete, nil, nil, number_2)
 data_recipe[concrete_2].order = a_a
@@ -1491,16 +1491,16 @@ data_item[reinforced_concrete].order = c
 data_recipe[reinforced_concrete].localised_name = data_item[reinforced_concrete].localised_name
 data_recipe[reinforced_concrete].icons = R_P_I(reinforced_concrete, nil, nil, number_1)
 data_recipe[reinforced_concrete].order = c
-data_recipe[reinforced_concrete].energy_required = 8
+data_recipe[reinforced_concrete].energy_required = 4
 data_recipe[reinforced_concrete].ingredients =
 {
-    {type = item, name = lime_angels, amount = 8},
+    {type = item, name = lime_angels, amount = 4},
     {type = item, name = stone_crushed_angels, amount = 4},
     {type = item, name = sand_angels, amount = 4},
-    {type = item, name = iron_rod, amount = 8},
-    {type = fluid, name = water, amount = 120}
+    {type = item, name = iron_rod, amount = 4},
+    {type = fluid, name = water, amount = 60}
 }
-data_recipe[reinforced_concrete].results[1].amount = 8
+data_recipe[reinforced_concrete].results[1].amount = 4
 
 data_item[reinforced_hazard_concrete].localised_name = {"item-name.reinforced-concrete-hazard"}
 data_item[reinforced_hazard_concrete].order = d
@@ -1519,7 +1519,7 @@ data_recipe[concrete_liquid].ingredients =
     {type = item, name = sand_angels, amount = 4},
     {type = fluid, name = water, amount = 60}
 }
-data_recipe[concrete_liquid].results[1].amount = 120
+data_recipe[concrete_liquid].results[1].amount = 60
 
 local concrete_liquid_2 = "angels-liquid-concrete-2"
 data_recipe[concrete_liquid_2].icons = FOUR_D_I(cement, stone_crushed_angels, sand_angels, water, concrete_liquid, nil, nil, nil, number_2)
@@ -1531,7 +1531,7 @@ data_recipe[concrete_liquid_2].ingredients =
     {type = item, name = sand_angels, amount = 8},
     {type = fluid, name = water, amount = 240}
 }
-data_recipe[concrete_liquid_2].results[1].amount = 480
+data_recipe[concrete_liquid_2].results[1].amount = 240
 
 bobmods.lib.recipe.update_recycling_recipe
 ({

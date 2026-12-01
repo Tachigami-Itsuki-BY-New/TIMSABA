@@ -132,16 +132,16 @@ data_recipe[solid_geodes].subgroup = is_water_salination
 data_recipe[solid_geodes].icons = TWO_I(water_heavy_mud, geode_yellow)
 data_recipe[solid_geodes].order = b
 data_recipe[solid_geodes].energy_required = 8
---[[data_recipe[solid_geodes].ingredients = {{type = fluid, name = water_heavy_mud, amount = 240}}
+data_recipe[solid_geodes].ingredients = {{type = fluid, name = water_heavy_mud, amount = 240}}
 data_recipe[solid_geodes].results =
 {
-    {type = item, name = geode_blue, amount_min = 0, amount_max = 8},
-    {type = item, name = geode_cyan, amount_min = 0, amount_max = 2},
-    {type = item, name = geode_lightgreen, amount_min = 0, amount_max = 2},
-    {type = item, name = geode_purple, amount_min = 0, amount_max = 4},
-    {type = item, name = geode_red, amount_min = 0, amount_max = 8},
-    {type = item, name = geode_yellow, amount = 2}
-}]]
+    {type = item, name = geode_blue, amount_min = 0, amount_max = 32},
+    {type = item, name = geode_cyan, amount_min = 0, amount_max = 8},
+    {type = item, name = geode_lightgreen, amount_min = 0, amount_max = 8},
+    {type = item, name = geode_purple, amount_min = 0, amount_max = 16},
+    {type = item, name = geode_red, amount_min = 0, amount_max = 32},
+    {type = item, name = geode_yellow, amount = 8}
+}
 
 data_item[clay_angels].localised_description = show_formula and {chemical_formula, "Al[font=default-tiny-bold]2[/font]Si[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]9[/font]"} or nil
 data_item[clay_angels].order = c
