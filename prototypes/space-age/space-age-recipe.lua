@@ -118,17 +118,17 @@ TIMSABA.functions.create_recipes
         main_product = limestone_angels
     },
     {
-        localised_name = {"recipe-name.carbonic-asteroid-crushing", {"item-name." .. calcium_carbonate}},
+        localised_name = {"recipe-name.carbonic-asteroid-crushing", {"item-name." .. calcium_carbonate_angels}},
         name = carbonic_asteroid_crushing_3,
         categories = {crushing},
         subgroup = is_space_environment_2,
-        icons = TWO_I(carbonic_asteroid_chunk, calcium_carbonate),
+        icons = TWO_I(carbonic_asteroid_chunk, calcium_carbonate_angels),
         order = e_c,
         allow_productivity = true,
         allow_quality = true,
         ingredients = {{type = item, name = carbonic_asteroid_chunk, amount = 1}},
-        results = {{type = item, name = calcium_carbonate, amount = 8}},
-        main_product = calcium_carbonate
+        results = {{type = item, name = calcium_carbonate_angels, amount = 8}},
+        main_product = calcium_carbonate_angels
     },
     {
         localised_name = {"recipe-name.carbonic-asteroid-crushing", {"item-name." .. calcite}},

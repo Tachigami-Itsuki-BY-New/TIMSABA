@@ -656,6 +656,7 @@ calcium_oxide = "calcium-oxide"
 calcium_carbide = "calcium-carbide"
 calcium_cyanamide = "calcium-cyanamide"
 calcium_hydroxide = "calcium-hydroxide"
+calcium_fluoride = "calcium-fluoride"
 TIMSABA.functions.create_items
 ({
     {
@@ -663,7 +664,7 @@ TIMSABA.functions.create_items
         name = calcium,
         subgroup = is_calcium,
         icon = graphics_petrochem_calcium .. calcium .. ".png",
-        order = a
+        order = d
     },
     {
         localised_description = show_formula and {chemical_formula, "CaO"} or nil,
@@ -693,6 +694,13 @@ TIMSABA.functions.create_items
         subgroup = is_calcium,
         icon = graphics_petrochem_calcium .. calcium_hydroxide .. ".png",
         order = h
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "CaF[font=default-tiny-bold]2[/font]"} or nil,
+        name = calcium_fluoride,
+        subgroup = is_calcium,
+        icon = graphics_petrochem_calcium .. calcium_fluoride .. ".png",
+        order = j
     }
 })
 

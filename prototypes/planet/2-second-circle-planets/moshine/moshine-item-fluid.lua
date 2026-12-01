@@ -203,7 +203,7 @@ if mods[moshine_mods] then
             name = calcium_phosphate,
             subgroup = is_calcium,
             icon = graphics_moshine .. calcium_phosphate .. ".png",
-            order = j
+            order = k
         }
     })
 
