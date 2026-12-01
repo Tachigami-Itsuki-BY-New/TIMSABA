@@ -23,15 +23,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_basic_fluids,
         icons = TWO_I(hydrogen_angels, hydrogen_liquid, number_1),
         order = i,
-        energy_required = 8,
+        energy_required = 4,
         ingredients =
         {
-            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = hydrogen_liquid, amount = 240},
+            {type = fluid, name = hydrogen_liquid, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = hydrogen_liquid
@@ -42,15 +42,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_basic_fluids,
         icons = TWO_I(oxygen_angels, oxygen_liquid, number_1),
         order = j,
-        energy_required = 8,
+        energy_required = 4,
         ingredients =
         {
-            {type = fluid, name = oxygen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = oxygen_liquid, amount = 240},
+            {type = fluid, name = oxygen_liquid, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = oxygen_liquid
@@ -414,17 +414,17 @@ TIMSABA.functions.create_recipes
         name = nitric_acid_2,
         categories = {angels_cooling},
         subgroup = is_nitrogen_fluids,
-        energy_required = 8, -- HNO₃(g) -coolant-> HNO₃(l)
+        energy_required = 4, -- HNO₃(g) -coolant-> HNO₃(l)
         icons = TWO_I(gaseous_nitric_acid, nitric_acid_angels),
         order = f_b,
         ingredients =
         {
-            {type = fluid, name = gaseous_nitric_acid, amount = 240},
+            {type = fluid, name = gaseous_nitric_acid, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = nitric_acid_angels, amount = 240},
+            {type = fluid, name = nitric_acid_angels, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = nitric_acid_angels
@@ -653,7 +653,7 @@ TIMSABA.functions.create_recipes
     {
         localised_name = {"fluid-name." .. hydrogen_fluoride_angels},
         name = hydrogen_fluoride_2,
-        categories = {angels_cooling},
+        categories = {chemistry},
         subgroup = is_fluorine_fluid,
         icons = TWO_D_I(calcium_fluoride, sulfuric_acid_angels, hydrogen_fluoride_angels, calcium_sulfate_angels),
         order = a_a,
@@ -676,15 +676,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_fluorine_fluid,
         icons = TWO_I(hydrogen_fluoride_angels, hydrogen_fluoride_liquefied),
         order = c,
-        energy_required = 8, -- HF(g) -Coolant-> HF(liquefied)
+        energy_required = 4, -- HF(g) -Coolant-> HF(liquefied)
         ingredients =
         {
-            {type = fluid, name = hydrogen_fluoride_angels, amount = 240},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = hydrogen_fluoride_liquefied, amount = 240},
+            {type = fluid, name = hydrogen_fluoride_liquefied, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = hydrogen_fluoride_liquefied
@@ -1986,17 +1986,17 @@ TIMSABA.functions.create_recipes
         subgroup = is_carbon_fluids_2,
         icons = THREE_R_I(ethanol_angels, diethyl_ether, steam),
         order = c,
-        -- 2C₂H₆O(l) -H₂SO₄-> (C₂H₅)₂O(l) + H₂O(g)
+        energy_required = 8, -- 2C₂H₆O(l) -H₂SO₄-> (C₂H₅)₂O(l) + H₂O(g)
         ingredients =
         {
-            {type = fluid, name = ethanol_angels, amount = 120},
-            {type = fluid, name = sulfuric_acid_angels, amount = 60}
+            {type = fluid, name = ethanol_angels, amount = 240},
+            {type = fluid, name = sulfuric_acid_angels, amount = 240}
         },
         results =
         {
-            {type = fluid, name = diethyl_ether, amount = 60},
-            {type = fluid, name = steam, amount = 30}, -- 60
-            {type = fluid, name = sulfuric_acid_angels, amount = 30} -- 60
+            {type = fluid, name = diethyl_ether, amount = 240},
+            {type = fluid, name = steam, amount = 120}, -- 240
+            {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
         },
         main_product = diethyl_ether
     },

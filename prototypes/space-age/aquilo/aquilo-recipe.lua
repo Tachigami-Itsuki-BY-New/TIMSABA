@@ -240,18 +240,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_recipe,
         icons = TWO_D_I(benzene_angels, nitric_acid_angels, nitrobenzene_liquid, water_purified_angels),
         order = g,
-        -- C₆H₆(l) + HNO₃(l) -H₂SO₄-> C₆H₅NO₂(l) + H₂O(l)
+        energy_required = 8, -- C₆H₆(l) + HNO₃(l) -H₂SO₄-> C₆H₅NO₂(l) + H₂O(l)
         ingredients =
         {
-            {type = fluid, name = benzene_angels, amount = 120},
-            {type = fluid, name = nitric_acid_angels, amount = 120},
-            {type = fluid, name = sulfuric_acid_angels, amount = 120}
+            {type = fluid, name = benzene_angels, amount = 240},
+            {type = fluid, name = nitric_acid_angels, amount = 240},
+            {type = fluid, name = sulfuric_acid_angels, amount = 240}
         },
         results =
         {
-            {type = fluid, name = nitrobenzene_liquid, amount = 120},
-            {type = fluid, name = water_purified_angels, amount = 60}, -- 120
-            {type = fluid, name = sulfuric_acid_angels, amount = 60} -- 120
+            {type = fluid, name = nitrobenzene_liquid, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 120}, -- 240
+            {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
         },
         main_product = nitrobenzene_liquid
     },

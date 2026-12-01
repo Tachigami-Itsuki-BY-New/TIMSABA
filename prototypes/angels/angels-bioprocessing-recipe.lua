@@ -123,7 +123,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_bio_plastic,
         icons = THREE_I(cellulose_fiber_angels, acetic_anhydride, cellulose_triacetate),
         order = a,
-        energy_requred = 8, -- (C₆H₁₀O₅)n(s) + C₄H₆O₃(l) -H₂SO₄(l)/C₂H₄O₂(l)-> (C₁₂H₁₆O₈)n(s)
+        energy_required = 8, -- (C₆H₁₀O₅)n(s) + C₄H₆O₃(l) -H₂SO₄(l)/C₂H₄O₂(l)-> (C₁₂H₁₆O₈)n(s)
         ingredients =
         {
             {type = item, name = cellulose_fiber_angels, amount = 16},
@@ -171,7 +171,7 @@ TIMSABA.functions.create_recipes
         icons = {{icon = "__angelsbioprocessinggraphics__/graphics/icons/breeding.png", icon_size = 32}, {icon = "__base__/graphics/icons/fish.png", icon_size = 64}},
         order = a,
         allow_productivity = true,
-        energy_requred = 64,
+        energy_required = 64,
         ingredients =
         {
             {type = item, name = factorian_fish, amount = 2, ignored_by_stats = 2},
