@@ -82,7 +82,7 @@ if mods[aegis_bellicos_mods] then
         TIMSABA.barreling.add_gas(helium)
     end
     data_recipe[helium].subgroup = is_bellicos_recipe
-    data_recipe[helium].icons = THREE_IS(helium_3_gas, helium_4_gas, He_icon)
+    data_recipe[helium].icons = THREE_IS(helium_3_gas, helium_4_gas, He_png)
     data_recipe[helium].order = g
     data_recipe[helium].energy_required = 32 -- 20% He-3(g) + 80% He-4(g) --> 100% He(g)
     data_recipe[helium].ingredients =

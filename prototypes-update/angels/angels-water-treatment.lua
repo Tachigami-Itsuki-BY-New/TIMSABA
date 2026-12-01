@@ -37,17 +37,18 @@ local coolant_cool_steam = "angels-coolant-cool-steam"
 data_recipe[coolant_cool_steam].subgroup = is_water_treatment_fluid
 data_recipe[coolant_cool_steam].icons = TWO_I(steam, water_purified_angels)
 data_recipe[coolant_cool_steam].order = c_c
-data_recipe[coolant_cool_steam].energy_required = 8
-data_recipe[coolant_cool_steam].ingredients[1].amount = 240
-data_recipe[coolant_cool_steam].results[1].amount = 240
+data_recipe[coolant_cool_steam].energy_required = 4
+data_recipe[coolant_cool_steam].ingredients[1].amount = 60
+data_recipe[coolant_cool_steam].results[1].amount = 60
 
 data_fluid[water_mineralized_angels].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O"} or nil
 TIMSABA.barreling.add_simple_fluid(water_mineralized_angels)
 data_recipe[water_mineralized_angels].icons = THREE_I(stone_crushed_angels, water_purified_angels, water_mineralized_angels)
+data_recipe[water_mineralized_angels].energy_required = 4
 data_recipe[water_mineralized_angels].ingredients[1].name = water_purified_angels
-data_recipe[water_mineralized_angels].ingredients[1].amount = 120
-data_recipe[water_mineralized_angels].ingredients[2].amount = 8
-data_recipe[water_mineralized_angels].results[1].amount = 120
+data_recipe[water_mineralized_angels].ingredients[1].amount = 60
+data_recipe[water_mineralized_angels].ingredients[2].amount = 4
+data_recipe[water_mineralized_angels].results[1].amount = 60
 
 data_recipe[water_saline_from_water].subgroup = is_water_treatment_fluid
 data_recipe[water_saline_from_water].icons = TWO_I(water, water_saline_angels)
@@ -60,8 +61,8 @@ data_recipe[solid_salt_from_saline].subgroup = is_water_treatment_fluid
 data_recipe[solid_salt_from_saline].icons = TWO_I(water_saline_angels, salt_angels)
 data_recipe[solid_salt_from_saline].order = e_b
 data_recipe[solid_salt_from_saline].energy_required = 8
-data_recipe[solid_salt_from_saline].ingredients[1].amount = 240
-data_recipe[solid_salt_from_saline].results[1].amount = 8
+data_recipe[solid_salt_from_saline].ingredients[1].amount = 480
+data_recipe[solid_salt_from_saline].results[1].amount = 16
 
 local is_water_washing_fluid = "angels-water-washing-fluid"
 data_item_subgroup[is_water_washing_fluid].order = b
@@ -131,7 +132,7 @@ data_recipe[solid_geodes].subgroup = is_water_salination
 data_recipe[solid_geodes].icons = TWO_I(water_heavy_mud, geode_yellow)
 data_recipe[solid_geodes].order = b
 data_recipe[solid_geodes].energy_required = 8
-data_recipe[solid_geodes].ingredients = {{type = fluid, name = water_heavy_mud, amount = 240}}
+--[[data_recipe[solid_geodes].ingredients = {{type = fluid, name = water_heavy_mud, amount = 240}}
 data_recipe[solid_geodes].results =
 {
     {type = item, name = geode_blue, amount_min = 0, amount_max = 8},
@@ -140,7 +141,7 @@ data_recipe[solid_geodes].results =
     {type = item, name = geode_purple, amount_min = 0, amount_max = 4},
     {type = item, name = geode_red, amount_min = 0, amount_max = 8},
     {type = item, name = geode_yellow, amount = 2}
-}
+}]]
 
 data_item[clay_angels].localised_description = show_formula and {chemical_formula, "Al[font=default-tiny-bold]2[/font]Si[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]9[/font]"} or nil
 data_item[clay_angels].order = c
@@ -171,16 +172,16 @@ data_item[salt_angels].order = f
 data_recipe[salt_angels].icons = TWO_I(water, salt_angels)
 data_recipe[salt_angels].order = f
 data_recipe[salt_angels].energy_required = 8
-data_recipe[salt_angels].ingredients[1].amount = 240
-data_recipe[salt_angels].results[1].amount = 4
+data_recipe[salt_angels].ingredients[1].amount = 480
+data_recipe[salt_angels].results[1].amount = 8
 
 data_item[lithium_chloride_angels].localised_description = show_formula and {chemical_formula, "LiCl"} or nil
 data_item[lithium_chloride_angels].order = g
 data_recipe[lithium_chloride_angels].icons = TWO_I(water_thermal_angels, lithium_chloride_angels)
 data_recipe[lithium_chloride_angels].order = g
 data_recipe[lithium_chloride_angels].energy_required = 8
-data_recipe[lithium_chloride_angels].ingredients[1].amount = 240
-data_recipe[lithium_chloride_angels].results[1].amount = 8
+data_recipe[lithium_chloride_angels].ingredients[1].amount = 480
+data_recipe[lithium_chloride_angels].results[1].amount = 16
 data_recipe[lithium_chloride_angels].surface_conditions = {{property = pressure, min = 1000, max = 1000}}
 
 data_item_subgroup["angels-water-cleaning-fluid"].order = d
@@ -258,17 +259,17 @@ data_recipe[coolant].categories = {angels_advanced_chemistry}
 data_recipe[coolant].subgroup = is_coolant
 data_recipe[coolant].icons = THREE_I(water_purified_angels, ethylene_oxide, coolant)
 data_recipe[coolant].order = a
--- С₂H₄O + H₂O -H₂SO₄-> C₂H₆O₂
+data_recipe[coolant].energy_required = 8 -- С₂H₄O + H₂O -H₂SO₄-> C₂H₆O₂
 data_recipe[coolant].ingredients =
 {
-    {type = fluid, name = water_purified_angels, amount = 120},
-    {type = fluid, name = ethylene_oxide, amount = 120},
-    {type = fluid, name = sulfuric_acid_angels, amount = 60}
+    {type = fluid, name = water_purified_angels, amount = 240},
+    {type = fluid, name = ethylene_oxide, amount = 240},
+    {type = fluid, name = sulfuric_acid_angels, amount = 240}
 }
 data_recipe[coolant].results =
 {
-    {type = fluid, name = coolant, amount = 120},
-    {type = fluid, name = sulfuric_acid_angels, amount = 30} -- 60
+    {type = fluid, name = coolant, amount = 240},
+    {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
 }
 data_recipe[coolant].main_product = coolant
 
@@ -279,7 +280,7 @@ data_fluid[coolant_used].localised_description = show_formula and {chemical_form
 local coolant_used_filtration_1 = "angels-coolant-used-filtration-1"
 data_recipe[coolant_used_filtration_1].icons = TWO_I(coolant_used, coolant, number_1)
 data_recipe[coolant_used_filtration_1].order = c
-data_recipe[coolant_used_filtration_1].energy_required = 4
+data_recipe[coolant_used_filtration_1].energy_required = 8
 data_recipe[coolant_used_filtration_1].ingredients[1].amount = 240
 data_recipe[coolant_used_filtration_1].results =
 {
@@ -291,7 +292,7 @@ data_recipe[coolant_used_filtration_1].results =
 local coolant_used_filtration_2 = "angels-coolant-used-filtration-2"
 data_recipe[coolant_used_filtration_2].icons = TWO_I(coolant_used, coolant, number_2)
 data_recipe[coolant_used_filtration_2].order = d
-data_recipe[coolant_used_filtration_2].energy_required = 2
+data_recipe[coolant_used_filtration_2].energy_required = 8
 data_recipe[coolant_used_filtration_2].ingredients[1].amount = 240
 data_recipe[coolant_used_filtration_2].results =
 {
@@ -301,35 +302,35 @@ data_recipe[coolant_used_filtration_2].results =
 }
 
 local coolant_cool_100 = "angels-coolant-cool-100"
-data_recipe[coolant_cool_100].icons = CORNER_I(_C2H4_O2H2_, nil, water_purified_angels, cooling_png, steam, number_1)
-data_recipe[coolant_cool_100].energy_required = 8
-data_recipe[coolant_cool_100].ingredients[1].amount = 240
+data_recipe[coolant_cool_100].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_1)
+data_recipe[coolant_cool_100].energy_required = 4
+data_recipe[coolant_cool_100].ingredients[1].amount = 60
 data_recipe[coolant_cool_100].ingredients[2].name = water_purified_angels
 data_recipe[coolant_cool_100].ingredients[2].amount = 60
-data_recipe[coolant_cool_100].results[1].amount = 240
-data_recipe[coolant_cool_100].results[2].amount = 30
+data_recipe[coolant_cool_100].results[1].amount = 60
+data_recipe[coolant_cool_100].results[2].amount = 30 -- 60
 data_recipe[coolant_cool_100].results[2].temperature = 165
 data_recipe[coolant_cool_100].hide_from_signal_gui = true
 
 local coolant_cool_200 = "angels-coolant-cool-200"
-data_recipe[coolant_cool_200].icons = CORNER_I(_C2H4_O2H2_, nil, water_purified_angels, cooling_png, steam, number_2)
-data_recipe[coolant_cool_200].energy_required = 8
-data_recipe[coolant_cool_200].ingredients[1].amount = 240
+data_recipe[coolant_cool_200].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_2)
+data_recipe[coolant_cool_200].energy_required = 4
+data_recipe[coolant_cool_200].ingredients[1].amount = 60
 data_recipe[coolant_cool_200].ingredients[2].name = water_purified_angels
 data_recipe[coolant_cool_200].ingredients[2].amount = 60
-data_recipe[coolant_cool_200].results[1].amount = 240
-data_recipe[coolant_cool_200].results[2].amount = 30
+data_recipe[coolant_cool_200].results[1].amount = 60
+data_recipe[coolant_cool_200].results[2].amount = 30 -- 60
 data_recipe[coolant_cool_200].results[2].temperature = 165
 data_recipe[coolant_cool_200].hide_from_signal_gui = true
 
 local coolant_cool_300 = "angels-coolant-cool-300"
-data_recipe[coolant_cool_300].icons = CORNER_I(_C2H4_O2H2_, nil, water_purified_angels, cooling_png, steam, number_3)
-data_recipe[coolant_cool_300].energy_required = 8
-data_recipe[coolant_cool_300].ingredients[1].amount = 240
+data_recipe[coolant_cool_300].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_3)
+data_recipe[coolant_cool_300].energy_required = 4
+data_recipe[coolant_cool_300].ingredients[1].amount = 60
 data_recipe[coolant_cool_300].ingredients[2].name = water_purified_angels
 data_recipe[coolant_cool_300].ingredients[2].amount = 60
-data_recipe[coolant_cool_300].results[1].amount = 240
-data_recipe[coolant_cool_300].results[2].amount = 30
+data_recipe[coolant_cool_300].results[1].amount = 60
+data_recipe[coolant_cool_300].results[2].amount = 30 -- 60
 data_recipe[coolant_cool_300].results[2].temperature = 165
 data_recipe[coolant_cool_300].hide_from_signal_gui = true
 
@@ -339,60 +340,63 @@ data_fluid[water_semiheavy_1].localised_description = show_formula and {chemical
 data_fluid[water_semiheavy_1].order = a
 data_recipe[water_semiheavy_1].icons = TWO_I(water_purified_angels, water_semiheavy_1, number_1)
 data_recipe[water_semiheavy_1].order = a
-data_recipe[water_semiheavy_1].energy_required = 4 -- H₂O + HDS --> 7.5%HDO + H₂S
-data_recipe[water_semiheavy_1].ingredients[2].amount = 60
-data_recipe[water_semiheavy_1].ingredients[3].amount = 120
-data_recipe[water_semiheavy_1].results[1].amount = 60 -- 120
-data_recipe[water_semiheavy_1].results[2].amount = 60
-data_recipe[water_semiheavy_1].results[3].amount = 30 -- 60
+data_recipe[water_semiheavy_1].energy_required = 8 -- H₂O(l) + HDS(g) --> 7.5%HDO(l) + H₂S(g)
+data_recipe[water_semiheavy_1].ingredients[1].amount = 240
+data_recipe[water_semiheavy_1].ingredients[2].amount = 240
+data_recipe[water_semiheavy_1].ingredients[3].amount = 240
+data_recipe[water_semiheavy_1].results[1].amount = 120 -- 240
+data_recipe[water_semiheavy_1].results[2].amount = 240
+data_recipe[water_semiheavy_1].results[3].amount = 120 -- 240
 
 local water_enriched_cooling_1 = "angels-water-enriched-cooling-1"
 data_recipe[water_enriched_cooling_1].icons = CORNER_I(water_semiheavy_1, nil, water_purified_angels, cooling_png, steam, number_1)
 data_recipe[water_enriched_cooling_1].order = a_a
-data_recipe[water_enriched_cooling_1].energy_required = 8
-data_recipe[water_enriched_cooling_1].ingredients[1].amount = 240
+data_recipe[water_enriched_cooling_1].energy_required = 4
+data_recipe[water_enriched_cooling_1].ingredients[1].amount = 60
 data_recipe[water_enriched_cooling_1].ingredients[2].amount = 60
-data_recipe[water_enriched_cooling_1].results[1].amount = 240
+data_recipe[water_enriched_cooling_1].results[1].amount = 60
 data_recipe[water_enriched_cooling_1].results[2].amount = 30 -- 60
 
 data_fluid[water_semiheavy_2].localised_description = show_formula and {chemical_formula, "HDO"} or nil
 data_fluid[water_semiheavy_2].order = b
 data_recipe[water_semiheavy_2].icons = TWO_I(water_semiheavy_1, water_semiheavy_2, number_2)
 data_recipe[water_semiheavy_2].order = b
-data_recipe[water_semiheavy_2].energy_required = 4 -- HDO + HDS --> 12.5%HDO + H₂S 
-data_recipe[water_semiheavy_2].ingredients[2].amount = 60
-data_recipe[water_semiheavy_2].ingredients[3].amount = 120
-data_recipe[water_semiheavy_2].results[1].amount = 60 -- 120
-data_recipe[water_semiheavy_2].results[2].amount = 60
-data_recipe[water_semiheavy_2].results[3].amount = 30 -- 60
+data_recipe[water_semiheavy_2].energy_required = 8 -- HDO(l) + HDS(g) --> 12.5%HDO(l) + H₂S(g)
+data_recipe[water_semiheavy_2].ingredients[1].amount = 240
+data_recipe[water_semiheavy_2].ingredients[2].amount = 240
+data_recipe[water_semiheavy_2].ingredients[3].amount = 240
+data_recipe[water_semiheavy_2].results[1].amount = 120 -- 240
+data_recipe[water_semiheavy_2].results[2].amount = 240
+data_recipe[water_semiheavy_2].results[3].amount = 120 -- 240
 
 local water_enriched_cooling_2 = "angels-water-enriched-cooling-2"
 data_recipe[water_enriched_cooling_2].icons = CORNER_I(water_semiheavy_2, nil, water_purified_angels, cooling_png, steam, number_2)
 data_recipe[water_enriched_cooling_2].order = b_a
-data_recipe[water_enriched_cooling_2].energy_required = 8
-data_recipe[water_enriched_cooling_2].ingredients[1].amount = 240
+data_recipe[water_enriched_cooling_2].energy_required = 4
+data_recipe[water_enriched_cooling_2].ingredients[1].amount = 60
 data_recipe[water_enriched_cooling_2].ingredients[2].amount = 60
-data_recipe[water_enriched_cooling_2].results[1].amount = 240
+data_recipe[water_enriched_cooling_2].results[1].amount = 60
 data_recipe[water_enriched_cooling_2].results[2].amount = 30 -- 60
 
 data_fluid[water_semiheavy_3].localised_description = show_formula and {chemical_formula, "HDO"} or nil
 data_fluid[water_semiheavy_3].order = c
 data_recipe[water_semiheavy_3].icons = TWO_I(water_semiheavy_2, water_semiheavy_3, number_3)
 data_recipe[water_semiheavy_3].order = c
-data_recipe[water_semiheavy_3].energy_required = 4 -- HDO + HDS --> 15%HDO + H₂S 
-data_recipe[water_semiheavy_3].ingredients[2].amount = 60
-data_recipe[water_semiheavy_3].ingredients[3].amount = 120
-data_recipe[water_semiheavy_3].results[1].amount = 60 -- 120
-data_recipe[water_semiheavy_3].results[2].amount = 60
-data_recipe[water_semiheavy_3].results[3].amount = 30 -- 60
+data_recipe[water_semiheavy_3].energy_required = 8 -- 12.5%HDO(l) + HDS(g) --> 15%HDO + H₂S(g)
+data_recipe[water_semiheavy_3].ingredients[1].amount = 240
+data_recipe[water_semiheavy_3].ingredients[2].amount = 240
+data_recipe[water_semiheavy_3].ingredients[3].amount = 240
+data_recipe[water_semiheavy_3].results[1].amount = 120 -- 240
+data_recipe[water_semiheavy_3].results[2].amount = 240
+data_recipe[water_semiheavy_3].results[3].amount = 120 -- 240
 
 local water_enriched_cooling_3 = "angels-water-enriched-cooling-3"
 data_recipe[water_enriched_cooling_3].icons = CORNER_I(water_semiheavy_3, nil, water_purified_angels, cooling_png, steam, number_3)
 data_recipe[water_enriched_cooling_3].order = c_a
-data_recipe[water_enriched_cooling_3].energy_required = 8
-data_recipe[water_enriched_cooling_3].ingredients[1].amount = 240
+data_recipe[water_enriched_cooling_3].energy_required = 4
+data_recipe[water_enriched_cooling_3].ingredients[1].amount = 60
 data_recipe[water_enriched_cooling_3].ingredients[2].amount = 60
-data_recipe[water_enriched_cooling_3].results[1].amount = 240
+data_recipe[water_enriched_cooling_3].results[1].amount = 60
 data_recipe[water_enriched_cooling_3].results[2].amount = 30 -- 60
 
 data_fluid[water_heavy_angels].localised_description = show_formula and {chemical_formula, "D[font=default-tiny-bold]2[/font]O"} or nil
@@ -400,17 +404,17 @@ data_fluid[water_heavy_angels].order = d
 data_recipe[water_heavy_angels].icons = TWO_D_I(water_semiheavy_3, nil, water_heavy_angels, steam)
 data_recipe[water_heavy_angels].order = d
 data_recipe[water_heavy_angels].energy_required = 4 -- 15%HDO --> D₂O + H₂O
-data_recipe[water_heavy_angels].ingredients[1].amount = 120
-data_recipe[water_heavy_angels].results[1].amount = 60
-data_recipe[water_heavy_angels].results[2].amount = 15
+data_recipe[water_heavy_angels].ingredients[1].amount = 60
+data_recipe[water_heavy_angels].results[1].amount = 30
+data_recipe[water_heavy_angels].results[2].amount = 30
 
 local water_heavy_cooling = "angels-heavy-water-cooling"
 data_recipe[water_heavy_cooling].icons = CORNER_I(water_heavy_angels, nil, water_purified_angels, cooling_png, steam)
 data_recipe[water_heavy_cooling].order = d_a
-data_recipe[water_heavy_cooling].energy_required = 8
-data_recipe[water_heavy_cooling].ingredients[1].amount = 240
+data_recipe[water_heavy_cooling].energy_required = 4
+data_recipe[water_heavy_cooling].ingredients[1].amount = 60
 data_recipe[water_heavy_cooling].ingredients[2].amount = 60
-data_recipe[water_heavy_cooling].results[1].amount = 240
+data_recipe[water_heavy_cooling].results[1].amount = 60
 data_recipe[water_heavy_cooling].results[2].amount = 30 -- 60
 
 data_item_subgroup[is_water_treatment_building].order = z

@@ -328,12 +328,12 @@ if mods[muluna_mods] then
     data_assembling[greenhouse_wood].energy_source.drain = 60 .. kW
 
     if mods[lignumis_mods] then
-        data_recipe[lumber_mill].ingredients[1].name = tantalum_tungsten_gear_wheel
-        data_recipe[lumber_mill].ingredients[3].name = tantalum_tungsten_plate
-        table.insert(data_recipe[lumber_mill].ingredients, {type = item, name = burner_lumber_mill, amount = 1})
-        table.insert(data_recipe[lumber_mill].ingredients, {type = item, name = tantalum_molybdenum_rhenium_plate, amount = 64})
-        table.insert(data_recipe[lumber_mill].ingredients, {type = item, name = tantalum_niobium_plate, amount = 64})
-        table.insert(data_assembling[lumber_mill].crafting_categories, lignumis_wood_processing)
+        data_recipe[lumber_mill_muluna].ingredients[1].name = tantalum_tungsten_gear_wheel
+        data_recipe[lumber_mill_muluna].ingredients[3].name = tantalum_tungsten_plate
+        table.insert(data_recipe[lumber_mill_muluna].ingredients, {type = item, name = lumber_mill_lignumis, amount = 1})
+        table.insert(data_recipe[lumber_mill_muluna].ingredients, {type = item, name = tantalum_molybdenum_rhenium_plate, amount = 64})
+        table.insert(data_recipe[lumber_mill_muluna].ingredients, {type = item, name = tantalum_niobium_plate, amount = 64})
+        table.insert(data_assembling[lumber_mill_muluna].crafting_categories, lignumis_wood_processing)
     end
 
     -- JELLYNUT
@@ -838,9 +838,9 @@ if mods[muluna_mods] then
     data_recipe[steam_condensation].subgroup = is_muluna_turbine
     data_recipe[steam_condensation].icons = TWO_I(cooled_steam, water)
     data_recipe[steam_condensation].order = a_a
-    data_recipe[steam_condensation].energy_required = 8
-    data_recipe[steam_condensation].ingredients[1].amount = 240
-    data_recipe[steam_condensation].results[1].amount = 30
+    data_recipe[steam_condensation].energy_required = 4
+    data_recipe[steam_condensation].ingredients[1].amount = 60
+    data_recipe[steam_condensation].results[1].amount = (15 / 2)
 
     local cycling_steam_turbine = "muluna-cycling-steam-turbine"
     data_item[cycling_steam_turbine].subgroup = is_muluna_turbine
@@ -1143,7 +1143,7 @@ if mods[muluna_mods] then
     bobmods.lib.recipe.update_recycling_recipe
     ({
         greenhouse_wood,
-        lumber_mill,
+        lumber_mill_muluna,
         LDSPF,
         advanced_boiler,
         vacuum_heating_tower,
@@ -1404,7 +1404,7 @@ if mods[muluna_mods] then
     local tech_greenhouses = "muluna-greenhouses"
     data_technology[tech_greenhouses].effects ={{type = unlock_recipe, recipe = greenhouse_wood}}
     if not mods[lignumis_mods] then
-        table.insert(data_technology[tech_greenhouses].effects, {type = unlock_recipe, recipe = lumber_mill})
+        table.insert(data_technology[tech_greenhouses].effects, {type = unlock_recipe, recipe = lumber_mill_muluna})
     end
 
     local tech_wood_cultivation = "muluna-wood-cultivation"

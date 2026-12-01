@@ -538,27 +538,6 @@ TIMSABA.functions.create_recipes
         results = {{type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 1}},
         main_product = niobium_tungsten_molybdenum_gear_wheel
     },
-    -- FLUORITE
-    {
-        name = fluorite_angels,
-        categories = {chemistry},
-        subgroup = is_calcium,
-        icons = THREE_D_I(calcium_hydroxide, nil, ammonium_fluoride_solution, fluorite_angels, ammonia_solution, water_purified_angels),
-        order = b,
-        -- Ca(OH)₂(s) + 2NH₄F(aq) --> CaF₂(s) + 2NH₃(aq) + 2H₂O(l)
-        ingredients =
-        {
-            {type = item, name = calcium_hydroxide, amount = 4},
-            {type = fluid, name = ammonium_fluoride_solution, amount = 120}
-        },
-        results =
-        {
-            {type = item, name = fluorite_angels, amount = 4},
-            {type = fluid, name = ammonia_solution, amount = 60}, -- 120
-            {type = fluid, name = water_purified_angels, amount = 60} -- 120
-        },
-        main_product = fluorite_angels
-    },
     -- NITORGEN AQUILO
     {
         name = nitrogen_liquid,

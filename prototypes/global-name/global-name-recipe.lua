@@ -134,12 +134,12 @@ catalyst_steam_cracking_naphtha = "angels-catalyst-steam-cracking-naphtha"
 steam_cracking_butane = "angels-steam-cracking-butane"
 cumene_process = "angels-cumene-process"
 explosives_nitroglycerin = "angels-solid-nitroglycerin"
-algae_brown_lithium_chloride = "angels-algae-brown-burning"
 
 -- ANGELS BIOPROCESSING NAUVIS
 algae_green_simple = "angels-algae-green-simple"
 methanol_from_wood = "angels-gas-methanol-from-wood"
-algae_brown_sodium_carbonate = "angels-algae-brown-burning-wash"
+sodium_carbonate_algae_brown = "angels-algae-brown-burning-wash"
+lithium_chloride_cellulose_fiber_red = "angels-algae-brown-burning"
 resin_from_wood = "angels-bio-resin-wood-reprocessing"
 
 -- ANGELS BIOPROCESSING VEGETABLES

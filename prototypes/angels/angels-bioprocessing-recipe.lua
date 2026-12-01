@@ -1,16 +1,17 @@
-local is_algae_brown = "angels-bio-processing-brown"
 -- ANGELS BIOPROCESSING NAUVIS
 iodine_gas_2 = "iodine-gas-2"
+sulfur_2 = sulfur .. "-2"
 fertilizer_2 = "fertilizer-2"
 TIMSABA.functions.create_recipes
 ({
+    -- BROWN
     {
         name = iodine_gas,
         categories = {angels_liquifying},
-        subgroup = is_algae_brown,
+        subgroup = is_bio_processing_brown,
         icons = TWO_I(algae_brown, iodine_gas),
-        order = c,
-        ingredients = {{type = item, name = algae_brown, amount = 8}},
+        order = e,
+        ingredients = {{type = item, name = algae_brown, amount = 16}},
         results = {{type = fluid, name = iodine_gas, amount = 60}},
         main_product = iodine_gas
     },
@@ -18,9 +19,9 @@ TIMSABA.functions.create_recipes
         localised_name = {"fluid-name." .. iodine_gas},
         name = iodine_gas_2,
         categories = {chemistry},
-        subgroup = is_algae_brown,
+        subgroup = is_bio_processing_brown,
         icons = THREE_D_I(sodium_iodide_solution, potassium_permanganate, potassium_hydroxide, iodine_gas, potassium_manganate, sodium_hydroxide_solution_angels),
-        order = c_a,
+        order = e_a,
         -- 2NaI(aq) + 2KMnO₄(s) + 2KOH(s) --> I₂(g) + 2K₂MnO₄(s) + 2NaOH(aq)
         ingredients =
         {
@@ -36,6 +37,19 @@ TIMSABA.functions.create_recipes
         },
         main_product = iodine_gas
     },
+    -- RED
+    {
+        localised_name = {"item-name." .. sulfur},
+        name = sulfur_2,
+        categories = {smelting_filtering},
+        subgroup = is_bio_processing_red,
+        icons = TWO_I(cellulose_fiber_red, sulfur),
+        order = d,
+        ingredients = {{type = item, name = cellulose_fiber_red, amount = 16}},
+        results = {{type = item, name = sulfur, amount = 4}},
+        main_product = sulfur
+    },
+    -- WOOD
     {
         localised_name = {"item-name." .. fertilizer_angels},
         name = fertilizer_2,
@@ -109,7 +123,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_bio_plastic,
         icons = THREE_I(cellulose_fiber_angels, acetic_anhydride, cellulose_triacetate),
         order = a,
-        energy_requred = 8, -- (C₆H₁₀O₅)n(s) + C₄H₆O₃(l) -H₂SO₄(l)/C₂H₄O₂(l)-> (C₁₂H₁₆O₈)n(s)
+        energy_required = 8, -- (C₆H₁₀O₅)n(s) + C₄H₆O₃(l) -H₂SO₄(l)/C₂H₄O₂(l)-> (C₁₂H₁₆O₈)n(s)
         ingredients =
         {
             {type = item, name = cellulose_fiber_angels, amount = 16},
@@ -157,7 +171,7 @@ TIMSABA.functions.create_recipes
         icons = {{icon = "__angelsbioprocessinggraphics__/graphics/icons/breeding.png", icon_size = 32}, {icon = "__base__/graphics/icons/fish.png", icon_size = 64}},
         order = a,
         allow_productivity = true,
-        energy_requred = 64,
+        energy_required = 64,
         ingredients =
         {
             {type = item, name = factorian_fish, amount = 2, ignored_by_stats = 2},

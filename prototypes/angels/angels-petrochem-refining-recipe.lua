@@ -3,13 +3,18 @@ TIMSABA.functions.create_recipes
 ({
     {
         name = argon_gas,
-        categories = {chemistry},
+        categories = {angels_gas_refining},
         subgroup = is_basic_fluids,
-        icons = TWO_I(compressed_air, argon_gas),
+        icons = FOUR_R_I(compressed_air, nitrogen_angels, oxygen_angels, argon_gas),
         order = h,
         energy_required = 8,
-        ingredients = {{type = fluid, name = compressed_air, amount = 960}},
-        results = {{type = fluid, name = argon_gas, amount = (15 / 2)}},
+        ingredients = {{type = fluid, name = compressed_air, amount = 240}},
+        results =
+        {
+            {type = fluid, name = nitrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = fluid, name = argon_gas, amount = 7.5}
+        },
         main_product = argon_gas
     },
     {
@@ -18,15 +23,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_basic_fluids,
         icons = TWO_I(hydrogen_angels, hydrogen_liquid, number_1),
         order = i,
-        energy_required = 8,
+        energy_required = 4,
         ingredients =
         {
-            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = hydrogen_liquid, amount = 240},
+            {type = fluid, name = hydrogen_liquid, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = hydrogen_liquid
@@ -37,15 +42,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_basic_fluids,
         icons = TWO_I(oxygen_angels, oxygen_liquid, number_1),
         order = j,
-        energy_required = 8,
+        energy_required = 4,
         ingredients =
         {
-            {type = fluid, name = oxygen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = oxygen_liquid, amount = 240},
+            {type = fluid, name = oxygen_liquid, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = oxygen_liquid
@@ -73,18 +78,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_coal,
         icons = FOUR_THREE_R_I(coal_tar_liquid, nil, steam, pitch, phenol, benzene_angels, hydrogen_angels),
         order = g,
-        -- 2C₁₀H₈(l) + 2H₂O(g) --> 2C(s) + 2C₆H₅OH(s) + C₆H₆(l) + H₂(g)
+        -- 2C₁₀H₈(l) + 2H₂O(g) --> 2C(s) + 2C₆H₆O(s) + C₆H₆(l) + H₂(g)
         ingredients =
         {
-            {type = fluid, name = coal_tar_liquid, amount = 120},
+            {type = fluid, name = coal_tar_liquid, amount = 60},
             {type = fluid, name = steam, amount = 60}
         },
         results =
         {
-            {type = item, name = pitch, amount = 2},
-            {type = item, name = phenol, amount = 2},
-            {type = fluid, name = benzene_angels, amount = 15},
-            {type = fluid, name = hydrogen_angels, amount = 15}
+            {type = item, name = pitch, amount = 4},
+            {type = item, name = phenol, amount = 4},
+            {type = fluid, name = benzene_angels, amount = 30},
+            {type = fluid, name = hydrogen_angels, amount = 30}
         },
         main_product = pitch
     },
@@ -124,7 +129,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_coal,
         icons = TWO_I(raw_graphite_block, graphite_block),
         order = i,
-        energy_required = 16, -- Raw graphite block --> Graphite block
+        -- Raw graphite block --> Graphite block
         ingredients = {{type = item, name = raw_graphite_block, amount = 4}},
         results = {{type = item, name = graphite_block, amount = 4}},
         main_product = graphite_block
@@ -264,7 +269,6 @@ TIMSABA.functions.create_recipes
 
 -- NITROGEN
 ammonium_nitrate_2 = "ammonium-nitrate-2"
-ammonia_gas_2 = "ammonia-gas-2"
 ammonium_chloride_reprocess = "ammonium-chloride-reprocess"
 ammonium_hydrosulfate_reprocess = "ammonium-hydrosulfate-reprocess"
 nitric_acid_2 = "nitric-acid-liquid-2"
@@ -406,40 +410,21 @@ TIMSABA.functions.create_recipes
     },
     -- FLUID
     {
-        localised_name = {"fluid-name." .. ammonia_angels},
-        name = ammonia_gas_2,
-        categories = {chemistry},
-        subgroup = is_nitrogen_fluids,
-        icons = THREE_R_I(ammonia_solution, ammonia_angels, steam),
-        order = b_a,
-        -- NH₃(aq) --> NH₃(g) + H₂O(g)
-        ingredients =
-        {
-            {type = fluid, name = ammonia_solution, amount = 60}
-        },
-        results =
-        {
-            {type = fluid, name = ammonia_angels, amount = 60},
-            {type = fluid, name = steam, amount = 30}, -- 60
-        },
-        main_product = ammonia_angels
-    },
-    {
         localised_name = {"fluid-name." .. nitric_acid_angels},
         name = nitric_acid_2,
         categories = {angels_cooling},
         subgroup = is_nitrogen_fluids,
-        energy_required = 8, -- HNO₃(g) -coolant-> HNO₃(l)
+        energy_required = 4, -- HNO₃(g) -coolant-> HNO₃(l)
         icons = TWO_I(gaseous_nitric_acid, nitric_acid_angels),
         order = f_b,
         ingredients =
         {
-            {type = fluid, name = gaseous_nitric_acid, amount = 240},
+            {type = fluid, name = gaseous_nitric_acid, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = nitric_acid_angels, amount = 240},
+            {type = fluid, name = nitric_acid_angels, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = nitric_acid_angels
@@ -662,23 +647,44 @@ TIMSABA.functions.create_recipes
 })
 
 -- FLUORINE
+hydrogen_fluoride_2 = "hydrogen-fluoride-2"
 TIMSABA.functions.create_recipes
 ({
+    {
+        localised_name = {"fluid-name." .. hydrogen_fluoride_angels},
+        name = hydrogen_fluoride_2,
+        categories = {chemistry},
+        subgroup = is_fluorine_fluid,
+        icons = TWO_D_I(calcium_fluoride, sulfuric_acid_angels, hydrogen_fluoride_angels, calcium_sulfate_angels),
+        order = a_a,
+        -- CaF₂(s) + H₂SO₄(l) --> 2HF(g) + CaSO₄(s)
+        ingredients =
+        {
+            {type = item, name = calcium_fluoride, amount = 4},
+            {type = fluid, name = sulfuric_acid_angels, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 120},
+            {type = item, name = calcium_sulfate_angels, amount = 4}
+        },
+        main_product = hydrogen_fluoride_angels
+    },
     {
         name = hydrogen_fluoride_liquefied,
         categories = {angels_cooling},
         subgroup = is_fluorine_fluid,
         icons = TWO_I(hydrogen_fluoride_angels, hydrogen_fluoride_liquefied),
         order = c,
-        energy_required = 8, -- HF(g) -Coolant-> HF(liquefied)
+        energy_required = 4, -- HF(g) -Coolant-> HF(liquefied)
         ingredients =
         {
-            {type = fluid, name = hydrogen_fluoride_angels, amount = 240},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 60},
             {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = hydrogen_fluoride_liquefied, amount = 240},
+            {type = fluid, name = hydrogen_fluoride_liquefied, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = hydrogen_fluoride_liquefied
@@ -1112,6 +1118,16 @@ sulfuric_acid_decomposition = "sulfuric-acid-decomposition"
 TIMSABA.functions.create_recipes
 ({
     {
+        name = hydrogen_sulfide_angels,
+        categories = {chemistry},
+        subgroup = is_sulfur_fluids,
+        icons = TWO_I(water_thermal_angels, hydrogen_sulfide_angels),
+        order = b,
+        ingredients = {{type = fluid, name = water_thermal_angels, amount = 60}},
+        results = {{type = fluid, name = hydrogen_sulfide_angels, amount = 30}},
+        main_product = hydrogen_sulfide_angels
+    },
+    {
         name = sulfur_trioxide_gas,
         categories = {chemistry},
         subgroup = is_sulfur_fluids,
@@ -1307,33 +1323,11 @@ calcium_chloride_solution_from_calcium_oxide = "calcium-chloride-solution-from-c
 TIMSABA.functions.create_recipes
 ({
     {
-        name = calcium,
-        categories = {angels_electrolysis},
-        subgroup = is_calcium,
-        icons = FOUR_R_I(calcium_chloride_solution, hydrogen_chloride_angels, calcium, oxygen_angels),
-        order = a,
-        energy_required = 8, -- 2CaCl₂(aq) -electrode/electrolyser-> 2Ca(s) + 4HCl(g) + O₂(g)
-        ingredients =
-        {
-            {type = fluid, name = calcium_chloride_solution, amount = 240},
-            {type = item, name = electrode, amount = 1}
-        },
-        results =
-        {
-            {type = item, name = calcium, amount = 16},
-            {type = fluid, name = hydrogen_chloride_angels, amount = 480},
-            {type = fluid, name = oxygen_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
-        },
-        main_product = calcium
-    },
-    {
         name = calcium_sulfate_angels,
         categories = {chemistry},
         subgroup = is_calcium,
         icons = TWO_D_I(calcium_hydroxide, sulfuric_acid_angels, calcium_sulfate_angels, water_purified_angels),
-        order = c,
+        order = b,
         -- Ca(OH)₂(s) + H₂SO₄(l) --> CaSO₄(s) + 2H₂O(l)
         ingredients =
         {
@@ -1352,7 +1346,7 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         subgroup = is_calcium,
         icons = THREE_D_I(ammonium_sulfate_solution, nil, calcium_hydroxide, calcium_sulfate_angels, ammonia_angels, steam),
-        order = c_a,
+        order = b_a,
         -- (NH₄)₂SO₄(aq) + Ca(OH)₂(s) --> CaSO₄(s) + 2NH₃(g) + 2H₂O(g)
         ingredients =
         {
@@ -1368,13 +1362,36 @@ TIMSABA.functions.create_recipes
         main_product = calcium_sulfate_angels
     },
     {
+        name = calcium,
+        categories = {angels_electrolysis},
+        subgroup = is_calcium,
+        icons = FOUR_R_I(calcium_chloride_solution, hydrogen_angels, calcium, chlorine_angels),
+        order = d,
+        energy_required = 8, -- 2CaCl₂(aq) -electrode/electrolyser-> 2Ca(s) + 2H₂(g) + 2Cl₂(g) + O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = calcium_chloride_solution, amount = 240},
+            {type = item, name = electrode, amount = 1}
+        },
+        results =
+        {
+            {type = item, name = calcium, amount = 16},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = chlorine_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
+            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+        },
+        main_product = calcium
+    },
+    {
         name = calcium_oxide,
         categories = {chemistry},
         subgroup = is_calcium,
-        icons = THREE_R_I(calcium_carbonate, calcium_oxide, carbon_dioxide_angels),
+        icons = THREE_R_I(calcium_carbonate_angels, calcium_oxide, carbon_dioxide_angels),
         order = e,
         -- CaCO₃(s) --> CaO(s) + SO₂(g)
-        ingredients = {{type = item, name = calcium_carbonate, amount = 4}},
+        ingredients = {{type = item, name = calcium_carbonate_angels, amount = 4}},
         results =
         {
             {type = item, name = calcium_oxide, amount = 4},
@@ -1477,7 +1494,7 @@ TIMSABA.functions.create_recipes
         name = calcium_carbonate_from_calcium_cyanamide,
         categories = {chemistry},
         subgroup = is_calcium,
-        icons = THREE_D_I(calcium_cyanamide, water_purified_angels, carbon_dioxide_angels, calcium_carbonate, nil, cyanamide_solution),
+        icons = THREE_D_I(calcium_cyanamide, water_purified_angels, carbon_dioxide_angels, calcium_carbonate_angels, nil, cyanamide_solution),
         order = i_a,
         -- CaCN₂(s) + 2H₂O(l) + CO₂(g) --> CaCO₃(s) + NH₂CN(aq)
         ingredients =
@@ -1488,16 +1505,16 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = item, name = calcium_carbonate, amount = 4},
+            {type = item, name = calcium_carbonate_angels, amount = 4},
             {type = fluid, name = cyanamide_solution, amount = 60}
         },
-        main_product = calcium_carbonate
+        main_product = calcium_carbonate_angels
     },
     {
         name = calcium_carbonate_from_calcium_hydroxide_solution,
         categories = {chemistry},
         subgroup = is_calcium,
-        icons = TWO_D_I(calcium_hydroxide_solution, carbon_dioxide_angels, calcium_carbonate, water_purified_angels),
+        icons = TWO_D_I(calcium_hydroxide_solution, carbon_dioxide_angels, calcium_carbonate_angels, water_purified_angels),
         order = i_b,
         -- Ca(OH)₂(aq) + CO₂(g) --> CaCO₃(s) + 2H₂O(l)
         ingredients =
@@ -1507,10 +1524,30 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = item, name = calcium_carbonate, amount = 4},
+            {type = item, name = calcium_carbonate_angels, amount = 4},
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = calcium_carbonate
+        main_product = calcium_carbonate_angels
+    },
+    {
+        name = calcium_fluoride,
+        categories = {chemistry},
+        subgroup = is_calcium,
+        icons = THREE_D_I(calcium_hydroxide, nil, ammonium_fluoride_solution, calcium_fluoride, ammonia_solution, water_purified_angels),
+        order = j,
+        -- Ca(OH)₂(s) + 2NH₄F(aq) --> CaF₂(s) + 2NH₃(aq) + 2H₂O(l)
+        ingredients =
+        {
+            {type = item, name = calcium_hydroxide, amount = 4},
+            {type = fluid, name = ammonium_fluoride_solution, amount = 120}
+        },
+        results =
+        {
+            {type = item, name = calcium_fluoride, amount = 4},
+            {type = fluid, name = ammonia_solution, amount = 60}, -- 120
+            {type = fluid, name = water_purified_angels, amount = 60} -- 120
+        },
+        main_product = calcium_fluoride
     },
     -- FLUID
     {
@@ -1949,17 +1986,17 @@ TIMSABA.functions.create_recipes
         subgroup = is_carbon_fluids_2,
         icons = THREE_R_I(ethanol_angels, diethyl_ether, steam),
         order = c,
-        -- 2C₂H₆O(l) -H₂SO₄-> (C₂H₅)₂O(l) + H₂O(g)
+        energy_required = 8, -- 2C₂H₆O(l) -H₂SO₄-> (C₂H₅)₂O(l) + H₂O(g)
         ingredients =
         {
-            {type = fluid, name = ethanol_angels, amount = 120},
-            {type = fluid, name = sulfuric_acid_angels, amount = 60}
+            {type = fluid, name = ethanol_angels, amount = 240},
+            {type = fluid, name = sulfuric_acid_angels, amount = 240}
         },
         results =
         {
-            {type = fluid, name = diethyl_ether, amount = 60},
-            {type = fluid, name = steam, amount = 30}, -- 60
-            {type = fluid, name = sulfuric_acid_angels, amount = 30} -- 60
+            {type = fluid, name = diethyl_ether, amount = 240},
+            {type = fluid, name = steam, amount = 120}, -- 240
+            {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
         },
         main_product = diethyl_ether
     },
@@ -2032,6 +2069,26 @@ methane_and_propene_from_butane = "methane-and-propene-from-butane"
 methane_from_acetylene_gas = "methane-from-acetylene-gas"
 TIMSABA.functions.create_recipes
 ({
+    {
+        name = methane_angels,
+        categories = {chemistry},
+        subgroup = is_methane,
+        icons = TWO_I(acid_angels, methane_angels),
+        order = a,
+        -- Acid Gas -Filter Lime-> CH₄(g)
+        ingredients =
+        {
+            {type = fluid, name = acid_angels, amount = 60},
+            {type = item, name = filter_lime, amount = 1},
+        },
+        results =
+        {
+            {type = fluid, name = methane_angels, amount = 60},
+            {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
+            {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125}
+        },
+        main_product = methane_angels
+    },
     {
         name = methane_from_ethane,
         categories = {chemistry},

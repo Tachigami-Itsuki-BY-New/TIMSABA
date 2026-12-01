@@ -283,7 +283,9 @@ end
 
 -- ANGELS BIOPROCESSING NAUVIS
 ig_bio_processing_nauvis = "angels-bio-processing-nauvis"
-is_bio_green = "angels-bio-processing-green"
+is_bio_processing_green = "angels-bio-processing-green"
+is_bio_processing_brown = "angels-bio-processing-brown"
+is_bio_processing_red = "angels-bio-processing-red"
 is_bio_processing_wood = "angels-bio-processing-wood"
 is_bio_processing_paste = "angels-bio-processing-paste"
 is_bio_processing_alien_pre = "angels-bio-processing-alien-pre"

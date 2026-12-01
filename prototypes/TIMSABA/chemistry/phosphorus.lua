@@ -136,7 +136,7 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = white_phosphorus_gas, amount = 45},
             {type = item, name = calcium_silicate, amount = 18},
-            {type = item, name = fluorite_angels, amount = 2},
+            {type = item, name = calcium_fluoride, amount = 2},
             {type = fluid, name = carbon_dioxide_angels, amount = 450}
         },
         main_product = white_phosphorus_gas

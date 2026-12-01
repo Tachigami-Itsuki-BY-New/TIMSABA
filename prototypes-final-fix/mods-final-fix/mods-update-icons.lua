@@ -275,7 +275,7 @@ for _, BUILD in pairs(icons_electric_blast_furnaces) do
     local new_icons = util.table.deepcopy(data_item[BUILD.name].icons)
     or angelsmods.functions.add_number_icon_layer({{icon = blast_furnace_icon, icon_size = 64, scale = 0.5}}, BUILD.tier, angelsmods.smelting.number_tint)
 
-    table.insert(new_icons, {icon = electricity_icon, icon_size = 64, scale = 0.25, shift = {8,-8}})
+    table.insert(new_icons, {icon = electricity_png, icon_size = 64, scale = 0.25, shift = {8,-8}})
 
     data_item[BUILD.name].icons = new_icons
     data_recipe[BUILD.name].icons = new_icons

@@ -499,7 +499,7 @@ if mods[aegis_bellicos_mods] then
             name = helium_liquid,
             categories = {cryogenics},
             subgroup = is_bellicos_recipe,
-            icons = TWO_I(He_icon, helium_liquid),
+            icons = TWO_I(He_png, helium_liquid),
             order = h,
             ingredients =
             {

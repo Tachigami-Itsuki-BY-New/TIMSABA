@@ -144,7 +144,7 @@ if data_item[burner_electric_generator] then
     data_recipe[burner_electric_generator].order = z
     data_recipe[burner_electric_generator].ingredients =
     {
-        {type = item, name = iron_gear_wheel, amount = 4},
+        {type = item, name = iron_gear_wheel, amount = 8},
         {type = item, name = stone_furnace, amount = 1},
         {type = item, name = iron_plate, amount = 8}
     }

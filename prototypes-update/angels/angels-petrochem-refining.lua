@@ -912,19 +912,17 @@ data_item_subgroup[is_sulfur_fluids].order = f_a
 data_fluid[acid_angels].order = a
 TIMSABA.barreling.add_gas(acid_angels)
 
-local acid_gas_catalyst = "angels-gas-acid-catalyst"
-data_recipe[acid_gas_catalyst].subgroup = is_sulfur_fluids
-data_recipe[acid_gas_catalyst].icons = FOUR_R_I(acid_angels, methane_angels, hydrogen_sulfide_angels, carbon_dioxide_angels)
-data_recipe[acid_gas_catalyst].order = a_a
-data_recipe[acid_gas_catalyst].energy_required = 8 -- CH₄(70-90%) + H₂S(0.1-30%) + CO₂(2-15%)
-data_recipe[acid_gas_catalyst].ingredients[1].amount = 240
-data_recipe[acid_gas_catalyst].results =
+local acid_gas_separation = "angels-gas-acid-catalyst"
+data_recipe[acid_gas_separation].subgroup = is_sulfur_fluids
+data_recipe[acid_gas_separation].icons = FOUR_R_I(acid_angels, methane_angels, hydrogen_sulfide_angels, carbon_dioxide_angels)
+data_recipe[acid_gas_separation].order = a_a
+data_recipe[acid_gas_separation].energy_required = 8 -- Acid Gas --> CH₄(70-90%) + H₂S(0.1-30%) + CO₂(2-15%)
+data_recipe[acid_gas_separation].ingredients = {{type = fluid, name = acid_angels, amount = 240}}
+data_recipe[acid_gas_separation].results =
 {
-    {type = fluid, name = methane_angels, amount = 180},
+    {type = fluid, name = methane_angels, amount = 240},
     {type = fluid, name = hydrogen_sulfide_angels, amount = 60},
-    {type = fluid, name = carbon_dioxide_angels, amount = 30},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = carbon_dioxide_angels, amount = 30}
 }
 
 data_fluid[hydrogen_sulfide_angels].order = b
@@ -1110,18 +1108,18 @@ data_recipe[perchloric_acid_angels].main_product = perchloric_acid_angels
 data_item[fluorite_angels].localised_name = {"item-name.fluorite"}
 data_item[fluorite_angels].localised_description = show_formula and {chemical_formula, "CaF[font=default-tiny-bold]2[/font]"} or nil
 data_item[fluorite_angels].subgroup = is_calcium
-data_item[fluorite_angels].order = b
+data_item[fluorite_angels].order = a
 
 data_item[calcium_sulfate_angels].localised_description = show_formula and {chemical_formula, "CaSO[font=default-tiny-bold]4[/font]"} or nil
 data_item[calcium_sulfate_angels].subgroup = is_calcium
-data_item[calcium_sulfate_angels].order = c
+data_item[calcium_sulfate_angels].order = b
 
 data_item[calcium_chloride_angels].localised_description = show_formula and {chemical_formula, "CaCl[font=default-tiny-bold]2[/font]"} or nil
 data_item[calcium_chloride_angels].subgroup = is_calcium
-data_item[calcium_chloride_angels].order = d
+data_item[calcium_chloride_angels].order = c
 data_recipe[calcium_chloride_angels].subgroup = is_calcium
 data_recipe[calcium_chloride_angels].icons = THREE_R_I(calcium_chloride_solution, calcium_chloride_angels, steam)
-data_recipe[calcium_chloride_angels].order = d
+data_recipe[calcium_chloride_angels].order = c
 data_recipe[calcium_chloride_angels].energy_required = 4 -- CaCl₂(aq) --> CaCl₂(s) + H₂O(g)
 data_recipe[calcium_chloride_angels].ingredients = {{type = fluid, name = calcium_chloride_solution, amount = 60}}
 data_recipe[calcium_chloride_angels].results =
@@ -1208,7 +1206,7 @@ data_recipe[natural_gas_separation].energy_required = 48
 data_recipe[natural_gas_separation].ingredients[1].amount = 240
 data_recipe[natural_gas_separation].results[1].amount = 240
 data_recipe[natural_gas_separation].results[2].amount = 120
-data_recipe[natural_gas_separation].results[3].amount = 60
+data_recipe[natural_gas_separation].results[3].amount = 120
 
 data_fluid[raw_gas_angels].subgroup = is_natural_gas
 data_fluid[raw_gas_angels].order = b
@@ -1308,7 +1306,7 @@ data_recipe[oil_separation].energy_required = 8
 data_recipe[oil_separation].ingredients[1].amount = 240
 data_recipe[oil_separation].results[1].amount = 120
 data_recipe[oil_separation].results[2].amount = 240
-data_recipe[oil_separation].results[3].amount = 60
+data_recipe[oil_separation].results[3].amount = 120
 
 data_fluid[crude_oil].subgroup = is_multi_phase_oil
 data_fluid[crude_oil].order = b
@@ -2222,13 +2220,13 @@ if mods[bobwarfare] then
     {
         {type = fluid, name = glycerol_angels, amount = 240},
         {type = fluid, name = nitric_acid_angels, amount = 240},
-        {type = fluid, name = sulfuric_acid_angels, amount = 60}
+        {type = fluid, name = sulfuric_acid_angels, amount = 240}
     }
     data_recipe[nitroglycerin_bob].results =
     {
         {type = fluid, name = nitroglycerin_bob, amount = 240},
         {type = fluid, name = water_purified_angels, amount = 240},
-        {type = fluid, name = sulfuric_acid_angels, amount = 15}
+        {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
     }
     data_recipe[nitroglycerin_bob].main_product = nitroglycerin_bob
 end

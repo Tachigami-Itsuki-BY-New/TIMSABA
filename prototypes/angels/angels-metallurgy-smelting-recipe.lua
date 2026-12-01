@@ -584,7 +584,7 @@ TIMSABA.functions.create_recipes
         name = silicon_oxide_IV_from_silicon_fluoride_IV_gas,
         categories = {angels_blast_smelting_2},
         subgroup = is_silicon_chemistry,
-        icons = TWO_D_I(silicon_fluoride_IV_gas, calcium_oxide, silicon_oxide_IV, fluorite_angels),
+        icons = TWO_D_I(silicon_fluoride_IV_gas, calcium_oxide, silicon_oxide_IV, calcium_fluoride),
         order = a_b,
         energy_required = 8, -- SiF₄(g) + 2CaO(s) --> SiO₂(s) + 2CaF₂(s)
         ingredients =
@@ -595,7 +595,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = silicon_oxide_IV, amount = 16},
-            {type = item, name = fluorite_angels, amount = 16} -- 32
+            {type = item, name = calcium_fluoride, amount = 16} -- 32
         },
         main_product = silicon_oxide_IV
     },
@@ -659,7 +659,7 @@ TIMSABA.functions.create_recipes
     },
     {
         name = metasilicic_acid,
-        categories = {angels_chemical_smelting_3},
+        categories = {angels_chemical_smelting_1},
         subgroup = is_silicon_chemistry,
         icons = THREE_D_I(calcium_silicate, nil, hydrochloric_acid_angels, metasilicic_acid, calcium_chloride_solution, water_purified_angels),
         order = j,

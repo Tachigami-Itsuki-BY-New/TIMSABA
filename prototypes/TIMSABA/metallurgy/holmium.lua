@@ -146,7 +146,7 @@ TIMSABA.functions.create_recipes
         name = holmium_ingot,
         categories = {angels_blast_smelting_4},
         subgroup = is_holmium,
-        icons = TWO_D_I(holmium_fluoride_III, calcium, holmium_ingot, fluorite_angels),
+        icons = TWO_D_I(holmium_fluoride_III, calcium, holmium_ingot, calcium_fluoride),
         order = d,
         energy_required = 8, -- 2HoF₃(s) + 3Ca(s) --> 2Ho(s) + 3CaF₂(s)
         ingredients =
@@ -157,7 +157,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = holmium_ingot, amount = 16},
-            {type = item, name = fluorite_angels, amount = 16} -- 24
+            {type = item, name = calcium_fluoride, amount = 16} -- 24
         },
         main_product = holmium_ingot
     },

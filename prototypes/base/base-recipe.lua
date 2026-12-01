@@ -7,7 +7,7 @@ TIMSABA.functions.create_recipes
         order = data_gun[pistol].order,
         enabled = true,
         allow_quality = true,
-        energy_requred = 1,
+        energy_required = 1,
         ingredients =
         {
             {type = item, name = iron_plate, amount = 4},

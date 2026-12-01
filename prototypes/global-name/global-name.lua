@@ -388,13 +388,13 @@ cooling_png = "__TIMSABA__/graphics/icons/cooling.png"
 heating_png = "__TIMSABA__/graphics/icons/heating.png"
 stonks_png = "__TIMSABA__/graphics/icons/stonks.png"
 ice_translucent_png = "__TIMSABA__/graphics/icons/ice-translucent.png"
-electricity_icon = "__TIMSABA__/graphics/icons/electricity.png"
+electricity_png = "__TIMSABA__/graphics/icons/electricity.png"
 
 NHH = "__TIMSABA__/graphics/icons/fluid/NHH.png"
-_C2H4_O2H2_ = "__TIMSABA__/graphics/icons/fluid/C2H4(OH)2.png"
-_C6F12O_ = "__TIMSABA__/graphics/icons/fluid/C6F12O.png"
+C2H4_O2H2_png = "__TIMSABA__/graphics/icons/fluid/C2H4(OH)2.png"
+C6F12O_png = "__TIMSABA__/graphics/icons/fluid/C6F12O.png"
 
-He_icon = "__TIMSABA__/graphics/icons/vesta/vesta_helium.png"
+He_png = "__TIMSABA__/graphics/icons/vesta/vesta_helium.png"
 
 tech_error_png = "__TIMSABA__/graphics/icons/tech-error.png"
 

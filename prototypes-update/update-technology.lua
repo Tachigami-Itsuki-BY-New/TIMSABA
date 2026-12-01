@@ -188,6 +188,21 @@ data_technology[tech_robo_modular_1].effects =
     {type = unlock_recipe, recipe = roboport_door_1}
 }
 
+if mods[warehousing_mods] then
+    data_technology["warehouse-logistics-research-gate"].prerequisites = {tech_robo_modular_1}
+
+    local tech_warehouse_logistics_research_2 = "warehouse-logistics-research-2"
+    data_technology[tech_warehouse_logistics_research_2].unit.ingredients =
+    {
+        {automation_science_pack, 1},
+        {logistic_science_pack, 1},
+        {chemical_science_pack, 1}
+    }
+    if mods[bobtech] then
+        table.insert(data_technology[tech_warehouse_logistics_research_2].unit.ingredients, {transport_science_pack, 1})
+    end
+end
+
 if mods[bobwarfare] then
     data_technology[artillery_wagon_2].localised_name = {"entity-name.artillery-wagon-2"}
     data_technology[artillery_wagon_2].prerequisites = {tech_artillery, space_science_pack}
@@ -1500,7 +1515,8 @@ data_technology[tech_silicon_smelting_1].effects =
     {type = unlock_recipe, recipe = silicon_powder},
     {type = unlock_recipe, recipe = metasilicic_acid},
     {type = unlock_recipe, recipe = silicon_fluoride_IV_gas},
-    {type = unlock_recipe, recipe = silicon_oxide_IV_from_silicon_fluoride_IV_gas}
+    {type = unlock_recipe, recipe = silicon_oxide_IV_from_silicon_fluoride_IV_gas},
+    {type = unlock_recipe, recipe = hydrogen_fluoride_2}
 }
 
 data_technology[tech_silicon_smelting_2].prerequisites = {tech_ore_processing_2, tech_silicon_smelting_1, tech_chlorine_processing_1}
@@ -1787,8 +1803,7 @@ data_technology[tech_platinum_smelting_2].effects =
     {type = unlock_recipe, recipe = formic_acid},
     {type = unlock_recipe, recipe = copper_nitrate_II_solution},
     {type = unlock_recipe, recipe = copper_hydroxide_II_from_copper_nitrate_II_solution},
-    {type = unlock_recipe, recipe = ammonium_chloride_reprocess},
-    {type = unlock_recipe, recipe = ammonia_gas_2}
+    {type = unlock_recipe, recipe = ammonium_chloride_reprocess}
 }
 
 data_technology[tech_platinum_smelting_3].effects =
@@ -2144,8 +2159,15 @@ data_technology[tech_sulfur_processing_1].effects =
     {type = unlock_recipe, recipe = sulfuric_acid_angels}
 }
 
-table.insert(data_technology[tech_sulfur_processing_3].effects, {type = unlock_recipe, recipe = peroxydisulfuric_acid})
-table.insert(data_technology[tech_sulfur_processing_3].effects, {type = unlock_recipe, recipe = hydrogen_peroxide})
+data_technology[tech_sulfur_processing_3].effects =
+{
+    {type = unlock_recipe, recipe = filter_lime},
+    {type = unlock_recipe, recipe = methane_angels},
+    {type = unlock_recipe, recipe = filter_lime_used},
+    {type = unlock_recipe, recipe = hydrogen_sulfide_angels},
+    {type = unlock_recipe, recipe = peroxydisulfuric_acid},
+    {type = unlock_recipe, recipe = hydrogen_peroxide}
+}
 
 data_technology[tech_chlorine_processing_1].effects =
 {
@@ -2279,7 +2301,6 @@ data_technology[tech_lithium_processing].icons = TIMSABA.functions.create_gas_te
 data_technology[tech_lithium_processing].effects =
 {
     {type = unlock_recipe, recipe = lithium_chloride_angels},
-    {type = unlock_recipe, recipe = algae_brown_lithium_chloride},
     {type = unlock_recipe, recipe = lithium_chloride_solution},
     {type = unlock_recipe, recipe = lithium_perchlorate_solution},
     {type = unlock_recipe, recipe = lithium_perchlorate_bob},
@@ -2319,7 +2340,7 @@ end
 data_technology[tech_bio_processing_brown].effects =
 {
     {type = unlock_recipe, recipe = algae_farm_1},
-    {type = unlock_recipe, recipe = algae_green},
+    {type = unlock_recipe, recipe = algae_green_simple},
     {type = unlock_recipe, recipe = cellulose_fiber_angels}
 }
 
@@ -2327,18 +2348,27 @@ data_technology[tech_bio_processing_green].prerequisites = {tech_bio_processing_
 data_technology[tech_bio_processing_green].effects =
 {
     {type = unlock_recipe, recipe = algae_farm_2},
-    {type = unlock_recipe, recipe = algae_brown},
-    {type = unlock_recipe, recipe = algae_green_simple},
+    {type = unlock_recipe, recipe = algae_green},
     {type = unlock_recipe, recipe = methanol_from_wood},
-    {type = unlock_recipe, recipe = algae_brown_sodium_carbonate},
-    {type = unlock_recipe, recipe = sodium_carbonate_solution},
-    {type = unlock_recipe, recipe = water_mineralized_angels}
+    {type = unlock_recipe, recipe = water_mineralized_angels},
+    {type = unlock_recipe, recipe = algae_brown},
+    {type = unlock_recipe, recipe = calcium_carbonate_angels},
+    {type = unlock_recipe, recipe = calcium_oxide},
+    {type = unlock_recipe, recipe = sodium_carbonate_algae_brown},
+    {type = unlock_recipe, recipe = sodium_carbonate_solution}
 }
 table.insert(data_technology[tech_bio_processing_green].unit.ingredients, {logistic_science_pack, 1})
 
 table.insert(data_technology[tech_bio_processing_red].prerequisites, tech_brass_processing)
 table.insert(data_technology[tech_bio_processing_red].prerequisites, tech_stone_smelting_2)
-table.insert(data_technology[tech_bio_processing_red].effects, {type = unlock_recipe, recipe = calcium_oxide})
+data_technology[tech_bio_processing_red].effects =
+{
+    {type = unlock_recipe, recipe = algae_farm_3},
+    {type = unlock_recipe, recipe = algae_red},
+    {type = unlock_recipe, recipe = cellulose_fiber_red},
+    {type = unlock_recipe, recipe = lithium_chloride_cellulose_fiber_red},
+    {type = unlock_recipe, recipe = sulfur_2}
+}
 table.insert(data_technology[tech_bio_processing_red].unit.ingredients, {chemical_science_pack, 1})
 
 data_technology[tech_bio_processing_blue].prerequisites = {tech_bio_processing_red, tech_titanium_processing, tech_stone_smelting_3}

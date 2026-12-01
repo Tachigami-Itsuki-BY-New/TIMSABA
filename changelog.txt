@@ -1,4 +1,26 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.12
+Date: 01.12.2026
+  Features:
+    - [All] Added Calcium Fluoride.
+    - [All] Added new recipes.
+
+  Changes:
+    - [All] Recipe "Sulfur air scrubbing" replaced with recipe "Methane Gas".
+
+  Balancing:
+    - [All] Balanced the Argon Gas recipe.
+    - [Mods] Reworked the Lumber Mill (Lignumis).
+    - [All] Reworked the "Algaes" recipes.
+    - [All] Fixed with sulfur shortages described in the issue #415.
+    - [All] Balanced the some recipes.
+
+  Modding:
+    - [Mods] Adapted the "Warehousing" mod.
+
+  Locale:
+    - [All] Renamed the Lumber Mills.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.11
 Date: 30.11.2026
   Balancing:
@@ -18,7 +40,7 @@ Date: 30.11.2026
 Version: 2.0.10
 Date: 26.11.2026
   Balancing:
-    - [All] Balanced recipes from the branch "Water Processing".
+    - [All] Balanced from the branch "Water Processing" recipes.
     - [All] Replaced with "Sn" and "Fe" in the branches "Cuprium" and "Plumbium" to "Mg" and "Mn".
     - [All] Increased the speed of pumping fluid through itself from 960 units to 3840 units for all Valves.
     - [All] Reduced the cost of all Transport Belts, Underground Belts, and Splitters.
@@ -30,7 +52,7 @@ Date: 26.11.2026
 Version: 2.0.9
 Date: 24.11.2026
   Balancing:
-    - [All] Balanced recipes from the branchs "Ore Processing, "Ore Sorting" and "Geode Processing".
+    - [All] Balanced from the branchs "Ore Processing, "Ore Sorting" and "Geode Processing" recipes.
 
   Modding:
     - [Mods] Updated "Muluna, Moon of Nauvis" mod dependency to version 2.9.16.
@@ -42,7 +64,7 @@ Date: 24.11.2026
 Version: 2.0.8
 Date: 21.11.2026
   Balancing:
-    - [All] Balanced recipes from the branch "Slag Processing".
+    - [All] Balanced from the branch "Slag Processing" recipes.
 
   Bugfixes:
     - [All] Fixed errors described in the issue #391.
@@ -70,7 +92,7 @@ Date: 20.11.2026
 Version: 2.0.6
 Date: 19.11.2026
   Balancing:
-    - [All] Reworked recipes from the branch "Water (Washing Plant)".
+    - [All] Reworked from the branch "Water (Washing Plant)" recipes.
 
   Bugfixes:
     - [All] Fixed errors described in the issue #379.

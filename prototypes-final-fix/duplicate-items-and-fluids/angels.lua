@@ -87,6 +87,9 @@ local delete_prototypes =
     "angels-plate-glass-3",
     "angels-liquid-molten-solder-4",
 
+    -- ANGELS PETROCHEM REFINING
+    "angels-sulfur-air-scrubbing",
+
     -- ANGELS WATER TREATMENT
     "angels-solid-salt-dissolving",
 

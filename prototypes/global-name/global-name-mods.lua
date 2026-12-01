@@ -553,7 +553,7 @@ basic_construction_robot_gold = "basic-construction-robot-gold"
 deep_miner = "deep-miner"
 burner_agricultural_tower = "burner-agricultural-tower"
 burner_assembling_machine = "burner-assembling-machine"
-burner_lumber_mill = "lumber-mill"
+lumber_mill_lignumis = "lumber-mill"
 wood_lab = "wood-lab"
 quality_assembler = "quality-assembler"
 basic_gun_turret = "basic-gun-turret"
@@ -668,3 +668,6 @@ asphalt_roads_patched_mods = "AsphaltRoadsPatched"
 -- Rocket-Silo-Construction
 rocket_silo_construction_mods = "Rocket-Silo-Construction"
 excavation_site = "rsc-excavation-site"
+
+-- Warehousing Mod
+warehousing_mods = "Warehousing"

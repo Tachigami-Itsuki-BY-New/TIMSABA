@@ -1,6 +1,6 @@
 {
     "name": "TIMSABA",
-    "version": "2.0.11",
+    "version": "2.0.12",
     "factorio_version": "2.1",
     "title": "Project T.I.M.S.A.B.A. (Angel's, Bob's and Space Age)",
     "author": "Tachugami_Istuki",
@@ -125,6 +125,7 @@
         "? jatz-distribution",
         "? AbandonedRuins-Combined",
         "? LootingRemnants",
+        "? Warehousing",
 
         "! AsteroidBelt",
         "! extendedangels",
