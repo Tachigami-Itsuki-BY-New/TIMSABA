@@ -176,7 +176,7 @@ data_recipe[simple_coal_liquefaction].ingredients =
 data_recipe[simple_coal_liquefaction].results =
 {
     {type = fluid, name = crude_oil, amount = 240},
-    {type = item, name = calcium_carbonate, amount = 16},
+    {type = item, name = calcium_carbonate_angels, amount = 16},
     {type = fluid, name = sulfur_trioxide_gas, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 240}
 }
@@ -416,7 +416,7 @@ data_technology[planet_discovery_vulcanus].unit.ingredients =
     {space_science_pack, 1}
 }
 
-data_technology[tungsten_carbide].icon = "__reskins-bobs__/graphics/icons/plates/plates/bob-tungsten-carbide.png"
+data_technology[tungsten_carbide].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png"
 data_technology[tungsten_carbide].icon_size = 64
 data_technology[tungsten_carbide].prerequisites = {tech_wolframite_processing_1, tech_powder_metallurgy_6}
 data_technology[tungsten_carbide].effects =

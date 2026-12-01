@@ -156,7 +156,7 @@ TIMSABA.functions.create_recipes
         name = thorium_oxide_IV_3,
         categories = {angels_blast_smelting_4},
         subgroup = is_thorium_chemistry,
-        icons = TWO_D_I(thorium_fluoride_IV, calcium_oxide, thorium_oxide_IV, fluorite_angels),
+        icons = TWO_D_I(thorium_fluoride_IV, calcium_oxide, thorium_oxide_IV, calcium_fluoride),
         order = a_b,
         energy_required = 8, -- ThF₄(s) + 2CaO(s) --> ThO₂(s) + 2CaF₂(s)
         ingredients =
@@ -167,7 +167,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = thorium_oxide_IV, amount = 16},
-            {type = item, name = fluorite_angels, amount = 16} -- 32
+            {type = item, name = calcium_fluoride, amount = 16} -- 32
         },
         main_product = thorium_oxide_IV
     },

@@ -22,7 +22,7 @@ if mods[paracelsin_mods] then
     }
     data_recipe[vaterite_processing].results =
     {
-        {type = item, name = calcium_carbonate, amount = 4},
+        {type = item, name = calcium_carbonate_angels, amount = 4},
         {type = item, name = calcium_oxide, amount = 4},
         {type = item, name = carbon_angels, amount = 4},
         {type = fluid, name = oxygen_angels, amount = 90},

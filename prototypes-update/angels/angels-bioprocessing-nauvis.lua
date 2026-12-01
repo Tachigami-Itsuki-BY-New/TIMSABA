@@ -5,39 +5,40 @@ data_item[algae_green].spoil_ticks = 3 * hour
 data_item[algae_green].spoil_result = spoilage
 TIMSABA.void.void_organics(algae_green)
 TIMSABA.void.freezing_organics(algae_green)
-data_recipe[algae_green].categories = {angels_bio_processing_1}
-data_recipe[algae_green].icons = THREE_R_I(water, algae_green, algae_brown)
+data_recipe[algae_green].categories = {angels_bio_processing_2}
+data_recipe[algae_green].icons = THREE_I(water, carbon_dioxide_angels, algae_green)
 data_recipe[algae_green].order = a
 data_recipe[algae_green].energy_required = 32
-data_recipe[algae_green].ingredients = {{type = fluid, name = water, amount = 120}}
-data_recipe[algae_green].results =
+data_recipe[algae_green].ingredients =
 {
-    {type = item, name = algae_green, amount = 16, reset_freshness_on_craft = true},
-    {type = item, name = algae_brown, amount = 4, reset_freshness_on_craft = true}
+    {type = fluid, name = water, amount = 240},
+    {type = fluid, name = carbon_dioxide_angels, amount = 240}
+}
+data_recipe[algae_green].results = {{type = item, name = algae_green, amount = 32}}
+data_recipe[algae_green].main_product = algae_green
+
+data_recipe[algae_green_simple].categories = {angels_bio_processing_1}
+data_recipe[algae_green_simple].icons = THREE_R_I(water, algae_green, algae_brown)
+data_recipe[algae_green_simple].order = a_a
+data_recipe[algae_green_simple].energy_required = 32
+data_recipe[algae_green_simple].ingredients = {{type = fluid, name = water, amount = 240}}
+data_recipe[algae_green_simple].results =
+{
+    {type = item, name = algae_green, amount = 16},
+    {type = item, name = algae_brown, amount = 4}
 }
 data_recipe[algae_green].main_product = algae_green
 
-data_recipe[algae_green_simple].categories = {angels_bio_processing_2}
-data_recipe[algae_green_simple].icons = THREE_I(water_mineralized_angels, carbon_dioxide_angels, algae_green)
-data_recipe[algae_green_simple].order = a_a
-data_recipe[algae_green_simple].energy_required = 32
-data_recipe[algae_green_simple].ingredients =
-{
-    {type = fluid, name = water_mineralized_angels, amount = 60},
-    {type = fluid, name = carbon_dioxide_angels, amount = 60}
-}
-data_recipe[algae_green_simple].results = {{type = item, name = algae_green, amount = 32, reset_freshness_on_craft = true}}
-
 data_item[cellulose_fiber_angels].localised_description = show_formula and {chemical_formula, _C6H10O5n_} or nil
-data_item[cellulose_fiber_angels].subgroup = is_bio_green
+data_item[cellulose_fiber_angels].subgroup = is_bio_processing_green
 data_item[cellulose_fiber_angels].order = b
 data_item[cellulose_fiber_angels].fuel_value = 960 .. kJ
 data_item[cellulose_fiber_angels].fuel_categories = {base_fuel}
-data_recipe[cellulose_fiber_angels].subgroup = is_bio_green
+data_recipe[cellulose_fiber_angels].subgroup = is_bio_processing_green
 data_recipe[cellulose_fiber_angels].icons = TWO_I(algae_green, cellulose_fiber_angels)
 data_recipe[cellulose_fiber_angels].order = b
 data_recipe[cellulose_fiber_angels].energy_required = 4
-data_recipe[cellulose_fiber_angels].ingredients[1].amount = 8
+data_recipe[cellulose_fiber_angels].ingredients[1].amount = 4
 data_recipe[cellulose_fiber_angels].results[1].amount = 4
 
 data_recipe[methanol_from_wood].icons = TWO_I(cellulose_fiber_angels, methanol_angels)
@@ -56,78 +57,112 @@ data_recipe[paste_cellulose].ingredients[3].amount = 15
 data_recipe[paste_cellulose].results[1].amount = 8
 
 -- BROWN
+data_item[algae_brown].order = a
 data_item[algae_brown].stack_size = 200
 data_item[algae_brown].spoil_ticks = 6 * hour
 data_item[algae_brown].spoil_result = spoilage
 TIMSABA.void.void_organics(algae_brown)
 TIMSABA.void.freezing_organics(algae_brown)
-data_recipe[algae_brown].icons = TWO_I(water_saline_angels, algae_brown)
+data_recipe[algae_brown].icons = THREE_I(water_mineralized_angels, carbon_dioxide_angels, algae_brown)
+data_recipe[algae_brown].order = a
 data_recipe[algae_brown].energy_required = 32
-data_recipe[algae_brown].ingredients[1].amount = 120
-data_recipe[algae_brown].results[1].amount = 16
-data_recipe[algae_brown].results[1].reset_freshness_on_craft = true
+data_recipe[algae_brown].ingredients =
+{
+    {type = fluid, name = water_mineralized_angels, amount = 240},
+    {type = fluid, name = carbon_dioxide_angels, amount = 240}
+}
+data_recipe[algae_brown].results[1].amount = 32
 
-data_recipe[algae_brown_sodium_carbonate].categories = {chemistry}
-data_recipe[algae_brown_sodium_carbonate].icons = THREE_I(algae_brown, carbon_dioxide_angels, sodium_carbonate_angels)
-data_recipe[algae_brown_sodium_carbonate].energy_required = 4 -- algae_brown + CO₂(g) --> Na₂CO₃(s)
-data_recipe[algae_brown_sodium_carbonate].ingredients[1].amount = 8
-data_recipe[algae_brown_sodium_carbonate].ingredients[2].name = carbon_dioxide_angels
-data_recipe[algae_brown_sodium_carbonate].ingredients[2].amount = 60
-data_recipe[algae_brown_sodium_carbonate].results[1].amount = 4
+data_item[calcium_carbonate_angels].localised_description = show_formula and {chemical_formula, "CaCO[font=default-tiny-bold]3[/font]"} or nil
+data_item[calcium_carbonate_angels].subgroup = is_bio_processing_brown
+data_item[calcium_carbonate_angels].order = b
+data_recipe[calcium_carbonate_angels].categories = {smelting_filtering}
+data_recipe[calcium_carbonate_angels].subgroup = is_bio_processing_brown
+data_recipe[calcium_carbonate_angels].icons = TWO_I(algae_brown, calcium_carbonate_angels)
+data_recipe[calcium_carbonate_angels].order = b
+data_recipe[calcium_carbonate_angels].energy_required = 4
+data_recipe[calcium_carbonate_angels].ingredients = {{type = item, name = algae_brown, amount = 16}}
+data_recipe[calcium_carbonate_angels].results[1].amount = 4
 
-data_recipe[algae_brown_lithium_chloride].icons = TWO_I(algae_brown, lithium_chloride_angels)
-data_recipe[algae_brown_lithium_chloride].energy_required = 4
-data_recipe[algae_brown_lithium_chloride].ingredients[1].amount = 8
-data_recipe[algae_brown_lithium_chloride].results[1].amount = 4
+data_recipe[sodium_carbonate_algae_brown].localised_name = {"item-name." .. sodium_carbonate_angels}
+data_recipe[sodium_carbonate_algae_brown].categories = {smelting_filtering}
+data_recipe[sodium_carbonate_algae_brown].icons = TWO_I(algae_brown, sodium_carbonate_angels)
+data_recipe[sodium_carbonate_algae_brown].order = c
+data_recipe[sodium_carbonate_algae_brown].energy_required = 4
+data_recipe[sodium_carbonate_algae_brown].ingredients = {{type = item, name = algae_brown, amount = 16}}
+data_recipe[sodium_carbonate_algae_brown].results[1].amount = 4
 
 local alginic_acid = "angels-solid-alginic-acid"
 data_item[alginic_acid].localised_description = show_formula and {chemical_formula, "(C[font=default-tiny-bold]6[/font]H[font=default-tiny-bold]8[/font]O[font=default-tiny-bold]6[/font])[font=default-tiny-bold]n[/font]"} or nil
-data_recipe[alginic_acid].categories = {smelting}
+data_item[alginic_acid].order = d
+data_recipe[alginic_acid].categories = {chemistry}
 data_recipe[alginic_acid].icons = TWO_I(algae_brown, alginic_acid)
+data_recipe[alginic_acid].order = d
 data_recipe[alginic_acid].energy_required = 4
-data_recipe[alginic_acid].ingredients[1].amount = 8
+data_recipe[alginic_acid].ingredients =
+{
+    {type = item, name = algae_brown, amount = 16},
+    {type = fluid, name = hydrochloric_acid_angels, amount = 60}
+}
+data_recipe[alginic_acid].results =
+{
+    {type = item, name = alginic_acid, amount = 4},
+    {type = fluid, name = hydrochloric_acid_angels, amount = 30}
+}
+data_recipe[alginic_acid].main_product = alginic_acid
 
 -- RED
+data_item[algae_red].order = a
 data_item[algae_red].spoil_ticks = 9 * hour
 data_item[algae_red].spoil_result = spoilage
 TIMSABA.void.void_organics(algae_red)
 TIMSABA.void.freezing_organics(algae_red)
-data_recipe[algae_red].icons = THREE_I(water_thermal_angels, ammonia_angels, algae_red)
+data_recipe[algae_red].icons = THREE_I(water_thermal_angels, carbon_dioxide_angels, algae_red)
+data_recipe[algae_red].order = a
 data_recipe[algae_red].energy_required = 32
-data_recipe[algae_red].ingredients[1].amount = 120
-data_recipe[algae_red].ingredients[2].amount = 120
-data_recipe[algae_red].results[1].amount = 16
-data_recipe[algae_red].results[1].reset_freshness_on_craft = true
+data_recipe[algae_red].ingredients =
+{
+    {type = fluid, name = water_thermal_angels, amount = 240},
+    {type = fluid, name = carbon_dioxide_angels, amount = 240}
+}
+data_recipe[algae_red].results[1].amount = 32
 
-local cellulose_fiber_red = "angels-red-cellulose-fiber"
+data_item[cellulose_fiber_red].order = b
 data_recipe[cellulose_fiber_red].icons = TWO_I(algae_red, cellulose_fiber_red)
+data_recipe[cellulose_fiber_red].order = b
 data_recipe[cellulose_fiber_red].energy_required = 4
-data_recipe[cellulose_fiber_red].ingredients[1].amount = 8
+data_recipe[cellulose_fiber_red].ingredients[1].amount = 4
 data_recipe[cellulose_fiber_red].results[1].amount = 4
 
-data_item[calcium_carbonate].localised_description = show_formula and {chemical_formula, "CaCO[font=default-tiny-bold]3[/font]"} or nil
-data_recipe[calcium_carbonate].categories = {smelting}
-data_recipe[calcium_carbonate].icons = TWO_I(cellulose_fiber_red, calcium_carbonate)
-data_recipe[calcium_carbonate].energy_required = 4
-data_recipe[calcium_carbonate].ingredients[1].amount = 8
-data_recipe[calcium_carbonate].results[1].amount = 4
+data_recipe[lithium_chloride_cellulose_fiber_red].localised_name = {"item-name." .. lithium_chloride_angels}
+data_recipe[lithium_chloride_cellulose_fiber_red].categories = {smelting_filtering}
+data_recipe[lithium_chloride_cellulose_fiber_red].subgroup = is_bio_processing_red
+data_recipe[lithium_chloride_cellulose_fiber_red].icons = TWO_I(cellulose_fiber_red, lithium_chloride_angels)
+data_recipe[lithium_chloride_cellulose_fiber_red].order = c
+data_recipe[lithium_chloride_cellulose_fiber_red].energy_required = 4
+data_recipe[lithium_chloride_cellulose_fiber_red].ingredients = {{type = item, name = cellulose_fiber_red, amount = 16}}
+data_recipe[lithium_chloride_cellulose_fiber_red].results[1].amount = 4
+
+data_recipe[sulfur_2].categories = {smelting_filtering}
 
 -- BLUE
 data_item[algae_blue].spoil_ticks = 12 * hour
 data_item[algae_blue].spoil_result = spoilage
 TIMSABA.void.void_organics(algae_blue)
 TIMSABA.void.freezing_organics(algae_blue)
-data_recipe[algae_blue].icons = THREE_I(water_yellow_waste, carbon_dioxide_angels, algae_blue)
+data_recipe[algae_blue].icons = THREE_I(ammonia_solution, carbon_dioxide_angels, algae_blue)
 data_recipe[algae_blue].energy_required = 32
-data_recipe[algae_blue].ingredients[1].amount = 120
-data_recipe[algae_blue].ingredients[2].amount = 120
-data_recipe[algae_blue].results[1].amount = 16
-data_recipe[algae_blue].results[1].reset_freshness_on_craft = true
+data_recipe[algae_blue].ingredients =
+{
+    {type = fluid, name = ammonia_solution, amount = 240},
+    {type = fluid, name = carbon_dioxide_angels, amount = 240}
+}
+data_recipe[algae_blue].results[1].amount = 32
 
 local cellulose_fiber_blue = "angels-blue-cellulose-fiber"
 data_recipe[cellulose_fiber_blue].icons = TWO_I(algae_blue, cellulose_fiber_blue)
 data_recipe[cellulose_fiber_blue].energy_required = 4
-data_recipe[cellulose_fiber_blue].ingredients[1].amount = 8
+data_recipe[cellulose_fiber_blue].ingredients[1].amount = 4
 data_recipe[cellulose_fiber_blue].results[1].amount = 4
 
 local ammonia_from_cellulose_fiber_blue = "angels-gas-ammonia-from-blue-fiber"
@@ -265,7 +300,7 @@ data_recipe[wood_pellets].results[1].amount = 4
 local carbon_dioxide_from_wood = "angels-gas-carbon-dioxide-from-wood"
 data_recipe[carbon_dioxide_from_wood].icons = TWO_I(wood_pellets, carbon_dioxide_angels)
 data_recipe[carbon_dioxide_from_wood].order = c_a
--- (C₆H₁₀O₅)n --> CO₂
+data_recipe[carbon_dioxide_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n --> CO₂
 data_recipe[carbon_dioxide_from_wood].results[1].amount = 60
 
 local wood_bricks = "angels-wood-bricks"
@@ -393,13 +428,13 @@ data_recipe[tree_arboretum_0].results =
 -- SEED and TREE TEMPERATE
 local is_bio_arboretum_temperate = "angels-bio-arboretum-temperate"
 
-data_item[tree_temperate_seed].localised_name = {"item-name." .. tree_swamp_seed}
+data_item[tree_temperate_seed].localised_name = {"item-name." .. tree_temperate_seed}
 data_item[tree_temperate_seed].subgroup = is_bio_arboretum_temperate
 data_item[tree_temperate_seed].order = a
 data_item[tree_temperate_seed].stack_size = 200
 data_item[tree_temperate_seed].plant_result = tree_temperate_plant
 data_item[tree_temperate_seed].place_result = tree_temperate_plant
-data_recipe[tree_temperate_seed].localised_name = {"item-name." .. tree_swamp_seed}
+data_recipe[tree_temperate_seed].localised_name = {"item-name." .. tree_temperate_seed}
 data_recipe[tree_temperate_seed].subgroup = is_bio_arboretum_temperate
 data_recipe[tree_temperate_seed].icons = TWO_D_I(tree_temperate, water, tree_temperate_seed, nil, number_1)
 data_recipe[tree_temperate_seed].order = a

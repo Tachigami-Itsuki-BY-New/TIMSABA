@@ -1,16 +1,17 @@
-local is_algae_brown = "angels-bio-processing-brown"
 -- ANGELS BIOPROCESSING NAUVIS
 iodine_gas_2 = "iodine-gas-2"
+sulfur_2 = sulfur .. "-2"
 fertilizer_2 = "fertilizer-2"
 TIMSABA.functions.create_recipes
 ({
+    -- BROWN
     {
         name = iodine_gas,
         categories = {angels_liquifying},
-        subgroup = is_algae_brown,
+        subgroup = is_bio_processing_brown,
         icons = TWO_I(algae_brown, iodine_gas),
-        order = c,
-        ingredients = {{type = item, name = algae_brown, amount = 8}},
+        order = e,
+        ingredients = {{type = item, name = algae_brown, amount = 16}},
         results = {{type = fluid, name = iodine_gas, amount = 60}},
         main_product = iodine_gas
     },
@@ -18,9 +19,9 @@ TIMSABA.functions.create_recipes
         localised_name = {"fluid-name." .. iodine_gas},
         name = iodine_gas_2,
         categories = {chemistry},
-        subgroup = is_algae_brown,
+        subgroup = is_bio_processing_brown,
         icons = THREE_D_I(sodium_iodide_solution, potassium_permanganate, potassium_hydroxide, iodine_gas, potassium_manganate, sodium_hydroxide_solution_angels),
-        order = c_a,
+        order = e_a,
         -- 2NaI(aq) + 2KMnO₄(s) + 2KOH(s) --> I₂(g) + 2K₂MnO₄(s) + 2NaOH(aq)
         ingredients =
         {
@@ -36,6 +37,19 @@ TIMSABA.functions.create_recipes
         },
         main_product = iodine_gas
     },
+    -- RED
+    {
+        localised_name = {"item-name." .. sulfur},
+        name = sulfur_2,
+        categories = {smelting_filtering},
+        subgroup = is_bio_processing_red,
+        icons = TWO_I(cellulose_fiber_red, sulfur),
+        order = d,
+        ingredients = {{type = item, name = cellulose_fiber_red, amount = 16}},
+        results = {{type = item, name = sulfur, amount = 4}},
+        main_product = sulfur
+    },
+    -- WOOD
     {
         localised_name = {"item-name." .. fertilizer_angels},
         name = fertilizer_2,

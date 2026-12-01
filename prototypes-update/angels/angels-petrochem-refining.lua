@@ -1108,18 +1108,18 @@ data_recipe[perchloric_acid_angels].main_product = perchloric_acid_angels
 data_item[fluorite_angels].localised_name = {"item-name.fluorite"}
 data_item[fluorite_angels].localised_description = show_formula and {chemical_formula, "CaF[font=default-tiny-bold]2[/font]"} or nil
 data_item[fluorite_angels].subgroup = is_calcium
-data_item[fluorite_angels].order = b
+data_item[fluorite_angels].order = a
 
 data_item[calcium_sulfate_angels].localised_description = show_formula and {chemical_formula, "CaSO[font=default-tiny-bold]4[/font]"} or nil
 data_item[calcium_sulfate_angels].subgroup = is_calcium
-data_item[calcium_sulfate_angels].order = c
+data_item[calcium_sulfate_angels].order = b
 
 data_item[calcium_chloride_angels].localised_description = show_formula and {chemical_formula, "CaCl[font=default-tiny-bold]2[/font]"} or nil
 data_item[calcium_chloride_angels].subgroup = is_calcium
-data_item[calcium_chloride_angels].order = d
+data_item[calcium_chloride_angels].order = c
 data_recipe[calcium_chloride_angels].subgroup = is_calcium
 data_recipe[calcium_chloride_angels].icons = THREE_R_I(calcium_chloride_solution, calcium_chloride_angels, steam)
-data_recipe[calcium_chloride_angels].order = d
+data_recipe[calcium_chloride_angels].order = c
 data_recipe[calcium_chloride_angels].energy_required = 4 -- CaCl₂(aq) --> CaCl₂(s) + H₂O(g)
 data_recipe[calcium_chloride_angels].ingredients = {{type = fluid, name = calcium_chloride_solution, amount = 60}}
 data_recipe[calcium_chloride_angels].results =
@@ -1206,7 +1206,7 @@ data_recipe[natural_gas_separation].energy_required = 48
 data_recipe[natural_gas_separation].ingredients[1].amount = 240
 data_recipe[natural_gas_separation].results[1].amount = 240
 data_recipe[natural_gas_separation].results[2].amount = 120
-data_recipe[natural_gas_separation].results[3].amount = 60
+data_recipe[natural_gas_separation].results[3].amount = 120
 
 data_fluid[raw_gas_angels].subgroup = is_natural_gas
 data_fluid[raw_gas_angels].order = b
@@ -1306,7 +1306,7 @@ data_recipe[oil_separation].energy_required = 8
 data_recipe[oil_separation].ingredients[1].amount = 240
 data_recipe[oil_separation].results[1].amount = 120
 data_recipe[oil_separation].results[2].amount = 240
-data_recipe[oil_separation].results[3].amount = 60
+data_recipe[oil_separation].results[3].amount = 120
 
 data_fluid[crude_oil].subgroup = is_multi_phase_oil
 data_fluid[crude_oil].order = b

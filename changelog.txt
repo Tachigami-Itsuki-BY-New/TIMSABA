@@ -1,12 +1,21 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.12
-Date: ??.12.2026
+Date: 01.12.2026
+  Features:
+    - [All] Added Calcium Fluoride.
+    - [All] Added new recipes.
+
   Changes:
     - [All] Recipe "Sulfur air scrubbing" replaced with recipe "Methane Gas".
 
   Balancing:
     - [All] Balanced the Argon Gas recipe.
     - [Mods] Reworked the Lumber Mill (Lignumis).
+    - [All] Reworked the "Algaes" recipes.
+    - [All] Fixed with sulfur shortages described in the issue #415.
+
+  Modding:
+    - [Mods] Adapted the "Warehousing" mod.
 
   Locale:
     - [All] Renamed the Lumber Mills.

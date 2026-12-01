@@ -7,9 +7,9 @@ TIMSABA.functions.create_fluids
     {
         localised_description = show_formula and {chemical_formula, "I[font=default-tiny-bold]2[/font]"} or nil,
         name = iodine_gas,
-        subgroup = "angels-bio-processing-brown",
+        subgroup = is_bio_processing_brown,
         icon = graphics_bioprocessing .. iodine_gas .. ".png",
-        order = c,
+        order = e,
         base_color = TIMSABA.functions.fluid_color("III"),
         flow_color = TIMSABA.functions.flow_color("III")
     }
