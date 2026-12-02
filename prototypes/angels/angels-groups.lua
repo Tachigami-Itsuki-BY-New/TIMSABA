@@ -158,11 +158,13 @@ is_washing_building = "angels-washing-building"
 is_hydro_building = "is-hydro-building"
 is_salination_building = "is-salination-building"
 is_boiler_building = "angels-boiler-building"
+is_cooling_building = "angels-cooling-building"
 is_others_WT_building = "is-others-wt-building"
 TIMSABA.functions.create_subgroups("angels-water-treatment",
 {
     {name = is_hydro_building,      order = z_a},
     {name = is_salination_building, order = z_c},
+    {name = is_cooling_building,    order = z_e},
     {name = is_others_WT_building,  order = z_z}
 })
 

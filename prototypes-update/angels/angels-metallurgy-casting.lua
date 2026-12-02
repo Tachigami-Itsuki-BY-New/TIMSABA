@@ -1,3 +1,101 @@
+local function water_rolls_recipe(name, order, molten, roll, element)
+    data_item[name].localised_description = show_formula and {chemical_formula, element} or nil
+    data_item[name].order = order
+    data_recipe[name].icons = TWO_I(molten, roll, number_1)
+    data_recipe[name].order = order
+    data_recipe[name].energy_required = 8
+    data_recipe[name].ingredients =
+    {
+        {type = fluid, name = molten, amount = 240},
+        {type = fluid, name = water_purified_angels, amount = 240}
+    }
+    data_recipe[name].results =
+    {
+        {type = item, name = roll, amount = 4},
+        {type = fluid, name = steam, amount = 120} -- 240
+    }
+    data_recipe[name].main_product = roll
+end
+
+local function coolant_rolls_recipe(name, order, molten, roll)
+    data_recipe[name].icons = TWO_I(molten, roll, number_2)
+    data_recipe[name].order = order
+    data_recipe[name].energy_required = 8
+    data_recipe[name].ingredients =
+    {
+        {type = fluid, name = molten, amount = 240},
+        {type = fluid, name = coolant, amount = 240}
+    }
+    data_recipe[name].results =
+    {
+        {type = item, name = roll, amount = 8},
+        {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
+    }
+    data_recipe[name].main_product = roll
+end
+
+local function water_wire_coils_recipe(name, order, molten_1, molten_2, wire_coil, element)
+    if element then data_item[name].localised_description = show_formula and {chemical_formula, element} or nil end
+    if order then data_item[name].order = order end
+    if molten_2 then
+        data_recipe[name].icons = THREE_I(molten_1, molten_2, wire_coil, number_1)
+    else
+        data_recipe[name].icons = TWO_I(molten_1, wire_coil, number_1)
+    end
+    if order then data_recipe[name].order = order end
+    data_recipe[name].energy_required = 8
+    if molten_2 then
+        data_recipe[name].ingredients =
+        {
+            {type = fluid, name = molten_2, amount = 120},
+            {type = fluid, name = molten_1, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        }
+    else
+        data_recipe[name].ingredients =
+        {
+            {type = fluid, name = molten_1, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        }
+    end
+    data_recipe[name].results =
+    {
+        {type = item, name = wire_coil, amount = 8},
+        {type = fluid, name = steam, amount = 120} -- 240
+    }
+    data_recipe[name].main_product = wire_coil
+end
+
+local function coolant_wire_coils_recipe(name, order, molten_1, molten_2, wire_coil)
+    if molten_2 then
+        data_recipe[name].icons = THREE_I(molten_1, molten_2, wire_coil, number_2)
+    else
+        data_recipe[name].icons = TWO_I(molten_1, wire_coil, number_2)
+    end
+    if order then data_recipe[name].order = order end
+    data_recipe[name].energy_required = 8
+    if molten_2 then
+        data_recipe[name].ingredients =
+        {
+            {type = fluid, name = molten_2, amount = 120},
+            {type = fluid, name = molten_1, amount = 240},
+            {type = fluid, name = coolant, amount = 240}
+        }
+    else
+        data_recipe[name].ingredients =
+        {
+            {type = fluid, name = molten_1, amount = 240},
+            {type = fluid, name = coolant, amount = 240}
+        }
+    end
+    data_recipe[name].results =
+    {
+        {type = item, name = wire_coil, amount = 16},
+        {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
+    }
+    data_recipe[name].main_product = wire_coil
+end
+
 -- IRON and STEEL
 data_item_subgroup["angels-iron-casting"].order = a
 
@@ -21,28 +119,8 @@ data_recipe[iron_molten_2].ingredients =
 }
 data_recipe[iron_molten_2].results[1].amount = 480
 
-data_item[iron_roll].localised_description = show_formula and {chemical_formula, "Fe"} or nil
-data_item[iron_roll].order = b
-data_recipe[iron_roll].icons = TWO_I(iron_molten_angels, iron_roll, number_1)
-data_recipe[iron_roll].order = b
-data_recipe[iron_roll].energy_required = 8
-data_recipe[iron_roll].ingredients[1].amount = 240
-data_recipe[iron_roll].ingredients[2].name = water_purified_angels
-data_recipe[iron_roll].ingredients[2].amount = 60
-data_recipe[iron_roll].results =
-{
-    {type = item, name = iron_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[iron_roll].main_product = iron_roll
-
-data_recipe[iron_roll_2].icons = TWO_I(iron_molten_angels, iron_roll, number_2)
-data_recipe[iron_roll_2].order = b_a
-data_recipe[iron_roll_2].energy_required = 8
-data_recipe[iron_roll_2].ingredients[1].amount = 240
-data_recipe[iron_roll_2].ingredients[2].amount = 60
-data_recipe[iron_roll_2].results[1].amount = 8
-data_recipe[iron_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(iron_roll, b, iron_molten_angels, iron_roll, "Fe")
+coolant_rolls_recipe(iron_roll_2, b_a, iron_molten_angels, iron_roll)
 
 data_item[iron_plate].localised_description = show_formula and {chemical_formula, "Fe"} or nil
 data_item[iron_plate].order = c
@@ -97,28 +175,8 @@ data_recipe[steel_molten_2].ingredients =
 }
 data_recipe[steel_molten_2].results[1].amount = 480
 
-data_item[steel_roll].localised_description = show_formula and {chemical_formula, "FeC"} or nil
-data_item[steel_roll].order = b
-data_recipe[steel_roll].icons = TWO_I(steel_molten_angels, steel_roll, number_1)
-data_recipe[steel_roll].order = b
-data_recipe[steel_roll].energy_required = 8
-data_recipe[steel_roll].ingredients[1].amount = 240
-data_recipe[steel_roll].ingredients[2].name = water_purified_angels
-data_recipe[steel_roll].ingredients[2].amount = 60
-data_recipe[steel_roll].results =
-{
-    {type = item, name = steel_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[steel_roll].main_product = steel_roll
-
-data_recipe[steel_roll_2].icons = TWO_I(steel_molten_angels, steel_roll, number_2)
-data_recipe[steel_roll_2].order = b_a
-data_recipe[steel_roll_2].energy_required = 8
-data_recipe[steel_roll_2].ingredients[1].amount = 240
-data_recipe[steel_roll_2].ingredients[2].amount = 60
-data_recipe[steel_roll_2].results[1].amount = 8
-data_recipe[steel_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(steel_roll, b, steel_molten_angels, steel_roll, "FeC")
+coolant_rolls_recipe(steel_roll_2, b_a, steel_molten_angels, steel_roll)
 
 data_item[steel_plate].localised_description = show_formula and {chemical_formula, "FeC"} or nil
 data_item[steel_plate].order = c
@@ -153,29 +211,8 @@ data_recipe[copper_molten_angels].energy_required = 8
 data_recipe[copper_molten_angels].ingredients[1].amount = 16
 data_recipe[copper_molten_angels].results[1].amount = 240
 
-data_item[copper_roll].localised_description = show_formula and {chemical_formula, "Cu"} or nil
-data_item[copper_roll].order = b
-data_recipe[copper_roll].icons = TWO_I(copper_molten_angels, copper_roll, number_1)
-data_recipe[copper_roll].order = b
-data_recipe[copper_roll].energy_required = 8
-data_recipe[copper_roll].ingredients[1].amount = 240
-data_recipe[copper_roll].ingredients[2].name = water_purified_angels
-data_recipe[copper_roll].ingredients[2].amount = 60
-data_recipe[copper_roll].results =
-{
-    {type = item, name = copper_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[copper_roll].main_product = copper_roll
-
-local copper_roll_2 = "angels-roll-copper-2"
-data_recipe[copper_roll_2].icons = TWO_I(copper_molten_angels, copper_roll, number_2)
-data_recipe[copper_roll_2].order = b_a
-data_recipe[copper_roll_2].energy_required = 8
-data_recipe[copper_roll_2].ingredients[1].amount = 240
-data_recipe[copper_roll_2].ingredients[2].amount = 60
-data_recipe[copper_roll_2].results[1].amount = 8
-data_recipe[copper_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(copper_roll, b, copper_molten_angels, copper_roll, "Cu")
+coolant_rolls_recipe(copper_roll .. "-2", b_a, copper_molten_angels, copper_roll)
 
 data_item[copper_plate].localised_description = show_formula and {chemical_formula, "Cu"} or nil
 data_item[copper_plate].order = c
@@ -204,29 +241,8 @@ data_recipe[copper_plate_2].icons = TWO_I(copper_roll, copper_plate)
 data_recipe[copper_plate_2].order = c_b
 data_recipe[copper_plate_2].energy_required = 4
 
-data_item[copper_wire_coil].localised_description = show_formula and {chemical_formula, "Cu"} or nil
-data_item[copper_wire_coil].order = d
-data_recipe[copper_wire_coil].icons = TWO_I(copper_molten_angels, copper_wire_coil, number_1)
-data_recipe[copper_wire_coil].order = d
-data_recipe[copper_wire_coil].energy_required = 8
-data_recipe[copper_wire_coil].ingredients[1].amount = 240
-data_recipe[copper_wire_coil].ingredients[2].name = water_purified_angels
-data_recipe[copper_wire_coil].ingredients[2].amount = 60
-data_recipe[copper_wire_coil].results =
-{
-    {type = item, name = copper_wire_coil, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[copper_wire_coil].main_product = copper_wire_coil
-
-local copper_wire_coil_2 = "angels-wire-coil-copper-2"
-data_recipe[copper_wire_coil_2].icons = TWO_I(copper_molten_angels, copper_wire_coil, number_2)
-data_recipe[copper_wire_coil_2].order = d_a
-data_recipe[copper_wire_coil_2].energy_required = 8
-data_recipe[copper_wire_coil_2].ingredients[1].amount = 240
-data_recipe[copper_wire_coil_2].ingredients[2].amount = 60
-data_recipe[copper_wire_coil_2].results[1].amount = 16
-data_recipe[copper_wire_coil_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(copper_wire_coil, d, copper_molten_angels, nil, copper_wire_coil, "Cu")
+coolant_wire_coils_recipe(copper_wire_coil .. "-2", d_a, copper_molten_angels, nil, copper_wire_coil)
 
 data_item[copper_cable].localised_description = show_formula and {chemical_formula, "Cu"} or nil
 data_item[copper_cable].order = e
@@ -264,29 +280,8 @@ data_recipe[lead_molten_angels].energy_required = 8
 data_recipe[lead_molten_angels].ingredients[1].amount = 16
 data_recipe[lead_molten_angels].results[1].amount = 240
 
-data_item[lead_roll].localised_description = show_formula and {chemical_formula, "Pb"} or nil
-data_item[lead_roll].order = b
-data_recipe[lead_roll].icons = TWO_I(lead_molten_angels, lead_roll, number_1)
-data_recipe[lead_roll].order = b
-data_recipe[lead_roll].energy_required = 8
-data_recipe[lead_roll].ingredients[1].amount = 240
-data_recipe[lead_roll].ingredients[2].name = water_purified_angels
-data_recipe[lead_roll].ingredients[2].amount = 60
-data_recipe[lead_roll].results =
-{
-    {type = item, name = lead_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[lead_roll].main_product = lead_roll
-
-local lead_roll_2 = "angels-roll-lead-2"
-data_recipe[lead_roll_2].icons = TWO_I(lead_molten_angels, lead_roll, number_2)
-data_recipe[lead_roll_2].order = b_a
-data_recipe[lead_roll_2].energy_required = 8
-data_recipe[lead_roll_2].ingredients[1].amount = 240
-data_recipe[lead_roll_2].ingredients[2].amount = 60
-data_recipe[lead_roll_2].results[1].amount = 8
-data_recipe[lead_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(lead_roll, b, lead_molten_angels, lead_roll, "Pb")
+coolant_rolls_recipe(lead_roll .. "-2", b_a, lead_molten_angels, lead_roll)
 
 data_item[lead_plate_bob].localised_description = show_formula and {chemical_formula, "Pb"} or nil
 data_item[lead_plate_bob].order = c
@@ -336,29 +331,8 @@ data_recipe[tin_molten_angels].energy_required = 8
 data_recipe[tin_molten_angels].ingredients[1].amount = 16
 data_recipe[tin_molten_angels].results[1].amount = 240
 
-data_item[tin_roll].localised_description = show_formula and {chemical_formula, "Sn"} or nil
-data_item[tin_roll].order = b
-data_recipe[tin_roll].icons = TWO_I(tin_molten_angels, tin_roll, number_1)
-data_recipe[tin_roll].order = b
-data_recipe[tin_roll].energy_required = 8
-data_recipe[tin_roll].ingredients[1].amount = 240
-data_recipe[tin_roll].ingredients[2].name = water_purified_angels
-data_recipe[tin_roll].ingredients[2].amount = 60
-data_recipe[tin_roll].results =
-{
-    {type = item, name = tin_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[tin_roll].main_product = tin_roll
-
-local tin_roll_2 = "angels-roll-tin-2"
-data_recipe[tin_roll_2].icons = TWO_I(tin_molten_angels, tin_roll, number_2)
-data_recipe[tin_roll_2].order = b_a
-data_recipe[tin_roll_2].energy_required = 8
-data_recipe[tin_roll_2].ingredients[1].amount = 240
-data_recipe[tin_roll_2].ingredients[2].amount = 60
-data_recipe[tin_roll_2].results[1].amount = 8
-data_recipe[tin_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(tin_roll, b, tin_molten_angels, tin_roll, "Sn")
+coolant_rolls_recipe(tin_roll .. "-2", b_a, tin_molten_angels, tin_roll)
 
 data_item[tin_plate_bob].localised_description = show_formula and {chemical_formula, "Sn"} or nil
 data_item[tin_plate_bob].order = c
@@ -397,31 +371,8 @@ data_recipe[tin_plate_2].icons = TWO_I(tin_roll, tin_plate_bob)
 data_recipe[tin_plate_2].order = c_b
 data_recipe[tin_plate_2].energy_required = 4
 
-data_item[tin_wire_coil].localised_description = show_formula and {chemical_formula, "CuSn"} or nil
-data_item[tin_wire_coil].order = d
-data_recipe[tin_wire_coil].icons = THREE_I(copper_molten_angels, tin_molten_angels, tin_wire_coil, number_1)
-data_recipe[tin_wire_coil].order = d
-data_recipe[tin_wire_coil].energy_required = 8
-data_recipe[tin_wire_coil].ingredients[1].amount = 120
-data_recipe[tin_wire_coil].ingredients[2].amount = 240
-data_recipe[tin_wire_coil].ingredients[3].name = water_purified_angels
-data_recipe[tin_wire_coil].ingredients[3].amount = 60
-data_recipe[tin_wire_coil].results =
-{
-    {type = item, name = tin_wire_coil, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[tin_wire_coil].main_product = tin_wire_coil
-
-local tin_wire_coil_2 = "angels-wire-coil-tin-2"
-data_recipe[tin_wire_coil_2].icons = THREE_I(copper_molten_angels, tin_molten_angels, tin_wire_coil, number_2)
-data_recipe[tin_wire_coil_2].order = d_a
-data_recipe[tin_wire_coil_2].energy_required = 8
-data_recipe[tin_wire_coil_2].ingredients[1].amount = 120
-data_recipe[tin_wire_coil_2].ingredients[2].amount = 240
-data_recipe[tin_wire_coil_2].ingredients[3].amount = 60
-data_recipe[tin_wire_coil_2].results[1].amount = 16
-data_recipe[tin_wire_coil_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(tin_wire_coil, d, copper_molten_angels, tin_molten_angels, tin_wire_coil, "CuSn")
+coolant_wire_coils_recipe(tin_wire_coil .. "-2", d_a, copper_molten_angels, tin_molten_angels, tin_wire_coil)
 
 data_item[tin_cable].localised_description = show_formula and {chemical_formula, "CuSn"} or nil
 data_item[tin_cable].order = e
@@ -517,29 +468,8 @@ data_recipe[nickel_molten_angels].energy_required = 8
 data_recipe[nickel_molten_angels].ingredients[1].amount = 16
 data_recipe[nickel_molten_angels].results[1].amount = 240
 
-data_item[nickel_roll].localised_description = show_formula and {chemical_formula, "Ni"} or nil
-data_item[nickel_roll].order = b
-data_recipe[nickel_roll].icons = TWO_I(nickel_molten_angels, nickel_roll, number_1)
-data_recipe[nickel_roll].order = b
-data_recipe[nickel_roll].energy_required = 8
-data_recipe[nickel_roll].ingredients[1].amount = 240
-data_recipe[nickel_roll].ingredients[2].name = water_purified_angels
-data_recipe[nickel_roll].ingredients[2].amount = 60
-data_recipe[nickel_roll].results =
-{
-    {type = item, name = nickel_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[nickel_roll].main_product = nickel_roll
-
-local nickel_roll_2 = "angels-roll-nickel-2"
-data_recipe[nickel_roll_2].icons = TWO_I(nickel_molten_angels, nickel_roll, number_2)
-data_recipe[nickel_roll_2].order = b_a
-data_recipe[nickel_roll_2].energy_required = 8
-data_recipe[nickel_roll_2].ingredients[1].amount = 240
-data_recipe[nickel_roll_2].ingredients[2].amount = 60
-data_recipe[nickel_roll_2].results[1].amount = 8
-data_recipe[nickel_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(nickel_roll, b, nickel_molten_angels, nickel_roll, "Ni")
+coolant_rolls_recipe(nickel_roll .. "-2", b_a, nickel_molten_angels, nickel_roll)
 
 data_item[nickel_plate_bob].localised_description = show_formula and {chemical_formula, "Ni"} or nil
 data_item[nickel_plate_bob].order = c
@@ -609,28 +539,8 @@ data_recipe[aluminium_molten_3].ingredients =
 }
 data_recipe[aluminium_molten_3].results[1].amount = 480
 
-data_item[aluminium_roll].localised_description = show_formula and {chemical_formula, "Al"} or nil
-data_item[aluminium_roll].order = b
-data_recipe[aluminium_roll].icons = TWO_I(aluminium_molten_angels, aluminium_roll, number_1)
-data_recipe[aluminium_roll].order = b
-data_recipe[aluminium_roll].energy_required = 8
-data_recipe[aluminium_roll].ingredients[1].amount = 240
-data_recipe[aluminium_roll].ingredients[2].name = water_purified_angels
-data_recipe[aluminium_roll].ingredients[2].amount = 60
-data_recipe[aluminium_roll].results =
-{
-    {type = item, name = aluminium_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[aluminium_roll].main_product = aluminium_roll
-
-data_recipe[aluminium_roll_2].icons = TWO_I(aluminium_molten_angels, aluminium_roll, number_2)
-data_recipe[aluminium_roll_2].order = b_a
-data_recipe[aluminium_roll_2].energy_required = 8
-data_recipe[aluminium_roll_2].ingredients[1].amount = 240
-data_recipe[aluminium_roll_2].ingredients[2].amount = 60
-data_recipe[aluminium_roll_2].results[1].amount = 8
-data_recipe[aluminium_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(aluminium_roll, b, aluminium_molten_angels, aluminium_roll, "Al")
+coolant_rolls_recipe(aluminium_roll_2, b_a, aluminium_molten_angels, aluminium_roll)
 
 data_item[aluminium_plate_bob].localised_description = show_formula and {chemical_formula, "Al"} or nil
 data_item[aluminium_plate_bob].order = c
@@ -654,29 +564,8 @@ data_recipe[zinc_molten_angels].energy_required = 8
 data_recipe[zinc_molten_angels].ingredients[1].amount = 16
 data_recipe[zinc_molten_angels].results[1].amount = 240
 
-data_item[zinc_roll].localised_description = show_formula and {chemical_formula, "Zn"} or nil
-data_item[zinc_roll].order = b
-data_recipe[zinc_roll].icons = TWO_I(zinc_molten_angels, zinc_roll, number_1)
-data_recipe[zinc_roll].order = b
-data_recipe[zinc_roll].energy_required = 8
-data_recipe[zinc_roll].ingredients[1].amount = 240
-data_recipe[zinc_roll].ingredients[2].name = water_purified_angels
-data_recipe[zinc_roll].ingredients[2].amount = 60
-data_recipe[zinc_roll].results =
-{
-    {type = item, name = zinc_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[zinc_roll].main_product = zinc_roll
-
-local zinc_roll_2 = "angels-roll-zinc-2"
-data_recipe[zinc_roll_2].icons = TWO_I(zinc_molten_angels, zinc_roll, number_2)
-data_recipe[zinc_roll_2].order = b_a
-data_recipe[zinc_roll_2].energy_required = 8
-data_recipe[zinc_roll_2].ingredients[1].amount = 240
-data_recipe[zinc_roll_2].ingredients[2].amount = 60
-data_recipe[zinc_roll_2].results[1].amount = 8
-data_recipe[zinc_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(zinc_roll, b, zinc_molten_angels, zinc_roll, "Zn")
+coolant_rolls_recipe(zinc_roll .. "-2", b_a, zinc_molten_angels, zinc_roll)
 
 data_item[zinc_plate_bob].localised_description = show_formula and {chemical_formula, "Zn"} or nil
 data_item[zinc_plate_bob].order = c
@@ -722,29 +611,8 @@ data_recipe[silver_molten_angels].energy_required = 8
 data_recipe[silver_molten_angels].ingredients[1].amount = 16
 data_recipe[silver_molten_angels].results[1].amount = 240
 
-data_item[silver_roll].localised_description = show_formula and {chemical_formula, "Ag"} or nil
-data_item[silver_roll].order = b
-data_recipe[silver_roll].icons = TWO_I(silver_molten_angels, silver_roll, number_1)
-data_recipe[silver_roll].order = b
-data_recipe[silver_roll].energy_required = 8
-data_recipe[silver_roll].ingredients[1].amount = 240
-data_recipe[silver_roll].ingredients[2].name = water_purified_angels
-data_recipe[silver_roll].ingredients[2].amount = 60
-data_recipe[silver_roll].results =
-{
-    {type = item, name = silver_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[silver_roll].main_product = silver_roll
-
-local silver_roll_2 = "angels-roll-silver-2"
-data_recipe[silver_roll_2].icons = TWO_I(silver_molten_angels, silver_roll, number_2)
-data_recipe[silver_roll_2].order = b_a
-data_recipe[silver_roll_2].energy_required = 8
-data_recipe[silver_roll_2].ingredients[1].amount = 240
-data_recipe[silver_roll_2].ingredients[2].amount = 60
-data_recipe[silver_roll_2].results[1].amount = 8
-data_recipe[silver_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(silver_roll, b, silver_molten_angels, silver_roll, "Ag")
+coolant_rolls_recipe(silver_roll .. "-2", b_a, silver_molten_angels, silver_roll)
 
 data_item[silver_plate_bob].localised_description = show_formula and {chemical_formula, "Ag"} or nil
 data_item[silver_plate_bob].order = c
@@ -760,31 +628,8 @@ data_recipe[silver_plate_2].icons = TWO_I(silver_roll, silver_plate_bob)
 data_recipe[silver_plate_2].order = c_b
 data_recipe[silver_plate_2].energy_required = 4
 
-data_item[silver_wire_coil].localised_description = show_formula and {chemical_formula, "CuAg"} or nil
-data_item[silver_wire_coil].order = d
-data_recipe[silver_wire_coil].icons = THREE_I(copper_molten_angels, silver_molten_angels, silver_wire_coil, number_1)
-data_recipe[silver_wire_coil].order = d
-data_recipe[silver_wire_coil].energy_required = 8
-data_recipe[silver_wire_coil].ingredients[1].amount = 120
-data_recipe[silver_wire_coil].ingredients[2].amount = 240
-data_recipe[silver_wire_coil].ingredients[3].name = water_purified_angels
-data_recipe[silver_wire_coil].ingredients[3].amount = 60
-data_recipe[silver_wire_coil].results =
-{
-    {type = item, name = silver_wire_coil, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[silver_wire_coil].main_product = silver_wire_coil
-
-local silver_wire_coil_2 = "angels-wire-coil-silver-2"
-data_recipe[silver_wire_coil_2].icons = THREE_I(copper_molten_angels, silver_molten_angels, silver_wire_coil, number_2)
-data_recipe[silver_wire_coil_2].order = d_a
-data_recipe[silver_wire_coil_2].energy_required = 8
-data_recipe[silver_wire_coil_2].ingredients[1].amount = 120
-data_recipe[silver_wire_coil_2].ingredients[2].amount = 240
-data_recipe[silver_wire_coil_2].ingredients[3].amount = 60
-data_recipe[silver_wire_coil_2].results[1].amount = 16
-data_recipe[silver_wire_coil_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(silver_wire_coil, d, copper_molten_angels, silver_molten_angels, silver_wire_coil, "CuAg")
+coolant_wire_coils_recipe(silver_wire_coil .. "-2", d_a, copper_molten_angels, silver_molten_angels, silver_wire_coil)
 
 data_item[silver_cable].localised_description = show_formula and {chemical_formula, "CuAg"} or nil
 data_item[silver_cable].order = e
@@ -835,28 +680,8 @@ data_recipe[titanium_molten_3].ingredients =
 }
 data_recipe[titanium_molten_3].results[1].amount = 480
 
-data_item[titanium_roll].localised_description = show_formula and {chemical_formula, "Ti"} or nil
-data_item[titanium_roll].order = b
-data_recipe[titanium_roll].icons = TWO_I(titanium_molten_angels, titanium_roll, number_1)
-data_recipe[titanium_roll].order = b
-data_recipe[titanium_roll].energy_required = 8
-data_recipe[titanium_roll].ingredients[1].amount = 240
-data_recipe[titanium_roll].ingredients[2].name = water_purified_angels
-data_recipe[titanium_roll].ingredients[2].amount = 60
-data_recipe[titanium_roll].results =
-{
-    {type = item, name = titanium_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[titanium_roll].main_product = titanium_roll
-
-data_recipe[titanium_roll_2].icons = TWO_I(titanium_molten_angels, titanium_roll, number_2)
-data_recipe[titanium_roll_2].order = b_a
-data_recipe[titanium_roll_2].energy_required = 8
-data_recipe[titanium_roll_2].ingredients[1].amount = 240
-data_recipe[titanium_roll_2].ingredients[2].amount = 60
-data_recipe[titanium_roll_2].results[1].amount = 4
-data_recipe[titanium_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(titanium_roll, b, titanium_molten_angels, titanium_roll, "Ti")
+coolant_rolls_recipe(titanium_roll_2, b_a, titanium_molten_angels, titanium_roll)
 
 data_item[titanium_plate_bob].localised_description = show_formula and {chemical_formula, "Ti"} or nil
 data_item[titanium_plate_bob].order = c
@@ -881,29 +706,8 @@ data_recipe[gold_molten_angels].energy_required = 8
 data_recipe[gold_molten_angels].ingredients[1].amount = 16
 data_recipe[gold_molten_angels].results[1].amount = 240
 
-data_item[gold_roll].localised_description = show_formula and {chemical_formula, "Au"} or nil
-data_item[gold_roll].order = b
-data_recipe[gold_roll].icons = TWO_I(gold_molten_angels, gold_roll, number_1)
-data_recipe[gold_roll].order = b
-data_recipe[gold_roll].energy_required = 8
-data_recipe[gold_roll].ingredients[1].amount = 240
-data_recipe[gold_roll].ingredients[2].name = water_purified_angels
-data_recipe[gold_roll].ingredients[2].amount = 60
-data_recipe[gold_roll].results =
-{
-    {type = item, name = gold_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[gold_roll].main_product = gold_roll
-
-local gold_roll_2 = "angels-roll-gold-2"
-data_recipe[gold_roll_2].icons = TWO_I(gold_molten_angels, gold_roll, number_2)
-data_recipe[gold_roll_2].order = b_a
-data_recipe[gold_roll_2].energy_required = 8
-data_recipe[gold_roll_2].ingredients[1].amount = 240
-data_recipe[gold_roll_2].ingredients[2].amount = 60
-data_recipe[gold_roll_2].results[1].amount = 8
-data_recipe[gold_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(gold_roll, b, gold_molten_angels, gold_roll, "Au")
+coolant_rolls_recipe(gold_roll .. "-2", b_a, gold_molten_angels, gold_roll)
 
 data_item[gold_plate_bob].localised_description = show_formula and {chemical_formula, "Au"} or nil
 data_item[gold_plate_bob].order = c
@@ -940,31 +744,8 @@ data_recipe[gold_plate_2].icons = TWO_I(gold_roll, gold_plate_bob)
 data_recipe[gold_plate_2].order = c_b
 data_recipe[gold_plate_2].energy_required = 4
 
-data_item[gold_wire_coil].localised_description = show_formula and {chemical_formula, "CuAu"} or nil
-data_item[gold_wire_coil].order = d
-data_recipe[gold_wire_coil].icons = THREE_I(copper_molten_angels, gold_molten_angels, gold_wire_coil, number_1)
-data_recipe[gold_wire_coil].order = d
-data_recipe[gold_wire_coil].energy_required = 8
-data_recipe[gold_wire_coil].ingredients[1].amount = 120
-data_recipe[gold_wire_coil].ingredients[2].amount = 240
-data_recipe[gold_wire_coil].ingredients[3].name = water_purified_angels
-data_recipe[gold_wire_coil].ingredients[3].amount = 60
-data_recipe[gold_wire_coil].results =
-{
-    {type = item, name = gold_wire_coil, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[gold_wire_coil].main_product = gold_wire_coil
-
-local gold_wire_coil_2 = "angels-wire-coil-gold-2"
-data_recipe[gold_wire_coil_2].icons = THREE_I(copper_molten_angels, gold_molten_angels, gold_wire_coil, number_2)
-data_recipe[gold_wire_coil_2].order = d_a
-data_recipe[gold_wire_coil_2].energy_required = 8
-data_recipe[gold_wire_coil_2].ingredients[1].amount = 120
-data_recipe[gold_wire_coil_2].ingredients[2].amount = 240
-data_recipe[gold_wire_coil_2].ingredients[3].amount = 60
-data_recipe[gold_wire_coil_2].results[1].amount = 16
-data_recipe[gold_wire_coil_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(gold_wire_coil, d, copper_molten_angels, gold_molten_angels, gold_wire_coil, "CuAu")
+coolant_wire_coils_recipe(gold_wire_coil .. "-2", d_a, copper_molten_angels, gold_molten_angels, gold_wire_coil)
 
 data_item[gold_cable].localised_description = show_formula and {chemical_formula, "CuAu"} or nil
 data_item[gold_cable].order = e
@@ -1052,29 +833,8 @@ data_recipe[platinum_molten_angels].energy_required = 8
 data_recipe[platinum_molten_angels].ingredients[1].amount = 16
 data_recipe[platinum_molten_angels].results[1].amount = 240
 
-data_item[platinum_roll].localised_description = show_formula and {chemical_formula, "Pt"} or nil
-data_item[platinum_roll].order = b
-data_recipe[platinum_roll].icons = TWO_I(platinum_molten_angels, platinum_roll, number_1)
-data_recipe[platinum_roll].order = b
-data_recipe[platinum_roll].energy_required = 8
-data_recipe[platinum_roll].ingredients[1].amount = 240
-data_recipe[platinum_roll].ingredients[2].name = water_purified_angels
-data_recipe[platinum_roll].ingredients[2].amount = 60
-data_recipe[platinum_roll].results =
-{
-    {type = item, name = platinum_roll, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[platinum_roll].main_product = platinum_roll
-
-local platinum_roll_2 = "angels-roll-platinum-2"
-data_recipe[platinum_roll_2].icons = TWO_I(platinum_molten_angels, platinum_roll, number_2)
-data_recipe[platinum_roll_2].order = b_a
-data_recipe[platinum_roll_2].energy_required = 8
-data_recipe[platinum_roll_2].ingredients[1].amount = 240
-data_recipe[platinum_roll_2].ingredients[2].amount = 60
-data_recipe[platinum_roll_2].results[1].amount = 8
-data_recipe[platinum_roll_2].results[2].amount = 30 -- 60
+water_rolls_recipe(platinum_roll, b, platinum_molten_angels, platinum_roll, "Pt")
+coolant_rolls_recipe(platinum_roll .. "-2", b_a, platinum_molten_angels, platinum_roll)
 
 data_item[platinum_plate].localised_description = show_formula and {chemical_formula, "Pt"} or nil
 data_item[platinum_plate].order = c
@@ -1100,31 +860,8 @@ data_recipe[platinum_plate_2].icons = TWO_I(platinum_roll, platinum_plate)
 data_recipe[platinum_plate_2].order = c_b
 data_recipe[platinum_plate_2].energy_required = 4
 
-data_item[platinum_wire_coil].localised_description = show_formula and {chemical_formula, "CuPt"} or nil
-data_item[platinum_wire_coil].order = d
-data_recipe[platinum_wire_coil].icons = THREE_I(copper_molten_angels, platinum_molten_angels, platinum_wire_coil, number_1)
-data_recipe[platinum_wire_coil].order = d
-data_recipe[platinum_wire_coil].energy_required = 8
-data_recipe[platinum_wire_coil].ingredients[1].amount = 120
-data_recipe[platinum_wire_coil].ingredients[2].amount = 240
-data_recipe[platinum_wire_coil].ingredients[3].name = water_purified_angels
-data_recipe[platinum_wire_coil].ingredients[3].amount = 60
-data_recipe[platinum_wire_coil].results =
-{
-    {type = item, name = platinum_wire_coil, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[platinum_wire_coil].main_product = platinum_wire_coil
-
-local platinum_wire_coil_2 = "angels-wire-coil-platinum-2"
-data_recipe[platinum_wire_coil_2].icons = THREE_I(copper_molten_angels, platinum_molten_angels, platinum_wire_coil, number_2)
-data_recipe[platinum_wire_coil_2].order = d_a
-data_recipe[platinum_wire_coil_2].energy_required = 8
-data_recipe[platinum_wire_coil_2].ingredients[1].amount = 120
-data_recipe[platinum_wire_coil_2].ingredients[2].amount = 240
-data_recipe[platinum_wire_coil_2].ingredients[3].amount = 60
-data_recipe[platinum_wire_coil_2].results[1].amount = 16
-data_recipe[platinum_wire_coil_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(platinum_wire_coil, d, copper_molten_angels, platinum_molten_angels, platinum_wire_coil, "CuPt")
+coolant_wire_coils_recipe(platinum_wire_coil .. "-2", d_a, copper_molten_angels, platinum_molten_angels, platinum_wire_coil)
 
 data_item[platinum_cable].localised_description = show_formula and {chemical_formula, "CuPt"} or nil
 data_item[platinum_cable].order = e
@@ -1185,28 +922,8 @@ data_recipe[solder_molten_3].ingredients =
 }
 data_recipe[solder_molten_3].results[1].amount = 480
 
-data_item[solder_roll].localised_description = show_formula and {chemical_formula, "PbSn"} or nil
-data_item[solder_roll].order = b
-data_recipe[solder_roll].icons = TWO_I(solder_molten_angels, solder_roll, number_1)
-data_recipe[solder_roll].order = b
-data_recipe[solder_roll].energy_required = 8
-data_recipe[solder_roll].ingredients[1].amount = 240
-data_recipe[solder_roll].ingredients[2].name = water_purified_angels
-data_recipe[solder_roll].ingredients[2].amount = 60
-data_recipe[solder_roll].results =
-{
-    {type = item, name = solder_roll, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[solder_roll].main_product = solder_roll
-
-data_recipe[solder_roll_2].icons = TWO_I(solder_molten_angels, solder_roll, number_2)
-data_recipe[solder_roll_2].order = b_a
-data_recipe[solder_roll_2].energy_required = 8
-data_recipe[solder_roll_2].ingredients[1].amount = 240
-data_recipe[solder_roll_2].ingredients[2].amount = 60
-data_recipe[solder_roll_2].results[1].amount = 16
-data_recipe[solder_roll_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(solder_coil, b, solder_molten_angels, nil, solder_coil, "PbSn")
+coolant_wire_coils_recipe(solder_coil_2, b_a, solder_molten_angels, nil, solder_coil)
 
 data_item[solder].localised_description = show_formula and {chemical_formula, "PbSn"} or nil
 data_item[solder].order = c
@@ -1216,7 +933,7 @@ data_recipe[solder_angels].order = c_a
 data_recipe[solder_angels].ingredients[1].amount = 60
 data_recipe[solder_angels].results[1].amount = 8
 
-data_recipe[solder_2].icons = TWO_I(solder_roll, solder)
+data_recipe[solder_2].icons = TWO_I(solder_coil, solder)
 data_recipe[solder_2].order = c_b
 data_recipe[solder_2].energy_required = 8
 data_recipe[solder_2].results[1].amount = 16
@@ -1380,24 +1097,8 @@ data_recipe[glass_molten_angels].energy_required = 8
 data_recipe[glass_molten_angels].ingredients[1].amount = 16
 data_recipe[glass_molten_angels].results[1].amount = 240
 
-data_recipe[glass_coil_fiber].icons = TWO_I(glass_molten_angels, glass_coil_fiber, number_1)
-data_recipe[glass_coil_fiber].energy_required = 8
-data_recipe[glass_coil_fiber].ingredients[1].amount = 240
-data_recipe[glass_coil_fiber].ingredients[2].name = water_purified_angels
-data_recipe[glass_coil_fiber].ingredients[2].amount = 60
-data_recipe[glass_coil_fiber].results =
-{
-    {type = item, name = glass_coil_fiber, amount = 8},
-    {type = fluid, name = steam, amount = 30} -- 60
-}
-data_recipe[glass_coil_fiber].main_product = glass_coil_fiber
-
-data_recipe[glass_coil_fiber_2].icons = TWO_I(glass_molten_angels, glass_coil_fiber, number_2)
-data_recipe[glass_coil_fiber_2].energy_required = 4
-data_recipe[glass_coil_fiber_2].ingredients[1].amount = 240
-data_recipe[glass_coil_fiber_2].ingredients[2].amount = 60
-data_recipe[glass_coil_fiber_2].results[1].amount = 16
-data_recipe[glass_coil_fiber_2].results[2].amount = 30 -- 60
+water_wire_coils_recipe(glass_coil_fiber, nil, glass_molten_angels, nil, glass_coil_fiber)
+coolant_wire_coils_recipe(glass_coil_fiber_2, nil, glass_molten_angels, nil, glass_coil_fiber)
 
 data_item[glass_bob].stack_size = 200
 data_recipe[glass_bob].localised_name = {"item-name.angels-plate-glass"}
