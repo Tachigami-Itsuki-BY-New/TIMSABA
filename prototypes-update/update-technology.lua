@@ -424,11 +424,11 @@ table.insert(data_technology[tech_automation_6].prerequisites, tech_rhenium_proc
 table.insert(data_technology[tech_automation_6].prerequisites, tech_molybdenum_rhenium_processing)
 
 if data_technology[electronics_machine_2] then
-    data_technology[electronics_machine_2].prerequisites = {tech_automation_4}
+    data_technology[electronics_machine_2].prerequisites = {electronics_machine_1, tech_automation_4}
 end
 
 if data_technology[electronics_machine_3] then
-    data_technology[electronics_machine_3].prerequisites = {tech_automation_6}
+    data_technology[electronics_machine_3].prerequisites = {electronics_machine_2, tech_automation_6}
 end
 
 table.insert(data_technology[tech_drills_6].prerequisites, tech_molybdenum_processing)
