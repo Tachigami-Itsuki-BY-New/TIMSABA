@@ -1,10 +1,14 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.13
-Date: ??.12.2026
+Date: 02.12.2026
   Features:
     - [All] Added T2-T4 Cooling Tower.
+
   Bugfixes:
     - [All] Fixed issue in the "Washing for Geodes" recipe.
+
+  Balancing:
+    - [All] Balanced from the branchs "Rolls" and "Wire Coils" recipes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.12
 Date: 01.12.2026
