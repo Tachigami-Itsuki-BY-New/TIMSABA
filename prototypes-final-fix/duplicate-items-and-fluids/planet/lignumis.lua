@@ -44,7 +44,8 @@ if mods[lignumis_mods] then
         "experienced-quality-assembling-3",
         steam .. "-" .. assembling_machine,
         steam .. "-" .. tech_automation_1,
-        "big-wooden-pole"
+        "big-wooden-pole",
+        "advanced-repair-pack"
 	}
 	TIMSABA.functions.delete_prototypes(delete_prototypes)
 

@@ -392,7 +392,7 @@ local water_treatments =
     hydro_plant_1, hydro_plant_2, hydro_plant_3, hydro_plant_4,
     washing_plant_1, washing_plant_2, washing_plant_3, washing_plant_4,
     salination_plant_1, salination_plant_2, salination_plant_3, salination_plant_4,
-    cooling_tower
+    cooling_tower_1, cooling_tower_2, cooling_tower_3, cooling_tower_4
 }
 for _, name in ipairs(water_treatments) do
     data_assembling[name].allowed_effects = {speed, consumption}

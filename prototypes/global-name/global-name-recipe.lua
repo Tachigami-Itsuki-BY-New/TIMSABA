@@ -107,13 +107,18 @@ solder_angels = "angels-solder"
 solder_molten_2 = "angels-liquid-molten-solder-2"
 solder_2 = "angels-solder-2"
 solder_molten_3 = "angels-liquid-molten-solder-3"
-solder_roll_2 = "angels-roll-solder-2"
+solder_coil_2 = "angels-roll-solder-2"
 
 -- ANGELS WATER TREATMENT
 water_saline_from_water = "angels-water-saline-from-water"
 solid_salt_from_saline = "angels-solid-salt-from-saline"
 solid_geodes = "angels-solid-geodes"
 landfill_from_mud = "angels-solid-mud-landfill"
+coolant_used_filtration_1 = "angels-coolant-used-filtration-1"
+coolant_used_filtration_2 = "angels-coolant-used-filtration-2"
+coolant_cool_100 = "angels-coolant-cool-100"
+coolant_cool_200 = "angels-coolant-cool-200"
+coolant_cool_300 = "angels-coolant-cool-300"
 
 -- ANGELS PETROCHEM REFINING
 water_saline_separation = "angels-water-saline-separation"

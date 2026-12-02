@@ -1080,6 +1080,206 @@ do
     end
 end
 
+-- COOLING TOWER
+do
+    local graphics_cooling_tower = "__TIMSABA__/graphics/entity/cooling-tower/cooling-tower-"
+    local cooling_tower_shadow = "__angelssmeltinggraphics__/graphics/entity/cooling-tower/cooling-tower-shadow.png"
+    local graphics_fan_animation = "__TIMSABA__/graphics/entity/cooling-tower/fan-animation-"
+    local vertical_pipe_shadow_patch = "__angelssmeltinggraphics__/graphics/entity/cooling-tower/vertical-pipe-shadow-patch.png"
+    local cooling_towers =
+    {
+        {name = cooling_tower_1, tier = 1},
+        {name = cooling_tower_2, tier = 2},
+        {name = cooling_tower_3, tier = 3},
+        {name = cooling_tower_4, tier = 4}
+    }
+    for _, BUILD in pairs(cooling_towers) do
+        data_item[BUILD.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
+        reskins.lib.tiers.add_tier_labels_to_prototype_by_name(BUILD.tier, BUILD.name, item)
+        data_recipe[BUILD.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
+        reskins.lib.tiers.add_tier_labels_to_prototype_by_name(BUILD.tier, BUILD.name, recipe)
+        data_assembling[BUILD.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
+        reskins.lib.tiers.add_tier_labels_to_prototype_by_name(BUILD.tier, BUILD.name, assembling_machine)
+
+        data_assembling[BUILD.name].graphics_set =
+        {
+            animation =
+            {
+                north =
+                {
+                    layers =
+                    {
+                        {
+                            filename = graphics_cooling_tower .. BUILD.tier .. ".png",
+                            priority = high,
+                            x = 0,
+                            y = 0,
+                            width = 213,
+                            height = 309,
+                            frame_count = 1,
+                            shift = util.by_pixel(0, -18.5),
+                            scale = 0.5
+                        },
+                        {
+                            filename = cooling_tower_shadow,
+                            priority = high,
+                            x = 0,
+                            y = 0,
+                            width = 320,
+                            height = 197,
+                            frame_count = 1,
+                            shift = util.by_pixel(28, 9),
+                            draw_as_shadow = true,
+                            scale = 0.5
+                        }
+                    }
+                },
+                east =
+                {
+                    layers =
+                    {
+                        {
+                            filename = graphics_cooling_tower .. BUILD.tier .. ".png",
+                            priority = high,
+                            x = 213,
+                            y = 0,
+                            width = 213,
+                            height = 309,
+                            frame_count = 1,
+                            shift = util.by_pixel(0, -18.5),
+                            scale = 0.5
+                        },
+                        {
+                            filename = cooling_tower_shadow,
+                            priority = high,
+                            x = 320,
+                            y = 0,
+                            width = 320,
+                            height = 197,
+                            frame_count = 1,
+                            shift = util.by_pixel(28, 9),
+                            draw_as_shadow = true,
+                            scale = 0.5
+                        }
+                    }
+                },
+                south =
+                {
+                    layers =
+                    {
+                        {
+                            filename = graphics_cooling_tower .. BUILD.tier .. ".png",
+                            priority = high,
+                            x = 426,
+                            y = 0,
+                            width = 213,
+                            height = 309,
+                            frame_count = 1,
+                            shift = util.by_pixel(0, -18.5),
+                            scale = 0.5
+                        },
+                        {
+                            filename = cooling_tower_shadow,
+                            priority = high,
+                            x = 640,
+                            y = 0,
+                            width = 320,
+                            height = 197,
+                            frame_count = 1,
+                            shift = util.by_pixel(28, 9),
+                            draw_as_shadow = true,
+                            scale = 0.5
+                        }
+                    }
+                },
+                west =
+                {
+                    layers =
+                    {
+                        {
+                            filename = graphics_cooling_tower .. BUILD.tier .. ".png",
+                            priority = high,
+                            x = 639,
+                            y = 0,
+                            width = 213,
+                            height = 309,
+                            frame_count = 1,
+                            shift = util.by_pixel(0, -18.5),
+                            scale = 0.5
+                        },
+                        {
+                            filename = cooling_tower_shadow,
+                            priority = high,
+                            x = 960,
+                            y = 0,
+                            width = 320,
+                            height = 197,
+                            frame_count = 1,
+                            shift = util.by_pixel(28, 9),
+                            draw_as_shadow = true,
+                            scale = 0.5
+                        }
+                    }
+                }
+            },
+            working_visualisations =
+            {
+                {
+                    always_draw = true,
+                    animation =
+                    {
+                        filename = graphics_fan_animation .. BUILD.tier .. ".png",
+                        priority = high,
+                        width = 69,
+                        height = 60,
+                        shift = util.by_pixel(0, -74.5),
+                        scale = 0.5
+                    }
+                },
+                {
+                    animation =
+                    {
+                        filename = graphics_fan_animation .. BUILD.tier .. ".png",
+                        priority = high,
+                        width = 69,
+                        height = 60,
+                        line_length = 5,
+                        frame_count = 25,
+                        animation_speed = 2.4, -- 60 fps
+                        shift = util.by_pixel(0, -74.5),
+                        scale = 0.5
+                    }
+                },
+                {
+                    always_draw = true,
+                    north_animation =
+                    {
+                        filename = vertical_pipe_shadow_patch,
+                        priority = high,
+                        width = 128,
+                        height = 128,
+                        repeat_count = 36,
+                        draw_as_shadow = true,
+                        shift = {1, -1},
+                        scale = 0.5
+                    },
+                    south_animation =
+                    {
+                        filename = vertical_pipe_shadow_patch,
+                        priority = high,
+                        width = 128,
+                        height = 128,
+                        repeat_count = 36,
+                        draw_as_shadow = true,
+                        shift = {1, -1},
+                        scale = 0.5
+                    }
+                }
+            }
+        }
+    end
+end
+
 -- AIR FILTER
 do
     local inputs =

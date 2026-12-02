@@ -694,11 +694,11 @@ if mods[moshine_mods] then
     data_recipe[optical_cable].energy_required = 0.5
     data_recipe[optical_cable].ingredients =
     {
-        {type = item, name = silicon_carbide_bob, amount = 1},
+        {type = item, name = silicon_carbide_bob, amount = 4},
         {type = item, name = glass_coil_fiber, amount = 1},
-        {type = item, name = silicon_boule_mods, amount = 1}
+        {type = item, name = silicon_boule_mods, amount = 4}
     }
-    data_recipe[optical_cable].results[1].amount = 1
+    data_recipe[optical_cable].results[1].amount = 4
     data_pipe[optical_cable].subgroup = is_moshine_logistic
     data_pipe[optical_cable].order = a
 
@@ -713,7 +713,6 @@ if mods[moshine_mods] then
     {
         {type = item, name = optical_cable, amount = 8},
         {type = item, name = silicon_carbide_bob, amount = 4},
-        {type = item, name = glass_coil_fiber, amount = 4},
         {type = item, name = silicon_boule_mods, amount = 4}
     }
     data_recipe[optical_cable_to_ground].results[1].amount = 2
