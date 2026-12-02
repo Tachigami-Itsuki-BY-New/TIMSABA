@@ -1,6 +1,6 @@
 {
     "name": "TIMSABA",
-    "version": "2.0.13",
+    "version": "2.0.14",
     "factorio_version": "2.1",
     "title": "Project T.I.M.S.A.B.A. (Angel's, Bob's and Space Age)",
     "author": "Tachugami_Istuki",
@@ -107,7 +107,7 @@
         "? sa-science-packs-fix",
         "? prismatic-belts",
         "? Telogistics",
-        "? helmod",
+        "? factoryplanner",
         "? inventory-repair",
         "? RealisticDecorationCleanup",
         "? request_setter",

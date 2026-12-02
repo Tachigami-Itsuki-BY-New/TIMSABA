@@ -1393,6 +1393,7 @@ if mods[muluna_mods] then
     data_technology[advanced_boiler].prerequisites = {metallic_asteroid_crushing_1, carbonic_asteroid_crushing_1, oxide_asteroid_crushing_1}
     data_technology[advanced_boiler].effects =
     {
+        {type = unlock_recipe, recipe = advanced_boiler},
         {type = unlock_recipe, recipe = advanced_water_melting_oxygen},
         {type = unlock_recipe, recipe = advanced_water_melting_compressed_air},
         {type = unlock_recipe, recipe = advanced_water_boiling},
