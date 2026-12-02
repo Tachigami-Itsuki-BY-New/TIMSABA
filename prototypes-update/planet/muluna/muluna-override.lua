@@ -13,14 +13,14 @@ if mods[muluna_mods] then
     data_recipe[regolith_sorting].ingredients[1].amount = 32
     data_recipe[regolith_sorting].results =
     {
-        {type = item, name = ore_saphirite, amount = 0, amount_max = 32},
-        {type = item, name = ore_jivolite, amount = 0, amount_max = 32},
-        {type = item, name = ore_stiratite, amount = 0, amount_max = 32},
-        {type = item, name = ore_crotinnium, amount = 0, amount_max = 32},
-        {type = item, name = ore_rubyte, amount = 0, amount_max = 32},
-        {type = item, name = ore_bobmonium, amount = 0, amount_max = 32},
-        {type = item, name = ore_senaite, amount = 0, amount_max = 32},
-        {type = item, name = ore_franckeite, amount = 0, amount_max = 32}
+        {type = item, name = ore_saphirite, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_jivolite, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_stiratite, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_crotinnium, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_rubyte, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_bobmonium, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_senaite, amount_min = 0, amount_max = 32},
+        {type = item, name = ore_franckeite, amount_min = 0, amount_max = 32}
     }
     data_recipe[regolith_sorting].main_product = nil
 
