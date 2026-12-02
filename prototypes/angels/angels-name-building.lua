@@ -106,7 +106,10 @@ electric_boiler_1 = "angels-electric-boiler"
 electric_boiler_2 = "angels-electric-boiler-2"
 electric_boiler_3 = "angels-electric-boiler-3"
 electric_boiler_4 = "electric-boiler-4"
-cooling_tower = "angels-cooling-tower"
+cooling_tower_1 = "angels-cooling-tower"
+cooling_tower_2 = "cooling-tower-2"
+cooling_tower_3 = "cooling-tower-3"
+cooling_tower_4 = "cooling-tower-4"
 clarifier = "angels-clarifier"
 
 -- ANGELS PETROCHEM REFINING

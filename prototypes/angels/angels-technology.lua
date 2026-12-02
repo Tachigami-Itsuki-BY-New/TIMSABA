@@ -250,6 +250,29 @@ data:extend
 ({
     -- ANGELS WATER TREATMENT
     {
+        localised_name = {"technology-name.coolant-3"},
+        localised_description = {"technology-description.angels-coolant"},
+        type = technology,
+        name = tech_coolant_3,
+        icon = "__angelssmeltinggraphics__/graphics/technology/coolant-tech.png",
+        icon_size = 128,
+        prerequisites = {tech_coolant_2, tech_stone_smelting_4, tech_copper_tungsten_processing},
+        effects = {{type = unlock_recipe, recipe = cooling_tower_4}},
+        unit =
+        {
+            count = 1500,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    {
         localised_name = {"technology-name.water-treatment-5"},
         localised_description = {"technology-description.angels-water-treatment"},
         type = technology,

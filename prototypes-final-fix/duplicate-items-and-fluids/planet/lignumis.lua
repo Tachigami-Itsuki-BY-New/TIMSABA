@@ -22,6 +22,7 @@ if mods[lignumis_mods] then
         "basic-portable-generator-equipment-copper",
         "basic-personal-roboport-equipment-copper",
         "basic-construction-robotics-copper",
+        lumber_mill_lignumis .. "-copper",
 		burner .. "-" .. L2_inserter,
         steam .. "-" .. inserter,
         steam .. "-" .. inserter .. "-iron",
@@ -43,7 +44,8 @@ if mods[lignumis_mods] then
         "experienced-quality-assembling-3",
         steam .. "-" .. assembling_machine,
         steam .. "-" .. tech_automation_1,
-        "big-wooden-pole"
+        "big-wooden-pole",
+        "advanced-repair-pack"
 	}
 	TIMSABA.functions.delete_prototypes(delete_prototypes)
 

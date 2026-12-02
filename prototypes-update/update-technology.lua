@@ -1975,7 +1975,7 @@ data_technology[tech_solder_smelting_2].prerequisites = {tech_strand_casting_1, 
 data_technology[tech_solder_smelting_2].effects =
 {
     {type = unlock_recipe, recipe = solder_molten_2},
-    {type = unlock_recipe, recipe = solder_roll},
+    {type = unlock_recipe, recipe = solder_coil},
     {type = unlock_recipe, recipe = solder_2}
 }
 
@@ -1983,7 +1983,7 @@ data_technology[tech_solder_smelting_3].prerequisites = {tech_strand_casting_2, 
 data_technology[tech_solder_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = solder_molten_3},
-    {type = unlock_recipe, recipe = solder_roll_2}
+    {type = unlock_recipe, recipe = solder_coil_2}
 }
 
 -- ALLOYS
@@ -2076,7 +2076,23 @@ table.insert(data_technology[tech_water_treatment_6].prerequisites, tech_molybde
 
 data_technology[electric_boiler_3].prerequisites = {electric_boiler_2, tech_advanced_chemistry_4, tech_tungsten_processing}
 
-data_technology["angels-coolant-1"].prerequisites = {"angels-cooling", tech_slag_processing_2, "angels-oil-processing", battery_lithium_ion}
+data_technology[tech_coolant_1].prerequisites = {"angels-cooling", tech_slag_processing_2, "angels-oil-processing", battery_lithium_ion}
+data_technology[tech_coolant_1].effects =
+{
+    {type = unlock_recipe, recipe = cooling_tower_2},
+    {type = unlock_recipe, recipe = coolant},
+    {type = unlock_recipe, recipe = coolant_used_filtration_1},
+    {type = unlock_recipe, recipe = coolant_cool_100},
+    {type = unlock_recipe, recipe = coolant_cool_200},
+    {type = unlock_recipe, recipe = coolant_cool_300}
+}
+
+table.insert(data_technology[tech_coolant_2].prerequisites, tech_tungsten_processing)
+data_technology[tech_coolant_2].effects =
+{
+    {type = unlock_recipe, recipe = cooling_tower_3},
+    {type = unlock_recipe, recipe = coolant_used_filtration_2}
+}
 
 -- ANGELS PETROCHEM REFINING
 data_technology[tech_coal_processing_3].prerequisites = {tech_coal_processing_2}

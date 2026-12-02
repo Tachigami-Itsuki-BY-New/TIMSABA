@@ -700,9 +700,90 @@ TIMSABA.functions.create_buildings
         drain = 480 .. kW,
         energy_usage = (3840 - 480) .. kW,
         max_health = 800,
-        heating_energy = data_assembling[assembling_machine_1].heating_energy,
         allowed_effects = {speed},
         allowed_module_categories = {speed}
+    },
+    -- COOLING TOWER
+    {
+        name = cooling_tower_2,
+        subgroup = is_cooling_building,
+        icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/cooling-tower.png", icon_size = 64}, 2, angelsmods.refining.number_tint),
+        order = b,
+
+        ingredients =
+        {
+            {type = item, name = advanced_circuit, amount = 4},
+            {type = item, name = brass_pipe, amount = 8},
+            {type = item, name = concrete_brick, amount = 16},
+            {type = item, name = brass_plate_bob, amount = 8},
+            {type = item, name = cooling_tower_1, amount = 1}
+        },
+
+        base_prototype = data_assembling[cooling_tower_1],
+
+        localised_description = {"entity-description.angels-cooling-tower"},
+        module_slots = 2,
+        crafting_speed = 2,
+        pollution = 0,
+        drain = 15 .. kW,
+        energy_usage = (60 - 15) .. kW,
+        max_health = 200,
+        heating_energy = data_assembling[assembling_machine_1].heating_energy,
+        allowed_effects = {speed, consumption},
+        allowed_module_categories = {speed, efficiency}
+    },
+    {
+        name = cooling_tower_3,
+        subgroup = is_cooling_building,
+        icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/cooling-tower.png", icon_size = 64}, 3, angelsmods.refining.number_tint),
+        order = c,
+
+        ingredients =
+        {
+            {type = item, name = processing_unit, amount = 4},
+            {type = item, name = tungsten_pipe, amount = 8},
+            {type = item, name = reinforced_concrete_brick, amount = 16},
+            {type = item, name = tungsten_plate_bob, amount = 8},
+            {type = item, name = cooling_tower_2, amount = 1}
+        },
+
+        base_prototype = data_assembling[cooling_tower_1],
+
+        localised_description = {"entity-description.angels-cooling-tower"},
+        module_slots = 3,
+        crafting_speed = 3,
+        pollution = 0,
+        drain = 22.5 .. kW,
+        energy_usage = (90 - 22.5) .. kW,
+        max_health = 300,
+        heating_energy = data_assembling[assembling_machine_1].heating_energy,
+        allowed_effects = {speed, consumption},
+        allowed_module_categories = {speed, efficiency}
+    },
+    {
+        name = cooling_tower_4,
+        subgroup = is_cooling_building,
+        icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/cooling-tower.png", icon_size = 64}, 4, angelsmods.refining.number_tint),
+
+        ingredients =
+        {
+            {type = item, name = advanced_processing_unit, amount = 4},
+            {type = item, name = copper_tungsten_pipe, amount = 8},
+            {type = item, name = reinforced_titanium_concrete_brick, amount = 16},
+            {type = item, name = copper_tungsten_plate_bob, amount = 8},
+            {type = item, name = cooling_tower_3, amount = 1}
+        },
+
+        base_prototype = data_assembling[cooling_tower_1],
+
+        localised_description = {"entity-description.angels-cooling-tower"},
+        pollution = 0,
+        drain = 30 .. kW,
+        energy_usage = (120 - 30) .. kW,
+        max_health = 400,
+        heating_energy = data_assembling[assembling_machine_1].heating_energy,
+        allowed_effects = {speed, consumption},
+        allowed_module_categories = {speed, efficiency}
     }
 })
 data_assembling[hydro_plant_3].next_upgrade = hydro_plant_4
@@ -718,6 +799,11 @@ data_assembling[salination_plant_4].next_upgrade = nil
 
 data_assembling[electric_boiler_3].next_upgrade = electric_boiler_4
 data_assembling[electric_boiler_4].next_upgrade = nil
+
+data_assembling[cooling_tower_1].next_upgrade = cooling_tower_2
+data_assembling[cooling_tower_2].next_upgrade = cooling_tower_3
+data_assembling[cooling_tower_3].next_upgrade = cooling_tower_4
+data_assembling[cooling_tower_4].next_upgrade = nil
 
 -- ANGELS PETROCHEM REFINING
 TIMSABA.functions.create_buildings

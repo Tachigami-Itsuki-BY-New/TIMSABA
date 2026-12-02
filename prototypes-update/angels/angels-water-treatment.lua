@@ -132,16 +132,16 @@ data_recipe[solid_geodes].subgroup = is_water_salination
 data_recipe[solid_geodes].icons = TWO_I(water_heavy_mud, geode_yellow)
 data_recipe[solid_geodes].order = b
 data_recipe[solid_geodes].energy_required = 8
---[[data_recipe[solid_geodes].ingredients = {{type = fluid, name = water_heavy_mud, amount = 240}}
+data_recipe[solid_geodes].ingredients = {{type = fluid, name = water_heavy_mud, amount = 240}}
 data_recipe[solid_geodes].results =
 {
-    {type = item, name = geode_blue, amount_min = 0, amount_max = 8},
-    {type = item, name = geode_cyan, amount_min = 0, amount_max = 2},
-    {type = item, name = geode_lightgreen, amount_min = 0, amount_max = 2},
-    {type = item, name = geode_purple, amount_min = 0, amount_max = 4},
-    {type = item, name = geode_red, amount_min = 0, amount_max = 8},
-    {type = item, name = geode_yellow, amount = 2}
-}]]
+    {type = item, name = geode_blue, amount_min = 0, amount_max = 32},
+    {type = item, name = geode_cyan, amount_min = 0, amount_max = 8},
+    {type = item, name = geode_lightgreen, amount_min = 0, amount_max = 8},
+    {type = item, name = geode_purple, amount_min = 0, amount_max = 16},
+    {type = item, name = geode_red, amount_min = 0, amount_max = 32},
+    {type = item, name = geode_yellow, amount = 8}
+}
 
 data_item[clay_angels].localised_description = show_formula and {chemical_formula, "Al[font=default-tiny-bold]2[/font]Si[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]9[/font]"} or nil
 data_item[clay_angels].order = c
@@ -277,7 +277,6 @@ data_fluid[coolant_used].subgroup = is_coolant
 data_fluid[coolant_used].order = b
 data_fluid[coolant_used].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]4[/font](OH)[font=default-tiny-bold]2[/font]"} or nil
 
-local coolant_used_filtration_1 = "angels-coolant-used-filtration-1"
 data_recipe[coolant_used_filtration_1].icons = TWO_I(coolant_used, coolant, number_1)
 data_recipe[coolant_used_filtration_1].order = c
 data_recipe[coolant_used_filtration_1].energy_required = 8
@@ -289,7 +288,6 @@ data_recipe[coolant_used_filtration_1].results =
     {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
 }
 
-local coolant_used_filtration_2 = "angels-coolant-used-filtration-2"
 data_recipe[coolant_used_filtration_2].icons = TWO_I(coolant_used, coolant, number_2)
 data_recipe[coolant_used_filtration_2].order = d
 data_recipe[coolant_used_filtration_2].energy_required = 8
@@ -301,7 +299,6 @@ data_recipe[coolant_used_filtration_2].results =
     {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
 }
 
-local coolant_cool_100 = "angels-coolant-cool-100"
 data_recipe[coolant_cool_100].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_1)
 data_recipe[coolant_cool_100].energy_required = 4
 data_recipe[coolant_cool_100].ingredients[1].amount = 60
@@ -312,7 +309,6 @@ data_recipe[coolant_cool_100].results[2].amount = 30 -- 60
 data_recipe[coolant_cool_100].results[2].temperature = 165
 data_recipe[coolant_cool_100].hide_from_signal_gui = true
 
-local coolant_cool_200 = "angels-coolant-cool-200"
 data_recipe[coolant_cool_200].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_2)
 data_recipe[coolant_cool_200].energy_required = 4
 data_recipe[coolant_cool_200].ingredients[1].amount = 60
@@ -323,7 +319,6 @@ data_recipe[coolant_cool_200].results[2].amount = 30 -- 60
 data_recipe[coolant_cool_200].results[2].temperature = 165
 data_recipe[coolant_cool_200].hide_from_signal_gui = true
 
-local coolant_cool_300 = "angels-coolant-cool-300"
 data_recipe[coolant_cool_300].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_3)
 data_recipe[coolant_cool_300].energy_required = 4
 data_recipe[coolant_cool_300].ingredients[1].amount = 60

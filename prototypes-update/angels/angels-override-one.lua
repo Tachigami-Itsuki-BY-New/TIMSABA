@@ -997,7 +997,6 @@ for _, BUILD in pairs(electric_boilers) do
     data_assembling[BUILD.name].energy_usage = (BUILD.energy_usage - (BUILD.crafting_speed * (drain * 8))) .. kW
     data_assembling[BUILD.name].energy_source.emissions_per_minute.pollution = 0
     data_assembling[BUILD.name].energy_source.drain = (BUILD.crafting_speed * (drain * 8)) .. kW
-    data_assembling[BUILD.name].heating_energy = data_assembling[assembling_machine_1].heating_energy
 end
 data_assembling[electric_boiler_3].max_health = 600
 local function electric_boiler_recipe(name, circuit, pipe, plate, brick, electric_boiler)
@@ -1017,28 +1016,28 @@ electric_boiler_recipe(electric_boiler_1, electronic_circuit, bronze_pipe, bronz
 electric_boiler_recipe(electric_boiler_2, advanced_circuit, brass_pipe, aluminium_plate_bob, concrete_brick, electric_boiler_1)
 electric_boiler_recipe(electric_boiler_3, processing_unit, tungsten_pipe, tungsten_plate_bob, reinforced_concrete_brick, electric_boiler_2)
 
-data_item[cooling_tower].subgroup = is_boiler_building
-data_item[cooling_tower].order = z
-data_item[cooling_tower].stack_size = 32
-data_item[cooling_tower].weight = 31250
-data_recipe[cooling_tower].subgroup = is_boiler_building
-data_recipe[cooling_tower].order = z
-data_recipe[cooling_tower].energy_required = 4
-data_recipe[cooling_tower].ingredients =
+data_item[cooling_tower_1].subgroup = is_cooling_building
+data_item[cooling_tower_1].order = a
+data_item[cooling_tower_1].stack_size = 32
+data_item[cooling_tower_1].weight = 31250
+data_recipe[cooling_tower_1].subgroup = is_cooling_building
+data_recipe[cooling_tower_1].order = a
+data_recipe[cooling_tower_1].energy_required = 4
+data_recipe[cooling_tower_1].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = bronze_pipe, amount = 16},
-    {type = item, name = clay_brick, amount = 64},
-    {type = item, name = bronze_plate_bob, amount = 32}
+    {type = item, name = bronze_pipe, amount = 8},
+    {type = item, name = clay_brick, amount = 16},
+    {type = item, name = bronze_plate_bob, amount = 8}
 }
-data_assembling[cooling_tower].subgroup = is_boiler_building
-data_assembling[cooling_tower].order = z
-data_assembling[cooling_tower].crafting_speed = 1
-data_assembling[cooling_tower].module_slots = 4
-data_assembling[cooling_tower].energy_usage = 22.5 .. kW
-data_assembling[cooling_tower].energy_source.emissions_per_minute.pollution = 0
-data_assembling[cooling_tower].energy_source.drain = 7.5 .. kW
-data_assembling[cooling_tower].heating_energy = data_assembling[assembling_machine_1].heating_energy
+data_assembling[cooling_tower_1].subgroup = is_cooling_building
+data_assembling[cooling_tower_1].order = a
+data_assembling[cooling_tower_1].crafting_speed = 1
+data_assembling[cooling_tower_1].module_slots = 1
+data_assembling[cooling_tower_1].energy_usage = (30 - 7.5) .. kW
+data_assembling[cooling_tower_1].energy_source.emissions_per_minute.pollution = 0
+data_assembling[cooling_tower_1].energy_source.drain = 7.5 .. kW
+data_assembling[cooling_tower_1].heating_energy = data_assembling[assembling_machine_1].heating_energy
 
 data_item[clarifier].subgroup = is_others_WT_building
 data_item[clarifier].order = a
@@ -1657,7 +1656,7 @@ bobmods.lib.recipe.update_recycling_recipe
     electric_boiler_1,
     electric_boiler_2,
     electric_boiler_3,
-    cooling_tower,
+    cooling_tower_1,
     clarifier,
     electrolyser_1,
     electrolyser_2,
