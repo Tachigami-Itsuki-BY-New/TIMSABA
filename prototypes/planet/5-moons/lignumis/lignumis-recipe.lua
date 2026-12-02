@@ -235,12 +235,12 @@ if mods[lignumis_mods] then
             name = tantalum_chloride_V_gas,
             categories = {angels_chemical_smelting_4},
             subgroup = is_tantalum_chemistry,
-            icons = THREE_I(tantalum_powder, chlorine_angels, tantalum_chloride_V_gas),
+            icons = THREE_I(tantalum_pellet, chlorine_angels, tantalum_chloride_V_gas),
             order = e,
             energy_required = 8, -- 2Ta(pellet) + 5Cl₂(g) --> 2TaCl₅(g)
             ingredients =
             {
-                {type = item, name = tantalum_powder, amount = 8},
+                {type = item, name = tantalum_pellet, amount = 8},
                 {type = fluid, name = chlorine_angels, amount = 600}
             },
             results = {{type = fluid, name = tantalum_chloride_V_gas, amount = 240}},
