@@ -85,6 +85,7 @@ if mods[muluna_mods] then
         end
     end
 	data_recipe[regolith_digging].localised_name = {"item-name." .. lunar_regolith}
+	data_recipe[regolith_digging].enabled = true
 	data_recipe[regolith_digging].energy_required = 1
 	data_recipe[regolith_digging].results = {{type = item, name = lunar_regolith, amount = 1}}
 	data_recipe[regolith_digging].hidden = true

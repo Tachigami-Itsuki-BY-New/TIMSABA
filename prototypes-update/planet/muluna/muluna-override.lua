@@ -9,18 +9,18 @@ if mods[muluna_mods] then
     data_recipe[regolith_sorting].subgroup = is_muluna_crushing
     data_recipe[regolith_sorting].icons = RECYCLING_I(recycling_png, lunar_regolith)
     data_recipe[regolith_sorting].order = a_a
-    data_recipe[regolith_sorting].energy_required = 2
-    data_recipe[regolith_sorting].ingredients[1].amount = 8
+    data_recipe[regolith_sorting].energy_required = 8
+    data_recipe[regolith_sorting].ingredients[1].amount = 32
     data_recipe[regolith_sorting].results =
     {
-        {type = item, name = ore_saphirite, amount = 1},
-        {type = item, name = ore_jivolite, amount = 1},
-        {type = item, name = ore_stiratite, amount = 1},
-        {type = item, name = ore_crotinnium, amount = 1},
-        {type = item, name = ore_rubyte, amount = 1},
-        {type = item, name = ore_bobmonium, amount = 1},
-        {type = item, name = ore_senaite, amount = 1},
-        {type = item, name = ore_franckeite, amount = 1}
+        {type = item, name = ore_saphirite, amount = 0, amount_max = 32},
+        {type = item, name = ore_jivolite, amount = 0, amount_max = 32},
+        {type = item, name = ore_stiratite, amount = 0, amount_max = 32},
+        {type = item, name = ore_crotinnium, amount = 0, amount_max = 32},
+        {type = item, name = ore_rubyte, amount = 0, amount_max = 32},
+        {type = item, name = ore_bobmonium, amount = 0, amount_max = 32},
+        {type = item, name = ore_senaite, amount = 0, amount_max = 32},
+        {type = item, name = ore_franckeite, amount = 0, amount_max = 32}
     }
     data_recipe[regolith_sorting].main_product = nil
 
