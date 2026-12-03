@@ -116,7 +116,8 @@ data_technology[tech_advanced_asteroid_processing].unit.ingredients =
 }
 
 if mods[arig_mods] then
-    table.insert(data_technology[tech_full_asteroid_processing].prerequisites, "planetaris-compression-science")
+    tech_compression_science = "planetaris-compression-science"
+    table.insert(data_technology[tech_full_asteroid_processing].prerequisites, tech_compression_science)
 end
 
 if mods[hyarion_mods] then

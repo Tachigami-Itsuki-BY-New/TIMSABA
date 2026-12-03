@@ -813,8 +813,7 @@ if mods[hyarion_mods] then
         {space_science_pack, 1},
         {metallurgic_science_pack, 1},
         {electromagnetic_science_pack, 1},
-        {compression_science_pack, 1},
-        {refraction_science_pack, 1}
+        {compression_science_pack, 1}
     }
 
     table.insert(data_technology[simulating_unit .. _productivity].unit.ingredients, {utility_science_pack, 1})

@@ -810,8 +810,6 @@ if mods[arig_mods] then
         {metallurgic_science_pack, 1}
     }
 
-    tech_compression_science = "planetaris-compression-science"
-
     table.insert(data_technology[arig_roboport].prerequisites, "bob-robo-modular-4")
     data_technology[arig_roboport].unit.ingredients =
     {
