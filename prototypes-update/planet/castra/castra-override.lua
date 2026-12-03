@@ -439,6 +439,7 @@ if mods[castra_mods] then
         {electromagnetic_science_pack, 1}
     }
 
+    table.insert(data_technology[gunpowder .. _processing].prerequisites, tech_potassium_processing)
     data_technology[gunpowder .. _processing].effects =
     {
         {type = unlock_recipe, recipe = explosives_gunpowder},

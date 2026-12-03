@@ -1,4 +1,5 @@
 if mods[arig_mods] then
+    advanced_sand_sifting = "planetaris-advanced-sand-sifting"
     TIMSABA.functions.create_recipes
     ({
         {

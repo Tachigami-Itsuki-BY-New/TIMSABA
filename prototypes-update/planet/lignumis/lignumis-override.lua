@@ -883,4 +883,8 @@ if mods[lignumis_mods] then
         {automation_science_pack, 1},
         {logistic_science_pack, 1}
     }
+
+    table.insert(data_technology[quality_assembler].prerequisites, tech_tantalum_tungsten_processing)
+    table.insert(data_technology[quality_assembler].prerequisites, tech_tantalum_molybdenum_rhenium_processing)
+    table.insert(data_technology[quality_assembler].prerequisites, tech_tantalum_niobium_processing)
 end

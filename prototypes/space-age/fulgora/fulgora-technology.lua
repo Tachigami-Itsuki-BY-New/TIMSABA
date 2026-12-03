@@ -307,6 +307,7 @@ data:extend
         prerequisites = {tech_holmium_smelting_2, tech_vulcanus_metallurgic, tech_brannerite_processing_3},
         effects =
         {
+            {type = unlock_recipe, recipe = holmium_pellet},
             {type = unlock_recipe, recipe = holmium_fluoride_III_3}
         },
         unit =

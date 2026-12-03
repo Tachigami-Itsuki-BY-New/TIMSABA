@@ -727,10 +727,6 @@ data_recipe[slowdown_capsule].ingredients =
     {type = item, name = coal, amount = 4}
 }
 
-local defender_entity = "defender"
-local distractor_entity = "distractor"
-local destroyer_entity = "destroyer"
-local laser_entity = "bob-laser-robot-entity"
 data_combat_robot[defender_entity].subgroup = is_combat_robots_entites
 data_combat_robot[defender_entity].order = a
 data_combat_robot[distractor_entity].subgroup = is_combat_robots_entites

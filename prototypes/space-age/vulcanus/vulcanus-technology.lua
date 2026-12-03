@@ -283,7 +283,7 @@ data:extend
         name = tech_niobium_smelting_2,
         icon = graphics_niobium_smelting_tech,
         icon_size = 256,
-        prerequisites = {tech_niobium_smelting_1, metallurgic_science_pack, tech_wolframite_processing_2, tech_samarskite_processing_2},
+        prerequisites = {tech_niobium_smelting_1, metallurgic_science_pack, tech_wolframite_processing_2, tech_samarskite_processing_2, tech_potassium_processing},
         effects =
         {
             {type = unlock_recipe, recipe = niobium_processed},

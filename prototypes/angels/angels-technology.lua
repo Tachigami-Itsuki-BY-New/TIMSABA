@@ -338,7 +338,9 @@ data:extend
         {
             {type = unlock_recipe, recipe = acetone_cyanohydrin},
             {type = unlock_recipe, recipe = methyl_methacrylate},
-            {type = unlock_recipe, recipe = liquid_plastic_4}
+            {type = unlock_recipe, recipe = liquid_plastic_4},
+            {type = unlock_recipe, recipe = ammonium_sulfate_solution_2},
+            {type = unlock_recipe, recipe = ammonium_hydrosulfate_reprocess}
         },
         unit =
         {

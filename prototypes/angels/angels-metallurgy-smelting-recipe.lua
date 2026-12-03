@@ -199,7 +199,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_4},
         subgroup = is_copper_chemistry,
         icons = THREE_D_I(copper_nitrate_II_solution, nil, sodium_hydroxide_solution_angels, copper_hydroxide_II, sodium_nitrate_solution, water_purified_angels),
-        order = a_b,
+        order = a_a,
         energy_required = 8, -- Cu(NO₃)₂(aq) + 2NaOH(aq) --> Cu(OH)₂(s) + 2NaNO₃(aq) + H₂O(l)
         ingredients =
         {
@@ -1371,16 +1371,20 @@ TIMSABA.functions.create_recipes
         name = chromium_sulfate_II_solution,
         categories = {angels_chemical_smelting_3},
         subgroup = is_chromium_chemistry,
-        icons = THREE_D_I(chromium_ore_angels, sulfuric_acid_angels, oxygen_angels, chromium_sulfate_II_solution),
+        icons = THREE_D_I(chromium_ore_angels, sulfuric_acid_angels, water_purified_angels, chromium_sulfate_II_solution, nil, hydrogen_angels),
         order = a,
-        energy_required = 8, -- 2Cr(s) + 2H₂SO₄(l) + O₂(g) --> 2CrSO₄(aq)
+        energy_required = 8, -- Cr(s) + H₂SO₄(l) + H₂O(l) --> CrSO₄(aq) + H₂(g)
         ingredients =
         {
             {type = item, name = chromium_ore_angels, amount = 32},
             {type = fluid, name = sulfuric_acid_angels, amount = 240},
-            {type = fluid, name = oxygen_angels, amount = 120}
+            {type = fluid, name = water_purified_angels, amount = 240}
         },
-        results = {{type = fluid, name = chromium_sulfate_II_solution, amount = 240}},
+        results =
+        {
+            {type = fluid, name = chromium_sulfate_II_solution, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 120} -- 240
+        },
         main_product = chromium_sulfate_II_solution
     },
     {

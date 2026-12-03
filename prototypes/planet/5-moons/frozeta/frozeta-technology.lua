@@ -49,8 +49,7 @@ if mods[secretas_frozeta_mods] then
                     {space_science_pack, 1},
                     {metallurgic_science_pack, 1},
                     {agricultural_science_pack, 1},
-                    {electromagnetic_science_pack, 1},
-                    {cryogenic_science_pack, 1}
+                    {electromagnetic_science_pack, 1}
                 },
                 time = 30
             }
@@ -172,8 +171,7 @@ if mods[secretas_frozeta_mods] then
                     {space_science_pack, 1},
                     {metallurgic_science_pack, 1},
                     {agricultural_science_pack, 1},
-                    {electromagnetic_science_pack, 1},
-                    {cryogenic_science_pack, 1}
+                    {electromagnetic_science_pack, 1}
                 },
                 time = 30
             }

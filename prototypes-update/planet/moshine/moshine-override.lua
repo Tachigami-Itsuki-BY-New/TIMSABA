@@ -514,175 +514,178 @@ if mods[moshine_mods] then
     }
 
     -- TRAINS
-    data_item_entity[space_locomotive].subgroup = is_moshine_train
-    data_item_entity[space_locomotive].order = a
-    data_item_entity[space_locomotive].stack_size = 4
-    data_item_entity[space_locomotive].weight = 250000
-    data_recipe[space_locomotive].subgroup = is_moshine_train
-    data_recipe[space_locomotive].order = a
-    data_recipe[space_locomotive].energy_required = 64
-    data_recipe[space_locomotive].ingredients =
-    {
-        {type = item, name = advanced_processing_unit, amount = 16},
-        {type = item, name = locomotive_3, amount = 1},
-        {type = item, name = niobium_titanium_plate, amount = 16},
-        {type = item, name = superconductor, amount = 8},
-        {type = item, name = supercapacitor, amount = 4},
-        {type = item, name = neodymium_magnet, amount = 4}
-    }
-    data_locomotive[space_locomotive].subgroup = is_moshine_train
-    data_locomotive[space_locomotive].order = a
-    data_locomotive[space_locomotive].max_speed = 2
-    data_locomotive[space_locomotive].max_power = 6250 .. kW
-    data_locomotive[space_locomotive].energy_source.effectivity = 1
-    data_locomotive[space_locomotive].equipment_grid = power_armor_equipment_grid_3
+    if mods[space_trains_mods] then
+        data_item_entity[space_locomotive].subgroup = is_moshine_train
+        data_item_entity[space_locomotive].order = a
+        data_item_entity[space_locomotive].stack_size = 4
+        data_item_entity[space_locomotive].weight = 250000
+        data_recipe[space_locomotive].subgroup = is_moshine_train
+        data_recipe[space_locomotive].order = a
+        data_recipe[space_locomotive].energy_required = 64
+        data_recipe[space_locomotive].ingredients =
+        {
+            {type = item, name = advanced_processing_unit, amount = 16},
+            {type = item, name = locomotive_3, amount = 1},
+            {type = item, name = niobium_titanium_plate, amount = 16},
+            {type = item, name = superconductor, amount = 8},
+            {type = item, name = supercapacitor, amount = 4},
+            {type = item, name = neodymium_magnet, amount = 4}
+        }
+        data_locomotive[space_locomotive].subgroup = is_moshine_train
+        data_locomotive[space_locomotive].order = a
+        data_locomotive[space_locomotive].max_speed = 2
+        data_locomotive[space_locomotive].max_power = 6250 .. kW
+        data_locomotive[space_locomotive].energy_source.effectivity = 1
+        data_locomotive[space_locomotive].equipment_grid = power_armor_equipment_grid_3
 
-    data_item_entity[space_cargo_wagon].subgroup = is_moshine_train
-    data_item_entity[space_cargo_wagon].order = b
-    data_item_entity[space_cargo_wagon].stack_size = 4
-    data_item_entity[space_cargo_wagon].weight = 250000
-    data_recipe[space_cargo_wagon].subgroup = is_moshine_train
-    data_recipe[space_cargo_wagon].order = b
-    data_recipe[space_cargo_wagon].energy_required = 64
-    data_recipe[space_cargo_wagon].ingredients =
-    {
-        {type = item, name = advanced_processing_unit, amount = 8},
-        {type = item, name = cargo_wagon_3, amount = 1},
-        {type = item, name = niobium_titanium_plate, amount = 16},
-        {type = item, name = superconductor, amount = 8},
-        {type = item, name = neodymium_magnet, amount = 4}
-    }
-    data_wagon_cargo[space_cargo_wagon].subgroup = is_moshine_train
-    data_wagon_cargo[space_cargo_wagon].order = b
-    data_wagon_cargo[space_cargo_wagon].inventory_size = 160
-    data_wagon_cargo[space_cargo_wagon].equipment_grid = power_armor_equipment_grid_3
-
-    data_item_entity[space_fluid_wagon].subgroup = is_moshine_train
-    data_item_entity[space_fluid_wagon].order = c
-    data_item_entity[space_fluid_wagon].stack_size = 4
-    data_item_entity[space_fluid_wagon].weight = 250000
-    data_recipe[space_fluid_wagon].subgroup = is_moshine_train
-    data_recipe[space_fluid_wagon].order = c
-    data_recipe[space_fluid_wagon].energy_required = 64
-    data_recipe[space_fluid_wagon].ingredients =
-    {
-        {type = item, name = advanced_processing_unit, amount = 8},
-        {type = item, name = fluid_wagon_3, amount = 1},
-        {type = item, name = niobium_titanium_plate, amount = 16},
-        {type = item, name = superconductor, amount = 8},
-        {type = item, name = neodymium_magnet, amount = 4}
-    }
-    data_wagon_fluid[space_fluid_wagon].subgroup = is_moshine_train
-    data_wagon_fluid[space_fluid_wagon].order = c
-    data_wagon_fluid[space_fluid_wagon].capacity = 122880
-    data_wagon_fluid[space_fluid_wagon].equipment_grid = power_armor_equipment_grid_3
-
-    local space_train_battery_battery_station = "space-train-battery-charging-station"
-    data_item[space_train_battery_battery_station].subgroup = is_moshine_train
-    data_item[space_train_battery_battery_station].order = d
-    data_item[space_train_battery_battery_station].stack_size = 32
-    data_item[space_train_battery_battery_station].weight = 31250
-    data_recipe[space_train_battery_battery_station].subgroup = is_moshine_train
-    data_recipe[space_train_battery_battery_station].order = d
-    data_recipe[space_train_battery_battery_station].energy_required = 8
-    if settings.startup[setting_bobmods_power_accumulators].value then
-        data_recipe[space_train_battery_battery_station].ingredients =
+        data_item_entity[space_cargo_wagon].subgroup = is_moshine_train
+        data_item_entity[space_cargo_wagon].order = b
+        data_item_entity[space_cargo_wagon].stack_size = 4
+        data_item_entity[space_cargo_wagon].weight = 250000
+        data_recipe[space_cargo_wagon].subgroup = is_moshine_train
+        data_recipe[space_cargo_wagon].order = b
+        data_recipe[space_cargo_wagon].energy_required = 64
+        data_recipe[space_cargo_wagon].ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 8},
-            {type = item, name = accumulator_4, amount = 1},
-            {type = item, name = niobium_titanium_plate, amount = 8},
-            {type = item, name = superconductor, amount = 4},
-            {type = item, name = holmium_plate, amount = 2}
+            {type = item, name = cargo_wagon_3, amount = 1},
+            {type = item, name = niobium_titanium_plate, amount = 16},
+            {type = item, name = superconductor, amount = 8},
+            {type = item, name = neodymium_magnet, amount = 4}
         }
-    else
-        data_recipe[space_train_battery_battery_station].ingredients =
+        data_wagon_cargo[space_cargo_wagon].subgroup = is_moshine_train
+        data_wagon_cargo[space_cargo_wagon].order = b
+        data_wagon_cargo[space_cargo_wagon].inventory_size = 160
+        data_wagon_cargo[space_cargo_wagon].equipment_grid = power_armor_equipment_grid_3
+
+        data_item_entity[space_fluid_wagon].subgroup = is_moshine_train
+        data_item_entity[space_fluid_wagon].order = c
+        data_item_entity[space_fluid_wagon].stack_size = 4
+        data_item_entity[space_fluid_wagon].weight = 250000
+        data_recipe[space_fluid_wagon].subgroup = is_moshine_train
+        data_recipe[space_fluid_wagon].order = c
+        data_recipe[space_fluid_wagon].energy_required = 64
+        data_recipe[space_fluid_wagon].ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 8},
-            {type = item, name = accumulator_1, amount = 1},
-            {type = item, name = niobium_titanium_plate, amount = 8},
-            {type = item, name = superconductor, amount = 4},
-            {type = item, name = holmium_plate, amount = 2}
+            {type = item, name = fluid_wagon_3, amount = 1},
+            {type = item, name = niobium_titanium_plate, amount = 16},
+            {type = item, name = superconductor, amount = 8},
+            {type = item, name = neodymium_magnet, amount = 4}
         }
+        data_wagon_fluid[space_fluid_wagon].subgroup = is_moshine_train
+        data_wagon_fluid[space_fluid_wagon].order = c
+        data_wagon_fluid[space_fluid_wagon].capacity = 122880
+        data_wagon_fluid[space_fluid_wagon].equipment_grid = power_armor_equipment_grid_3
+
+        data_item[space_train_battery_battery_station].subgroup = is_moshine_train
+        data_item[space_train_battery_battery_station].order = d
+        data_item[space_train_battery_battery_station].stack_size = 32
+        data_item[space_train_battery_battery_station].weight = 31250
+        data_recipe[space_train_battery_battery_station].subgroup = is_moshine_train
+        data_recipe[space_train_battery_battery_station].order = d
+        data_recipe[space_train_battery_battery_station].energy_required = 8
+        if settings.startup[setting_bobmods_power_accumulators].value then
+            data_recipe[space_train_battery_battery_station].ingredients =
+            {
+                {type = item, name = advanced_processing_unit, amount = 8},
+                {type = item, name = accumulator_4, amount = 1},
+                {type = item, name = niobium_titanium_plate, amount = 8},
+                {type = item, name = superconductor, amount = 4},
+                {type = item, name = holmium_plate, amount = 2}
+            }
+        else
+            data_recipe[space_train_battery_battery_station].ingredients =
+            {
+                {type = item, name = advanced_processing_unit, amount = 8},
+                {type = item, name = accumulator_1, amount = 1},
+                {type = item, name = niobium_titanium_plate, amount = 8},
+                {type = item, name = superconductor, amount = 4},
+                {type = item, name = holmium_plate, amount = 2}
+            }
+        end
+        data_assembling[space_train_battery_battery_station].subgroup = is_moshine_train
+        data_assembling[space_train_battery_battery_station].order = d
+        data_assembling[space_train_battery_battery_station].energy_usage = (2400 - 240) .. kW
+        data_assembling[space_train_battery_battery_station].energy_source.drain = 240 .. kW
     end
-    data_assembling[space_train_battery_battery_station].subgroup = is_moshine_train
-    data_assembling[space_train_battery_battery_station].order = d
-    data_assembling[space_train_battery_battery_station].energy_usage = (2400 - 240) .. kW
-    data_assembling[space_train_battery_battery_station].energy_source.drain = 240 .. kW
 
-    local straight_rail_minimal = "straight-rail-minimal"
-    data_rail_straight[straight_rail_minimal].subgroup = is_moshine_train
-    data_rail_straight[straight_rail_minimal].order = e
+    if mods[minimalist_rails_mods] then
+        local straight_rail_minimal = "straight-rail-minimal"
+        data_rail_straight[straight_rail_minimal].subgroup = is_moshine_train
+        data_rail_straight[straight_rail_minimal].order = e
 
-    local hidden_rail_pole = "hidden-rail-pole"
-    data_electric_pole[hidden_rail_pole].subgroup = is_moshine_train
-    data_electric_pole[hidden_rail_pole].order = e
+        local hidden_rail_pole = "hidden-rail-pole"
+        data_electric_pole[hidden_rail_pole].subgroup = is_moshine_train
+        data_electric_pole[hidden_rail_pole].order = e
 
-    local rail_minimal = "rail-minimal"
-    data_rail_planner[rail_minimal].subgroup = is_moshine_train
-    data_rail_planner[rail_minimal].order = e
-    data_rail_planner[rail_minimal].stack_size = 200
-    data_recipe[rail_minimal].subgroup = is_moshine_train
-    data_recipe[rail_minimal].order = e
-    data_recipe[rail_minimal].ingredients =
-    {
-        {type = item, name = silicon_carbide_bob, amount = 1},
-        {type = item, name = neodymium_magnet, amount = 1}
-    }
+        data_rail_planner[rail_minimal].subgroup = is_moshine_train
+        data_rail_planner[rail_minimal].order = e
+        data_rail_planner[rail_minimal].stack_size = 200
+        data_recipe[rail_minimal].subgroup = is_moshine_train
+        data_recipe[rail_minimal].order = e
+        data_recipe[rail_minimal].ingredients =
+        {
+            {type = item, name = silicon_carbide_bob, amount = 1},
+            {type = item, name = neodymium_magnet, amount = 1}
+        }
 
-    local rail_ramp_minimal = "rail-ramp-minimal"
-    data_rail_planner[rail_ramp_minimal].subgroup = is_moshine_train
-    data_rail_planner[rail_ramp_minimal].order = f
-    data_rail_planner[rail_ramp_minimal].stack_size = 32
-    data_rail_planner[rail_ramp_minimal].weight = 31250
-    data_recipe[rail_ramp_minimal].subgroup = is_moshine_train
-    data_recipe[rail_ramp_minimal].order = f
-    data_recipe[rail_ramp_minimal].energy_required = 8
-    data_recipe[rail_ramp_minimal].ingredients =
-    {
-        {type = item, name = rail_minimal, amount = 8},
-        {type = item, name = steel_plate, amount = 16},
-        {type = item, name = reinforced_concrete, amount = 128}
-    }
-    data_rail_ramp[rail_ramp_minimal].subgroup = is_moshine_train
-    data_rail_ramp[rail_ramp_minimal].order = f
+        data_rail_planner[rail_ramp_minimal].subgroup = is_moshine_train
+        data_rail_planner[rail_ramp_minimal].order = f
+        data_rail_planner[rail_ramp_minimal].stack_size = 32
+        data_rail_planner[rail_ramp_minimal].weight = 31250
+        data_recipe[rail_ramp_minimal].subgroup = is_moshine_train
+        data_recipe[rail_ramp_minimal].order = f
+        data_recipe[rail_ramp_minimal].energy_required = 8
+        data_recipe[rail_ramp_minimal].ingredients =
+        {
+            {type = item, name = rail_minimal, amount = 8},
+            {type = item, name = steel_plate, amount = 16},
+            {type = item, name = reinforced_concrete, amount = 128}
+        }
+        data_rail_ramp[rail_ramp_minimal].subgroup = is_moshine_train
+        data_rail_ramp[rail_ramp_minimal].order = f
+    end
 
     -- TRAINS BATTERY
-    local space_train_destroyed_battery_pack = "space-train-destroyed-battery-pack"
-    data_item[space_train_destroyed_battery_pack].subgroup = is_moshine_train_battery
-    data_item[space_train_destroyed_battery_pack].order = a
-    data_item[space_train_destroyed_battery_pack].stack_size = 200
+    if mods[space_trains_mods] then
+        local space_train_destroyed_battery_pack = "space-train-destroyed-battery-pack"
+        data_item[space_train_destroyed_battery_pack].subgroup = is_moshine_train_battery
+        data_item[space_train_destroyed_battery_pack].order = a
+        data_item[space_train_destroyed_battery_pack].stack_size = 200
 
-    local space_train_discharged_battery_pack = "space-train-discharged-battery-pack"
-    data_item[space_train_discharged_battery_pack].subgroup = is_moshine_train_battery
-    data_item[space_train_discharged_battery_pack].order = b
-    data_item[space_train_discharged_battery_pack].stack_size = 200
+        local space_train_discharged_battery_pack = "space-train-discharged-battery-pack"
+        data_item[space_train_discharged_battery_pack].subgroup = is_moshine_train_battery
+        data_item[space_train_discharged_battery_pack].order = b
+        data_item[space_train_discharged_battery_pack].stack_size = 200
 
-    data_recipe[space_train_battery_pack].subgroup = is_moshine_train_battery
-    data_recipe[space_train_battery_pack].icon = data_item[space_train_discharged_battery_pack].icon
-    data_recipe[space_train_battery_pack].order = b_a
-    data_recipe[space_train_battery_pack].energy_required = 8
+        data_recipe[space_train_battery_pack].subgroup = is_moshine_train_battery
+        data_recipe[space_train_battery_pack].icon = data_item[space_train_discharged_battery_pack].icon
+        data_recipe[space_train_battery_pack].order = b_a
+        data_recipe[space_train_battery_pack].energy_required = 8
 
-    local space_train_battery_pack_refurbish = "space-train-battery-pack-refurbish"
-    data_recipe[space_train_battery_pack_refurbish].categories = {electromagnetics}
-    data_recipe[space_train_battery_pack_refurbish].subgroup = is_moshine_train_battery
-    data_recipe[space_train_battery_pack_refurbish].icon = data_item[space_train_discharged_battery_pack].icon
-    data_recipe[space_train_battery_pack_refurbish].order = b_b
-    data_recipe[space_train_battery_pack_refurbish].energy_required = 8
-    data_recipe[space_train_battery_pack_refurbish].ingredients =
-    {
-        {type = item, name = battery_graphene, amount = 8},
-        {type = item, name = space_train_destroyed_battery_pack, amount = 1},
-        {type = fluid, name = sulfuric_acid_angels, amount = 30}
-    }
+        local space_train_battery_pack_refurbish = "space-train-battery-pack-refurbish"
+        data_recipe[space_train_battery_pack_refurbish].categories = {electromagnetics}
+        data_recipe[space_train_battery_pack_refurbish].subgroup = is_moshine_train_battery
+        data_recipe[space_train_battery_pack_refurbish].icon = data_item[space_train_discharged_battery_pack].icon
+        data_recipe[space_train_battery_pack_refurbish].order = b_b
+        data_recipe[space_train_battery_pack_refurbish].energy_required = 8
+        data_recipe[space_train_battery_pack_refurbish].ingredients =
+        {
+            {type = item, name = battery_graphene, amount = 8},
+            {type = item, name = space_train_destroyed_battery_pack, amount = 1},
+            {type = fluid, name = sulfuric_acid_angels, amount = 30}
+        }
 
-    data_item[space_train_battery_pack].subgroup = is_moshine_train_battery
-    data_item[space_train_battery_pack].order = c
-    data_item[space_train_battery_pack].stack_size = 200
+        data_item[space_train_battery_pack].subgroup = is_moshine_train_battery
+        data_item[space_train_battery_pack].order = c
+        data_item[space_train_battery_pack].stack_size = 200
 
-    local space_train_battery_pack_recharge = "space-train-battery-pack-recharge"
-    data_recipe[space_train_battery_pack_recharge].subgroup = is_moshine_train_battery
-    data_recipe[space_train_battery_pack_recharge].icons = THREE_R_I(space_train_discharged_battery_pack, space_train_destroyed_battery_pack, space_train_battery_pack)
-    data_recipe[space_train_battery_pack_recharge].order = c_a
+        local space_train_battery_pack_recharge = "space-train-battery-pack-recharge"
+        data_recipe[space_train_battery_pack_recharge].subgroup = is_moshine_train_battery
+        data_recipe[space_train_battery_pack_recharge].icons = THREE_R_I(space_train_discharged_battery_pack, space_train_destroyed_battery_pack, space_train_battery_pack)
+        data_recipe[space_train_battery_pack_recharge].order = c_a
+    end
 
     -- LOGISTICS
     local optical_cable = "optical-cable"
@@ -1033,6 +1036,7 @@ if mods[moshine_mods] then
     }
 
     local tech_data_processor_building = "moshine-tech-data-processor-building"
+    table.insert(data_technology[tech_data_processor_building].prerequisites, tech_automation_6)
     if mods[bobmodules] then
         table.insert(data_technology[tech_data_processor_building].prerequisites, productivity_module_6)
     end

@@ -554,7 +554,7 @@ if mods[muria_mods] then
     table.insert(data_technology[planet_discovery_muria].unit.ingredients, {metallurgic_science_pack, 1})
     table.insert(data_technology[planet_discovery_muria].unit.ingredients, {agricultural_science_pack, 1})
 
-    table.insert(data_technology["lichen-cultivation"].effects, {type = unlock_recipe, recipe = artificial_lichen_colony})
+    table.insert(data_technology["lichen-cultivation"].effects, {type = unlock_recipe, recipe = copper_hydroxide_II_2})
 
     local tech_lead_processing = "lead-processing"
     data_technology[tech_lead_processing].icon = "__reskins-angels__/graphics/icons/smelting/plates/angels-plate-lead.png"

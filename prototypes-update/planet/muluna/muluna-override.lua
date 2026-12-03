@@ -874,7 +874,6 @@ if mods[muluna_mods] then
     data_generator_fusion[cycling_steam_turbine].energy_source.output_flow_limit = 21600 .. kW
 
     -- BUILDING
-    local steam_stone_furnace = "muluna-steam-stone-furnace"
     data_item[steam_stone_furnace].subgroup = is_muluna_building
     data_item[steam_stone_furnace].icons = nil
     data_item[steam_stone_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
@@ -898,8 +897,8 @@ if mods[muluna_mods] then
     data_furnace[steam_stone_furnace].energy_usage = (675 / 6) .. kW
     data_furnace[steam_stone_furnace].energy_source.effectivity = 0.25
     data_furnace[steam_stone_furnace].energy_source.fluid_box.maximum_temperature = 1000
+    data_furnace[steam_stone_furnace].next_upgrade = steam_steel_furnace
 
-    local steam_steel_furnace = "muluna-steam-steel-furnace"
     data_item[steam_steel_furnace].subgroup = is_muluna_building
     data_item[steam_steel_furnace].icons = nil
     data_item[steam_steel_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
@@ -923,6 +922,7 @@ if mods[muluna_mods] then
     data_furnace[steam_steel_furnace].energy_usage = (675 / 6) .. kW
     data_furnace[steam_steel_furnace].energy_source.effectivity = 0.5
     data_furnace[steam_steel_furnace].energy_source.fluid_box.maximum_temperature = 1000
+    data_furnace[steam_steel_furnace].next_upgrade = nil
 
     data_item[steam_crusher].subgroup = is_muluna_building
     data_item[steam_crusher].icons = nil
@@ -947,7 +947,7 @@ if mods[muluna_mods] then
     data_assembling[steam_crusher].order = c
     data_assembling[steam_crusher].crafting_speed = 0.5
     data_assembling[steam_crusher].energy_usage = (675 / 6) .. kW
-    data_assembling[steam_crusher].energy_source.fluid_box.maximum_temperature = 1000
+    data_assembling[steam_crusher].energy_source.maximum_temperature = 1000
     data_assembling[steam_crusher].graphics_set.animation.animation_speed = 0.5
 
     data_item[crusher].localised_name = {"entity-name.crusher-1"}
@@ -997,6 +997,9 @@ if mods[muluna_mods] then
     data_assembling[crusher_2].energy_usage = 930 .. kW
     data_assembling[crusher_2].energy_source.emissions_per_minute.pollution = 2
     data_assembling[crusher_2].energy_source.drain = 30 .. kW
+    if data_item[vanadium_crusher] then
+        data_assembling[crusher_2].next_upgrade = vanadium_crusher
+    end
 
     data_item[cryolab].subgroup = is_muluna_building
     data_item[cryolab].order = g
@@ -1662,8 +1665,4 @@ if mods[muluna_mods] then
     table.insert(data_technology[tech_advanced_space_research].unit.ingredients, {metallurgic_science_pack, 1})
 
     table.insert(data_technology[telescope].prerequisites, tech_molybdenum_rhenium_processing)
-
-    if mods[lignumis_mods] then
-        data_technology[space_science_pack].prerequisites = {deep_miner, steam_crusher, tech_alice_propellant}
-    end
 end
