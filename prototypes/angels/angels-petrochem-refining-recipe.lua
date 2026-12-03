@@ -960,6 +960,7 @@ TIMSABA.functions.create_recipes
     {
         localised_name = {"fluid-name." .. sodium_sulfate_solution},
         name = sodium_sulfate_solution_3,
+        categories = {chemistry},
         subgroup = is_sodium_fluid,
         icons = TWO_D_I(sodium_hydrosulfate, sodium_hydroxide_solution_angels, sodium_sulfate_solution, water_purified_angels),
         order = c_b,
