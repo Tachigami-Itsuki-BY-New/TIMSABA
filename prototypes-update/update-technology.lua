@@ -1792,8 +1792,7 @@ data_technology[tech_tungsten_smelting_1].effects =
     {type = unlock_recipe, recipe = tungsten_powder},
     {type = unlock_recipe, recipe = tungsten_plate_angels},
     {type = unlock_recipe, recipe = magnesium_silicide},
-    {type = unlock_recipe, recipe = silane_gas_from_magnesium_silicide},
-    {type = unlock_recipe, recipe = magnesium_hydroxide_3}
+    {type = unlock_recipe, recipe = silane_gas_from_magnesium_silicide}
 }
 
 data_technology[tech_tungsten_smelting_2].prerequisites = {tech_metallurgy_5, tech_ore_processing_4}

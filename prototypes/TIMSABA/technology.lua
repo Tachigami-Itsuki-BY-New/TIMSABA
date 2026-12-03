@@ -773,8 +773,7 @@ data:extend
             {type = unlock_recipe, recipe = potassium_hypochlorite_solution},
             {type = unlock_recipe, recipe = potassium_chlorate},
             {type = unlock_recipe, recipe = potassium_chlorate_solution},
-            {type = unlock_recipe, recipe = potassium_permanganate},
-            {type = unlock_recipe, recipe = magnesium_hydroxide_3}
+            {type = unlock_recipe, recipe = potassium_permanganate}
         },
         unit =
         {
