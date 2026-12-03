@@ -42,7 +42,7 @@ if mods[muria_mods] then
             categories = {angels_chemical_smelting_4},
             subgroup = is_copper_chemistry,
             icons = TWO_D_I(copper_chloride_II, sodium_hydroxide_solution_angels, copper_hydroxide_II, sodium_chloride_solution),
-            order = j,
+            order = a_b,
             energy_required = 8, -- CuCl₂(s) + 2NaOH(aq) --> Cu(OH)₂(s) + 2NaCl(aq)
             ingredients =
             {

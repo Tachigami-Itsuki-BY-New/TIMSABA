@@ -199,7 +199,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_4},
         subgroup = is_copper_chemistry,
         icons = THREE_D_I(copper_nitrate_II_solution, nil, sodium_hydroxide_solution_angels, copper_hydroxide_II, sodium_nitrate_solution, water_purified_angels),
-        order = a_b,
+        order = a_a,
         energy_required = 8, -- Cu(NO₃)₂(aq) + 2NaOH(aq) --> Cu(OH)₂(s) + 2NaNO₃(aq) + H₂O(l)
         ingredients =
         {
