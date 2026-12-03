@@ -378,6 +378,8 @@ for _, DRONE in pairs(construction_robots) do
         data_construction_robot[DRONE.name].energy_per_tick = DRONE.EPT .. J
     end
 end
+data_construction_robot[construction_robot_3].next_upgrade = construction_robot_4
+data_construction_robot[construction_robot_4].next_upgrade = construction_robot_5
 
 data_item_subgroup["bob-logistic-roboport"].order = f_d
 local roboports =

@@ -56,7 +56,19 @@ if mods[aegis_bellicos_mods] then
         "helium-by-lithium",
         "helium-venting",
         "metallic_dense-asteroid-reprocessing",
-        "oxyde_rad-asteroid-reprocessing"
+        "oxyde_rad-asteroid-reprocessing",
+        "aegis-hyarion-beryllium-plate"
 	}
 	TIMSABA.functions.delete_prototypes(delete_prototypes)
+
+    if mods[hyarion_mods] then
+        data_technology[tech_beryllium_processing].effects =
+        {
+            {type = unlock_recipe, recipe = beryl},
+            {type = unlock_recipe, recipe = beryllium_plate_hyarion},
+            {type = unlock_recipe, recipe = beryllium_nitride},
+            {type = unlock_recipe, recipe = carbon_nanotube_hyarion},
+            {type = unlock_recipe, recipe = rocket_part_hyarion}
+        }
+    end
 end

@@ -32,6 +32,32 @@ if mods[muria_mods] then
         }
     })
 
+    -- COPPER
+    copper_hydroxide_II_2 = copper_hydroxide_II .. "-2"
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. copper_hydroxide_II},
+            name = copper_hydroxide_II_2,
+            categories = {angels_chemical_smelting_4},
+            subgroup = is_copper_chemistry,
+            icons = TWO_D_I(copper_chloride_II, sodium_hydroxide_solution_angels, copper_hydroxide_II, sodium_chloride_solution),
+            order = a_b,
+            energy_required = 8, -- CuCl₂(s) + 2NaOH(aq) --> Cu(OH)₂(s) + 2NaCl(aq)
+            ingredients =
+            {
+                {type = item, name = copper_chloride_II, amount = 16},
+                {type = fluid, name = sodium_hydroxide_solution_angels, amount = 480}
+            },
+            results =
+            {
+                {type = item, name = copper_hydroxide_II, amount = 16},
+                {type = fluid, name = sodium_chloride_solution, amount = 240} -- 480
+            },
+            main_product = copper_hydroxide_II
+        }
+    })
+
     -- LEAD
     lead_powder_muria = "lead-powder-muria"
     TIMSABA.functions.create_recipes

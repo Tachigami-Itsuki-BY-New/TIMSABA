@@ -138,8 +138,8 @@ TIMSABA.functions.create_recipes
         subgroup = is_holmium,
         icons = TWO_I(holmium_processed, holmium_pellet),
         order = c,
-        ingredients = {{type = item, name = holmium_processed, amount = 2}},
-        results = {{type = item, name = holmium_pellet, amount = 2}},
+        ingredients = {{type = item, name = holmium_processed, amount = 4}},
+        results = {{type = item, name = holmium_pellet, amount = 4}},
         main_product = holmium_pellet
     },
     {

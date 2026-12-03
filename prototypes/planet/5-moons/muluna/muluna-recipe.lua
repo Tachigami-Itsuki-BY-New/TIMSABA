@@ -3,6 +3,7 @@ if mods[muluna_mods] then
     data:extend
     ({
         {
+            localised_description = {"recipe-description.muluna-regolith-digging"},
             type = recipe,
             name = lunar_regolith,
             categories = {"ground-digging"},

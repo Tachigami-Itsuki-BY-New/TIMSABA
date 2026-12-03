@@ -240,7 +240,7 @@ if mods[vesta_mods] then
     data_recipe[co2_filter_carbon].surface_conditions = {{property = pressure, min = 500, max = 500}}
 
     data_recipe[carbon_super_cooling].subgroup = is_vesta_recipe
-    data_recipe[carbon_super_cooling].icons = TWO_D_I(nitrogen_liquid, carbon_monoxide_angels, carbon_angels, nitrogen_oxide)
+    data_recipe[carbon_super_cooling].icons = TWO_D_I(nitrogen_liquid, carbon_monoxide_angels, carbon_angels, nitrogen_oxide_I_gas)
     data_recipe[carbon_super_cooling].order = e_d
     -- N₂(l) + CO(g) --> C(s) + N₂O(g)
     data_recipe[carbon_super_cooling].ingredients =
@@ -251,7 +251,7 @@ if mods[vesta_mods] then
     data_recipe[carbon_super_cooling].results =
     {
         {type = item, name = carbon_angels, amount = 2},
-        {type = fluid, name = nitrogen_oxide, amount = 30}
+        {type = fluid, name = nitrogen_oxide_I_gas, amount = 30}
     }
     data_recipe[carbon_super_cooling].main_product = carbon_angels
 
@@ -791,7 +791,6 @@ if mods[vesta_mods] then
         added_recipe_in_planet_discovery_vesta(methane_vesta)
         added_recipe_in_planet_discovery_vesta(helium_vesta)
         added_recipe_in_planet_discovery_vesta(helium_vesta_alt)
-        added_recipe_in_planet_discovery_vesta(iridium_ore)
 
         data_technology[tech_algea_culturing].effects =
         {
@@ -906,8 +905,7 @@ if mods[vesta_mods] then
         data_technology[tech_deuterium].effects =
         {
             {type = unlock_recipe, recipe = deuterium_mods},
-            {type = unlock_recipe, recipe = tritium_mods},
-            {type = unlock_recipe, recipe = iridium_ore}
+            {type = unlock_recipe, recipe = tritium_mods}
         }
 
         added_recipe_in_tech_gas_manipulation_science_pack(rocket_fuel_from_vesta)

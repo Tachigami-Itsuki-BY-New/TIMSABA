@@ -98,14 +98,14 @@ function ANGELS.functions.create_ore_processing(ore, subgroup, order, result)
         {
             localised_name = {"recipe-name.sorting-recipe", {"item-name." .. ore}},
             name = ore .. _sorting,
-            categories = {angels_ore_sorting_5},
+            categories = {angels_ore_sorting_1},
             subgroup = subgroup,
             icons = RECYCLING_I(recycling_png, ore),
             order = order,
             allow_productivity = true,
             energy_required = 8,
-            ingredients = {{type = item, name = ore, amount = 16}},
-            results = {{type = item, name = result, amount = 4}},
+            ingredients = {{type = item, name = ore, amount = 32}},
+            results = {{type = item, name = result, amount = 8}},
             hide_from_signal_gui = false
         }
     })

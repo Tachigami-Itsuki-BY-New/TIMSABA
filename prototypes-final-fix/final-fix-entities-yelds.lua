@@ -1061,14 +1061,8 @@ if mods[muria_mods] then
     data_plant["metallic-lichen-colony"].minable.results =
     {
         {type = item, name = acidophile_lichen, amount_min = 0, amount_max = 4},
-        {type = item, name = ore_saphirite, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_jivolite, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_stiratite, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_crotinnium, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_rubyte, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_bobmonium, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_senaite, amount_min = 2, amount_max = 8},
-        {type = item, name = ore_franckeite, amount_min = 2, amount_max = 8}
+        {type = item, name = iron_chloride_III, amount_min = 2, amount_max = 8},
+        {type = item, name = copper_chloride_II, amount_min = 2, amount_max = 8}
     }
 
     data_plant["cotunnite-lichen-colony"].minable.results =

@@ -443,7 +443,7 @@ data:extend
             {type = unlock_recipe, recipe = thorium_oxide_IV_2},
             {type = unlock_recipe, recipe = ammonium_nitrate_2},
             {type = unlock_recipe, recipe = gaseous_nitric_acid},
-            {type = unlock_recipe, recipe = nitric_acid_2}
+            {type = unlock_recipe, recipe = gaseous_nitric_acid_cooling}
         },
         unit =
         {
@@ -532,7 +532,7 @@ data:extend
         name = tech_molybdenum_smelting_2,
         icon = graphics_molybdenum_smelting_tech,
         icon_size = 256,
-        prerequisites = {tech_powellite_processing_2, tech_molybdenum_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5},
+        prerequisites = {tech_powellite_processing_2, tech_molybdenum_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_potassium_processing},
         effects =
         {
             {type = unlock_recipe, recipe = molybdenum_processed},

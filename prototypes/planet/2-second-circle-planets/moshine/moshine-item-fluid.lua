@@ -233,7 +233,7 @@ if mods[moshine_mods] then
     TIMSABA.functions.create_items
     ({
         {
-            localised_description = show_formula and {chemical_formula, "K(Mg,Fe,Al)[font=default-tiny-bold]2-3[/font][Si[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]10[/font]](OH,F)[font=default-tiny-bold]2[/font]"} or nil,
+            localised_description = show_formula and {chemical_formula, "K(Mg,Fe)[font=default-tiny-bold]3[/font][AlSi[font=default-tiny-bold]3[/font]O[font=default-tiny-bold]10[/font]](OH,F)[font=default-tiny-bold]2[/font]"} or nil,
             name = biotite_mica,
             subgroup = is_biotite_mica,
             icon = graphics_moshine .. biotite_mica .. ".png",

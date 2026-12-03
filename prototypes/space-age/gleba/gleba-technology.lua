@@ -1,4 +1,5 @@
 planet_discovery_gleba = "planet-discovery-gleba"
+tech_tree_seeding = "tree-seeding"
 data:extend
 ({
     {

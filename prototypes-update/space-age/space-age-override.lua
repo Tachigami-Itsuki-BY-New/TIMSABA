@@ -247,7 +247,7 @@ data_recipe[cargo_landing_pad].ingredients =
     {type = item, name = heat_shielding_tile, amount = 128},
     {type = item, name = advanced_processing_unit, amount = 8},
     {type = item, name = reinforced_concrete, amount = 128},
-    {type = item, name = molybdenum_rhenium_plate, amount = 32}
+    {type = item, name = copper_tungsten_plate_bob, amount = 32}
 }
 data_cargo_landing_pad[cargo_landing_pad].subgroup = space_platform
 data_cargo_landing_pad[cargo_landing_pad].order = c_a .. "[" .. cargo_landing_pad .. "]"

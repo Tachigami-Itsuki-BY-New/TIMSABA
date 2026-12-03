@@ -184,10 +184,10 @@ if mods[secretas_frozeta_mods] then
     table.insert(data_technology[golden_science_pack].effects, {type = unlock_recipe, recipe = frozeta_slag_processing})
     table.insert(data_technology[golden_science_pack].effects, {type = unlock_recipe, recipe = golden_biter_egg})
 
-    data_technology[spaceship_scrap_recycling .. _productivity].prerequisites = {golden_science_pack}
+    data_technology[spaceship_scrap_recycling .. _productivity].prerequisites = {cryogenic_science_pack, golden_science_pack}
 
     local tech_transport_belt_capacity_3_Secretas = "transport-belt-capacity-3-Secretas"
-    data_technology[tech_transport_belt_capacity_3_Secretas].prerequisites = {golden_science_pack, tech_transport_belt_capacity_2}
+    data_technology[tech_transport_belt_capacity_3_Secretas].prerequisites = {cryogenic_science_pack, golden_science_pack, tech_transport_belt_capacity_2}
     data_technology[tech_transport_belt_capacity_3_Secretas].unit.ingredients =
     {
         {automation_science_pack, 1},
@@ -240,7 +240,8 @@ if mods[secretas_frozeta_mods] then
     add_effects(interstellar_science_pack)
     add_effects(golden_science_pack)
 
-    data_technology["worker-robots-storage-4"].prerequisites = {golden_science_pack, "worker-robots-storage-3"}
+    data_technology["worker-robots-storage-4"].prerequisites = {cryogenic_science_pack, golden_science_pack, "worker-robots-storage-3"}
+    data_technology["worker-robots-storage-8"].prerequisites = {promethium_science_pack, "worker-robots-storage-7"}
 
     -- ADD
     local function add_ingredients(recipe_name)

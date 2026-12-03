@@ -175,7 +175,7 @@ local function oxide_asteroid_crushing(name, categories, order, type_results, re
 
     TIMSABA.functions.create_recipes({recipe})
 end
-oxide_asteroid_crushing(oxide_asteroid_crushing_2,               {chemistry}, e_b, fluid,              nitrogen_oxide, 120)
+oxide_asteroid_crushing(oxide_asteroid_crushing_2,               {chemistry}, e_b, fluid,        nitrogen_oxide_I_gas, 120)
 oxide_asteroid_crushing(oxide_asteroid_crushing_3,               {chemistry}, e_c, fluid,          chlorine_oxide_gas, 120)
 oxide_asteroid_crushing(oxide_asteroid_crushing_4,                {crushing}, e_d,  item,                sodium_oxide, 8)
 oxide_asteroid_crushing(oxide_asteroid_crushing_5,                {crushing}, e_e,  item,               lithium_oxide, 8)
@@ -241,12 +241,12 @@ TIMSABA.functions.create_recipes
         name = nitrogen_oxide_separation,
         categories = {chemistry},
         subgroup = is_space_processing_2,
-        icons = THREE_R_I(nitrogen_oxide, nitrogen_angels, oxygen_angels),
+        icons = THREE_R_I(nitrogen_oxide_I_gas, nitrogen_angels, oxygen_angels),
         order = b,
         -- 2N₂O(g) --> 2N₂(g) + O₂(g)
         ingredients =
         {
-            {type = fluid, name = nitrogen_oxide, amount = 60},
+            {type = fluid, name = nitrogen_oxide_I_gas, amount = 60},
         },
         results =
         {

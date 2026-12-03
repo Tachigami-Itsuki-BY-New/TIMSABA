@@ -171,6 +171,11 @@ if settings.startup[setting_horogon_extra_science_packs].value == false then
     end
 end
 
+TIMSABA.functions.auto_added_science_pack(space_science_pack, space_science_pack)
+TIMSABA.functions.auto_added_science_pack(metallurgic_science_pack, metallurgic_science_pack)
+TIMSABA.functions.auto_added_science_pack(agricultural_science_pack, agricultural_science_pack)
+TIMSABA.functions.auto_added_science_pack(electromagnetic_science_pack, electromagnetic_science_pack)
+TIMSABA.functions.auto_added_science_pack(cryogenic_science_pack, cryogenic_science_pack)
 TIMSABA.functions.auto_added_science_pack(promethium_science_pack, promethium_science_pack)
 
 -- MULUNA

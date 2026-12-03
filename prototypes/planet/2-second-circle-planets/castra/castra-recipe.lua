@@ -193,8 +193,8 @@ if mods[castra_mods] then
             subgroup = is_castra_nickel,
             icons = TWO_I(nickel_ore_bob, nickel_powder),
             order = a,
-            ingredients = {{type = item, name = nickel_ore_bob, amount = 16}},
-            results = {{type = item, name = nickel_powder, amount = 16}},
+            ingredients = {{type = item, name = nickel_ore_bob, amount = 8}},
+            results = {{type = item, name = nickel_powder, amount = 8}},
             main_product = nickel_powder,
             surface_conditions = {{property = pressure, min = 2254, max = 2254}}
         },

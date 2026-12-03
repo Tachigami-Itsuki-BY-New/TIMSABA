@@ -116,7 +116,7 @@ data_technology[tech_advanced_asteroid_processing].unit.ingredients =
 }
 
 if mods[arig_mods] then
-    table.insert(data_technology[tech_full_asteroid_processing].prerequisites, "planetaris-compression-science")
+    table.insert(data_technology[tech_full_asteroid_processing].prerequisites, tech_compression_science)
 end
 
 if mods[hyarion_mods] then
@@ -178,7 +178,9 @@ data_technology[tech_asteroid_productivity].unit.ingredients =
 }
 
 if mods["CargoBayLimitResearch"] then
-    data_technology["cargo-bay-limit-1"].unit.ingredients =
+    local tech_cargo_bay_limit_1 = "cargo-bay-limit-1"
+    table.insert(data_technology[tech_cargo_bay_limit_1].prerequisites, space_science_pack)
+    data_technology[tech_cargo_bay_limit_1].unit.ingredients =
     {
         {automation_science_pack, 1},
         {logistic_science_pack, 1},
@@ -256,7 +258,7 @@ if mods[quality_mods] then
         }
     else
         if data_module[quality_module_7] then
-            data_technology[tech_legendary_quality].prerequisites = {quality_module_7}
+            data_technology[tech_legendary_quality].prerequisites = {cryogenic_science_pack, quality_module_7}
         end
         data_technology[tech_legendary_quality].unit.ingredients =
         {
