@@ -448,8 +448,26 @@ if mods[aegis_bellicos_mods] then
     }
 
     data_technology[railgun .. "-shooting-speed-1"].prerequisites = {railgun}
+    data_technology[railgun .. "-shooting-speed-1"].unit.ingredients =
+    {
+        {automation_science_pack, 1},
+        {logistic_science_pack, 1},
+        {military_science_pack, 1},
+        {chemical_science_pack, 1},
+        {production_science_pack, 1},
+        {utility_science_pack, 1}
+    }
 
     data_technology[railgun .. "-damage-1"].prerequisites = {railgun}
+    data_technology[railgun .. "-damage-1"].unit.ingredients =
+    {
+        {automation_science_pack, 1},
+        {logistic_science_pack, 1},
+        {military_science_pack, 1},
+        {chemical_science_pack, 1},
+        {production_science_pack, 1},
+        {utility_science_pack, 1}
+    }
 
     -- ADD
     local function add_prerequisites(tech_name)

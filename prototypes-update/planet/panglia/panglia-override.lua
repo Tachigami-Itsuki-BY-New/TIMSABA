@@ -1059,6 +1059,7 @@ if mods[panglia_mods] then
         }
     end
 
+    table.insert(data_technology[matter_printer_entity .. _technology].prerequisites, "panglia_tech_" .. timewarp_data)
     data_technology[matter_printer_entity .. _technology].unit.ingredients =
     {
         {automation_science_pack, 1},
@@ -1110,6 +1111,8 @@ if mods[panglia_mods] then
     table.insert(data_technology[electronic_circuit .. _productivity].effects, {type = change_recipe_productivity, recipe = electronic_circuit_from_panglite_fiber, change = 0.1})
     table.insert(data_technology[advanced_circuit .. _productivity].effects, {type = change_recipe_productivity, recipe = advanced_circuit_from_panglite_fiber, change = 0.1})
     table.insert(data_technology[tech_advanced_processing_unit .. _productivity].effects, {type = change_recipe_productivity, recipe = advanced_processing_unit_from_panglite_fiber, change = 0.1})
+
+    table.insert(data_technology["panglia_dna_manipulation_testing"].prerequisites, "panglia_tech_" .. timewarp_data)
 
     -- ENERGY ROOTS
     data_generator["panglia_energy_roots"].fluid_usage_per_tick = 7.5/60

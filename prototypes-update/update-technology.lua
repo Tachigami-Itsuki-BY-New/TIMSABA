@@ -94,6 +94,37 @@ data_technology[tech_electric_substation_1].unit.ingredients =
 
 data_technology[tech_electric_substation_2].prerequisites = {tech_electric_substation_1, chemical_science_pack, tech_aluminium_smelting_1}
 
+local tech_toolbelt_3 = "toolbelt-3"
+table.insert(data_technology[tech_toolbelt_3].prerequisites, production_science_pack)
+data_technology[tech_toolbelt_3].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1}
+}
+
+local tech_toolbelt_4 = "toolbelt-4"
+table.insert(data_technology[tech_toolbelt_4].prerequisites, utility_science_pack)
+data_technology[tech_toolbelt_4].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1},
+    {utility_science_pack, 1}
+}
+
+data_technology["toolbelt-5"].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1},
+    {utility_science_pack, 1},
+    {space_science_pack, 1}
+}
+
 -- ADVANCED LOGISTICS
 data_technology[tech_lamp].prerequisites = {tech_rubbers}
 
@@ -276,11 +307,11 @@ data_technology[tech_electronics_0].effects =
     {type = unlock_recipe, recipe = small_electric_pole}
 }
 
-data_technology[boiler_3].prerequisites = {boiler_2, tech_brass_processing}
+data_technology[boiler_3].prerequisites = {boiler_2, tech_brass_processing, chemical_science_pack}
 data_technology[boiler_4].prerequisites = {boiler_3, tech_tungsten_processing}
 table.insert(data_technology[boiler_5].prerequisites, tech_molybdenum_rhenium_processing)
 
-data_technology[steam_engine_3].prerequisites = {steam_engine_2, tech_brass_processing}
+data_technology[steam_engine_3].prerequisites = {steam_engine_2, tech_brass_processing, chemical_science_pack}
 data_technology[steam_engine_4].prerequisites = {steam_engine_3, tech_tungsten_processing}
 data_technology[steam_engine_5].prerequisites = {steam_engine_4, tech_copper_tungsten_processing}
 table.insert(data_technology[steam_engine_6].prerequisites, tech_molybdenum_processing)
@@ -289,7 +320,6 @@ table.insert(data_technology[steam_engine_6].prerequisites, tech_molybdenum_rhen
 
 if settings.startup[setting_bobmods_power_fluidgenerator].value then
     data_technology[fluid_generator_2].prerequisites = {tech_fluid_generator_1, tech_brass_processing, tech_aluminium_smelting_1, chemical_science_pack}
-
     data_technology[fluid_generator_3].prerequisites = {tech_tungsten_processing, fluid_generator_2}
 end
 
@@ -310,7 +340,6 @@ data_technology[tech_heat_pipe_1].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1}
 }
 
@@ -319,7 +348,6 @@ data_technology[tech_heat_exchanger_1].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1}
 }
 
@@ -328,7 +356,6 @@ data_technology[heat_pipe_2].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1},
     {production_science_pack, 1}
 }
@@ -338,7 +365,6 @@ data_technology[heat_exchanger_2].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1},
     {production_science_pack, 1}
 }
@@ -348,7 +374,6 @@ data_technology[heat_pipe_3].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1},
     {production_science_pack, 1},
     {utility_science_pack, 1}
@@ -359,7 +384,6 @@ data_technology[heat_exchanger_3].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1},
     {production_science_pack, 1},
     {utility_science_pack, 1}
@@ -370,7 +394,6 @@ data_technology[heat_pipe_4].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1},
     {production_science_pack, 1},
     {utility_science_pack, 1},
@@ -382,7 +405,6 @@ data_technology[heat_exchanger_4].unit.ingredients =
 {
     {automation_science_pack, 1},
     {logistic_science_pack, 1},
-    {military_science_pack, 1},
     {chemical_science_pack, 1},
     {production_science_pack, 1},
     {utility_science_pack, 1},
@@ -1035,7 +1057,7 @@ data_technology[atomic_rocket].unit.ingredients =
     {utility_science_pack, 1}
 }
 
-data_technology[tank_1].prerequisites = {explosives, "automobilism", tech_brass_processing, tech_invar_smelting_1, tech_military_2}
+data_technology[tank_1].prerequisites = {explosives, "automobilism", tech_brass_processing, tech_invar_smelting_1, tech_military_2, military_science_pack}
 data_technology[tank_1].unit.ingredients =
 {
     {automation_science_pack, 1},
@@ -1090,6 +1112,15 @@ if mods[bobvehicleequipment] then
         table.insert(data_technology[vehicle_solar_panel_eq_5].prerequisites, tech_rhenium_processing)
     end
 end
+
+data_technology[destroyer_entity].prerequisites = {"bob-gem-processing-3", tech_robotics_3, distractor_entity}
+table.insert(data_technology[destroyer_entity].unit.ingredients, {production_science_pack, 1})
+
+local tech_electric_weapons_damage_1 = "electric-weapons-damage-1"
+table.insert(data_technology[tech_electric_weapons_damage_1].prerequisites, utility_science_pack)
+table.insert(data_technology["electric-weapons-damage-2"].unit.ingredients, {production_science_pack, 1})
+table.insert(data_technology["electric-weapons-damage-3"].unit.ingredients, {production_science_pack, 1})
+table.insert(data_technology["electric-weapons-damage-4"].unit.ingredients, {production_science_pack, 1})
 
 -- ANGELS RESOURCE REFINING
 if mods[lignumis_mods] then
@@ -2076,7 +2107,14 @@ data_technology[tech_water_treatment_4].effects =
 
 table.insert(data_technology[tech_water_treatment_6].prerequisites, tech_molybdenum_rhenium_processing)
 
-data_technology[electric_boiler_3].prerequisites = {electric_boiler_2, tech_advanced_chemistry_4, tech_tungsten_processing}
+data_technology[electric_boiler_3].prerequisites = {electric_boiler_2, tech_tungsten_processing, production_science_pack}
+data_technology[electric_boiler_3].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1}
+}
 
 data_technology[tech_coolant_1].prerequisites = {"angels-cooling", tech_slag_processing_2, "angels-oil-processing", battery_lithium_ion}
 data_technology[tech_coolant_1].effects =
@@ -2445,6 +2483,8 @@ data_technology[tech_bio_refugium_fish_2].effects =
     {type = unlock_recipe, recipe = dorflurp_jellyfish},
     {type = unlock_recipe, recipe = santa_ray}
 }
+
+table.insert(data_technology[tech_bio_refugium_hatchery_1].prerequisites, tech_gardens_2)
 
 data_technology[tech_bio_refugium_butchery_1].effects =
 {

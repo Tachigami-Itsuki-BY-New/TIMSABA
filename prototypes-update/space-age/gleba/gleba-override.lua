@@ -530,6 +530,17 @@ data_technology[planet_discovery_gleba].unit.ingredients =
     {space_science_pack, 1}
 }
 
+data_technology["health"].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1},
+    {utility_science_pack, 1},
+    {space_science_pack, 1},
+    {agricultural_science_pack, 1}
+}
+
 table.insert(data_technology[jellynut].effects, {type = unlock_recipe, recipe = jivolite_bacteria})
 
 table.insert(data_technology[yumako].effects, {type = unlock_recipe, recipe = crotinnium_bacteria})
@@ -587,6 +598,16 @@ data_technology[carbon_fiber].unit.ingredients =
 if mods[bobtech] then
     table.insert(data_technology[biolab].prerequisites, "bob-advanced-research")
 end
+data_technology[biolab].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1},
+    {utility_science_pack, 1},
+    {space_science_pack, 1},
+    {agricultural_science_pack, 1}
+}
 
 data_technology[toolbelt_eq].prerequisites = {carbon_fiber}
 data_technology[toolbelt_eq].unit.ingredients =

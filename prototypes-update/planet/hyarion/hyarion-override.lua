@@ -914,13 +914,11 @@ if mods[hyarion_mods] then
         {type = unlock_recipe, recipe = bismuth_transistor}
     }
     table.insert(data_technology[planetaris_bismuth_processing].unit.ingredients, {utility_science_pack, 1})
-    table.insert(data_technology[planetaris_bismuth_processing].unit.ingredients, {cryogenic_science_pack, 1})
 
+    data_technology[electromagnetic_radar].prerequisites = {planetaris_bismuth_processing}
     table.insert(data_technology[electromagnetic_radar].unit.ingredients, {utility_science_pack, 1})
-    table.insert(data_technology[electromagnetic_radar].unit.ingredients, {cryogenic_science_pack, 1})
 
     table.insert(data_technology[zero_grav_accumulator].unit.ingredients, {utility_science_pack, 1})
-    table.insert(data_technology[zero_grav_accumulator].unit.ingredients, {cryogenic_science_pack, 1})
 
     data_assembling[assembling_machine_3].next_upgrade = assembling_machine_4
     data_assembling[assembling_machine_4].next_upgrade = assembling_machine_5

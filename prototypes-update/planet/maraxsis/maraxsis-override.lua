@@ -189,6 +189,7 @@ if mods[maraxsis_mods] then
     data_item[ooozma_specimen].order = i
     data_item[ooozma_specimen].stack_size = 200
 
+    data_item[hydraulic_science_pack].localised_description = nil
     data_item[hydraulic_science_pack].subgroup = is_maraxsis_recipe
     data_item[hydraulic_science_pack].order = j
     data_recipe[hydraulic_science_pack].subgroup = is_maraxsis_recipe

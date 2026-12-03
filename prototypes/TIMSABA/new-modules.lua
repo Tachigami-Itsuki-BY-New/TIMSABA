@@ -291,9 +291,6 @@ if mods[bobmodules] then
                 }
             }
         })
-        if name ~= agricultural_module_6 then
-            table.insert(data_technology[name].unit.ingredients, {cryogenic_science_pack, 1})
-        end
     end
     create_agricultural_module_technology(agricultural_module_6, agricultural, 6, {agricultural_module_5, productivity_module_6, pollution_create_module_6}, 350)
     create_agricultural_module_technology(agricultural_module_7, agricultural, 7, {agricultural_module_6, productivity_module_7, pollution_create_module_7}, 450)
