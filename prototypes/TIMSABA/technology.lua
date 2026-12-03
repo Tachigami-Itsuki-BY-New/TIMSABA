@@ -443,7 +443,7 @@ data:extend
             {type = unlock_recipe, recipe = thorium_oxide_IV_2},
             {type = unlock_recipe, recipe = ammonium_nitrate_2},
             {type = unlock_recipe, recipe = gaseous_nitric_acid},
-            {type = unlock_recipe, recipe = nitric_acid_2}
+            {type = unlock_recipe, recipe = gaseous_nitric_acid_cooling}
         },
         unit =
         {

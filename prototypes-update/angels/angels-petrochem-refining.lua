@@ -412,11 +412,14 @@ data_recipe[nitrogen_monoxide_angels].main_product = nitrogen_monoxide_angels
 
 data_fluid[nitrogen_dioxide_angels].order = d
 TIMSABA.barreling.add_gas(nitrogen_dioxide_angels)
-data_recipe[nitrogen_dioxide_angels].icons = THREE_I(oxygen_angels, nitrogen_monoxide_angels, nitrogen_dioxide_angels)
+data_recipe[nitrogen_dioxide_angels].icons = THREE_I(nitrogen_monoxide_angels, oxygen_angels, nitrogen_dioxide_angels)
 data_recipe[nitrogen_dioxide_angels].order = d
 data_recipe[nitrogen_dioxide_angels].energy_required = 4 -- 2NO(g) + O₂(g) --> 2NO₂(g)
-data_recipe[nitrogen_dioxide_angels].ingredients[1].amount = 30
-data_recipe[nitrogen_dioxide_angels].ingredients[2].amount = 60
+data_recipe[nitrogen_dioxide_angels].ingredients =
+{
+    {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
+    {type = fluid, name = oxygen_angels, amount = 30}
+}
 data_recipe[nitrogen_dioxide_angels].results[1].amount = 60
 
 data_fluid[urea_solution_angels].localised_name = {"fluid-name.urea-solution"}
@@ -432,23 +435,25 @@ data_recipe[urea_solution_angels].results = {{type = fluid, name = urea_solution
 
 data_fluid[nitric_acid_angels].order = f
 TIMSABA.barreling.add_dangerous_fluid(nitric_acid_angels)
-data_recipe[nitric_acid_angels].categories = {angels_advanced_chemistry}
-data_recipe[nitric_acid_angels].icons = THREE_D_I(nitrogen_dioxide_angels, water_purified_angels, oxygen_angels, nitric_acid_angels)
+data_recipe[nitric_acid_angels].icons = TWO_D_I(nitrogen_dioxide_angels, water_purified_angels, nitric_acid_angels, nitrous_acid)
 data_recipe[nitric_acid_angels].order = f
-data_recipe[nitric_acid_angels].energy_required = 8 -- 4NO₂(g) + 2H₂O(l) + O₂(g) --> 4HNO₃(l)
+data_recipe[nitric_acid_angels].energy_required = 4 -- 2NO₂(g) + H₂O(l) --> HNO₃(l) + HNO₂(l)
 data_recipe[nitric_acid_angels].ingredients =
 {
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 240},
-    {type = fluid, name = water_purified_angels, amount = 120},
-    {type = fluid, name = oxygen_angels, amount = 60}
+    {type = fluid, name = nitrogen_dioxide_angels, amount = 120},
+    {type = fluid, name = water_purified_angels, amount = 60}
 }
-data_recipe[nitric_acid_angels].results[1].amount = 240
+data_recipe[nitric_acid_angels].results =
+{
+    {type = fluid, name = nitric_acid_angels, amount = 60},
+    {type = fluid, name = nitrous_acid, amount = 60}
+}
 
 data_recipe[sodium_nitrate_acid_processing].categories = {chemistry}
 data_recipe[sodium_nitrate_acid_processing].subgroup = is_nitrogen_fluids
 data_recipe[sodium_nitrate_acid_processing].icons = TWO_D_I(sodium_nitrate_angels, sulfuric_acid_angels, nitric_acid_angels, sodium_sulfate_angels)
 data_recipe[sodium_nitrate_acid_processing].order = f_a
-data_recipe[sodium_nitrate_acid_processing].energy_required = 4 -- 2NaNO₃(s) + H₂SO₄(l) --> Na₂SO₄(s) + 2HNO₃(l)
+data_recipe[sodium_nitrate_acid_processing].energy_required = 4 -- 2NaNO₃(s) + H₂SO₄(l) --> 2HNO₃(l) + Na₂SO₄(s)
 data_recipe[sodium_nitrate_acid_processing].ingredients[1].amount = 4
 data_recipe[sodium_nitrate_acid_processing].ingredients[2].amount = 30
 data_recipe[sodium_nitrate_acid_processing].results =

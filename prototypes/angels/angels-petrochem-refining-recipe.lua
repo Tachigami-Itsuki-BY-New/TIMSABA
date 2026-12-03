@@ -271,7 +271,9 @@ TIMSABA.functions.create_recipes
 ammonium_nitrate_2 = "ammonium-nitrate-2"
 ammonium_chloride_reprocess = "ammonium-chloride-reprocess"
 ammonium_hydrosulfate_reprocess = "ammonium-hydrosulfate-reprocess"
+gaseous_nitric_acid_cooling = "gaseous-nitric-acid-cooling"
 nitric_acid_2 = "nitric-acid-liquid-2"
+nitric_acid_3 = "nitric-acid-liquid-3"
 melamine_solution_2 = "melamine-solution-2"
 ammonium_chloride_solution_2 = "ammonium-chloride-solution-2"
 ammonium_sulfate_solution_2 = "ammonium-sulfate-solution-2"
@@ -289,7 +291,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = ammonium_nitrate_angels, amount = 4},
-            {type = fluid, name = steam, amount = 60}
+            {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = ammonium_nitrate_angels
     },
@@ -410,8 +412,7 @@ TIMSABA.functions.create_recipes
     },
     -- FLUID
     {
-        localised_name = {"fluid-name." .. nitric_acid_angels},
-        name = nitric_acid_2,
+        name = gaseous_nitric_acid_cooling,
         categories = {angels_cooling},
         subgroup = is_nitrogen_fluids,
         energy_required = 4, -- HNO₃(g) -coolant-> HNO₃(l)
@@ -426,6 +427,47 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = nitric_acid_angels, amount = 60},
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
+        },
+        main_product = nitric_acid_angels
+    },
+    {
+        localised_name = {"fluid-name." .. nitric_acid_angels},
+        name = nitric_acid_2,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_nitrogen_fluids,
+        icons = THREE_D_I(nitrous_acid, chlorine_angels, water_purified_angels, nitric_acid_angels, nil, hydrogen_chloride_angels),
+        order = f_c,
+        energy_required = 8, -- HNO₂(l) + Cl₂(g) + H₂O(l) --> HNO₃(l) + 2HCl(g)
+        ingredients =
+        {
+            {type = fluid, name = nitrogen_oxide_III_liquid, amount = 240},
+            {type = fluid, name = chlorine_angels, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        },
+        results =
+        {
+            {type = fluid, name = nitric_acid_angels, amount = 240},
+            {type = fluid, name = hydrogen_chloride_angels, amount = 480}
+        },
+        main_product = nitric_acid_angels
+    },
+    {
+        localised_name = {"fluid-name." .. nitric_acid_angels},
+        name = nitric_acid_3,
+        categories = {chemistry},
+        subgroup = is_nitrogen_fluids,
+        icons = TWO_D_I(nitrous_acid, hydrogen_peroxide, nitric_acid_angels, water_purified_angels),
+        order = f_d,
+        -- HNO₂(l) + H₂O₂(l) --> HNO₃(l) + H₂O(l)
+        ingredients =
+        {
+            {type = fluid, name = nitrous_acid, amount = 60},
+            {type = fluid, name = hydrogen_peroxide, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = nitric_acid_angels, amount = 60},
+            {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
         main_product = nitric_acid_angels
     },
@@ -592,7 +634,7 @@ TIMSABA.functions.create_recipes
 })
 
 -- NITROGEN 2
-gaseous_nitric_acid_cooling = "gaseous-nitric-acid-cooling"
+nitrous_acid_decomposition = "nitrous-acid-decomposition"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -643,6 +685,56 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
         main_product = lauryl_dimethylamine_oxide_solution
+    },
+    {
+        name = nitrogen_oxide_III_liquid,
+        categories = {angels_cooling},
+        subgroup = is_nitrogen_fluids_2,
+        icons = THREE_I(nitrogen_monoxide_angels, nitrogen_dioxide_angels, nitrogen_oxide_III_liquid),
+        order = e,
+        -- NO(g) + NO₂(g) --> N₂O₃(l)
+        ingredients =
+        {
+            {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
+            {type = fluid, name = nitrogen_dioxide_angels, amount = 60}
+        },
+        results = {{type = fluid, name = nitrogen_oxide_III_liquid, amount = 60}},
+        main_product = nitrogen_oxide_III_liquid
+    },
+    {
+        name = nitrous_acid,
+        categories = {chemistry},
+        subgroup = is_nitrogen_fluids_2,
+        icons = THREE_I(nitrogen_oxide_III_liquid, water_purified_angels, nitrous_acid),
+        order = f,
+        -- N₂O₃(l) + H₂O(l) --> 2HNO₂(l)
+        ingredients =
+        {
+            {type = fluid, name = nitrogen_oxide_III_liquid, amount = 30},
+            {type = fluid, name = water_purified_angels, amount = 30}
+        },
+        results = {{type = fluid, name = nitrous_acid, amount = 60}},
+        main_product = nitrous_acid
+    },
+    {
+        name = nitrous_acid_decomposition,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_nitrogen_fluids_2,
+        icons = FIVE_R_I(nitrous_acid, hydrogen_chloride_angels, nitrogen_monoxide_angels, chlorine_angels, steam),
+        order = f_a,
+        energy_required = 8, -- 2HNO₂(l) + 2HCl(g) --> 2NO(g) + Cl₂(g) + 2H₂O(g)
+        ingredients =
+        {
+            {type = fluid, name = nitrous_acid, amount = 240},
+            {type = fluid, name = hydrogen_chloride_angels, amount = 240}
+        },
+        results =
+        {
+            {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
+            {type = fluid, name = chlorine_angels, amount = 120},
+            {type = fluid, name = steam, amount = 240}
+        },
+        main_product = nitrogen_monoxide_angels
     }
 })
 

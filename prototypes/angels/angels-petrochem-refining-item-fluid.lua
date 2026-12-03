@@ -229,7 +229,7 @@ dicyandiamide_solution = "dicyandiamide-solution"
 ammonium_sulfate_solution = "ammonium-sulfate-solution"
 acrylonitrile = "acrylonitrile-liquid"
 acetone_cyanohydrin = "acetone-cyanohydrin-liquid"
-nitrogen_oxide = "nitrogen-oxide-gas"
+nitrogen_oxide_I_gas = "nitrogen-oxide-I-gas"
 adiponitrile_liquid = "adiponitrile-liquid"
 imidazole_solution = "imidazole-solution"
 TIMSABA.functions.create_fluids
@@ -281,9 +281,9 @@ TIMSABA.functions.create_fluids
     },
     {
         localised_description = show_formula and {chemical_formula, "N[font=default-tiny-bold]2[/font]O"} or nil,
-        name = nitrogen_oxide,
+        name = nitrogen_oxide_I_gas,
         subgroup = is_nitrogen_fluids,
-        icon = graphics_petrochem_nitrogen .. nitrogen_oxide .. ".png",
+        icon = graphics_petrochem_nitrogen .. nitrogen_oxide_I_gas .. ".png",
         order = u,
         base_color = TIMSABA.functions.fluid_color("N2O"),
         flow_color = TIMSABA.functions.flow_color("N2O")
@@ -312,7 +312,7 @@ TIMSABA.barreling.add_dangerous_fluid(dicyandiamide_solution)
 TIMSABA.barreling.add_dangerous_fluid(ammonium_sulfate_solution)
 TIMSABA.barreling.add_dangerous_fluid(acrylonitrile)
 TIMSABA.barreling.add_dangerous_fluid(acetone_cyanohydrin)
-TIMSABA.barreling.add_gas(nitrogen_oxide)
+TIMSABA.barreling.add_gas(nitrogen_oxide_I_gas)
 TIMSABA.barreling.add_dangerous_fluid(adiponitrile_liquid)
 TIMSABA.barreling.add_dangerous_fluid(imidazole_solution)
 
@@ -321,6 +321,8 @@ ammonium_nitrate_solution = "ammonium-nitrate-solution"
 gaseous_nitric_acid = "gaseous-nitric-acid"
 lauryl_dimethylamine_solution = "lauryl-dimethylamine-solution"
 lauryl_dimethylamine_oxide_solution = "lauryl-dimethylamine-oxide-solution"
+nitrogen_oxide_III_liquid = "nitrogen-oxide-III-liquid"
+nitrous_acid = "nitrous-acid"
 TIMSABA.functions.create_fluids
 ({
     {
@@ -358,11 +360,31 @@ TIMSABA.functions.create_fluids
         order = d,
         base_color = TIMSABA.functions.fluid_color("C14H31NOWp"),
         flow_color = TIMSABA.functions.flow_color("C14H31NOWp")
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "N[font=default-tiny-bold]2[/font]O[font=default-tiny-bold]3[/font]"} or nil,
+        name = nitrogen_oxide_III_liquid,
+        subgroup = is_nitrogen_fluids_2,
+        icon = graphics_petrochem_nitrogen .. nitrogen_oxide_III_liquid .. ".png",
+        order = e,
+        base_color = TIMSABA.functions.fluid_color("N2O3"),
+        flow_color = TIMSABA.functions.flow_color("N2O3")
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "HNO[font=default-tiny-bold]2[/font]"} or nil,
+        name = nitrous_acid,
+        subgroup = is_nitrogen_fluids_2,
+        icon = graphics_petrochem_nitrogen .. nitrous_acid .. ".png",
+        order = f,
+        base_color = TIMSABA.functions.fluid_color("HNO2"),
+        flow_color = TIMSABA.functions.flow_color("HNO2")
     }
 })
 TIMSABA.barreling.add_dangerous_fluid(ammonium_nitrate_solution)
 TIMSABA.barreling.add_dangerous_fluid(lauryl_dimethylamine_solution)
 TIMSABA.barreling.add_dangerous_fluid(lauryl_dimethylamine_oxide_solution)
+TIMSABA.barreling.add_dangerous_fluid(nitrogen_oxide_III_liquid)
+TIMSABA.barreling.add_dangerous_fluid(nitrous_acid)
 
 -- FLUORINE FLUID
 hydrogen_fluoride_liquefied = "hydrogen-fluoride-liquefied"

@@ -240,7 +240,7 @@ if mods[vesta_mods] then
     data_recipe[co2_filter_carbon].surface_conditions = {{property = pressure, min = 500, max = 500}}
 
     data_recipe[carbon_super_cooling].subgroup = is_vesta_recipe
-    data_recipe[carbon_super_cooling].icons = TWO_D_I(nitrogen_liquid, carbon_monoxide_angels, carbon_angels, nitrogen_oxide)
+    data_recipe[carbon_super_cooling].icons = TWO_D_I(nitrogen_liquid, carbon_monoxide_angels, carbon_angels, nitrogen_oxide_I_gas)
     data_recipe[carbon_super_cooling].order = e_d
     -- N₂(l) + CO(g) --> C(s) + N₂O(g)
     data_recipe[carbon_super_cooling].ingredients =
@@ -251,7 +251,7 @@ if mods[vesta_mods] then
     data_recipe[carbon_super_cooling].results =
     {
         {type = item, name = carbon_angels, amount = 2},
-        {type = fluid, name = nitrogen_oxide, amount = 30}
+        {type = fluid, name = nitrogen_oxide_I_gas, amount = 30}
     }
     data_recipe[carbon_super_cooling].main_product = carbon_angels
 

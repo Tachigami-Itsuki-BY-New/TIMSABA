@@ -2109,6 +2109,7 @@ data_technology[tech_nitrogen_processing_2].effects =
     {type = unlock_recipe, recipe = sodium_nitrate_solution},
     {type = unlock_recipe, recipe = urea_solution_angels},
     {type = unlock_recipe, recipe = nitric_acid_angels},
+    {type = unlock_recipe, recipe = nitrous_acid_decomposition},
     {type = unlock_recipe, recipe = sodium_nitrate_acid_processing}
 }
 
@@ -2121,7 +2122,10 @@ data_technology[tech_nitrogen_processing_3].effects =
     {type = unlock_recipe, recipe = sodium_hypochlorite_solution_from_sodium_hydroxide_solution},
     {type = unlock_recipe, recipe = monochloramine_angels},
     {type = unlock_recipe, recipe = hydrazine_angels},
-    {type = unlock_recipe, recipe = solid_fuel_hydrazine}
+    {type = unlock_recipe, recipe = solid_fuel_hydrazine},
+    {type = unlock_recipe, recipe = nitrogen_oxide_III_liquid},
+    {type = unlock_recipe, recipe = nitrous_acid},
+    {type = unlock_recipe, recipe = nitric_acid_2}
 }
 
 data_technology[tech_nitrogen_processing_4].prerequisites = {tech_nitrogen_processing_3, tech_copper_tungsten_processing, tech_advanced_chemistry_5, tech_metallurgy_5}
@@ -2255,7 +2259,7 @@ table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_
 table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = methane_and_propene_from_butane})
 table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = ethane_and_ethylene_from_butane})
 
-data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3}
+data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3}
 data_technology[tech_advanced_chemistry_4].effects =
 {
     {type = unlock_recipe, recipe = electrolyser_4},
@@ -2267,7 +2271,8 @@ data_technology[tech_advanced_chemistry_4].effects =
     {type = unlock_recipe, recipe = advanced_gas_refinery_2},
     {type = unlock_recipe, recipe = oil_refinery_3},
     {type = unlock_recipe, recipe = separator_3},
-    {type = unlock_recipe, recipe = steam_cracker_3}
+    {type = unlock_recipe, recipe = steam_cracker_3},
+    {type = unlock_recipe, recipe = nitric_acid_3}
 }
 
 table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_stone_smelting_4)
