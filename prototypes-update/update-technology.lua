@@ -260,8 +260,9 @@ if data_technology[heavy_spidertron] then
     table.insert(data_technology[heavy_spidertron].unit.ingredients, {agricultural_science_pack, 1})
 end
 
-local tech_robo_modular_2 = "bob-robo-modular-2"
-data_technology[tech_robo_modular_2].prerequisites = {"bob-robo-modular-1", tech_cobalt_steel_smelting_1, battery_lithium_ion}
+data_technology[tech_robo_modular_2].prerequisites = {tech_robo_modular_1, tech_cobalt_processing, battery_lithium_ion}
+data_technology[tech_robo_modular_3].prerequisites = {tech_robo_modular_2, tech_titanium_processing, battery_silver_zinc, processing_unit}
+data_technology[tech_robo_modular_4].prerequisites = {tech_robo_modular_3, tech_nitinol_processing, tech_battery_4, advanced_processing_unit}
 
 -- PRODUCTION
 data_technology[tech_electronics_0].effects =
@@ -2053,6 +2054,7 @@ data_technology[tech_water_washing_2].effects =
     {type = unlock_recipe, recipe = landfill_from_mud}
 }
 
+table.insert(data_technology[tech_water_treatment_3].prerequisites, tech_water_washing_2)
 data_technology[tech_water_treatment_3].effects =
 {
     {type = unlock_recipe, recipe = heavy_offshore_pump},
@@ -2423,6 +2425,9 @@ table.insert(data_technology[tech_bio_wood_processing_3].prerequisites, tech_bio
 data_technology[tech_bio_wood_processing_3].effects = {{type = unlock_recipe, recipe = resin_from_wood}}
 
 -- ANGELS BIOPROCESSING VEGETABLES
+if mods[lignumis_mods] then
+    table.insert(data_technology[tech_gardens_1].prerequisites, tech_tree_seeding)
+end
 table.insert(data_technology[tech_gardens_3].prerequisites, tech_brass_processing)
 table.insert(data_technology[tech_gardens_3].effects, {type = unlock_recipe, recipe = seed_extractor_2})
 

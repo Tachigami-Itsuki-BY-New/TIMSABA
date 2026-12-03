@@ -718,6 +718,9 @@ if mods[maraxsis_mods] then
     data_technology[planet_discovery_maraxsis].prerequisites = {tech_full_asteroid_processing}
     table.insert(data_technology[planet_discovery_maraxsis].effects, {type = unlock_recipe, recipe = spidertron_dock})
 
+    local tech_ducts = "ducts"
+    table.insert(data_technology[tech_ducts].prerequisites, tech_fluid_handling_4)
+
     data_technology[hydro_plant].effects =
     {
         {type = unlock_recipe, recipe = hydro_plant},
@@ -752,7 +755,11 @@ if mods[maraxsis_mods] then
         {electromagnetic_science_pack, 1}
     }
 
-    data_technology[sonar].prerequisites = {tech_project_seadragon}
+    if data_item[radar_5] then
+        data_technology[sonar].prerequisites = {tech_project_seadragon, radar_5}
+    else
+        data_technology[sonar].prerequisites = {tech_project_seadragon, radar_1}
+    end
 
     local tech_deepsea_research = "maraxsis-deepsea-research"
     data_technology[tech_deepsea_research].prerequisites = {tech_project_seadragon}

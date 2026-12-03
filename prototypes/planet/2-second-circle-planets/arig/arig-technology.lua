@@ -1,5 +1,5 @@
 if mods[arig_mods] then
-    advanced_sand_sifting = "planetaris-advanced-sand-sifting"
+    tech_compression_science = "planetaris-compression-science"
     data:extend
     ({
         {

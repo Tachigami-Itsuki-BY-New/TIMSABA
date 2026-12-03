@@ -1263,6 +1263,9 @@ if mods[tellus_mods] then
         {type = unlock_recipe, recipe = bioflux_from_compost}
     }
 
+    local tech_robowasps = "planetaris-robowasps"
+    table.insert(data_technology[tech_robowasps].prerequisites, tech_robo_modular_4)
+
     local concrete_brick = "concrete-brick"
     local colors = {"planetaris-blue", "planetaris-green", "planetaris-red"}
     local recipe_configs =

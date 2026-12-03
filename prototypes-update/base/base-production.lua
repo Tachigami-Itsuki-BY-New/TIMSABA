@@ -551,6 +551,7 @@ for _, BUILD in pairs(heat_pipes) do
     data_heat_pipe[BUILD.name].heat_buffer.max_transfer = (BUILD.specific_heat * 4096) .. kW
     data_heat_pipe[BUILD.name].heat_buffer.minimum_glow_temperature = 250
 end
+data_heat_pipe[heat_pipe_4].next_upgrade = nil
 local function heat_exchanger_recipe(name, plate_1, plate_2)
     data_recipe[name].ingredients =
     {

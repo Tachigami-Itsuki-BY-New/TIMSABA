@@ -1036,6 +1036,7 @@ if mods[moshine_mods] then
     }
 
     local tech_data_processor_building = "moshine-tech-data-processor-building"
+    table.insert(data_technology[tech_data_processor_building].prerequisites, tech_automation_6)
     if mods[bobmodules] then
         table.insert(data_technology[tech_data_processor_building].prerequisites, productivity_module_6)
     end

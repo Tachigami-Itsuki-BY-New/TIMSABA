@@ -561,8 +561,6 @@ data_technology[tech_bacteria_cultivation].effects =
 }
 data_technology[tech_bacteria_cultivation].research_trigger = {type = craft_item, item = bioflux}
 
-data_technology[toolbelt_eq].prerequisites = {carbon_fiber}
-
 data_technology[factorian_fish_breeding].effects =
 {
     {type = unlock_recipe, recipe = factorian_fish_breeding},
@@ -586,6 +584,11 @@ data_technology[carbon_fiber].unit.ingredients =
     {agricultural_science_pack, 1}
 }
 
+if mods[bobtech] then
+    table.insert(data_technology[biolab].prerequisites, "bob-advanced-research")
+end
+
+data_technology[toolbelt_eq].prerequisites = {carbon_fiber}
 data_technology[toolbelt_eq].unit.ingredients =
 {
     {automation_science_pack, 1},
@@ -643,7 +646,6 @@ data_technology[rocket_fuel .. _productivity].unit.ingredients =
     {agricultural_science_pack, 1}
 }
 
-tech_tree_seeding = "tree-seeding"
 data_technology[tech_tree_seeding].unit.ingredients =
 {
     {automation_science_pack, 1},

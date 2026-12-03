@@ -507,6 +507,7 @@ if mods[hyarion_mods] then
     data_furnace[quartz_furnace].subgroup = is_hyarion_building
     data_furnace[quartz_furnace].order = a
     data_furnace[quartz_furnace].energy_usage = 240 .. kW
+    data_furnace[quartz_furnace].next_upgrade = nil
 
     data_item[refraction_ray_collector].subgroup = is_hyarion_building
     data_item[refraction_ray_collector].order = b
