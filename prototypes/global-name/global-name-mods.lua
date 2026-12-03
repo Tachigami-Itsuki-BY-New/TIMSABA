@@ -65,9 +65,6 @@ ai_tier_7 = "ai-tier-7"
 ai_tier_8 = "ai-tier-8"
 ai_tier_9 = "ai-tier-9"
 ai_tier_10 = "ai-tier-10"
-space_locomotive = "space-locomotive"
-space_cargo_wagon = "space-cargo-wagon"
-space_fluid_wagon = "space-fluid-wagon"
 multi_ore = "multi-ore"
 silicon_boule_mods = "silicon"
 silicon_cell_mods = "silicon-cell"
@@ -78,11 +75,21 @@ neodymium_magnet = "magnet"
 data_processor = "data-processor"
 neural_computer = "neural_computer"
 data_extractor = "data-extractor"
-space_train_battery_pack = "space-train-battery-pack"
 
 sun_heat_and_cooling_mods = "sun_heat_and_cooling"
 water_cooling_device = "sun_heat_cooler_1"
 cryogenic_cooling_device = "sun_heat_cooler_2"
+
+space_trains_mods = "se-space-trains"
+space_locomotive = "space-locomotive"
+space_cargo_wagon = "space-cargo-wagon"
+space_fluid_wagon = "space-fluid-wagon"
+space_train_battery_battery_station = "space-train-battery-charging-station"
+space_train_battery_pack = "space-train-battery-pack"
+
+minimalist_rails_mods = "minimalist-rails"
+rail_minimal = "rail-minimal"
+rail_ramp_minimal = "rail-ramp-minimal"
 
 -- PANGLIA
 panglia_mods = "panglia_planet"
@@ -269,6 +276,9 @@ galvanized_storage_tank = "zinc-storage-tank"
 galvanized_pump = "zinc-pump"
 electrochemical_plant = "electrochemical-plant"
 mechanical_plant = "mechanical-plant"
+
+elevated_pipes_mods = "elevated-pipes"
+elevated_pipe = "elevated-pipe"
 
 -- CORRUNDUM
 corrundum_mods = "corrundum"

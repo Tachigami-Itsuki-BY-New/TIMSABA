@@ -246,22 +246,23 @@ if mods[paracelsin_mods] then
     data_pump[galvanized_pump].energy_usage = 180 .. kW
     data_pump[galvanized_pump].energy_source.drain = nil
 
-    local elevated_pipe = "elevated-pipe"
-    data_item[elevated_pipe].subgroup = is_paracelsin_logistic
-    data_item[elevated_pipe].order = z
-    data_item[elevated_pipe].stack_size = 32
-    data_item[elevated_pipe].weight = 31250
-    data_recipe[elevated_pipe].subgroup = is_paracelsin_logistic
-    data_recipe[elevated_pipe].order = z
-    data_recipe[elevated_pipe].ingredients =
-    {
-        {type = item, name = iron_pipe, amount = 4},
-        {type = item, name = iron_rod, amount = 8},
-        {type = item, name = zinc_rivets, amount = 16},
-        {type = item, name = galvanized_steel_plate, amount = 4}
-    }
-    data_furnace[elevated_pipe].subgroup = is_paracelsin_logistic
-    data_furnace[elevated_pipe].order = z
+    if mods[elevated_pipes_mods] then
+        data_item[elevated_pipe].subgroup = is_paracelsin_logistic
+        data_item[elevated_pipe].order = z
+        data_item[elevated_pipe].stack_size = 32
+        data_item[elevated_pipe].weight = 31250
+        data_recipe[elevated_pipe].subgroup = is_paracelsin_logistic
+        data_recipe[elevated_pipe].order = z
+        data_recipe[elevated_pipe].ingredients =
+        {
+            {type = item, name = iron_pipe, amount = 4},
+            {type = item, name = iron_rod, amount = 8},
+            {type = item, name = zinc_rivets, amount = 16},
+            {type = item, name = galvanized_steel_plate, amount = 4}
+        }
+        data_furnace[elevated_pipe].subgroup = is_paracelsin_logistic
+        data_furnace[elevated_pipe].order = z
+    end
 
     -- ENERGY
     local pressure_turbine = "pressure-turbine"
