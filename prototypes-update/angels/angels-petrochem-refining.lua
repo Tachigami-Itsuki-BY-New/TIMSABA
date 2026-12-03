@@ -864,22 +864,23 @@ data_recipe[sodium_perchlorate_angels].results =
 }
 data_recipe[sodium_perchlorate_angels].main_product = sodium_perchlorate_angels
 
-data_item[sodium_cobaltate_bob].localised_description = show_formula and {chemical_formula, "NaCoCO[font=default-tiny-bold]2[/font]"} or nil
-data_item[sodium_cobaltate_bob].order = k
-data_item[sodium_cobaltate_bob].stack_size = 200
-data_recipe[sodium_cobaltate_bob].icons = THREE_I(cobalt_oxide_II_III, sodium_carbonate_angels, sodium_cobaltate_bob)
-data_recipe[sodium_cobaltate_bob].order = k
-data_recipe[sodium_cobaltate_bob].energy_required = 4 -- 4Co₃O₄ + 6Na₂CO₃ + O₂ --> 12NaCoCO₂ + 6CO₂
-data_recipe[sodium_cobaltate_bob].ingredients =
+data_item[sodium_cobaltate_III_bob].localised_name = {"item-name.sodium-cobaltate-III"}
+data_item[sodium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "NaCoO[font=default-tiny-bold]2[/font]"} or nil
+data_item[sodium_cobaltate_III_bob].order = k
+data_item[sodium_cobaltate_III_bob].stack_size = 200
+data_recipe[sodium_cobaltate_III_bob].icons = THREE_D_I(sodium_carbonate_angels, cobalt_oxide_II_III, oxygen_angels, sodium_cobaltate_III_bob, nil, carbon_dioxide_angels)
+data_recipe[sodium_cobaltate_III_bob].order = k
+data_recipe[sodium_cobaltate_III_bob].energy_required = 6 -- 4Co₃O₄(s) + 6Na₂CO₃(s) + O₂(g) --> 12NaCoO₂(s) + 6CO₂(g)
+data_recipe[sodium_cobaltate_III_bob].ingredients =
 {
-    {type = item, name = cobalt_oxide_II_III, amount = 4},
-    {type = item, name = sodium_carbonate_angels, amount = 6},
-    {type = fluid, name = oxygen_angels, amount = 15}
+    {type = item, name = sodium_carbonate_angels, amount = 3},
+    {type = item, name = cobalt_oxide_II_III, amount = 2},
+    {type = fluid, name = oxygen_angels, amount = (15 / 2)}
 }
-data_recipe[sodium_cobaltate_bob].results =
+data_recipe[sodium_cobaltate_III_bob].results =
 {
-    {type = item, name = sodium_cobaltate_bob, amount = 12},
-    {type = fluid, name = carbon_dioxide_angels, amount = 60} -- 90
+    {type = item, name = sodium_cobaltate_III_bob, amount = 6},
+    {type = fluid, name = carbon_dioxide_angels, amount = (45 / 2)}
 }
 
 -- SODIUM FLUIDS
@@ -1179,22 +1180,22 @@ data_recipe[lithium_bob].results =
 }
 data_recipe[lithium_bob].main_product = lithium_bob
 
-data_item[lithium_cobalt_oxide_III_bob].localised_name = {"item-name.lithium-cobalt-oxide-III"}
-data_item[lithium_cobalt_oxide_III_bob].localised_description = show_formula and {chemical_formula, "LiCoO[font=default-tiny-bold]2[/font]"} or nil
-data_item[lithium_cobalt_oxide_III_bob].subgroup = is_lithium
-data_item[lithium_cobalt_oxide_III_bob].order = d
-data_recipe[lithium_cobalt_oxide_III_bob].categories = {chemistry}
-data_recipe[lithium_cobalt_oxide_III_bob].subgroup = is_lithium
-data_recipe[lithium_cobalt_oxide_III_bob].icons = THREE_D_I(cobalt_oxide_II_III, lithium_bob, oxygen_angels, lithium_cobalt_oxide_III_bob)
-data_recipe[lithium_cobalt_oxide_III_bob].order = d
-data_recipe[lithium_cobalt_oxide_III_bob].energy_required = 4 -- Co₃O₄ + 3Li + O₂ --> 3LiCoO₂
-data_recipe[lithium_cobalt_oxide_III_bob].ingredients =
+data_item[lithium_cobaltate_III_bob].localised_name = {"item-name.lithium-cobaltate-III"}
+data_item[lithium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "LiCoO[font=default-tiny-bold]2[/font]"} or nil
+data_item[lithium_cobaltate_III_bob].subgroup = is_lithium
+data_item[lithium_cobaltate_III_bob].order = d
+data_recipe[lithium_cobaltate_III_bob].categories = {chemistry}
+data_recipe[lithium_cobaltate_III_bob].subgroup = is_lithium
+data_recipe[lithium_cobaltate_III_bob].icons = THREE_D_I(lithium_bob, cobalt_oxide_II_III, oxygen_angels, lithium_cobaltate_III_bob)
+data_recipe[lithium_cobaltate_III_bob].order = d
+data_recipe[lithium_cobaltate_III_bob].energy_required = 6 -- Co₃O₄(s) + 3Li(s) + O₂(g) --> 3LiCoO₂(s)
+data_recipe[lithium_cobaltate_III_bob].ingredients =
 {
-    {type = item, name = cobalt_oxide_II_III, amount = 4},
-    {type = item, name = lithium_bob, amount = 12},
-    {type = fluid, name = oxygen_angels, amount = 60}
+    {type = item, name = cobalt_oxide_II_III, amount = 2},
+    {type = item, name = lithium_bob, amount = 6},
+    {type = fluid, name = oxygen_angels, amount = 30}
 }
-data_recipe[lithium_cobalt_oxide_III_bob].results[1].amount = 12
+data_recipe[lithium_cobaltate_III_bob].results[1].amount = 6
 
 -- BORON
 

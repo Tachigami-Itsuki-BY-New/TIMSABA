@@ -697,7 +697,7 @@ data_technology[battery_lithium_ion].effects =
     {type = unlock_recipe, recipe = dimethyl_carbonate},
     {type = unlock_recipe, recipe = ethylene_oxide},
     {type = unlock_recipe, recipe = ethylene_carbonate},
-    {type = unlock_recipe, recipe = lithium_cobalt_oxide_III_bob},
+    {type = unlock_recipe, recipe = lithium_cobaltate_III_bob},
     {type = unlock_recipe, recipe = battery_lithium_ion}
 }
 
