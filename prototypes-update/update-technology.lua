@@ -1668,6 +1668,7 @@ data_technology[tech_zinc_smelting_3].effects =
 data_technology[tech_silver_smelting_1].prerequisites = {tech_metallurgy_2, tech_ore_floatation}
 
 data_technology[tech_silver_smelting_2].prerequisites = {tech_ore_processing_2, tech_silver_smelting_1, tech_powder_metallurgy_3, tech_nitrogen_processing_2}
+table.insert(data_technology[tech_silver_smelting_2].effects, {type = unlock_recipe, recipe = sodium_nitrate})
 
 data_technology[tech_silver_smelting_3].prerequisites = {tech_ore_processing_3, tech_silver_smelting_2, tech_sodium_processing_2, tech_advanced_chemistry_2}
 data_technology[tech_silver_smelting_3].effects =
@@ -2144,12 +2145,13 @@ data_technology[tech_nitrogen_processing_2].effects =
     {type = unlock_recipe, recipe = nitrogen_monoxide_angels},
     {type = unlock_recipe, recipe = nitrogen_dioxide_angels},
     {type = unlock_recipe, recipe = sodium_nitrate_processing},
-    {type = unlock_recipe, recipe = sodium_nitrate},
     {type = unlock_recipe, recipe = sodium_nitrate_solution},
     {type = unlock_recipe, recipe = urea_solution_angels},
     {type = unlock_recipe, recipe = nitric_acid_angels},
     {type = unlock_recipe, recipe = nitrous_acid_decomposition},
-    {type = unlock_recipe, recipe = sodium_nitrate_acid_processing}
+    {type = unlock_recipe, recipe = sodium_nitrate_acid_processing},
+    {type = unlock_recipe, recipe = sodium_sulfate_solution_3},
+    {type = unlock_recipe, recipe = gaseous_nitric_acid_cooling}
 }
 
 data_technology[tech_nitrogen_processing_3].effects =
@@ -2184,14 +2186,14 @@ data_technology[tech_nitrogen_processing_4].effects =
 data_technology[tech_sodium_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("NaNaNa")
 data_technology[tech_sodium_processing_1].effects =
 {
-    {type = unlock_recipe, recipe = sodium_sulfate_solution_electrolysis},
-    {type = unlock_recipe, recipe = sodium_chloride_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_hydroxide_angels},
     {type = unlock_recipe, recipe = sodium_chloride},
     {type = unlock_recipe, recipe = sodium_chloride_solution},
+    {type = unlock_recipe, recipe = sodium_chloride_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_sulfate_angels},
     {type = unlock_recipe, recipe = sodium_sulfate},
     {type = unlock_recipe, recipe = sodium_sulfate_solution},
+    {type = unlock_recipe, recipe = sodium_sulfate_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_hypochlorite_angels},
     {type = unlock_recipe, recipe = sodium_hypochlorite_decomposition}
 }
@@ -2296,7 +2298,7 @@ table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_
 table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = methane_and_propene_from_butane})
 table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = ethane_and_ethylene_from_butane})
 
-data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3}
+data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3, tech_sulfur_processing_3}
 data_technology[tech_advanced_chemistry_4].effects =
 {
     {type = unlock_recipe, recipe = electrolyser_4},

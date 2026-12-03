@@ -418,6 +418,7 @@ local graphics_petrochem_sodium = "__TIMSABA__/graphics/icons/angels/petrochem/s
 sodium_peroxide = "sodium-peroxide"
 sodium_oxide = "sodium-oxide"
 sodium_hydride = "sodium-hydride"
+sodium_hydrosulfate = "sodium-hydrosulfate"
 TIMSABA.functions.create_items
 ({
     {
@@ -440,6 +441,13 @@ TIMSABA.functions.create_items
         subgroup = is_sodium,
         icon = graphics_petrochem_sodium .. sodium_hydride .. ".png",
         order = o
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "NaHSO[font=default-tiny-bold]4[/font]"} or nil,
+        name = sodium_hydrosulfate,
+        subgroup = is_sodium,
+        icon = graphics_petrochem_sodium .. sodium_hydrosulfate .. ".png",
+        order = p
     }
 })
 

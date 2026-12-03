@@ -1,6 +1,12 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.15
 Date: ??.12.2026
+  Features:
+    - [All] Added Sodium Hyrosulfate.
+
+  Changes:
+    - [All] Recipe "Sodium Nitrate to Nitric Acid" replaced with recipe "Gaseous Nitric Acid 2".
+    - [All] Recipe "Nitric Gasses from Sodium Nitrate Solution" replaced with recipe "Sodium Sulfate Solution 3".
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.14
 Date: 03.12.2026

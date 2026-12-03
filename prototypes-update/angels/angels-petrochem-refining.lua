@@ -449,19 +449,6 @@ data_recipe[nitric_acid_angels].results =
     {type = fluid, name = nitrous_acid, amount = 60}
 }
 
-data_recipe[sodium_nitrate_acid_processing].categories = {chemistry}
-data_recipe[sodium_nitrate_acid_processing].subgroup = is_nitrogen_fluids
-data_recipe[sodium_nitrate_acid_processing].icons = TWO_D_I(sodium_nitrate_angels, sulfuric_acid_angels, nitric_acid_angels, sodium_sulfate_angels)
-data_recipe[sodium_nitrate_acid_processing].order = f_a
-data_recipe[sodium_nitrate_acid_processing].energy_required = 4 -- 2NaNO₃(s) + H₂SO₄(l) --> 2HNO₃(l) + Na₂SO₄(s)
-data_recipe[sodium_nitrate_acid_processing].ingredients[1].amount = 4
-data_recipe[sodium_nitrate_acid_processing].ingredients[2].amount = 30
-data_recipe[sodium_nitrate_acid_processing].results =
-{
-    {type = fluid, name = nitric_acid_angels, amount = 60},
-    {type = item, name = sodium_sulfate_angels, amount = 2}
-}
-
 data_fluid[melamine_solution_angels].localised_name = {"fluid-name.melamine-solution"}
 data_fluid[melamine_solution_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]6[/font]N[font=default-tiny-bold]6(aq)[/font]"} or nil
 data_fluid[melamine_solution_angels].order = g
@@ -579,6 +566,25 @@ data_recipe[ammonium_chloride_solution_angels].ingredients[1].amount = 60
 data_recipe[ammonium_chloride_solution_angels].ingredients[2].name = hydrochloric_acid_angels
 data_recipe[ammonium_chloride_solution_angels].ingredients[2].amount = 60
 data_recipe[ammonium_chloride_solution_angels].results[1].amount = 60
+
+-- NITROGEN 2
+data_recipe[sodium_nitrate_acid_processing].localised_name = {"fluid-name." .. gaseous_nitric_acid}
+data_recipe[sodium_nitrate_acid_processing].categories = {chemistry}
+data_recipe[sodium_nitrate_acid_processing].subgroup = is_nitrogen_fluids_2
+data_recipe[sodium_nitrate_acid_processing].icons = TWO_D_I(sodium_nitrate_angels, sulfuric_acid_angels, gaseous_nitric_acid, sodium_hydrosulfate)
+data_recipe[sodium_nitrate_acid_processing].order = b_a
+data_recipe[sodium_nitrate_acid_processing].energy_required = 4 -- NaNO₃(s) + H₂SO₄(l) --> HNO₃(g) + NaHSO₄(s)
+data_recipe[sodium_nitrate_acid_processing].ingredients =
+{
+    {type = item, name = sodium_nitrate_angels, amount = 4},
+    {type = fluid, name = sulfuric_acid_angels, amount = 60}
+}
+data_recipe[sodium_nitrate_acid_processing].results =
+{
+    {type = fluid, name = gaseous_nitric_acid, amount = 60},
+    {type = item, name = sodium_hydrosulfate, amount = 4}
+}
+data_recipe[sodium_nitrate_acid_processing].main_product = gaseous_nitric_acid
 
 -- FLUORINE FLUIDS
 data_fluid[hydrogen_fluoride_angels].subgroup = is_fluorine_fluid
@@ -737,32 +743,30 @@ data_recipe[sodium_hydroxide_solution_reverse].results[1].amount = 4
 data_recipe[sodium_hydroxide_solution_reverse].results[2].name = steam
 data_recipe[sodium_hydroxide_solution_reverse].results[2].amount = 30 -- 60
 
-data_recipe[sodium_nitrate_processing].localised_name = {"recipe-name.nitric-gasses-from-sodium-nitrate-solution"}
+data_recipe[sodium_nitrate_processing].localised_name = {"item-name." .. salt_angels}
 data_recipe[sodium_nitrate_processing].categories = {angels_advanced_chemistry}
 data_recipe[sodium_nitrate_processing].subgroup = is_sodium
-data_recipe[sodium_nitrate_processing].icons = FOUR_R_I(sodium_nitrate_solution, nitrogen_monoxide_angels, sodium_hydroxide_angels, nitrogen_dioxide_angels)
-data_recipe[sodium_nitrate_processing].order = b_b
-data_recipe[sodium_nitrate_processing].energy_required = 8 -- 2NaNO₃(aq) + N₂ -cat-> 2NaOH + 2NO + 2NO₂ + H₂
+data_recipe[sodium_nitrate_processing].icons = FOUR_THREE_R_I(sodium_nitrate_angels, nil, hydrogen_chloride_angels, salt_angels, chlorine_angels, nitrogen_monoxide_angels, steam)
+data_recipe[sodium_nitrate_processing].order = c_b
+data_recipe[sodium_nitrate_processing].energy_required = 8 -- 2NaNO₃(s) + 8HCl(g) --> 2NaCl(s) + 3Cl₂(g) + 2NO(g) + 4H₂O(g)
 data_recipe[sodium_nitrate_processing].ingredients =
 {
-    {type = fluid, name = sodium_nitrate_solution, amount = 240},
-    {type = fluid, name = nitrogen_angels, amount = 120},
-    {type = item, name = catalyst_green, amount = 1}
+    {type = item, name = sodium_nitrate_angels, amount = 16},
+    {type = fluid, name = hydrogen_chloride_angels, amount = 960}
 }
 data_recipe[sodium_nitrate_processing].results =
 {
-    {type = item, name = sodium_hydroxide_angels, amount = 16},
+    {type = item, name = salt_angels, amount = 16},
+    {type = fluid, name = chlorine_angels, amount = 360},
     {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 240},
-    {type = fluid, name = hydrogen_angels, amount = 120},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = steam, amount = 480}
 }
+data_recipe[sodium_nitrate_processing].main_product = salt_angels
 
 data_recipe[sodium_hypochlorite_decomposition].categories = {chemistry}
 data_recipe[sodium_hypochlorite_decomposition].subgroup = is_sodium
 data_recipe[sodium_hypochlorite_decomposition].icons = THREE_R_I(sodium_hypochlorite_angels, salt_angels, oxygen_angels)
-data_recipe[sodium_hypochlorite_decomposition].order = c_b
+data_recipe[sodium_hypochlorite_decomposition].order = c_c
 data_recipe[sodium_hypochlorite_decomposition].energy_required = 4 -- 2NaClO(s) --> 2NaCl(s) + O₂(g)
 data_recipe[sodium_hypochlorite_decomposition].ingredients = {{type = item, name = sodium_hypochlorite_angels, amount = 4}}
 data_recipe[sodium_hypochlorite_decomposition].results =
