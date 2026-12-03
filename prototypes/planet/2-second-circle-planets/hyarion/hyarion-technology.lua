@@ -1,4 +1,5 @@
 if mods[hyarion_mods] then
+    tech_beryllium_processing = "planetaris-beryllium-processing"
     --[[tech_selenium_processing = "selenium-processing"
     data:extend
     ({

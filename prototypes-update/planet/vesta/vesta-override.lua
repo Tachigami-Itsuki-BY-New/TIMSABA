@@ -791,7 +791,6 @@ if mods[vesta_mods] then
         added_recipe_in_planet_discovery_vesta(methane_vesta)
         added_recipe_in_planet_discovery_vesta(helium_vesta)
         added_recipe_in_planet_discovery_vesta(helium_vesta_alt)
-        added_recipe_in_planet_discovery_vesta(iridium_ore)
 
         data_technology[tech_algea_culturing].effects =
         {
@@ -906,8 +905,7 @@ if mods[vesta_mods] then
         data_technology[tech_deuterium].effects =
         {
             {type = unlock_recipe, recipe = deuterium_mods},
-            {type = unlock_recipe, recipe = tritium_mods},
-            {type = unlock_recipe, recipe = iridium_ore}
+            {type = unlock_recipe, recipe = tritium_mods}
         }
 
         added_recipe_in_tech_gas_manipulation_science_pack(rocket_fuel_from_vesta)

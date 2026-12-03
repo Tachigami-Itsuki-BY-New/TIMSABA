@@ -278,7 +278,6 @@ if mods[hyarion_mods] then
         {type = item, name = polished_quartz_hyarion, amount = 8}
     }
 
-    local beryl = "planetaris-beryl"
     data_item[beryl].localised_description = show_formula and {chemical_formula, "Be[font=default-tiny-bold]3[/font]Al[font=default-tiny-bold]2[/font]Si[font=default-tiny-bold]6[/font]O[font=default-tiny-bold]18[/font]"} or nil
     data_item[beryl].subgroup = is_hyarion_recipe_other
     data_item[beryl].order = e
@@ -858,7 +857,6 @@ if mods[hyarion_mods] then
 
     table.insert(data_technology[unstable_gem .. s].unit.ingredients, {utility_science_pack, 1})
 
-    local tech_beryllium_processing = "planetaris-beryllium-processing"
     rocket_part_hyarion = "planetaris-hyarion-rocket-part"
     if mods[aegis_bellicos_mods] then
         data_technology[tech_beryllium_processing].icon = "__TIMSABA__/graphics/icons/aegis-and-bellicos/beryllium/beryllium-plate.png"

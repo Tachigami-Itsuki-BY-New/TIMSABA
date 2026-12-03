@@ -184,4 +184,7 @@ if mods[secretas_frozeta_mods] then
     table.insert(data_technology[tech_advanced_ore_refining_11].prerequisites, tech_gallite_processing_4)
     table.insert(data_technology[tech_advanced_ore_refining_11].effects, {type = unlock_recipe, recipe = gallium_purified_recipe})
 end
+if mods[vesta_mods] then
+    table.insert(data_technology[tech_advanced_ore_refining_11].effects, {type = unlock_recipe, recipe = iridium_ore})
+end
 table.insert(data_technology[tech_advanced_ore_refining_11].unit.ingredients, {cryogenic_science_pack, 1})

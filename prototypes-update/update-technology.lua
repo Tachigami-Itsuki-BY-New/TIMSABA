@@ -1752,7 +1752,7 @@ data_technology[tech_chromium_smelting_1].prerequisites = {tech_metallurgy_4, te
 data_technology[tech_chromium_smelting_1].effects =
 {
     {type = unlock_recipe, recipe = chromium_sulfate_II_solution},
-    {type = unlock_recipe, recipe = chromium_ingot_2}
+    {type = unlock_recipe, recipe = chromium_ingot}
 }
 
 data_technology[tech_chromium_smelting_2].prerequisites = {tech_ore_processing_4, tech_chromium_smelting_1, tech_potassium_processing, tech_lithium_processing, tech_silicon_smelting_3}
@@ -1764,7 +1764,7 @@ data_technology[tech_chromium_smelting_2].effects =
     {type = unlock_recipe, recipe = potassium_dichromate_solution},
     {type = unlock_recipe, recipe = chromium_sulfate_III},
     {type = unlock_recipe, recipe = chromium_hydroxide_III},
-    {type = unlock_recipe, recipe = chromium_ingot_3},
+    {type = unlock_recipe, recipe = chromium_ingot_2},
     {type = unlock_recipe, recipe = acetaldehyde},
     {type = unlock_recipe, recipe = lithium_tetraethoxy_aluminate_solution_ether},
     {type = unlock_recipe, recipe = ethanol_liquid_2},
@@ -1779,7 +1779,7 @@ data_technology[tech_chromium_smelting_3].effects =
     {type = unlock_recipe, recipe = chromium_oxide_VI},
     {type = unlock_recipe, recipe = chromic_acid},
     {type = unlock_recipe, recipe = chromium_cathode},
-    {type = unlock_recipe, recipe = chromium_ingot},
+    {type = unlock_recipe, recipe = chromium_ingot_3},
     {type = unlock_recipe, recipe = chromium_molten_angels}
 }
 
@@ -2157,7 +2157,6 @@ data_technology[tech_nitrogen_processing_3].effects =
 {
     {type = unlock_recipe, recipe = air_filter_3},
     {type = unlock_recipe, recipe = melamine_solution_angels},
-    {type = unlock_recipe, recipe = sodium_hypochlorite_angels},
     {type = unlock_recipe, recipe = sodium_hypochlorite_solution},
     {type = unlock_recipe, recipe = sodium_hypochlorite_solution_from_sodium_hydroxide_solution},
     {type = unlock_recipe, recipe = monochloramine_angels},
@@ -2178,8 +2177,6 @@ data_technology[tech_nitrogen_processing_4].effects =
     {type = unlock_recipe, recipe = ammonium_chloride_solution_angels},
     {type = unlock_recipe, recipe = dicyandiamide_solution},
     {type = unlock_recipe, recipe = melamine_solution_2},
-    {type = unlock_recipe, recipe = ammonium_sulfate_solution_2},
-    {type = unlock_recipe, recipe = ammonium_hydrosulfate_reprocess},
     {type = unlock_recipe, recipe = hydrocyanic_acid},
     {type = unlock_recipe, recipe = sodium_cyanide_solution_2},
     {type = unlock_recipe, recipe = acrylonitrile}
@@ -2196,6 +2193,7 @@ data_technology[tech_sodium_processing_1].effects =
     {type = unlock_recipe, recipe = sodium_sulfate_angels},
     {type = unlock_recipe, recipe = sodium_sulfate},
     {type = unlock_recipe, recipe = sodium_sulfate_solution},
+    {type = unlock_recipe, recipe = sodium_hypochlorite_angels},
     {type = unlock_recipe, recipe = sodium_hypochlorite_decomposition}
 }
 
