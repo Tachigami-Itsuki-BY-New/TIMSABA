@@ -20,6 +20,7 @@ if mods[muria_mods] then
     TIMSABA.functions.create_items
     ({
         {
+            localised_description = show_formula and {chemical_formula, "CuCl[font=default-tiny-bold]2[/font]"} or nil,
             name = copper_chloride_II,
             subgroup = is_copper_chemistry,
             icon = graphics_muria .. copper_chloride_II .. ".png",
