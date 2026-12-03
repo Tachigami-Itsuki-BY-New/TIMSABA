@@ -2151,6 +2151,7 @@ data_technology[tech_nitrogen_processing_2].effects =
     {type = unlock_recipe, recipe = nitrous_acid_decomposition},
     {type = unlock_recipe, recipe = sodium_nitrate_acid_processing},
     {type = unlock_recipe, recipe = sodium_sulfate_solution_3},
+    {type = unlock_recipe, recipe = sodium_sulfate_solution_electrolysis},
     {type = unlock_recipe, recipe = gaseous_nitric_acid_cooling}
 }
 
@@ -2193,7 +2194,6 @@ data_technology[tech_sodium_processing_1].effects =
     {type = unlock_recipe, recipe = sodium_sulfate_angels},
     {type = unlock_recipe, recipe = sodium_sulfate},
     {type = unlock_recipe, recipe = sodium_sulfate_solution},
-    {type = unlock_recipe, recipe = sodium_sulfate_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_hypochlorite_angels},
     {type = unlock_recipe, recipe = sodium_hypochlorite_decomposition}
 }
