@@ -1125,11 +1125,11 @@ data_fluid_turret[flamethrower_turret].attack_parameters.fluid_consumption = 0.2
 
 local radars =
 {
-    {name = radar_1, energy_usage = 240,  EPNS = 1, MDNSR = 3},
-    {name = radar_2, energy_usage = 480,  EPNS = 2, MDNSR = 7},
-    {name = radar_3, energy_usage = 720,  EPNS = 3, MDNSR = 11},
-    {name = radar_4, energy_usage = 960,  EPNS = 4, MDNSR = 15},
-    {name = radar_5, energy_usage = 1200, EPNS = 5, MDNSR = 19}
+    {name = radar_1, energy_usage = 240,  EPNS = 1, MDNSR = 3, MDSR = 14},
+    {name = radar_2, energy_usage = 480,  EPNS = 2, MDNSR = 7, MDSR = 18},
+    {name = radar_3, energy_usage = 720,  EPNS = 3, MDNSR = 11, MDSR = 22},
+    {name = radar_4, energy_usage = 960,  EPNS = 4, MDNSR = 15, MDSR = 26},
+    {name = radar_5, energy_usage = 1200, EPNS = 5, MDNSR = 19, MDSR = 30}
 }
 for _, BUILD in pairs(radars) do
     if data_item[BUILD.name] then
@@ -1143,6 +1143,7 @@ for _, BUILD in pairs(radars) do
         data_radar[BUILD.name].energy_per_nearby_scan = (BUILD.energy_usage / BUILD.EPNS) .. kJ
         data_radar[BUILD.name].energy_usage = BUILD.energy_usage .. kW
         data_radar[BUILD.name].max_distance_of_nearby_sector_revealed = BUILD.MDNSR
+        data_radar[BUILD.name].max_distance_of_sector_revealed = BUILD.MDSR
     end
 end
 local function radar_recipe(name, gear_wheel, circuit, plate, radar, bearing)
