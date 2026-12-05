@@ -122,7 +122,7 @@ coolant_cool_300 = "angels-coolant-cool-300"
 
 -- ANGELS PETROCHEM REFINING
 water_saline_separation = "angels-water-saline-separation"
-coke_purification_2 = "angels-coke-purification-2"
+advanced_decomposition_of_coal_crushed = "angels-solid-coke-sulfur"
 hydrogen_chloride_separation = "angels-gas-hydrogen-chloride-separation"
 sodium_nitrate_processing = "angels-solid-sodium-nitrate-processing"
 sodium_nitrate_acid_processing = "angels-sodium-nitrate-acid-processing"

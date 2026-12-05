@@ -164,35 +164,47 @@ data_item[coal_crushed_angels].fuel_categories = {base_fuel}
 data_item[coal_crushed_angels].fuel_value = 1920 .. kJ
 data_recipe[coal_crushed_angels].icons = TWO_I(coal, coal_crushed_angels)
 data_recipe[coal_crushed_angels].order = b
+data_recipe[coal_crushed_angels].energy_required = 4
+data_recipe[coal_crushed_angels].ingredients[1].amount = 4
+data_recipe[coal_crushed_angels].results[1].amount = 8
 
-data_item[coke_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]a[/font]H[font=default-tiny-bold]b[/font]O[font=default-tiny-bold]c[/font]N[font=default-tiny-bold]d[/font]S[font=default-tiny-bold]e[/font]"} or nil
+data_item[coke_angels].localised_description = show_formula and {chemical_formula, "C"} or nil
 data_item[coke_angels].order = c
 data_item[coke_angels].fuel_categories = {base_fuel}
 data_item[coke_angels].fuel_value = 3840 .. kJ
-data_recipe[coke_angels].icons = TWO_I(coal_crushed_angels, coke_angels, number_1)
+data_recipe[coke_angels].icons = TWO_I(coal_crushed_angels, coke_angels)
 data_recipe[coke_angels].order = c
+data_recipe[coke_angels].energy_required = 4
+data_recipe[coke_angels].ingredients[1].amount = 4
+data_recipe[coke_angels].results[1].amount = 4
 
-local solid_coke_sulfur = "angels-solid-coke-sulfur"
-data_recipe[solid_coke_sulfur].categories = {chemistry}
-data_recipe[solid_coke_sulfur].icons = TWO_D_I(coal_crushed_angels, water_purified_angels, coke_angels, water_yellow_waste, number_2)
-data_recipe[solid_coke_sulfur].order = c_a
-data_recipe[solid_coke_sulfur].ingredients[1].amount = 4
-data_recipe[solid_coke_sulfur].ingredients[2].amount = 60
-data_recipe[solid_coke_sulfur].results[1].amount = 4
-data_recipe[solid_coke_sulfur].results[2].amount = 60
+data_recipe[advanced_decomposition_of_coal_crushed].categories = {angels_advanced_chemistry}
+data_recipe[advanced_decomposition_of_coal_crushed].icons = FOUR_THREE_R_I(coal_crushed_angels, nil, nil, coke_angels, hydrogen_angels, oxygen_angels, nitrogen_angels)
+data_recipe[advanced_decomposition_of_coal_crushed].order = c_a
+data_recipe[advanced_decomposition_of_coal_crushed].energy_required = 8
+data_recipe[advanced_decomposition_of_coal_crushed].ingredients = {{type = item, name = coal_crushed_angels, amount = 16}}
+data_recipe[advanced_decomposition_of_coal_crushed].results =
+{
+    {type = item, name = coke_angels, amount = 16},
+    {type = fluid, name = hydrogen_angels, amount = 240, independent_probability = 0.0625},
+    {type = fluid, name = oxygen_angels, amount = 240, independent_probability = 0.25},
+    {type = fluid, name = nitrogen_angels, amount = 240, independent_probability = 0.03125},
+    {type = item, name = sulfur, amount = 16, independent_probability = 0.0625}
+}
+data_recipe[advanced_decomposition_of_coal_crushed].main_product = coke_angels
 
 data_item[carbon_angels].localised_description = show_formula and {chemical_formula, "C"} or nil
 data_item[carbon_angels].order = d
 data_item[carbon_angels].fuel_categories = {base_fuel}
 data_item[carbon_angels].fuel_value = 3840 .. kJ
 data_recipe[carbon_angels].categories = {smelting}
-data_recipe[carbon_angels].icons = TWO_I(coke_angels, carbon_angels, number_1)
+data_recipe[carbon_angels].icons = TWO_I(coke_angels, carbon_angels)
 data_recipe[carbon_angels].order = d
-data_recipe[carbon_angels].energy_required = 1
-data_recipe[carbon_angels].ingredients = {{type = item, name = coke_angels, amount = 2}}
-data_recipe[carbon_angels].results[1].amount = 2
+data_recipe[carbon_angels].energy_required = 4
+data_recipe[carbon_angels].ingredients = {{type = item, name = coke_angels, amount = 4}}
+data_recipe[carbon_angels].results[1].amount = 4
 
-data_item[coke_pellet_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]a[/font]H[font=default-tiny-bold]b[/font]O[font=default-tiny-bold]c[/font]N[font=default-tiny-bold]d[/font]S[font=default-tiny-bold]e[/font]"} or nil
+data_item[coke_pellet_angels].localised_description = show_formula and {chemical_formula, "C"} or nil
 data_item[coke_pellet_angels].order = f
 data_item[coke_pellet_angels].fuel_categories = {base_fuel}
 data_item[coke_pellet_angels].fuel_value = 30720 .. kJ
@@ -208,14 +220,19 @@ local coal_cracking_1 = "angels-coal-cracking-1"
 data_recipe[coal_cracking_1].categories = {angels_gas_refining}
 data_recipe[coal_cracking_1].icons = FOUR_R_I(coal, methane_angels, ethane_angels, butane_angels)
 data_recipe[coal_cracking_1].order = f_a
-data_recipe[coal_cracking_1].energy_required = 8 -- Coal -cat-> Coke + CH₄ + C₂H₆ + C₄H₁₀
-data_recipe[coal_cracking_1].ingredients[1].amount = 16
+data_recipe[coal_cracking_1].energy_required = 8 -- Coal(s) -cat-> CH₄(g) + C₂H₆(g) + C₄H₁₀(g)
+data_recipe[coal_cracking_1].ingredients =
+{
+    {type = item, name = coal, amount = 16},
+    {type = item, name = catalyst_blue, amount = 1}
+}
 data_recipe[coal_cracking_1].results =
 {
-    {type = item, name = coke_angels, amount = 8},
     {type = fluid, name = methane_angels, amount = 120},
     {type = fluid, name = ethane_angels, amount = 120},
-    {type = fluid, name = butane_angels, amount = 120}
+    {type = fluid, name = butane_angels, amount = 120},
+    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
+    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
 }
 
 local coal_cracking_2 = "angels-coal-cracking-2"
@@ -239,10 +256,10 @@ data_recipe[coal_cracking_2].results =
 }
 
 local coal_cracking_3 = "angels-coal-cracking-3"
-data_recipe[coal_cracking_3].categories = {angels_gas_refining}
+data_recipe[coal_cracking_3].categories = {angels_advanced_chemistry}
 data_recipe[coal_cracking_3].icons = FOUR_R_I(coal, synthesis_angels, residual_angels, hydrogen_sulfide_angels)
 data_recipe[coal_cracking_3].order = f_c
-data_recipe[coal_cracking_2].energy_required = 8 -- Coal + H₂O + O₂ -cat-> (H₂ + CO) + (CH₄ + CO₂) + H₂S
+data_recipe[coal_cracking_3].energy_required = 8 -- Coal(s) + H₂O(g) + O₂(g) -cat-> (H₂ + CO)(g) + (CH₄ + CO₂)(g) + H₂S(g)
 data_recipe[coal_cracking_3].ingredients =
 {
     {type = item, name = coal, amount = 16},

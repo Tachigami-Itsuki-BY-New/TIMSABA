@@ -2135,8 +2135,11 @@ data_technology[tech_coolant_2].effects =
 }
 
 -- ANGELS PETROCHEM REFINING
-data_technology[tech_coal_processing_3].prerequisites = {tech_coal_processing_2}
-data_technology[tech_coal_processing_3].effects = {{type = unlock_recipe, recipe = coke_purification_2}}
+data_technology[tech_coal_processing_2].effects = {{type = unlock_recipe, recipe = carbon_monoxide_angels}}
+
+data_technology[tech_coal_processing_3].prerequisites = {tech_coal_processing_2, chemical_science_pack}
+data_technology[tech_coal_processing_3].effects = {{type = unlock_recipe, recipe = advanced_decomposition_of_coal_crushed}}
+table.insert(data_technology[tech_coal_processing_3].unit.ingredients, {chemical_science_pack, 1})
 
 data_technology[tech_nitrogen_processing_2].effects =
 {
