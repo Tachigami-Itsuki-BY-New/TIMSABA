@@ -332,7 +332,10 @@ local carbon_from_charcoal = "angels-carbon-from-charcoal"
 data_recipe[carbon_from_charcoal].categories = {chemistry}
 data_recipe[carbon_from_charcoal].icons = THREE_I(wood_charcoal, oxygen_angels, carbon_angels)
 data_recipe[carbon_from_charcoal].order = e_a
-data_recipe[carbon_from_charcoal].ingredients[2].amount = 30
+data_recipe[carbon_from_charcoal].energy_required = 4
+data_recipe[carbon_from_charcoal].ingredients[1].amount = 2
+data_recipe[carbon_from_charcoal].ingredients[2].amount = 60
+data_recipe[carbon_from_charcoal].results[1].amount = 4
 
 -- SEED and TREE
 local is_bio_arboretum = "angels-bio-arboretum"
