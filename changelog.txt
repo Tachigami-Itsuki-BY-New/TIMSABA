@@ -3,6 +3,8 @@ Version: 2.0.15
 Date: 06.12.2026
   Features:
     - [All] Added Sodium Hyrosulfate.
+    - [All] Added new recipes.
+    - [All] Added alt recipes for Liquid Hydrogen and Liquid Oxygen.
 
   Balancing:
     - [All] Recipe Sodium Nitrate to Nitric Acid replaced with recipe Gaseous Nitric Acid 2.
