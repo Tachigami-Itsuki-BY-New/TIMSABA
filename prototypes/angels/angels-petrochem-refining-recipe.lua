@@ -1278,8 +1278,17 @@ TIMSABA.functions.create_recipes
         subgroup = is_sulfur_fluids,
         icons = TWO_I(water_thermal_angels, hydrogen_sulfide_angels),
         order = b,
-        ingredients = {{type = fluid, name = water_thermal_angels, amount = 60}},
-        results = {{type = fluid, name = hydrogen_sulfide_angels, amount = 30}},
+        ingredients =
+        {
+            {type = fluid, name = water_thermal_angels, amount = 60},
+            {type = item, name = filter_lime, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_sulfide_angels, amount = 30},
+            {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
+            {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125}
+        },
         main_product = hydrogen_sulfide_angels
     },
     {
