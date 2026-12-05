@@ -1,4 +1,6 @@
 -- BASIC PETROCHEN FLUIDS
+hydrogen_liquid_2 = hydrogen_liquid .. "-2"
+oxygen_liquid_2 = oxygen_liquid .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -37,6 +39,26 @@ TIMSABA.functions.create_recipes
         main_product = hydrogen_liquid
     },
     {
+        name = hydrogen_liquid_2,
+        categories = {angels_cooling},
+        subgroup = is_basic_fluids,
+        icons = TWO_I(hydrogen_angels, hydrogen_liquid, number_2),
+        order = i_a,
+        energy_required = 4,
+        ingredients =
+        {
+            {type = fluid, name = hydrogen_angels, amount = 60},
+            {type = item, name = ice, amount = 4}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_liquid, amount = 60},
+            {type = fluid, name = steam, amount = 60, temperature = 915}
+        },
+        main_product = hydrogen_liquid,
+        surface_conditions = {{property = gravity, max = 0, min = 0}}
+    },
+    {
         name = oxygen_liquid,
         categories = {angels_cooling},
         subgroup = is_basic_fluids,
@@ -54,6 +76,26 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = oxygen_liquid
+    },
+    {
+        name = oxygen_liquid_2,
+        categories = {angels_cooling},
+        subgroup = is_basic_fluids,
+        icons = TWO_I(oxygen_angels, oxygen_liquid, number_2),
+        order = j_a,
+        energy_required = 4,
+        ingredients =
+        {
+            {type = fluid, name = oxygen_angels, amount = 60},
+            {type = item, name = ice, amount = 4}
+        },
+        results =
+        {
+            {type = fluid, name = oxygen_liquid, amount = 60},
+            {type = fluid, name = steam, amount = 60, temperature = 915}
+        },
+        main_product = oxygen_liquid,
+        surface_conditions = {{property = gravity, max = 0, min = 0}}
     }
 })
 
