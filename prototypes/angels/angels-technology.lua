@@ -260,7 +260,7 @@ data:extend
         effects = {{type = unlock_recipe, recipe = cooling_tower_4}},
         unit =
         {
-            count = 1500,
+            count = 150,
             ingredients =
             {
                 {automation_science_pack, 1},
