@@ -1,4 +1,4 @@
-local util = require("util")
+--local util = require("util")
 
 local function get_prototype(base_type, name)
     for type_name in pairs(defines.prototypes[base_type]) do

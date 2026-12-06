@@ -3,7 +3,7 @@ if mods[tellus_mods] then
         -- PIPES
         if settings.startup[setting_dye_pipes].value then
             local TIMSABA_pipepictures = require("lib.pipes").TIMSABA_pipepictures
-            local TIMSABA_pipecoverspictures = require("lib.pipes").TIMSABA_pipecoverspictures
+            --local TIMSABA_pipecoverspictures = require("lib.pipes").TIMSABA_pipecoverspictures
             local TIMSABA_pipetogroundpictures = require("lib.pipes").TIMSABA_pipetogroundpictures
             local TIMSABA_pipetoground_visualization = require("lib.pipes").TIMSABA_pipetoground_visualization
             local TIMSABA_pipetoground_disabled_visualizaton = require("lib.pipes").TIMSABA_pipetoground_disabled_visualizaton

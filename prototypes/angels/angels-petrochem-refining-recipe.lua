@@ -39,6 +39,7 @@ TIMSABA.functions.create_recipes
         main_product = hydrogen_liquid
     },
     {
+        localised_name = {"fluid-name." .. hydrogen_liquid},
         name = hydrogen_liquid_2,
         categories = {angels_cooling},
         subgroup = is_basic_fluids,
@@ -78,6 +79,7 @@ TIMSABA.functions.create_recipes
         main_product = oxygen_liquid
     },
     {
+        localised_name = {"fluid-name." .. oxygen_liquid},
         name = oxygen_liquid_2,
         categories = {angels_cooling},
         subgroup = is_basic_fluids,

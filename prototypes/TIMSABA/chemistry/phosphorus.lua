@@ -1,5 +1,4 @@
 local graphics_phosphorus = "__TIMSABA__/graphics/icons/angels/petrochem/phosphorus/"
-local graphics_silicon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/"
 
 -- GROUPS
 is_phosphorus = "is-phosphorus"
