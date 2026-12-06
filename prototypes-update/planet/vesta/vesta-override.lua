@@ -14,7 +14,7 @@ if mods[vesta_mods] then
     data_recipe[deuterium_mods].order = g
     data_recipe[deuterium_mods].energy_required = 8
     data_recipe[deuterium_mods].ingredients = {}
-    data_recipe[deuterium_mods].results = {{type = fluid, name = deuterium_angels, amount = (15 / 2)}}
+    data_recipe[deuterium_mods].results = {{type = fluid, name = deuterium_angels, amount = 7.5}}
     data_recipe[deuterium_mods].main_product = deuterium_angels
     data_recipe[deuterium_mods].surface_conditions = {{property = pressure, min = 500, max = 500}}
 
@@ -25,7 +25,7 @@ if mods[vesta_mods] then
     data_recipe[tritium_mods].order = h
     data_recipe[tritium_mods].energy_required = 8
     data_recipe[tritium_mods].ingredients = {}
-    data_recipe[tritium_mods].results = {{type = fluid, name = tritium_gas, amount = (15 / 2)}}
+    data_recipe[tritium_mods].results = {{type = fluid, name = tritium_gas, amount = 7.5}}
     data_recipe[tritium_mods].main_product = tritium_gas
     data_recipe[tritium_mods].surface_conditions = {{property = pressure, min = 500, max = 500}}
 
@@ -715,7 +715,7 @@ if mods[vesta_mods] then
     data_recipe[fusion_thruster_fuel].ingredients =
     {
         {type = fluid, name = thruster_fuel, amount = 480},
-        {type = fluid, name = fusion_plasma, amount = (15 / 2)}
+        {type = fluid, name = fusion_plasma, amount = 7.5}
     }
     data_recipe[fusion_thruster_fuel].results = {{type = fluid, name = fusion_thruster_fuel, amount = 240}}
 
@@ -728,7 +728,7 @@ if mods[vesta_mods] then
     data_recipe[fusion_thruster_oxidizer].ingredients =
     {
         {type = fluid, name = thruster_oxidizer, amount = 480},
-        {type = fluid, name = fusion_plasma, amount = (15 / 2)}
+        {type = fluid, name = fusion_plasma, amount = 7.5}
     }
     data_recipe[fusion_thruster_oxidizer].results = {{type = fluid, name = fusion_thruster_oxidizer, amount = 240}}
 

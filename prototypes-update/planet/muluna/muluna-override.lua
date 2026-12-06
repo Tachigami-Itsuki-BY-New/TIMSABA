@@ -840,7 +840,7 @@ if mods[muluna_mods] then
     data_recipe[steam_condensation].order = a_a
     data_recipe[steam_condensation].energy_required = 4
     data_recipe[steam_condensation].ingredients[1].amount = 60
-    data_recipe[steam_condensation].results[1].amount = (15 / 2)
+    data_recipe[steam_condensation].results[1].amount = 7.5
 
     local cycling_steam_turbine = "muluna-cycling-steam-turbine"
     data_item[cycling_steam_turbine].subgroup = is_muluna_turbine

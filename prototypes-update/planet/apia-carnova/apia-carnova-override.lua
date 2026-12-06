@@ -236,7 +236,7 @@ if mods[apia_carnova_mods] then
     data_recipe[flesh_reproduction].results =
     {
         {type = item, name = flesh, amount = 4},
-        {type = fluid, name = dirty_lymph, amount = (15/2)}
+        {type = fluid, name = dirty_lymph, amount = 7.5}
     }
 
     local flesh_separation = "flesh-separation"
@@ -252,7 +252,7 @@ if mods[apia_carnova_mods] then
     {
         {type = item, name = lipids, amount = 2},
         {type = item, name = proteins, amount = 1},
-        {type = fluid, name = dirty_lymph, amount = (15/2)}
+        {type = fluid, name = dirty_lymph, amount = 7.5}
     }
 
     data_fluid[lymph].subgroup = is_carnova_recipe

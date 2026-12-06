@@ -181,15 +181,15 @@ data_recipe[coke_angels].results[1].amount = 4
 data_recipe[advanced_decomposition_of_coal_crushed].categories = {angels_advanced_chemistry}
 data_recipe[advanced_decomposition_of_coal_crushed].icons = FOUR_THREE_R_I(coal_crushed_angels, nil, nil, coke_angels, hydrogen_angels, oxygen_angels, nitrogen_angels)
 data_recipe[advanced_decomposition_of_coal_crushed].order = c_a
-data_recipe[advanced_decomposition_of_coal_crushed].energy_required = 8
+data_recipe[advanced_decomposition_of_coal_crushed].energy_required = 8 -- C₂₀₀H₁₆₀O₄₀N₃S₁ --> C₁₂₈H₈O₃₂N₄S₈ --> C₃₂H₂O₈NS₂
 data_recipe[advanced_decomposition_of_coal_crushed].ingredients = {{type = item, name = coal_crushed_angels, amount = 16}}
 data_recipe[advanced_decomposition_of_coal_crushed].results =
 {
     {type = item, name = coke_angels, amount = 16},
-    {type = fluid, name = hydrogen_angels, amount = 240, independent_probability = 0.0625},
-    {type = fluid, name = oxygen_angels, amount = 240, independent_probability = 0.25},
-    {type = fluid, name = nitrogen_angels, amount = 240, independent_probability = 0.03125},
-    {type = item, name = sulfur, amount = 16, independent_probability = 0.0625}
+    {type = fluid, name = hydrogen_angels, amount = 7.5},
+    {type = fluid, name = oxygen_angels, amount = 30},
+    {type = fluid, name = nitrogen_angels, amount = 3.75},
+    {type = item, name = sulfur, amount = 1}
 }
 data_recipe[advanced_decomposition_of_coal_crushed].main_product = coke_angels
 
@@ -892,7 +892,7 @@ data_recipe[sodium_cobaltate_III_bob].ingredients =
 {
     {type = item, name = sodium_carbonate_angels, amount = 3},
     {type = item, name = cobalt_oxide_II_III, amount = 2},
-    {type = fluid, name = oxygen_angels, amount = (15 / 2)}
+    {type = fluid, name = oxygen_angels, amount = 7.5}
 }
 data_recipe[sodium_cobaltate_III_bob].results =
 {

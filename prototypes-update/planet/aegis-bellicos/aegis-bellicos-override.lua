@@ -104,7 +104,7 @@ if mods[aegis_bellicos_mods] then
     data_recipe[helium_electronic_circuit].results =
     {
         {type = item, name = electronic_circuit, amount = 4},
-        {type = fluid, name = helium, amount = (15/2), ignored_by_productivity = (15/2)} -- 15
+        {type = fluid, name = helium, amount = 7.5, ignored_by_productivity = 7.5} -- 15
     }
 
     local helium_advanced_circuit = "helium-advanced-circuits"
