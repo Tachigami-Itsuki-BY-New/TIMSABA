@@ -82,6 +82,8 @@ if not mods[muluna_mods] then
         {type = unlock_recipe, recipe = sodium_peroxide},
         {type = unlock_recipe, recipe = sodium_cyanide_solution_3},
         {type = unlock_recipe, recipe = lithium_space},
+        {type = unlock_recipe, recipe = hydrogen_liquid_2},
+        {type = unlock_recipe, recipe = oxygen_liquid_2},
         {type = unlock_recipe, recipe = electric_blast_furnace_1},
         {type = unlock_recipe, recipe = electric_blast_furnace_2},
         {type = unlock_recipe, recipe = electric_blast_furnace_3},

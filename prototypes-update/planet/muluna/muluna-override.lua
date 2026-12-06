@@ -840,7 +840,7 @@ if mods[muluna_mods] then
     data_recipe[steam_condensation].order = a_a
     data_recipe[steam_condensation].energy_required = 4
     data_recipe[steam_condensation].ingredients[1].amount = 60
-    data_recipe[steam_condensation].results[1].amount = (15 / 2)
+    data_recipe[steam_condensation].results[1].amount = 7.5
 
     local cycling_steam_turbine = "muluna-cycling-steam-turbine"
     data_item[cycling_steam_turbine].subgroup = is_muluna_turbine
@@ -1653,7 +1653,9 @@ if mods[muluna_mods] then
         {type = unlock_recipe, recipe = sodium_hydroxide_space},
         {type = unlock_recipe, recipe = sodium_peroxide},
         {type = unlock_recipe, recipe = sodium_cyanide_solution_3},
-        {type = unlock_recipe, recipe = lithium_space}
+        {type = unlock_recipe, recipe = lithium_space},
+        {type = unlock_recipe, recipe = hydrogen_liquid_2},
+        {type = unlock_recipe, recipe = oxygen_liquid_2}
     }
 
     table.insert(data_technology[plastic .. _productivity].effects, {type = change_recipe_productivity, recipe = plastic_from_wood, change = 0.1})

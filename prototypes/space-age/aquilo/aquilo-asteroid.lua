@@ -53,8 +53,6 @@ TIMSABA.functions.create_recipes
 })
 
 local particle_sounds = require("__base__.prototypes.entity.sounds")
-local particle_animations = require("__space-age__/prototypes/particle-animations")
-local util = require("util")
 local default_ended_in_water_trigger_effect = function()
     return
     {
@@ -309,7 +307,7 @@ for my_type, source_type in pairs(types) do
         local source_name = source_type .. "-asteroid-explosion-" .. s
         local source_explosion = data.raw["explosion"][source_name]
         if source_explosion then
-            local explosion = util.table.deepcopy(source_explosion)
+            local explosion = table.deepcopy(source_explosion)
             explosion.name = my_type .. "-asteroid-explosion-" .. s
             data:extend({explosion})
         end
@@ -317,8 +315,6 @@ for my_type, source_type in pairs(types) do
 end
 
 local simulations = require("prototypes.factoriopedia-simulations")
-local sounds = require("__base__.prototypes.entity.sounds")
-local space_age_sounds = require ("__space-age__.prototypes.entity.sounds")
 local asteroid_sizes = {"chunk", "small", "medium", "big", "huge"}
 local shared_resistances =
 {
@@ -463,7 +459,6 @@ for asteroid_size, asteroid_size_name in pairs(asteroid_sizes) do
         local graphics_scale = graphics_scale[asteroid_size]
         local collision_radius = collision_radiuses[asteroid_size]
         local selection_radius = collision_radius * 1.1 + 0.1
-        local max_health = asteroid_data.max_health[asteroid_size] > 0 and asteroid_data.max_health[asteroid_size] or nil
         local asteroid_name, resistances, factoriopedia_sim
         local dying_trigger_effects =
         {

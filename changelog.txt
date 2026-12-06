@@ -1,6 +1,17 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.15
-Date: ??.12.2026
+Date: 06.12.2026
+  Features:
+    - [All] Added Sodium Hyrosulfate.
+    - [All] Added new recipes.
+    - [All] Added alt recipes for Liquid Hydrogen and Liquid Oxygen.
+
+  Balancing:
+    - [All] Recipe Sodium Nitrate to Nitric Acid replaced with recipe Gaseous Nitric Acid 2.
+    - [All] Recipe Nitric Gasses from Sodium Nitrate Solution replaced with recipe Sodium Sulfate Solution 3.
+    - [All] Increased for T2–T5 Radars, the constant surveillance radius.
+    - [All] Recipe Desulfurization of Coal replaced with recipe Advanced Decomposition of Coal Crushed.
+    - [All] Removed the Desulfurization of Coke recipe.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.14
 Date: 03.12.2026
@@ -8,8 +19,8 @@ Date: 03.12.2026
     - [All] Added Nitrous Acid and Nitrogen(III) Oxide liquid.
     - [All] Added new recipes.
 
-  Changes:
-    - [All] Changed Nitric Acid recipe.
+  Balancing:
+    - [All] Balanced Nitric Acid recipe.
 
   Bugfixes:
     - [All] Fixed errors described in the issue #423.
@@ -32,13 +43,11 @@ Date: 01.12.2026
     - [All] Added Calcium Fluoride.
     - [All] Added new recipes.
 
-  Changes:
-    - [All] Recipe "Sulfur air scrubbing" replaced with recipe "Methane Gas".
-
   Balancing:
+    - [All] Recipe Sulfur Air Scrubbing replaced with recipe Methane Gas.
     - [All] Reworked the Argon Gas recipe.
     - [Mods] Reworked the Lumber Mill (Lignumis).
-    - [All] Reworked the "Algaes" recipes.
+    - [All] Reworked the Algaes recipes.
     - [All] Fixed with sulfur shortages described in the issue #415.
     - [All] Balanced the some recipes.
 

@@ -69,7 +69,7 @@ if mods[lignumis_mods] then
     data_recipe[wood_liquefaction].icons = TWO_I(wood, wood_pulp)
     data_recipe[wood_liquefaction].order = f_a
     data_recipe[wood_liquefaction].energy_required = 4
-    data_recipe[wood_liquefaction].results[1].amount = (15/2)
+    data_recipe[wood_liquefaction].results[1].amount = 7.5
 
     local wood_liquefaction_steam = wood_liquefaction .. "-" .. steam
     data_recipe[wood_liquefaction_steam].categories = {chemistry}
@@ -77,14 +77,14 @@ if mods[lignumis_mods] then
     data_recipe[wood_liquefaction_steam].icons = TWO_D_I(wood, steam, wood_pulp)
     data_recipe[wood_liquefaction_steam].order = f_b
     data_recipe[wood_liquefaction_steam].energy_required = 4
-    data_recipe[wood_liquefaction_steam].ingredients[2].amount = (15/2)
+    data_recipe[wood_liquefaction_steam].ingredients[2].amount = 7.5
     data_recipe[wood_liquefaction_steam].results[1].amount = 15
 
     local nutrients_from_wood_pulp = "nutrients-from-wood-pulp"
     data_recipe[nutrients_from_wood_pulp].subgroup = is_lignumis_wood
     data_recipe[nutrients_from_wood_pulp].icons = TWO_I(wood_pulp, nutrients)
     data_recipe[nutrients_from_wood_pulp].order = f_c
-    data_recipe[nutrients_from_wood_pulp].ingredients[1].amount = (15/2)
+    data_recipe[nutrients_from_wood_pulp].ingredients[1].amount = 7.5
     data_recipe[nutrients_from_wood_pulp].results[1].amount = 4
 
     local rocket_fuel_from_wood_pulp_and_peat = rocket_fuel .. "-from-" .. wood_pulp .. "-and-" .. peat
@@ -234,7 +234,7 @@ if mods[lignumis_mods] then
     data_recipe[plastic_from_dead_cupriavidus_necator].results =
     {
         {type = item, name = plastic, amount_min = 0, amount_max = 8},
-        {type = fluid, name = wood_pulp, amount = (15/2)}
+        {type = fluid, name = wood_pulp, amount = 7.5}
     }
 
     -- LOGISTICS

@@ -476,7 +476,7 @@ if mods[aegis_bellicos_mods] then
             results =
             {
                 {type = item, name = ice, amount = 8},
-                {type = fluid, name = helium_3_gas, amount = (15/2)}
+                {type = fluid, name = helium_3_gas, amount = 7.5}
             },
             main_product = helium_3_gas
         },

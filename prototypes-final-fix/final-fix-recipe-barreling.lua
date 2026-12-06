@@ -31,9 +31,9 @@ local barrel_empty_top_mask = "__base__/graphics/icons/fluid/barreling/barrel-em
 local side_alpha = 0.75
 local top_hoop_alpha = 0.75
 local angels_barreling_pump = "angels-barreling-pump"
-local barrel_name = "barrel"
-local canister_name = "canister"
-local bottle_name = "bottle"
+--local barrel_name = "barrel"
+--local canister_name = "canister"
+--local bottle_name = "bottle"
 
 local fluid_map = {}
 local function fill_fluid_map(list, item_name, subgroup_name, suffix, tech_name)
@@ -96,9 +96,9 @@ end
 local function generate_fluid_barrel_item_icons(fluids, base_icon, side_mask, top_mask)
     return
     {
-        {icon = base_icon.icon or base_icon, icon_size = base_icon.icon_size or defines.default_icon_size},
-        {icon = side_mask, icon_size = defines.default_icon_size, tint = util.get_color_with_alpha(fluids.base_color, side_alpha, true)},
-        {icon = top_mask, icon_size = defines.default_icon_size, tint = util.get_color_with_alpha(fluids.flow_color, top_hoop_alpha, true)}
+        {icon = base_icon.icon or base_icon, icon_size = base_icon.icon_size or defines.constant.default_icon_size},
+        {icon = side_mask, icon_size = defines.constant.default_icon_size, tint = util.get_color_with_alpha(fluids.base_color, side_alpha, true)},
+        {icon = top_mask, icon_size = defines.constant.default_icon_size, tint = util.get_color_with_alpha(fluids.flow_color, top_hoop_alpha, true)}
     }
 end
 
@@ -313,16 +313,16 @@ if mods[pelagos_mods] then
         {
             {
                 icon = base_icon.icon or base_icon,
-                icon_size = base_icon.icon_size or defines.default_icon_size
+                icon_size = base_icon.icon_size or defines.constant.default_icon_size
             },
             {
                 icon = side_mask,
-                icon_size = defines.default_icon_size,
+                icon_size = defines.constant.default_icon_size,
                 tint = util.get_color_with_alpha(fluids.base_color, side_alpha, true)
             },
             {
                 icon = top_mask,
-                icon_size = defines.default_icon_size,
+                icon_size = defines.constant.default_icon_size,
                 tint = util.get_color_with_alpha(fluids.flow_color, top_hoop_alpha, true)
             }
         }
@@ -334,8 +334,8 @@ if mods[pelagos_mods] then
             table.insert(icons,
             {
                 icon = fluids.icon,
-                icon_size = (fluids.icon_size or defines.default_icon_size),
-                scale = 16.0 / (fluids.icon_size or defines.default_icon_size),
+                icon_size = (fluids.icon_size or defines.constant.default_icon_size),
+                scale = 16.0 / (fluids.icon_size or defines.constant.default_icon_size),
                 shift = fluid_icon_shift
             })
         elseif fluids.icons then

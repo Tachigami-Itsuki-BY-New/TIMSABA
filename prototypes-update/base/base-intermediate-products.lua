@@ -281,7 +281,7 @@ data_recipe[battery_lithium_ion].energy_required = 4
 data_recipe[battery_lithium_ion].ingredients =
 {
     {type = item, name = lithium_perchlorate_bob, amount = 2},
-    {type = item, name = lithium_cobalt_oxide_III_bob, amount = 1},
+    {type = item, name = lithium_cobaltate_III_bob, amount = 1},
     {type = item, name = carbon_angels, amount = 1},
     {type = item, name = plastic, amount = 2},
     {type = fluid, name = ethylene_carbonate, amount = 30},
@@ -351,7 +351,7 @@ data_recipe[rtg].energy_required = 16
 data_recipe[rtg].ingredients =
 {
     {type = item, name = aluminium_plate_bob, amount = 4},
-    {type = item, name = sodium_cobaltate_bob, amount = 4},
+    {type = item, name = sodium_cobaltate_III_bob, amount = 4},
     {type = item, name = lead_plate_bob, amount = 2},
     {type = item, name = uranium_238_plate, amount = 2},
     {type = item, name = plastic, amount = 2},

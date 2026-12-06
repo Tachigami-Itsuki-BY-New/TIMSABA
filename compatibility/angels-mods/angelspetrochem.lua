@@ -11,25 +11,3 @@ TIMSABA.functions.create_fluids
         flow_color = TIMSABA.functions.flow_color("H2SO4")
     }
 })
-
-TIMSABA.functions.create_recipes
-({
-    {
-        name = coke_purification_2,
-        categories = {chemistry},
-        subgroup = is_coal,
-        icons = TWO_D_I(coke_angels, water_purified_angels, carbon_angels, water_yellow_waste, number_2),
-        order = d_a,
-        ingredients =
-        {
-            {type = item, name = coke_angels, amount = 4},
-            {type = fluid, name = water_purified_angels, amount = 60}
-        },
-        results =
-        {
-            {type = item, name = carbon_angels, amount = 4},
-            {type = fluid, name = water_yellow_waste, amount = 60}
-        },
-        main_product = carbon_angels
-    }
-})

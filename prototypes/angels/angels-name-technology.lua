@@ -138,7 +138,7 @@ tech_water_treatment_5 = "water-treatment-5"
 tech_water_treatment_6 = "water-treatment-6"
 tech_coolant_1 = "angels-coolant-1"
 tech_coolant_2 = "angels-coolant-2"
-tech_coolant_3 = "coolant-3"
+tech_coolant_3 = "angels-coolant-3"
 
 -- ANGELS PETROCHEM REFINING
 tech_basic_chemistry_1 = "angels-basic-chemistry"

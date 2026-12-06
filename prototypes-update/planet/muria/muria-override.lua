@@ -129,7 +129,7 @@ if mods[muria_mods] then
     data_recipe[chlorine_from_acidophile_lichen].subgroup = is_muria_recipe
     data_recipe[chlorine_from_acidophile_lichen].icons = TWO_I(acidophile_lichen, chlorine_angels)
     data_recipe[chlorine_from_acidophile_lichen].order = b_i
-    data_recipe[chlorine_from_acidophile_lichen].results[1].amount = (15/2)
+    data_recipe[chlorine_from_acidophile_lichen].results[1].amount = 7.5
 
     local hydrogen_chloride_explosives = "hydrogen-chloride-explosives"
     data_recipe[hydrogen_chloride_explosives].subgroup = is_muria_recipe
@@ -236,7 +236,7 @@ if mods[muria_mods] then
     {
         {type = item, name = acidophile_lichen, amount = 2},
         {type = item, name = nutrients, amount = 8},
-        {type = fluid, name = chlorine_angels, amount = (15/2)}
+        {type = fluid, name = chlorine_angels, amount = 7.5}
     }
 
     local nutrients_acidophile_lichen = "nutrients-from-acidophile-lichen"

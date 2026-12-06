@@ -1,7 +1,4 @@
 if mods[loaders_modernized_integrations] then
-    local constants = require("__loaders-modernized__.constants")
-    local settings_cache = require("__loaders-modernized__.prototypes.settings-cache")
-
     local loaders = {}
     loaders["vulcanus-"] =
     {

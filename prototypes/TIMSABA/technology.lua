@@ -442,8 +442,7 @@ data:extend
             {type = unlock_recipe, recipe = thorium_hydroxide_IV},
             {type = unlock_recipe, recipe = thorium_oxide_IV_2},
             {type = unlock_recipe, recipe = ammonium_nitrate_2},
-            {type = unlock_recipe, recipe = gaseous_nitric_acid},
-            {type = unlock_recipe, recipe = gaseous_nitric_acid_cooling}
+            {type = unlock_recipe, recipe = gaseous_nitric_acid}
         },
         unit =
         {
@@ -773,8 +772,7 @@ data:extend
             {type = unlock_recipe, recipe = potassium_hypochlorite_solution},
             {type = unlock_recipe, recipe = potassium_chlorate},
             {type = unlock_recipe, recipe = potassium_chlorate_solution},
-            {type = unlock_recipe, recipe = potassium_permanganate},
-            {type = unlock_recipe, recipe = magnesium_hydroxide_3}
+            {type = unlock_recipe, recipe = potassium_permanganate}
         },
         unit =
         {

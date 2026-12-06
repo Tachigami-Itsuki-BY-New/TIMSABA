@@ -1,7 +1,6 @@
 local graphics_rhenium = "__TIMSABA__/graphics/icons/angels/metallurgy/rhenium/"
 
 -- GROUPS
-local smelting = "angels-smelting"
 local is_rhenium = "is-rhenium"
 local is_rhenium_chemistry = "is-rhenium-chemistry"
 TIMSABA.functions.create_subgroups(ig_smelting,

@@ -1,4 +1,4 @@
-local main_menu_simulations = data.raw["utility-constants"]["default"].main_menu_simulations
+--local main_menu_simulations = data.raw["utility-constants"]["default"].main_menu_simulations
 --[[if not main_menu_simulations then
     main_menu_simulations = {}
 end]]

@@ -10,6 +10,9 @@ Thumbs.db
 .factorio-api
 Needed_for_TIMSABA/
 Csharp_project/
+docs/
+c4gen.json
+c4gen.schema.json
 
 # --- Файлы Git ---
 .git/

@@ -1,4 +1,6 @@
 -- BASIC PETROCHEN FLUIDS
+hydrogen_liquid_2 = hydrogen_liquid .. "-2"
+oxygen_liquid_2 = oxygen_liquid .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -37,6 +39,27 @@ TIMSABA.functions.create_recipes
         main_product = hydrogen_liquid
     },
     {
+        localised_name = {"fluid-name." .. hydrogen_liquid},
+        name = hydrogen_liquid_2,
+        categories = {angels_cooling},
+        subgroup = is_basic_fluids,
+        icons = TWO_I(hydrogen_angels, hydrogen_liquid, number_2),
+        order = i_a,
+        energy_required = 4,
+        ingredients =
+        {
+            {type = fluid, name = hydrogen_angels, amount = 60},
+            {type = item, name = ice, amount = 4}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_liquid, amount = 60},
+            {type = fluid, name = steam, amount = 60, temperature = 915}
+        },
+        main_product = hydrogen_liquid,
+        surface_conditions = {{property = gravity, max = 0, min = 0}}
+    },
+    {
         name = oxygen_liquid,
         categories = {angels_cooling},
         subgroup = is_basic_fluids,
@@ -54,6 +77,27 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
         },
         main_product = oxygen_liquid
+    },
+    {
+        localised_name = {"fluid-name." .. oxygen_liquid},
+        name = oxygen_liquid_2,
+        categories = {angels_cooling},
+        subgroup = is_basic_fluids,
+        icons = TWO_I(oxygen_angels, oxygen_liquid, number_2),
+        order = j_a,
+        energy_required = 4,
+        ingredients =
+        {
+            {type = fluid, name = oxygen_angels, amount = 60},
+            {type = item, name = ice, amount = 4}
+        },
+        results =
+        {
+            {type = fluid, name = oxygen_liquid, amount = 60},
+            {type = fluid, name = steam, amount = 60, temperature = 915}
+        },
+        main_product = oxygen_liquid,
+        surface_conditions = {{property = gravity, max = 0, min = 0}}
     }
 })
 
@@ -415,18 +459,18 @@ TIMSABA.functions.create_recipes
         name = gaseous_nitric_acid_cooling,
         categories = {angels_cooling},
         subgroup = is_nitrogen_fluids,
-        energy_required = 4, -- HNO₃(g) -coolant-> HNO₃(l)
+        -- HNO₃(g) -H₂O-> HNO₃(l)
         icons = TWO_I(gaseous_nitric_acid, nitric_acid_angels),
         order = f_b,
         ingredients =
         {
             {type = fluid, name = gaseous_nitric_acid, amount = 60},
-            {type = fluid, name = coolant, amount = 60}
+            {type = fluid, name = water_purified_angels, amount = 60}
         },
         results =
         {
             {type = fluid, name = nitric_acid_angels, amount = 60},
-            {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
+            {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = nitric_acid_angels
     },
@@ -790,6 +834,7 @@ sodium_sulfate = "sodium-sulfate"
 sodium_carbonate = "sodium-carbonate"
 sodium_cyanide_2 = "sodium-cyanide-2"
 sodium_nitrate = "sodium-nitrate"
+sodium_sulfate_solution_3 = sodium_sulfate_solution .. "-3"
 sodium_hypochlorite_solution_from_sodium_hydroxide_solution = "sodium-hypochlorite-solution-from-sodium-hydroxide-solution"
 sodium_chlorate_solution_from_sodium_hypochlorite_solution = "sodium-chlorate-solution-from-sodium-hypochlorite-solution"
 sodium_perchlorate_solution_from_sodium_chlorate_solution = "sodium-perchlorate-solution-from-sodium-chlorate-solution"
@@ -805,7 +850,7 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         subgroup = is_sodium,
         icons = THREE_I(sodium_angels, hydrogen_peroxide, sodium_hydroxide_angels),
-        order = b_c,
+        order = b_b,
         -- 2Na(s) + H₂O₂(l) --> 2NaOH(s)
         ingredients =
         {
@@ -954,6 +999,26 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = sodium_sulfate_solution, amount = 60}},
+        main_product = sodium_sulfate_solution
+    },
+    {
+        localised_name = {"fluid-name." .. sodium_sulfate_solution},
+        name = sodium_sulfate_solution_3,
+        categories = {chemistry},
+        subgroup = is_sodium_fluid,
+        icons = TWO_D_I(sodium_hydrosulfate, sodium_hydroxide_solution_angels, sodium_sulfate_solution, water_purified_angels),
+        order = c_b,
+        -- NaHSO₄(s) + NaOH(aq) --> Na₂SO₄(aq) + H₂O(l)
+        ingredients =
+        {
+            {type = item, name = sodium_hydrosulfate, amount = 4},
+            {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = sodium_sulfate_solution, amount = 60},
+            {type = fluid, name = water_purified_angels, amount = 30} -- 60
+        },
         main_product = sodium_sulfate_solution
     },
     {
@@ -1215,8 +1280,17 @@ TIMSABA.functions.create_recipes
         subgroup = is_sulfur_fluids,
         icons = TWO_I(water_thermal_angels, hydrogen_sulfide_angels),
         order = b,
-        ingredients = {{type = fluid, name = water_thermal_angels, amount = 60}},
-        results = {{type = fluid, name = hydrogen_sulfide_angels, amount = 30}},
+        ingredients =
+        {
+            {type = fluid, name = water_thermal_angels, amount = 60},
+            {type = item, name = filter_lime, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_sulfide_angels, amount = 30},
+            {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
+            {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125}
+        },
         main_product = hydrogen_sulfide_angels
     },
     {
