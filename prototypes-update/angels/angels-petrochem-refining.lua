@@ -161,12 +161,12 @@ data_item[coal].fuel_value = 3840 .. kJ
 data_item[coal_crushed_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]a[/font]H[font=default-tiny-bold]b[/font]O[font=default-tiny-bold]c[/font]N[font=default-tiny-bold]d[/font]S[font=default-tiny-bold]e[/font]"} or nil
 data_item[coal_crushed_angels].order = b
 data_item[coal_crushed_angels].fuel_categories = {base_fuel}
-data_item[coal_crushed_angels].fuel_value = 1920 .. kJ
+data_item[coal_crushed_angels].fuel_value = 3840 .. kJ
 data_recipe[coal_crushed_angels].icons = TWO_I(coal, coal_crushed_angels)
 data_recipe[coal_crushed_angels].order = b
 data_recipe[coal_crushed_angels].energy_required = 4
 data_recipe[coal_crushed_angels].ingredients[1].amount = 4
-data_recipe[coal_crushed_angels].results[1].amount = 8
+data_recipe[coal_crushed_angels].results[1].amount = 4
 
 data_item[coke_angels].localised_description = show_formula and {chemical_formula, "C"} or nil
 data_item[coke_angels].order = c

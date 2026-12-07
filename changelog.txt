@@ -3,6 +3,7 @@ Version: 2.0.16
 Date: ??.12.2026
   Balancing:
     - [All] Balanced Advanced Decomposition of Coal Crushed recipe.
+    - [All] Coal Crushed recipe.
 
   Modding:
     - [All] Updated "Better Asteroid Belt" mod dependency to version 1.0.17.
