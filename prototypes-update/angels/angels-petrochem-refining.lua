@@ -179,16 +179,16 @@ data_recipe[coke_angels].ingredients[1].amount = 4
 data_recipe[coke_angels].results[1].amount = 4
 
 data_recipe[advanced_decomposition_of_coal_crushed].categories = {angels_advanced_chemistry}
-data_recipe[advanced_decomposition_of_coal_crushed].icons = FOUR_THREE_R_I(coal_crushed_angels, nil, nil, coke_angels, hydrogen_angels, oxygen_angels, nitrogen_angels)
+data_recipe[advanced_decomposition_of_coal_crushed].icons = FOUR_THREE_R_I(coal_crushed_angels, nil, nil, coke_angels, methane_angels, steam, ammonia_angels)
 data_recipe[advanced_decomposition_of_coal_crushed].order = c_a
-data_recipe[advanced_decomposition_of_coal_crushed].energy_required = 8 -- C₂₀₀H₁₆₀O₄₀N₃S₁ --> C₁₂₈H₈O₃₂N₄S₈ --> C₃₂H₂O₈NS₂
+data_recipe[advanced_decomposition_of_coal_crushed].energy_required = 8
 data_recipe[advanced_decomposition_of_coal_crushed].ingredients = {{type = item, name = coal_crushed_angels, amount = 16}}
 data_recipe[advanced_decomposition_of_coal_crushed].results =
 {
     {type = item, name = coke_angels, amount = 16},
-    {type = fluid, name = hydrogen_angels, amount = 7.5},
-    {type = fluid, name = oxygen_angels, amount = 30},
-    {type = fluid, name = nitrogen_angels, amount = 3.75},
+    {type = fluid, name = methane_angels, amount = 240},
+    {type = fluid, name = steam, amount = 120},
+    {type = fluid, name = ammonia_angels, amount = 60},
     {type = item, name = sulfur, amount = 1}
 }
 data_recipe[advanced_decomposition_of_coal_crushed].main_product = coke_angels
