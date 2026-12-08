@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.16
-Date: ??.12.2026
+Date: 08.12.2026
   Balancing:
     - [All] Balanced Advanced Decomposition of Coal Crushed recipe.
     - [All] Coal Crushed recipe.
