@@ -170,6 +170,7 @@ TIMSABA.functions.create_subgroups("angels-water-treatment",
 
 -- ANGELS PETROCHEM REFINING
 ig_petrochem_refining = "angels-petrochem-refining"
+is_basics = "angels-petrochem-basics"
 is_basic_fluids = "angels-petrochem-basic-fluids"
 is_coal = "angels-petrochem-coal"
 is_carbon_fluid_1 = "is-carbon-fluid-1"

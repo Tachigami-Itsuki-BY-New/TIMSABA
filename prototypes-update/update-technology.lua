@@ -1680,7 +1680,7 @@ data_technology[tech_silver_smelting_3].effects =
     {type = unlock_recipe, recipe = silver_ingot_3},
     {type = unlock_recipe, recipe = sodium_cyanide_2},
     {type = unlock_recipe, recipe = hydrocyanic_acid_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_2}
+    {type = unlock_recipe, recipe = sodium_hydroxide_3}
 }
 
 -- TITANIUM
@@ -1727,7 +1727,7 @@ data_technology[tech_gold_smelting_3].effects =
     {type = unlock_recipe, recipe = gold_cathode_2},
     {type = unlock_recipe, recipe = sodium_cyanide_2},
     {type = unlock_recipe, recipe = hydrocyanic_acid_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_2}
+    {type = unlock_recipe, recipe = sodium_hydroxide_3}
 }
 
 -- COBALT
@@ -2190,7 +2190,7 @@ data_technology[tech_nitrogen_processing_4].effects =
 data_technology[tech_sodium_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("NaNaNa")
 data_technology[tech_sodium_processing_1].effects =
 {
-    {type = unlock_recipe, recipe = sodium_hydroxide_angels},
+    {type = unlock_recipe, recipe = sodium_hydroxide_2},
     {type = unlock_recipe, recipe = sodium_chloride},
     {type = unlock_recipe, recipe = sodium_chloride_solution},
     {type = unlock_recipe, recipe = sodium_chloride_solution_electrolysis},
@@ -2205,7 +2205,6 @@ data_technology[tech_sodium_processing_2].icons = TIMSABA.functions.create_gas_t
 data_technology[tech_sodium_processing_2].effects =
 {
     {type = unlock_recipe, recipe = sodium_angels},
-    {type = unlock_recipe, recipe = sodium_hydroxide_solution_reverse},
     {type = unlock_recipe, recipe = sodium_carbonate_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_carbonate_angels},
     {type = unlock_recipe, recipe = sodium_carbonate},
@@ -2233,16 +2232,25 @@ data_technology[tech_sulfur_processing_3].effects =
 
 data_technology[tech_chlorine_processing_1].effects =
 {
-    {type = unlock_recipe, recipe = water_saline_separation},
+    {type = unlock_recipe, recipe = water_saline_electrolysis},
     {type = unlock_recipe, recipe = hydrogen_chloride_angels},
     {type = unlock_recipe, recipe = hydrochloric_acid_angels}
 }
 
-table.insert(data_technology[tech_chlorine_processing_2].effects, {type = unlock_recipe, recipe = sodium_hydroxide_solution_angels})
-table.insert(data_technology[tech_chlorine_processing_2].effects, {type = unlock_recipe, recipe = ethane_angels})
-table.insert(data_technology[tech_chlorine_processing_2].effects, {type = unlock_recipe, recipe = chloroethane_gas})
-table.insert(data_technology[tech_chlorine_processing_2].effects, {type = unlock_recipe, recipe = butane_angels})
+data_technology[tech_chlorine_processing_2].effects =
+{
+    {type = unlock_recipe, recipe = water_saline_electrolysis_2},
+    {type = unlock_recipe, recipe = sodium_hydroxide_angels},
+    {type = unlock_recipe, recipe = sodium_hydroxide_solution_angels},
+    {type = unlock_recipe, recipe = chloromethane_angels},
+    {type = unlock_recipe, recipe = allyl_chloride_angels},
+    {type = unlock_recipe, recipe = epichlorohydrin_angels},
+    {type = unlock_recipe, recipe = ethane_angels},
+    {type = unlock_recipe, recipe = chloroethane_gas},
+    {type = unlock_recipe, recipe = butane_angels}
+}
 
+table.insert(data_technology[tech_chlorine_processing_3].prerequisites, tech_sodium_processing_1)
 data_technology[tech_chlorine_processing_3].effects = {{type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride}}
 
 data_technology[tech_chlorine_processing_4].effects =

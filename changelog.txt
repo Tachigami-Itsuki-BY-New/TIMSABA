@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.17
+Date: ??.12.2026
+  Features:
+    - [All] Added new recipes.
+
+  Balancing:
+    - [All] Balanced from the branchs "Saline Water", "Sodium", "Coal" and "Wood" recipes.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.16
 Date: 08.12.2026
   Balancing:

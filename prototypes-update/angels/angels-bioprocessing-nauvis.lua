@@ -294,7 +294,7 @@ if mods[lignumis_mods] then
 end
 data_recipe[wood_pellets].icons = TWO_I(cellulose_fiber_angels, wood_pellets)
 data_recipe[wood_pellets].order = c
-data_recipe[wood_pellets].ingredients[1].amount = 8
+data_recipe[wood_pellets].ingredients[1].amount = 16
 data_recipe[wood_pellets].results[1].amount = 4
 
 local carbon_dioxide_from_wood = "angels-gas-carbon-dioxide-from-wood"
@@ -326,6 +326,7 @@ data_item[wood_charcoal].fuel_categories = {base_fuel}
 data_recipe[wood_charcoal].icons = TWO_I(wood_pellets, wood_charcoal)
 data_recipe[wood_charcoal].order = e
 data_recipe[wood_charcoal].energy_required = 4
+data_recipe[wood_charcoal].ingredients[1].amount = 4
 data_recipe[wood_charcoal].results[1].amount = 4
 
 local carbon_from_charcoal = "angels-carbon-from-charcoal"
@@ -333,7 +334,7 @@ data_recipe[carbon_from_charcoal].categories = {chemistry}
 data_recipe[carbon_from_charcoal].icons = THREE_I(wood_charcoal, oxygen_angels, carbon_angels)
 data_recipe[carbon_from_charcoal].order = e_a
 data_recipe[carbon_from_charcoal].energy_required = 4
-data_recipe[carbon_from_charcoal].ingredients[1].amount = 2
+data_recipe[carbon_from_charcoal].ingredients[1].amount = 4
 data_recipe[carbon_from_charcoal].ingredients[2].amount = 60
 data_recipe[carbon_from_charcoal].results[1].amount = 4
 

@@ -1,5 +1,4 @@
 -- BASIC PETROCHEN
-local is_basics = "angels-petrochem-basics"
 data_item_subgroup[is_basics].order = a
 
 local dirt_water_separation = "angels-dirt-water-separation"
@@ -29,7 +28,7 @@ data_recipe[dirt_water_separation_2].results =
     {type = fluid, name = oxygen_angels, amount = 120},
     {type = item, name = slag_angels, amount = 2},
     {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125},
+    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
 }
 
 local water_separation = "angels-water-separation"
@@ -82,16 +81,16 @@ data_recipe[heavy_water_separation].results =
     {type = fluid, name = oxygen_angels, amount = 120}
 }
 
-local heavy_water_separation_2 = "angels-heavy-water-separation-2"
-data_recipe[heavy_water_separation_2].icons = FOUR_R_I(water_heavy_angels, deuterium_angels, nil, oxygen_angels, number_2)
-data_recipe[heavy_water_separation_2].order = c_b
-data_recipe[heavy_water_separation_2].energy_required = 8 -- 2D₂O(l) --> 2D₂(g) + O₂(g)
-data_recipe[heavy_water_separation_2].ingredients =
+local heavy_water_electrolysis_2 = "angels-heavy-water-separation-2"
+data_recipe[heavy_water_electrolysis_2].icons = FOUR_R_I(water_heavy_angels, deuterium_angels, nil, oxygen_angels, number_2)
+data_recipe[heavy_water_electrolysis_2].order = c_b
+data_recipe[heavy_water_electrolysis_2].energy_required = 8 -- 2D₂O(l) --> 2D₂(g) + O₂(g)
+data_recipe[heavy_water_electrolysis_2].ingredients =
 {
     {type = fluid, name = water_heavy_angels, amount = 240, maximum_temperature = 30},
     {type = item, name = electrode, amount = 1}
 }
-data_recipe[heavy_water_separation_2].results =
+data_recipe[heavy_water_electrolysis_2].results =
 {
     {type = fluid, name = deuterium_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 120},
@@ -99,23 +98,18 @@ data_recipe[heavy_water_separation_2].results =
     {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
 }
 
-data_recipe[water_saline_separation].subgroup = is_basics
-data_recipe[water_saline_separation].icons = FOUR_R_I(water_saline_angels, hydrogen_angels, sodium_hydroxide_angels, chlorine_angels)
-data_recipe[water_saline_separation].order = d_a
-data_recipe[water_saline_separation].energy_required = 8 -- 16H₂O(8NaCl + nMeCln)(l) --> 8NaOH(s) + 12H₂(g) + 4Cl₂(g) + 4O₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
-data_recipe[water_saline_separation].ingredients =
+data_recipe[water_saline_electrolysis].subgroup = is_basics
+data_recipe[water_saline_electrolysis].icons = FOUR_R_I(water_saline_angels, chlorine_angels, nil, water_purified_angels, number_1)
+data_recipe[water_saline_electrolysis].order = d_a
+data_recipe[water_saline_electrolysis].energy_required = 16 -- 16H₂O(nMeCln)(l) --> 16H₂O(l) + 16Cl₂(g) / 8NaCl and 8KCl and 4CaCl₂ and 4MgCl₂
+data_recipe[water_saline_electrolysis].ingredients =
 {
-    {type = fluid, name = water_saline_angels, amount = 240},
-    {type = item, name = electrode, amount = 1}
+    {type = fluid, name = water_saline_angels, amount = 240}
 }
-data_recipe[water_saline_separation].results =
+data_recipe[water_saline_electrolysis].results =
 {
-    {type = item, name = sodium_hydroxide_angels, amount = 8},
-    {type = fluid, name = hydrogen_angels, amount = 360},
-    {type = fluid, name = chlorine_angels, amount = 240}, -- 120 (+120 from NaCl and KCl and CaCl₂ and MgCl₂)
-    {type = fluid, name = oxygen_angels, amount = 120},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = chlorine_angels, amount = 240},
+    {type = fluid, name = water_purified_angels, amount = 240}
 }
 
 -- BASIC PETROCHEN FLUIDS
@@ -737,27 +731,40 @@ data_recipe[sodium_carbonate_solution_electrolysis].main_product = sodium_angels
 
 data_item[sodium_hydroxide_angels].localised_description = show_formula and {chemical_formula, "NaOH"} or nil
 data_item[sodium_hydroxide_angels].order = b
-data_recipe[sodium_hydroxide_angels].categories = {chemistry}
-data_recipe[sodium_hydroxide_angels].icons = TWO_D_I(sodium_angels, water_purified_angels, sodium_hydroxide_angels, hydrogen_angels)
+data_recipe[sodium_hydroxide_angels].categories = {angels_electrolysis}
+data_recipe[sodium_hydroxide_angels].icons = FOUR_R_I(water_saline_angels, chlorine_angels, sodium_hydroxide_angels, water_purified_angels)
 data_recipe[sodium_hydroxide_angels].order = b
-data_recipe[sodium_hydroxide_angels].energy_required = 4 -- 2Na(s) + 2H₂O(l) --> 2NaOH(s) + H₂(g)
-data_recipe[sodium_hydroxide_angels].ingredients[1].amount = 4
-data_recipe[sodium_hydroxide_angels].ingredients[2].amount = 60
+data_recipe[sodium_hydroxide_angels].energy_required = 8 -- 16H₂O(nMeCln)(l) --> 8NaOH(s) + 8H₂O(l) + 16Cl₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
+data_recipe[sodium_hydroxide_angels].ingredients =
+{
+    {type = fluid, name = water_saline_angels, amount = 240},
+    {type = item, name = electrode, amount = 1}
+}
 data_recipe[sodium_hydroxide_angels].results =
+{
+    {type = item, name = sodium_hydroxide_angels, amount = 8},
+    {type = fluid, name = chlorine_angels, amount = 240},
+    {type = fluid, name = water_purified_angels, amount = 120},
+    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
+    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+}
+data_recipe[sodium_hydroxide_angels].main_product = sodium_hydroxide_angels
+
+data_recipe[sodium_hydroxide_2].categories = {chemistry}
+data_recipe[sodium_hydroxide_2].icons = TWO_D_I(sodium_angels, water_purified_angels, sodium_hydroxide_angels, hydrogen_angels)
+data_recipe[sodium_hydroxide_2].order = b_a
+data_recipe[sodium_hydroxide_2].energy_required = 4 -- 2Na(s) + 2H₂O(l) --> 2NaOH(s) + H₂(g)
+data_recipe[sodium_hydroxide_2].ingredients =
+{
+    {type = item, name = sodium_angels, amount = 4},
+    {type = fluid, name = water_purified_angels, amount = 60}
+}
+data_recipe[sodium_hydroxide_2].results =
 {
     {type = item, name = sodium_hydroxide_angels, amount = 4},
     {type = fluid, name = hydrogen_angels, amount = 30}
 }
 data_recipe[sodium_hydroxide_angels].main_product = sodium_hydroxide_angels
-
-data_recipe[sodium_hydroxide_solution_reverse].categories = {chemistry}
-data_recipe[sodium_hydroxide_solution_reverse].icons = THREE_R_I(sodium_hydroxide_solution_angels, sodium_hydroxide_angels, steam)
-data_recipe[sodium_hydroxide_solution_reverse].order = b_a
-data_recipe[sodium_hydroxide_solution_reverse].energy_required = 4 -- NaOH(aq) --> NaOH + H₂O
-data_recipe[sodium_hydroxide_solution_reverse].ingredients[1].amount = 60
-data_recipe[sodium_hydroxide_solution_reverse].results[1].amount = 4
-data_recipe[sodium_hydroxide_solution_reverse].results[2].name = steam
-data_recipe[sodium_hydroxide_solution_reverse].results[2].amount = 30 -- 60
 
 data_recipe[sodium_nitrate_processing].localised_name = {"item-name." .. salt_angels}
 data_recipe[sodium_nitrate_processing].categories = {angels_advanced_chemistry}
@@ -1154,6 +1161,8 @@ data_recipe[calcium_chloride_angels].results =
     {type = fluid, name = steam, amount = 30} -- 60
 }
 data_recipe[calcium_chloride_angels].main_product = calcium_chloride_angels
+data_recipe[calcium_chloride_angels].hidden = true
+data_recipe[calcium_chloride_angels].hidden_in_factoriopedia = true
 
 -- LITHIUM
 data_item[lithium_perchlorate_bob].localised_description = show_formula and {chemical_formula, "LiClO[font=default-tiny-bold]4[/font]"} or nil
