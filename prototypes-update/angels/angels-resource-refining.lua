@@ -771,7 +771,6 @@ data_recipe[filter_lime].subgroup = is_catalysts_filters
 data_recipe[filter_lime].icons = BUILDING_R_I(filter_lime, lime_angels)
 data_recipe[filter_lime].order = e
 
-local filter_lime_used_cleaning = "angels-filter-lime-used-cleaning"
 data_recipe[filter_lime_used_cleaning].localised_name = {"item-name." .. filter_lime}
 data_recipe[filter_lime_used_cleaning].categories = {crafting_fluid}
 data_recipe[filter_lime_used_cleaning].subgroup = is_catalysts_filters

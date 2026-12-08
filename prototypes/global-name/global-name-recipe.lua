@@ -47,6 +47,8 @@ thermal_water_filtering_2 = "angels-thermal-water-filtering-2"
 slag_processing_dissolution = "angels-slag-processing-dissolution"
 stone_crushed_dissolution = "angels-stone-crushed-dissolution"
 
+filter_lime_used_cleaning = "angels-filter-lime-used-cleaning"
+
 -- ANGELS METALLURGY SMELTING
 iron_ingot_2 = "angels-ingot-iron-2"
 iron_ingot_3 = "angels-ingot-iron-3"

@@ -2225,8 +2225,8 @@ data_technology[tech_sulfur_processing_3].effects =
 {
     {type = unlock_recipe, recipe = filter_lime},
     {type = unlock_recipe, recipe = methane_angels},
-    {type = unlock_recipe, recipe = filter_lime_used},
     {type = unlock_recipe, recipe = hydrogen_sulfide_angels},
+    {type = unlock_recipe, recipe = filter_lime_used_cleaning},
     {type = unlock_recipe, recipe = peroxydisulfuric_acid},
     {type = unlock_recipe, recipe = hydrogen_peroxide}
 }
