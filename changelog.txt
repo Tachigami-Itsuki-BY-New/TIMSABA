@@ -5,14 +5,18 @@ Date: ??.12.2026
     - [All] Balanced Advanced Decomposition of Coal Crushed recipe.
     - [All] Coal Crushed recipe.
 
+  Bugfixes:
+    - [All] Fixed errors described in the issue #434.
+    - [All] Fixed errors described in the issue #435.
+
   Modding:
-    - [All] Updated "Better Asteroid Belt" mod dependency to version 1.0.17.
-    - [All] Updated "Muluna, Moon of Nauvis" mod dependency to version 2.9.18.
-    - [All] Updated "Planet Paracelsin" mod dependency to version 1.13.5.
-    - [All] Updated "Maraxsis" mod dependency to version 1.43.2.
-    - [All] Updated "Planet Muria" mod dependency to version 1.11.8.
-    - [All] Updated "Lignumis" mod dependency to version 2.13.3.
-    - [All] Updated "Aegis & Bellicos" mod dependency to version 0.4.14.
+    - [Mods] Updated "Better Asteroid Belt" mod dependency to version 1.0.17.
+    - [Mods] Updated "Muluna, Moon of Nauvis" mod dependency to version 2.9.18.
+    - [Mods] Updated "Planet Paracelsin" mod dependency to version 1.13.5.
+    - [Mods] Updated "Maraxsis" mod dependency to version 1.43.2.
+    - [Mods] Updated "Planet Muria" mod dependency to version 1.11.8.
+    - [Mods] Updated "Lignumis" mod dependency to version 2.13.3.
+    - [Mods] Updated "Aegis & Bellicos" mod dependency to version 0.4.14.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.15
 Date: 06.12.2026
@@ -83,10 +87,10 @@ Date: 30.11.2026
     - [All] Fixed errors described in the issue #410.
 
   Modding:
-    - [All] Updated "Planet Paracelsin" mod dependency to version 1.13.2.
-    - [All] Updated "Planet Muria" mod dependency to version 1.11.6.
-    - [All] Updated "Apia-Carnova planet system" mod dependency to version 0.5.2.
-    - [All] Updated "Aegis & Bellicos" mod dependency to version 0.4.1.
+    - [Mods] Updated "Planet Paracelsin" mod dependency to version 1.13.2.
+    - [Mods] Updated "Planet Muria" mod dependency to version 1.11.6.
+    - [Mods] Updated "Apia-Carnova planet system" mod dependency to version 0.5.2.
+    - [Mods] Updated "Aegis & Bellicos" mod dependency to version 0.4.1.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.10
 Date: 26.11.2026

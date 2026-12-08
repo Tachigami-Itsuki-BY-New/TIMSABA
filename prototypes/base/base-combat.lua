@@ -441,6 +441,7 @@ if mods[bobwarfare] then
             subgroup = is_turret_3,
             order = d,
             enabled = false,
+            allow_quality = true,
             energy_required = 16,
             ingredients =
             {
@@ -512,6 +513,7 @@ if mods[bobwarfare] then
             subgroup = is_turret_4,
             order = d,
             enabled = false,
+            allow_quality = true,
             energy_required = 32,
             ingredients =
             {
