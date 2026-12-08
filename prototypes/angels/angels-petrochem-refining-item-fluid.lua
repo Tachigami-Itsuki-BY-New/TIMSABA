@@ -62,7 +62,7 @@ graphene = "graphene"
 TIMSABA.functions.create_items
 ({
     {
-        localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]a[/font]H[font=default-tiny-bold]b[/font]O[font=default-tiny-bold]c[/font]N[font=default-tiny-bold]d[/font]S[font=default-tiny-bold]e[/font]"} or nil,
+        localised_description = show_formula and {chemical_formula, "C"} or nil,
         name = coke_processed,
         subgroup = is_coal,
         icon = graphics_petrochem_basics .. coke_processed .. ".png",
