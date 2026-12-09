@@ -486,6 +486,7 @@ if mods[bobwarfare] then
 
     data_ammo_turret[sniper_turret_3].next_upgrade = sniper_turret_4
     data_ammo_turret[sniper_turret_4].next_upgrade = nil
+    data_ammo_turret[sniper_turret_4].attack_parameters.ammo_consumption_modifier = nil
 
     -- ARTILLERY TURRET T4
     TIMSABA.functions.create_items
