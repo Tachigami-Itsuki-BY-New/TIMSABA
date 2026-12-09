@@ -4,18 +4,21 @@ Date: ??.12.2026
   Features:
     - [All] Added new recipes.
 
+  Bugfixes:
+    - [All] Fixed errors described in the issue #436.
+
   Balancing:
     - [All] Balanced from the branchs "Saline Water", "Sodium", "Coal" and "Wood" recipes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.16
 Date: 08.12.2026
-  Balancing:
-    - [All] Balanced Advanced Decomposition of Coal Crushed recipe.
-    - [All] Coal Crushed recipe.
-
   Bugfixes:
     - [All] Fixed errors described in the issue #434.
     - [All] Fixed errors described in the issue #435.
+
+  Balancing:
+    - [All] Balanced Advanced Decomposition of Coal Crushed recipe.
+    - [All] Coal Crushed recipe.
 
   Modding:
     - [Mods] Updated "Better Asteroid Belt" mod dependency to version 1.0.17.
@@ -46,12 +49,12 @@ Date: 03.12.2026
     - [All] Added Nitrous Acid and Nitrogen(III) Oxide liquid.
     - [All] Added new recipes.
 
-  Balancing:
-    - [All] Balanced Nitric Acid recipe.
-
   Bugfixes:
     - [All] Fixed errors described in the issue #423.
     - [All] Fixed errors described in the issue #425.
+
+  Balancing:
+    - [All] Balanced Nitric Acid recipe.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.13
 Date: 02.12.2026
@@ -86,13 +89,13 @@ Date: 01.12.2026
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.11
 Date: 30.11.2026
-  Balancing:
-    - [All] Reworked the branch "T3 Steel".
-    - [All] Reduced the cost of all Locomotives.
-
   Bugfixes:
     - [All] Fixed errors described in the issue #409.
     - [All] Fixed errors described in the issue #410.
+
+  Balancing:
+    - [All] Reworked the branch "T3 Steel".
+    - [All] Reduced the cost of all Locomotives.
 
   Modding:
     - [Mods] Updated "Planet Paracelsin" mod dependency to version 1.13.2.
@@ -126,11 +129,11 @@ Date: 24.11.2026
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.8
 Date: 21.11.2026
-  Balancing:
-    - [All] Balanced from the branch "Slag Processing" recipes.
-
   Bugfixes:
     - [All] Fixed errors described in the issue #391.
+
+  Balancing:
+    - [All] Balanced from the branch "Slag Processing" recipes.
 
   Modding:
     - [Mods] Updated "Better Asteroid Belt" mod dependency to version 1.0.15.
@@ -139,12 +142,12 @@ Date: 21.11.2026
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.7
 Date: 20.11.2026
-  Balancing:
-    - [All] Reworked recipes: Engine Unit, Electric Engine Unit and Low Density Structure.
-
   Bugfixes:
     - [All] Fixed errors described in the issue #385.
     - [All] Fixed errors described in the issue #386.
+
+  Balancing:
+    - [All] Reworked recipes: Engine Unit, Electric Engine Unit and Low Density Structure.
 
   Modding:
     - [Mods] Updated "Better Asteroid Belt" mod dependency to version 1.0.13.
@@ -154,12 +157,12 @@ Date: 20.11.2026
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.6
 Date: 19.11.2026
-  Balancing:
-    - [All] Reworked from the branch "Water (Washing Plant)" recipes.
-
   Bugfixes:
     - [All] Fixed errors described in the issue #379.
     - [All] Fixed errors described in the issue #380.
+
+  Balancing:
+    - [All] Reworked from the branch "Water (Washing Plant)" recipes.
 
   Modding:
     - [Mods] Added support for the "Abandoned Ruins - Combined" mod.
@@ -192,13 +195,13 @@ Date: 15.11.2026
   Changes:
     - [All] Removed spoiling from puffer eggs.
 
-  Balancing:
-    - [All] Increased a result in the Cliff Explosives recipe: 1 → 4
-
   Bugfixes:
     - [All] Fixed an error where the recipe for Tinned Wire required water instead of purified water.
     - [All] Fixed errors that occur when disabling the "Muluna, Moon of Nauvis" mod.
     - [All] Fixed errors described in the issue #364.
+
+  Balancing:
+    - [All] Increased a result in the Cliff Explosives recipe: 1 → 4
 
   Modding:
     - [Mods] Added support for the "Transport Drones" mod.
