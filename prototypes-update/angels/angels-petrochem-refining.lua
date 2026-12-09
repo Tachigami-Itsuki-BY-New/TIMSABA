@@ -102,10 +102,7 @@ data_recipe[water_saline_electrolysis].subgroup = is_basics
 data_recipe[water_saline_electrolysis].icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1)
 data_recipe[water_saline_electrolysis].order = d_a
 data_recipe[water_saline_electrolysis].energy_required = 16 -- 2H₂O(nMeCln)(l) --> 2Cl₂(g) + 2H₂(g) + O₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
-data_recipe[water_saline_electrolysis].ingredients =
-{
-    {type = fluid, name = water_saline_angels, amount = 240}
-}
+data_recipe[water_saline_electrolysis].ingredients = {{type = fluid, name = water_saline_angels, amount = 240}}
 data_recipe[water_saline_electrolysis].results =
 {
     {type = fluid, name = chlorine_angels, amount = 240},

@@ -7,7 +7,7 @@ TIMSABA.functions.create_recipes
         name = water_saline_electrolysis_2,
         categories = {angels_electrolysis},
         subgroup = is_basics,
-        icons = FOUR_R_I(water_saline_angels, chlorine_angels, nil, water_purified_angels, number_2),
+        icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_2),
         order = d_b,
         energy_required = 8, -- 2H₂O(nMeCln)(l) --> 2Cl₂(g) + 2H₂(g) + O₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
         ingredients =
