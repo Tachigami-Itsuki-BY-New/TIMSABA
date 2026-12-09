@@ -99,9 +99,9 @@ data_recipe[heavy_water_electrolysis_2].results =
 }
 
 data_recipe[water_saline_electrolysis].subgroup = is_basics
-data_recipe[water_saline_electrolysis].icons = FOUR_R_I(water_saline_angels, chlorine_angels, nil, water_purified_angels, number_1)
+data_recipe[water_saline_electrolysis].icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1)
 data_recipe[water_saline_electrolysis].order = d_a
-data_recipe[water_saline_electrolysis].energy_required = 16 -- 16H₂O(nMeCln)(l) --> 16H₂O(l) + 16Cl₂(g) / 8NaCl and 8KCl and 4CaCl₂ and 4MgCl₂
+data_recipe[water_saline_electrolysis].energy_required = 16 -- 2H₂O(nMeCln)(l) --> 2Cl₂(g) + 2H₂(g) + O₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
 data_recipe[water_saline_electrolysis].ingredients =
 {
     {type = fluid, name = water_saline_angels, amount = 240}
@@ -109,7 +109,8 @@ data_recipe[water_saline_electrolysis].ingredients =
 data_recipe[water_saline_electrolysis].results =
 {
     {type = fluid, name = chlorine_angels, amount = 240},
-    {type = fluid, name = water_purified_angels, amount = 240}
+    {type = fluid, name = hydrogen_angels, amount = 240},
+    {type = fluid, name = oxygen_angels, amount = 120}
 }
 
 -- BASIC PETROCHEN FLUIDS
@@ -732,9 +733,9 @@ data_recipe[sodium_carbonate_solution_electrolysis].main_product = sodium_angels
 data_item[sodium_hydroxide_angels].localised_description = show_formula and {chemical_formula, "NaOH"} or nil
 data_item[sodium_hydroxide_angels].order = b
 data_recipe[sodium_hydroxide_angels].categories = {angels_electrolysis}
-data_recipe[sodium_hydroxide_angels].icons = FOUR_R_I(water_saline_angels, chlorine_angels, sodium_hydroxide_angels, water_purified_angels)
+data_recipe[sodium_hydroxide_angels].icons = FOUR_R_I(water_saline_angels, hydrogen_angels, sodium_hydroxide_angels, oxygen_angels)
 data_recipe[sodium_hydroxide_angels].order = b
-data_recipe[sodium_hydroxide_angels].energy_required = 8 -- 16H₂O(nMeCln)(l) --> 8NaOH(s) + 8H₂O(l) + 16Cl₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
+data_recipe[sodium_hydroxide_angels].energy_required = 8 -- 4H₂O(2NaCl(s))(l) --> 2NaOH(s) + 3H₂(g) + O₂(g) + Cl₂(g)
 data_recipe[sodium_hydroxide_angels].ingredients =
 {
     {type = fluid, name = water_saline_angels, amount = 240},
@@ -743,8 +744,9 @@ data_recipe[sodium_hydroxide_angels].ingredients =
 data_recipe[sodium_hydroxide_angels].results =
 {
     {type = item, name = sodium_hydroxide_angels, amount = 8},
-    {type = fluid, name = chlorine_angels, amount = 240},
-    {type = fluid, name = water_purified_angels, amount = 120},
+    {type = fluid, name = hydrogen_angels, amount = 180},
+    {type = fluid, name = oxygen_angels, amount = 60},
+    {type = fluid, name = chlorine_angels, amount = 60},
     {type = item, name = electrode, amount = 1, independent_probability = 0.875},
     {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
 }

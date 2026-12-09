@@ -9,7 +9,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_basics,
         icons = FOUR_R_I(water_saline_angels, chlorine_angels, nil, water_purified_angels, number_2),
         order = d_b,
-        energy_required = 8, -- 16H₂O(nMeCln)(l) --> 16H₂O(l) + 16Cl₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
+        energy_required = 8, -- 2H₂O(nMeCln)(l) --> 2Cl₂(g) + 2H₂(g) + O₂(g) / NaCl and KCl and CaCl₂ and MgCl₂
         ingredients =
         {
             {type = fluid, name = water_saline_angels, amount = 240},
@@ -18,7 +18,8 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = chlorine_angels, amount = 240},
-            {type = fluid, name = water_purified_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
             {type = item, name = electrode, amount = 1, independent_probability = 0.875},
             {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
         }
