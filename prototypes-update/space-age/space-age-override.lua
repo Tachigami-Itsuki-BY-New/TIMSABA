@@ -919,7 +919,7 @@ data_recipe[thruster_fuel].order = y
 data_recipe[thruster_fuel].allow_quality = false
 data_recipe[thruster_fuel].allow_productivity = false
 data_recipe[thruster_fuel].energy_required = 4
-data_recipe[thruster_fuel].ingredients = {{type = fluid, name = hydrogen_liquid, amount = 240}}
+data_recipe[thruster_fuel].ingredients = {{type = fluid, name = hydrogen_liquid, amount = 60}}
 data_recipe[thruster_fuel].results = {{type = fluid, name = thruster_fuel, amount = 60}}
 data_recipe[thruster_fuel].main_product = thruster_fuel
 
