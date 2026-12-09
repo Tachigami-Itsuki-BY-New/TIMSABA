@@ -2165,8 +2165,7 @@ data_technology[tech_nitrogen_processing_3].effects =
 {
     {type = unlock_recipe, recipe = air_filter_3},
     {type = unlock_recipe, recipe = melamine_solution_angels},
-    --{type = unlock_recipe, recipe = sodium_hypochlorite_solution},
-    {type = unlock_recipe, recipe = sodium_hypochlorite_solution_from_sodium_hydroxide_solution},
+    {type = unlock_recipe, recipe = sodium_hypochlorite_solution},
     {type = unlock_recipe, recipe = monochloramine_angels},
     {type = unlock_recipe, recipe = hydrazine_angels},
     {type = unlock_recipe, recipe = solid_fuel_hydrazine},
@@ -2259,16 +2258,14 @@ table.insert(data_technology[tech_chlorine_processing_3].prerequisites, tech_sod
 data_technology[tech_chlorine_processing_3].effects =
 {
     {type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride},
-    --{type = unlock_recipe, recipe = sodium_chlorate_angels},
-    --{type = unlock_recipe, recipe = sodium_chlorate_solution}
+    --{type = unlock_recipe, recipe = sodium_chlorate_angels}
 }
 
 table.insert(data_technology[tech_chlorine_processing_4].prerequisites, production_science_pack)
 data_technology[tech_chlorine_processing_4].effects =
 {
-    --{type = unlock_recipe, recipe = sodium_perchlorate_solution},
-    {type = unlock_recipe, recipe = sodium_chlorate_solution_from_sodium_hypochlorite_solution},
-    {type = unlock_recipe, recipe = sodium_perchlorate_solution_from_sodium_chlorate_solution}
+    {type = unlock_recipe, recipe = sodium_chlorate_solution},
+    {type = unlock_recipe, recipe = sodium_perchlorate_solution}
 }
 table.insert(data_technology[tech_chlorine_processing_4].unit.ingredients, {production_science_pack, 1})
 

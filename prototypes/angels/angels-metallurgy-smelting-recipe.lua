@@ -603,21 +603,21 @@ TIMSABA.functions.create_recipes
         name = silicon_chloride_IV_liquid,
         categories = {angels_chemical_smelting_1},
         subgroup = is_silicon_chemistry,
-        icons = THREE_D_I(silicon_oxide_IV, coke_angels, silicon_oxide_IV, calcium_fluoride),
+        icons = THREE_D_I(silicon_oxide_IV, coke_angels, chlorine_angels, silicon_chloride_IV_liquid, nil, carbon_monoxide_angels),
         order = c,
         energy_required = 8, -- SiO₂(s) + 2C(s) + 2Cl₂(g) --> SiCl₄(l) + 2CO(g)
         ingredients =
         {
             {type = item, name = silicon_oxide_IV, amount = 16},
             {type = item, name = coke_angels, amount = 32},
-            {type = item, name = calcium_oxide, amount = 480}
+            {type = fluid, name = chlorine_angels, amount = 480}
         },
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 240},
-            {type = item, name = calcium_fluoride, amount = 240} -- 32
+            {type = fluid, name = silicon_chloride_IV_liquid, amount = 240},
+            {type = fluid, name = carbon_monoxide_angels, amount = 240} -- 480
         },
-        main_product = silicon_oxide_IV
+        main_product = silicon_chloride_IV_liquid
     },
     {
         name = silane_gas_from_magnesium_silicide,
