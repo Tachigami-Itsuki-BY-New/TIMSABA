@@ -105,7 +105,7 @@ data_recipe[water_saline_electrolysis].energy_required = 16 -- 4H₂O(2NaCl)(l) 
 data_recipe[water_saline_electrolysis].ingredients = {{type = fluid, name = water_saline_angels, amount = 240}}
 data_recipe[water_saline_electrolysis].results =
 {
-    {type = fluid, name = chlorine_angels, amount = 240},
+    {type = fluid, name = chlorine_angels, amount = 60},
     {type = fluid, name = hydrogen_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 120}
 }

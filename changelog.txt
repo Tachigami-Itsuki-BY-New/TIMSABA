@@ -11,6 +11,7 @@ Date: ??.12.2026
 
   Balancing:
     - [All] Balanced from the branchs "Silicon", "Saline Water", "Coal", "Sodium", "Chlorine", "Phosphorus" and "Wood" recipes.
+    - [All] Balanced the some recipes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.16
 Date: 08.12.2026
