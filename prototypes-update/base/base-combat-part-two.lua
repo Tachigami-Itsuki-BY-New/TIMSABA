@@ -1277,7 +1277,7 @@ for _, BUILD in pairs(sniper_turrets) do
         data_ammo_turret[BUILD.name].attack_parameters.range = BUILD.range
         data_ammo_turret[BUILD.name].attack_parameters.cooldown = BUILD.cooldown
         data_ammo_turret[BUILD.name].attack_parameters.damage_modifier = BUILD.damage_modifier
-        data_ammo_turret[BUILD.name].attack_parameters.ammo_consumption_modifier = 0
+        data_ammo_turret[BUILD.name].attack_parameters.ammo_consumption_modifier = nil
         data_ammo_turret[BUILD.name].prepare_range = (BUILD.range + 4)
     end
 end
