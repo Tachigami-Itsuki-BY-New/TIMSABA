@@ -141,6 +141,7 @@ catalyst_steam_cracking_naphtha = "angels-catalyst-steam-cracking-naphtha"
 steam_cracking_butane = "angels-steam-cracking-butane"
 cumene_process = "angels-cumene-process"
 explosives_nitroglycerin = "angels-solid-nitroglycerin"
+rocket_booster_2 = "angels-rocket-booster-2"
 
 -- ANGELS BIOPROCESSING NAUVIS
 algae_green_simple = "angels-algae-green-simple"

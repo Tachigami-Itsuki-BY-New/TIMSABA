@@ -856,11 +856,11 @@ TIMSABA.functions.create_recipes
 
 -- SODIUM
 sodium_hydroxide_3 = "sodium-hydroxide-3"
-sodium_chloride = "sodium-chloride"
-sodium_sulfate = "sodium-sulfate"
-sodium_carbonate = "sodium-carbonate"
+--sodium_chloride = "sodium-chloride"
+--sodium_sulfate = "sodium-sulfate"
+--sodium_carbonate = "sodium-carbonate"
 sodium_cyanide_2 = "sodium-cyanide-2"
-sodium_nitrate = "sodium-nitrate"
+--sodium_nitrate = "sodium-nitrate"
 sodium_sulfate_solution_3 = sodium_sulfate_solution .. "-3"
 sodium_hypochlorite_solution_from_sodium_hydroxide_solution = "sodium-hypochlorite-solution-from-sodium-hydroxide-solution"
 sodium_chlorate_solution_from_sodium_hypochlorite_solution = "sodium-chlorate-solution-from-sodium-hypochlorite-solution"
@@ -887,7 +887,7 @@ TIMSABA.functions.create_recipes
         results = {{type = item, name = sodium_hydroxide_angels, amount = 4}},
         main_product = sodium_hydroxide_angels
     },
-    {
+    --[[{
         name = sodium_chloride,
         categories = {chemistry},
         subgroup = is_sodium,
@@ -931,7 +931,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = sodium_carbonate_angels
-    },
+    },]]
     {
         localised_name = {"item-name." .. sodium_cyanide_angels},
         name = sodium_cyanide_2,
@@ -952,7 +952,7 @@ TIMSABA.functions.create_recipes
         },
         main_product = sodium_cyanide_angels
     },
-    {
+    --[[{
         name = sodium_nitrate,
         categories = {chemistry},
         subgroup = is_sodium,
@@ -966,7 +966,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = sodium_nitrate_angels
-    },
+    },]]
     {
         name = sodium_peroxide,
         categories = {chemistry},
@@ -1078,7 +1078,7 @@ TIMSABA.functions.create_recipes
         results = {{type = fluid, name = sodium_nitrate_solution, amount = 60}},
         main_product = sodium_nitrate_solution
     },
-    {
+    --[[{
         name = sodium_hypochlorite_solution,
         categories = {angels_liquifying},
         subgroup = is_sodium_fluid,
@@ -1092,7 +1092,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = sodium_hypochlorite_solution, amount = 60}},
         main_product = sodium_hypochlorite_solution
-    },
+    },]]
     {
         name = sodium_hypochlorite_solution_from_sodium_hydroxide_solution,
         categories = {angels_advanced_chemistry},
@@ -1113,7 +1113,7 @@ TIMSABA.functions.create_recipes
         },
         main_product = sodium_hypochlorite_solution
     },
-    {
+    --[[{
         name = sodium_chlorate_solution,
         categories = {angels_liquifying},
         subgroup = is_sodium_fluid,
@@ -1127,7 +1127,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = sodium_chlorate_solution, amount = 60}},
         main_product = sodium_chlorate_solution
-    },
+    },]]
     {
         name = sodium_chlorate_solution_from_sodium_hypochlorite_solution,
         categories = {chemistry},
@@ -1143,7 +1143,7 @@ TIMSABA.functions.create_recipes
         },
         main_product = sodium_chlorate_solution
     },
-    {
+    --[[{
         name = sodium_perchlorate_solution,
         categories = {angels_liquifying},
         subgroup = is_sodium_fluid,
@@ -1157,7 +1157,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = sodium_perchlorate_solution, amount = 60}},
         main_product = sodium_perchlorate_solution
-    },
+    },]]
     {
         name = sodium_perchlorate_solution_from_sodium_chlorate_solution,
         categories = {chemistry},
@@ -1741,6 +1741,26 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
         main_product = calcium_fluoride
+    },
+    {
+        name = calcium_phosphate,
+        categories = {chemistry},
+        subgroup = is_calcium,
+        icons = THREE_D_I(fluorapatite, nil, steam, calcium_phosphate, calcium_oxide, hydrogen_fluoride_angels),
+        order = k,
+        -- 2Ca₅(PO₄)₃F(s) + H₂O(g) --> 3Ca₃(PO₄)₂(s) + CaO(s) + 2HF(g)
+        ingredients =
+        {
+            {type = item, name = fluorapatite, amount = 4},
+            {type = fluid, name = steam, amount = 30}
+        },
+        results =
+        {
+            {type = item, name = calcium_phosphate, amount = 6},
+            {type = item, name = calcium_oxide, amount = 2},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 60}
+        },
+        main_product = calcium_phosphate
     },
     -- FLUID
     {

@@ -54,8 +54,8 @@ ANGELS.functions.create_chunk(brannerite_chunks, is_brannerite, c, brannerite_cr
 ANGELS.functions.create_crystal(brannerite_crystals, is_brannerite, d, brannerite_chunks, hydrofluoric_acid_angels)
 ANGELS.functions.create_purified(brannerite_purified, is_brannerite, e, brannerite_crystals)
 -- Brannerite ore / Ho + Ca + U + Th + Fe + Ti
-ANGELS.functions.create_ore_processing(brannerite_ore, is_brannerite, f, calcium_silicate)
-ANGELS.functions.create_crushed_processing(brannerite_crushed, is_brannerite, g, holmium_ore, calcium, calcium_silicate)
-ANGELS.functions.create_chunk_processing(brannerite_chunks, is_brannerite, h, holmium_ore, calcium, uranium_ore, thorium_ore_bob, calcium_silicate)
-ANGELS.functions.create_crystal_processing(brannerite_crystals, is_brannerite, i, holmium_ore, calcium, uranium_ore, thorium_ore_bob, iron_ore, calcium_silicate)
+ANGELS.functions.create_ore_processing(brannerite_ore, is_brannerite, f, slag_angels)
+ANGELS.functions.create_crushed_processing(brannerite_crushed, is_brannerite, g, holmium_ore, calcium, slag_angels)
+ANGELS.functions.create_chunk_processing(brannerite_chunks, is_brannerite, h, holmium_ore, calcium, uranium_ore, thorium_ore_bob, slag_angels)
+ANGELS.functions.create_crystal_processing(brannerite_crystals, is_brannerite, i, holmium_ore, calcium, uranium_ore, thorium_ore_bob, iron_ore, slag_angels)
 ANGELS.functions.create_purified_processing(brannerite_purified, is_brannerite, j, holmium_ore, calcium, uranium_ore, thorium_ore_bob, iron_ore, titanium_ore_bob)

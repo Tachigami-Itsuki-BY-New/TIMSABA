@@ -1223,7 +1223,7 @@ data_technology[tech_ore_leaching].effects =
     {type = unlock_recipe, recipe = crystal_franckeite .. _sorting}
 }
 
-table.insert(data_technology[tech_ore_refining].prerequisites, tech_phosphorus_processing)
+table.insert(data_technology[tech_ore_refining].prerequisites, tech_phosphorus_processing_1)
 data_technology[tech_ore_refining].effects =
 {
     {type = unlock_recipe, recipe = ore_refinery_1},
@@ -1557,7 +1557,10 @@ data_technology[tech_silicon_smelting_2].effects =
     {type = unlock_recipe, recipe = silicon_processed},
     {type = unlock_recipe, recipe = trichlorosilane},
     {type = unlock_recipe, recipe = silicon_ingot_2},
-    {type = unlock_recipe, recipe = silicon_oxide_IV_from_silicon_chloride_IV_gas}
+    {type = unlock_recipe, recipe = silicon_oxide_IV_from_silicon_chloride_IV_liquid},
+    {type = unlock_recipe, recipe = silicon_chloride_IV_liquid},
+    {type = unlock_recipe, recipe = orthosilicic_acid},
+    {type = unlock_recipe, recipe = silica_gel}
 }
 
 data_technology[tech_silicon_smelting_3].prerequisites = {tech_ore_processing_3, tech_silicon_smelting_2, tech_bio_fermentation, tech_aluminium_smelting_2}
@@ -1668,7 +1671,6 @@ data_technology[tech_zinc_smelting_3].effects =
 data_technology[tech_silver_smelting_1].prerequisites = {tech_metallurgy_2, tech_ore_floatation}
 
 data_technology[tech_silver_smelting_2].prerequisites = {tech_ore_processing_2, tech_silver_smelting_1, tech_powder_metallurgy_3, tech_nitrogen_processing_2}
-table.insert(data_technology[tech_silver_smelting_2].effects, {type = unlock_recipe, recipe = sodium_nitrate})
 
 data_technology[tech_silver_smelting_3].prerequisites = {tech_ore_processing_3, tech_silver_smelting_2, tech_sodium_processing_2, tech_advanced_chemistry_2}
 data_technology[tech_silver_smelting_3].effects =
@@ -2093,7 +2095,8 @@ data_technology[tech_water_treatment_3].effects =
     {type = unlock_recipe, recipe = washing_plant_3},
     {type = unlock_recipe, recipe = salination_plant_1},
     {type = unlock_recipe, recipe = water_saline_from_water},
-    {type = unlock_recipe, recipe = salt_angels}
+    {type = unlock_recipe, recipe = salt_angels},
+    {type = unlock_recipe, recipe = magnesium_chloride_from_water_thermal}
 }
 
 data_technology[tech_water_treatment_4].prerequisites = {tech_stone_smelting_3, tech_titanium_processing, tech_water_treatment_3, processing_unit}
@@ -2162,7 +2165,7 @@ data_technology[tech_nitrogen_processing_3].effects =
 {
     {type = unlock_recipe, recipe = air_filter_3},
     {type = unlock_recipe, recipe = melamine_solution_angels},
-    {type = unlock_recipe, recipe = sodium_hypochlorite_solution},
+    --{type = unlock_recipe, recipe = sodium_hypochlorite_solution},
     {type = unlock_recipe, recipe = sodium_hypochlorite_solution_from_sodium_hydroxide_solution},
     {type = unlock_recipe, recipe = monochloramine_angels},
     {type = unlock_recipe, recipe = hydrazine_angels},
@@ -2187,15 +2190,17 @@ data_technology[tech_nitrogen_processing_4].effects =
     {type = unlock_recipe, recipe = acrylonitrile}
 }
 
+table.insert(data_technology[tech_sodium_processing_1].prerequisites, tech_water_treatment_3)
+table.insert(data_technology[tech_sodium_processing_1].prerequisites, tech_silicon_smelting_2)
 data_technology[tech_sodium_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("NaNaNa")
 data_technology[tech_sodium_processing_1].effects =
 {
     {type = unlock_recipe, recipe = sodium_hydroxide_2},
-    {type = unlock_recipe, recipe = sodium_chloride},
+    --{type = unlock_recipe, recipe = sodium_chloride},
     {type = unlock_recipe, recipe = sodium_chloride_solution},
     {type = unlock_recipe, recipe = sodium_chloride_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_sulfate_angels},
-    {type = unlock_recipe, recipe = sodium_sulfate},
+    --{type = unlock_recipe, recipe = sodium_sulfate},
     {type = unlock_recipe, recipe = sodium_sulfate_solution},
     {type = unlock_recipe, recipe = sodium_hypochlorite_angels},
     {type = unlock_recipe, recipe = sodium_hypochlorite_decomposition}
@@ -2207,7 +2212,7 @@ data_technology[tech_sodium_processing_2].effects =
     {type = unlock_recipe, recipe = sodium_angels},
     {type = unlock_recipe, recipe = sodium_carbonate_solution_electrolysis},
     {type = unlock_recipe, recipe = sodium_carbonate_angels},
-    {type = unlock_recipe, recipe = sodium_carbonate},
+    --{type = unlock_recipe, recipe = sodium_carbonate},
     {type = unlock_recipe, recipe = sodium_carbonate_solution},
     {type = unlock_recipe, recipe = sodium_cyanide_angels},
     {type = unlock_recipe, recipe = sodium_cyanide_solution}
@@ -2251,18 +2256,25 @@ data_technology[tech_chlorine_processing_2].effects =
 }
 
 table.insert(data_technology[tech_chlorine_processing_3].prerequisites, tech_sodium_processing_1)
-data_technology[tech_chlorine_processing_3].effects = {{type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride}}
+data_technology[tech_chlorine_processing_3].effects =
+{
+    {type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride},
+    --{type = unlock_recipe, recipe = sodium_chlorate_angels},
+    --{type = unlock_recipe, recipe = sodium_chlorate_solution}
+}
 
+table.insert(data_technology[tech_chlorine_processing_4].prerequisites, production_science_pack)
 data_technology[tech_chlorine_processing_4].effects =
 {
-    {type = unlock_recipe, recipe = sodium_chlorate_angels},
-    {type = unlock_recipe, recipe = sodium_chlorate_solution},
+    --{type = unlock_recipe, recipe = sodium_perchlorate_solution},
     {type = unlock_recipe, recipe = sodium_chlorate_solution_from_sodium_hypochlorite_solution},
-    {type = unlock_recipe, recipe = sodium_perchlorate_angels},
-    {type = unlock_recipe, recipe = sodium_perchlorate_solution},
-    {type = unlock_recipe, recipe = sodium_perchlorate_solution_from_sodium_chlorate_solution},
-    {type = unlock_recipe, recipe = perchloric_acid_angels}
+    {type = unlock_recipe, recipe = sodium_perchlorate_solution_from_sodium_chlorate_solution}
 }
+table.insert(data_technology[tech_chlorine_processing_4].unit.ingredients, {production_science_pack, 1})
+
+data_technology[rocket_booster_2].prerequisites = {tech_chlorine_processing_5}
+table.insert(data_technology[rocket_booster_2].unit.ingredients, {production_science_pack, 1})
+table.insert(data_technology[rocket_booster_2].unit.ingredients, {utility_science_pack, 1})
 
 data_technology[tech_steam_cracking_1].effects =
 {
@@ -2368,6 +2380,7 @@ data_technology[tech_explosives_2].effects =
     {type = unlock_recipe, recipe = carbonic_acid_reversed}
 }
 
+data_technology[tech_lithium_processing].prerequisites = {tech_chlorine_processing_3}
 data_technology[tech_lithium_processing].icons = TIMSABA.functions.create_gas_tech_icon("LiLiLi")
 data_technology[tech_lithium_processing].effects =
 {

@@ -249,7 +249,7 @@ if mods[moshine_mods] then
     local tech_neodymium_smelting_2 = "neodymium-smelting-2"
     tech_neodymium_smelting_3 = "neodymium-smelting-3"
     tech_boron_processing_2 = "boron-processing-2"
-    tech_phosphorus_processing_2 = "phosphorus-processing-2"
+    tech_phosphorus_processing_3 = "phosphorus-processing-3"
     data:extend
     ({
         {
@@ -289,7 +289,7 @@ if mods[moshine_mods] then
             name = tech_neodymium_smelting_2,
             icon = graphics_neodymium_smelting_tech,
             icon_size = 256,
-            prerequisites = {tech_monazite_processing_2, tech_aeschynite_processing_2, tech_neodymium_smelting_1},
+            prerequisites = {tech_monazite_processing_2, tech_aeschynite_processing_2, tech_neodymium_smelting_1, tech_phosphorus_processing_2},
             effects =
             {
                 {type = unlock_recipe, recipe = neodymium_processed},
@@ -374,14 +374,13 @@ if mods[moshine_mods] then
         },
         {
             type = technology,
-            name = tech_phosphorus_processing_2,
+            name = tech_phosphorus_processing_3,
             icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-            prerequisites = {tech_monazite_processing_2},
+            prerequisites = {tech_phosphorus_processing_2, tech_monazite_processing_2},
             effects =
             {
                 {type = unlock_recipe, recipe = water_orange_waste_purification},
-                {type = unlock_recipe, recipe = orthophosphoric_acid_2},
-                {type = unlock_recipe, recipe = orthophosphoric_acid_3}
+                {type = unlock_recipe, recipe = orthophosphoric_acid_2}
             },
             unit =
             {

@@ -194,19 +194,6 @@ if mods[moshine_mods] then
         }
     })
 
-    -- CALCIUM
-    calcium_phosphate = "calcium-phosphate"
-    TIMSABA.functions.create_items
-    ({
-        {
-            localised_description = show_formula and {chemical_formula, "Ca[font=default-tiny-bold]3[/font](PO[font=default-tiny-bold]4[/font])[font=default-tiny-bold]2[/font]"} or nil,
-            name = calcium_phosphate,
-            subgroup = is_calcium,
-            icon = graphics_moshine .. calcium_phosphate .. ".png",
-            order = k
-        }
-    })
-
     -- BARITE
     barite = "barite"
     barium_sulfate = "barium-sulfate"

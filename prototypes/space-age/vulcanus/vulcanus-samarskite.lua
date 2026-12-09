@@ -57,10 +57,10 @@ ANGELS.functions.create_chunk(samarskite_chunks, is_samarskite, c, samarskite_cr
 ANGELS.functions.create_crystal(samarskite_crystals, is_samarskite, d, samarskite_chunks, hydrofluoric_acid_angels)
 ANGELS.functions.create_purified(samarskite_purified, is_samarskite, e, samarskite_crystals)
 -- Samarskite ore / Nb + Ho + Fe + Mn + U + Th
-ANGELS.functions.create_ore_processing(samarskite_ore, is_samarskite, f, calcium_silicate)
-ANGELS.functions.create_crushed_processing(samarskite_crushed, is_samarskite, g, niobium_ore, holmium_ore, calcium_silicate)
-ANGELS.functions.create_chunk_processing(samarskite_chunks, is_samarskite, h, niobium_ore, holmium_ore, iron_ore, manganese_ore_angels, calcium_silicate)
-ANGELS.functions.create_crystal_processing(samarskite_crystals, is_samarskite, i, niobium_ore, holmium_ore, iron_ore, manganese_ore_angels, uranium_ore, calcium_silicate)
+ANGELS.functions.create_ore_processing(samarskite_ore, is_samarskite, f, slag_angels)
+ANGELS.functions.create_crushed_processing(samarskite_crushed, is_samarskite, g, niobium_ore, holmium_ore, slag_angels)
+ANGELS.functions.create_chunk_processing(samarskite_chunks, is_samarskite, h, niobium_ore, holmium_ore, iron_ore, manganese_ore_angels, slag_angels)
+ANGELS.functions.create_crystal_processing(samarskite_crystals, is_samarskite, i, niobium_ore, holmium_ore, iron_ore, manganese_ore_angels, uranium_ore, slag_angels)
 ANGELS.functions.create_purified_processing(samarskite_purified, is_samarskite, j, niobium_ore, holmium_ore, iron_ore, manganese_ore_angels, uranium_ore, thorium_ore_bob)
 
 -- ORE

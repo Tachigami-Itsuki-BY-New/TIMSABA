@@ -58,9 +58,9 @@ if mods[moshine_mods] then
     ANGELS.functions.create_crystal(aeschynite_crystals, is_aeschynite, d, aeschynite_chunks, hydrochloric_acid_angels)
     ANGELS.functions.create_purified(aeschynite_purified, is_aeschynite, e, aeschynite_crystals)
     -- Aeschynite ore / Nd + Th + Fe + Sn + Ti + Nb
-    ANGELS.functions.create_ore_processing(aeschynite_ore, is_aeschynite, f, calcium_silicate)
-    ANGELS.functions.create_crushed_processing(aeschynite_crushed, is_aeschynite, g, neodymium_ore, thorium_ore_bob, calcium_silicate)
-    ANGELS.functions.create_chunk_processing(aeschynite_chunks, is_aeschynite, h, neodymium_ore, thorium_ore_bob, iron_ore, tin_ore_bob, calcium_silicate)
-    ANGELS.functions.create_crystal_processing(aeschynite_crystals, is_aeschynite, i, neodymium_ore, thorium_ore_bob, iron_ore, tin_ore_bob, titanium_ore_bob, calcium_silicate)
+    ANGELS.functions.create_ore_processing(aeschynite_ore, is_aeschynite, f, slag_angels)
+    ANGELS.functions.create_crushed_processing(aeschynite_crushed, is_aeschynite, g, neodymium_ore, thorium_ore_bob, slag_angels)
+    ANGELS.functions.create_chunk_processing(aeschynite_chunks, is_aeschynite, h, neodymium_ore, thorium_ore_bob, iron_ore, tin_ore_bob, slag_angels)
+    ANGELS.functions.create_crystal_processing(aeschynite_crystals, is_aeschynite, i, neodymium_ore, thorium_ore_bob, iron_ore, tin_ore_bob, titanium_ore_bob, slag_angels)
     ANGELS.functions.create_purified_processing(aeschynite_purified, is_aeschynite, j, neodymium_ore, thorium_ore_bob, iron_ore, tin_ore_bob, titanium_ore_bob, niobium_ore)
 end

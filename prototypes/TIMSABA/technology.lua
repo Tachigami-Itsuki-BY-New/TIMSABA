@@ -753,7 +753,8 @@ data:extend
 -- ANGELS PETROCHEM REFINING
 tech_potassium_processing = "potassium-processing"
 tech_boron_processing = "boron-processing"
-tech_phosphorus_processing = "phosphorus-processing"
+tech_phosphorus_processing_1 = "phosphorus-processing-1"
+tech_phosphorus_processing_2 = "phosphorus-processing-2"
 data:extend
 ({
     -- POTASSIUM
@@ -814,11 +815,12 @@ data:extend
     -- PHOSPHORUS
     {
         type = technology,
-        name = tech_phosphorus_processing,
+        name = tech_phosphorus_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
         prerequisites = {tech_advanced_ore_refining_3, tech_metallurgy_4},
         effects =
         {
+            {type = unlock_recipe, recipe = calcium_phosphate},
             {type = unlock_recipe, recipe = white_phosphorus_gas},
             {type = unlock_recipe, recipe = white_phosphorus},
             {type = unlock_recipe, recipe = phosphorus_chloride_III_liquid},
@@ -834,6 +836,33 @@ data:extend
                 {logistic_science_pack, 1},
                 {chemical_science_pack, 1},
                 {production_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    {
+        type = technology,
+        name = tech_phosphorus_processing_2,
+        icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
+        prerequisites = {tech_phosphorus_processing_1, utility_science_pack},
+        effects =
+        {
+            {type = unlock_recipe, recipe = red_phosphorus_gas},
+            {type = unlock_recipe, recipe = red_phosphorus},
+            {type = unlock_recipe, recipe = phosphorus_oxide_V},
+            {type = unlock_recipe, recipe = sodium_perchlorate_angels},
+            {type = unlock_recipe, recipe = calcium_chloride_angels}
+        },
+        unit =
+        {
+            count = 200,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
             },
             time = 30
         }

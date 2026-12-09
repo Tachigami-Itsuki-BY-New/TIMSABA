@@ -383,7 +383,6 @@ if mods[shchierbin_mods] then
     table.insert(data_technology[plastic .. _productivity].effects, {type = change_recipe_productivity, recipe = plastic_vinylchloride, change = 0.1})
 
     if mods[moshine_mods] then
-        table.insert(data_technology[tech_phosphorus_processing_2].unit.ingredients, {agricultural_science_pack, 1})
         table.insert(data_technology[tech_vanadinite_processing_3].prerequisites, tech_phosphorus_processing_2)
     end
 

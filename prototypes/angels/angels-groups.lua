@@ -150,6 +150,7 @@ TIMSABA.functions.create_subgroups(ig_casting,
 })
 
 -- ANGELS WATER TREATMENT
+is_water_treatment = "angels-water-treatment-fluid"
 is_water_salination = "angels-water-salination"
 is_water_cleaning_fluid = "angels-water-cleaning-fluid"
 is_water_cleaning = "angels-water-cleaning"

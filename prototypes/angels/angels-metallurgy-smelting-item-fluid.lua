@@ -277,6 +277,8 @@ local graphics_silicon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/"
 silicon_oxide_IV = "silicon-oxide-IV"
 calcium_silicate = "calcium-silicate"
 metasilicic_acid = "metasilicic-acid"
+orthosilicic_acid = "orthosilicic-acid"
+silica_gel = "silica-gel"
 TIMSABA.functions.create_items
 ({
     {
@@ -299,19 +301,33 @@ TIMSABA.functions.create_items
         subgroup = is_silicon_chemistry,
         icon = graphics_silicon .. metasilicic_acid .. ".png",
         order = j
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]4[/font]SiO[font=default-tiny-bold]4[/font]"} or nil,
+        name = orthosilicic_acid,
+        subgroup = is_silicon_chemistry,
+        icon = graphics_silicon .. orthosilicic_acid .. ".png",
+        order = k
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "SiO[font=default-tiny-bold]2[/font]"} or nil,
+        name = silica_gel,
+        subgroup = is_silicon_chemistry,
+        icon = graphics_silicon .. silica_gel .. ".png",
+        order = l
     }
 })
 
 -- SILICON FLUID
-silicon_chloride_IV_gas = "silicon-chloride-IV-gas"
+silicon_chloride_IV_liquid = "silicon-chloride-IV-liquid"
 silicon_fluoride_IV_gas = "silicon-fluoride-IV-gas"
 TIMSABA.functions.create_fluids
 ({
     {
         localised_description = show_formula and {chemical_formula, "SiCl[font=default-tiny-bold]4[/font]"} or nil,
-        name = silicon_chloride_IV_gas,
+        name = silicon_chloride_IV_liquid,
         subgroup = is_silicon_chemistry,
-        icon = graphics_silicon .. silicon_chloride_IV_gas .. ".png",
+        icon = graphics_silicon .. silicon_chloride_IV_liquid .. ".png",
         order = c,
         base_color = TIMSABA.functions.fluid_color("SiCl4"),
         flow_color = TIMSABA.functions.flow_color("SiCl4")
@@ -326,7 +342,7 @@ TIMSABA.functions.create_fluids
         flow_color = TIMSABA.functions.flow_color("SiF4")
     }
 })
-TIMSABA.barreling.add_gas(silicon_chloride_IV_gas)
+TIMSABA.barreling.add_dangerous_fluid(silicon_chloride_IV_liquid)
 TIMSABA.barreling.add_gas(silicon_fluoride_IV_gas)
 
 local graphics_nickel = "__TIMSABA__/graphics/icons/angels/metallurgy/nickel/"

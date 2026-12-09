@@ -155,14 +155,18 @@ TIMSABA.functions.create_recipes
         name = potassium_chlorate,
         categories = {chemistry},
         subgroup = is_potassium,
-        icons = THREE_R_I(potassium_chlorate_solution, potassium_chlorate, steam),
+        icons = TWO_D_I(potassium_chlorate_solution, sodium_sulfate_angels, potassium_chlorate, sodium_sulfate_solution),
         order = e,
-        -- KClO₃(aq) --> KClO₃(s) + H₂O(g)
-        ingredients = {{type = fluid, name = potassium_chlorate_solution, amount = 60}},
+        -- KClO₃(aq) + Na₂SO₄(s) --> KClO₃(s) + Na₂SO₄(aq)
+        ingredients =
+        {
+            {type = fluid, name = potassium_chlorate_solution, amount = 60},
+            {type = item, name = sodium_sulfate_angels, amount = 4}
+        },
         results =
         {
             {type = item, name = potassium_chlorate, amount = 4},
-            {type = fluid, name = steam, amount = 30} -- 60
+            {type = fluid, name = sodium_sulfate_solution, amount = 60}
         },
         main_product = potassium_chlorate
     },

@@ -2,13 +2,14 @@
 Version: 2.0.17
 Date: ??.12.2026
   Features:
+    - [All] Added new items.
     - [All] Added new recipes.
 
   Bugfixes:
     - [All] Fixed errors described in the issue #436.
 
   Balancing:
-    - [All] Balanced from the branchs "Saline Water", "Sodium", "Coal" and "Wood" recipes.
+    - [All] Balanced from the branchs "Silicon", "Saline Water", "Coal", "Sodium", "Chlorine", "Phosphorus" and "Wood" recipes.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.16
 Date: 08.12.2026

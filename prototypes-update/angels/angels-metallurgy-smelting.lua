@@ -562,14 +562,14 @@ data_recipe[silicon_ingot].results =
 data_recipe[silicon_ingot].main_product = silicon_ingot
 
 local silicon_ingot_2 = "angels-ingot-silicon-2"
-data_recipe[silicon_ingot_2].icons = THREE_D_I(trichlorosilane, nil, nil, silicon_ingot, silicon_chloride_IV_gas, hydrogen_angels)
+data_recipe[silicon_ingot_2].icons = THREE_D_I(trichlorosilane, nil, nil, silicon_ingot, silicon_chloride_IV_liquid, hydrogen_angels)
 data_recipe[silicon_ingot_2].order = d_a
 data_recipe[silicon_ingot_2].energy_required = 8 -- 4HSiCl₃ --> Si + 3SiCl₄ + 2H₂
 data_recipe[silicon_ingot_2].ingredients = {{type = fluid, name = trichlorosilane, amount = 240}}
 data_recipe[silicon_ingot_2].results =
 {
     {type = item, name = silicon_ingot, amount = 4},
-    {type = fluid, name = silicon_chloride_IV_gas, amount = 180},
+    {type = fluid, name = silicon_chloride_IV_liquid, amount = 180},
     {type = fluid, name = hydrogen_angels, amount = 60} -- 120
 }
 

@@ -57,10 +57,10 @@ ANGELS.functions.create_chunk(powellite_chunks, is_powellite, c, powellite_crush
 ANGELS.functions.create_crystal(powellite_crystals, is_powellite, d, powellite_chunks, hydrochloric_acid_angels)
 ANGELS.functions.create_purified(powellite_purified, is_powellite, e, powellite_crystals)
 -- Powellite ore / Ca + Mo + Cu + Pb + W + Ho
-ANGELS.functions.create_ore_processing(powellite_ore, is_powellite, f, calcium_silicate)
-ANGELS.functions.create_crushed_processing(powellite_crushed, is_powellite, g, calcium, molybdenum_ore, calcium_silicate)
-ANGELS.functions.create_chunk_processing(powellite_chunks, is_powellite, h, calcium, molybdenum_ore, copper_ore, lead_ore_bob, calcium_silicate)
-ANGELS.functions.create_crystal_processing(powellite_crystals, is_powellite, i, calcium, molybdenum_ore, copper_ore, lead_ore_bob, tungsten_ore_bob, calcium_silicate)
+ANGELS.functions.create_ore_processing(powellite_ore, is_powellite, f, slag_angels)
+ANGELS.functions.create_crushed_processing(powellite_crushed, is_powellite, g, calcium, molybdenum_ore, slag_angels)
+ANGELS.functions.create_chunk_processing(powellite_chunks, is_powellite, h, calcium, molybdenum_ore, copper_ore, lead_ore_bob, slag_angels)
+ANGELS.functions.create_crystal_processing(powellite_crystals, is_powellite, i, calcium, molybdenum_ore, copper_ore, lead_ore_bob, tungsten_ore_bob, slag_angels)
 ANGELS.functions.create_purified_processing(powellite_purified, is_powellite, j, calcium, molybdenum_ore, copper_ore, lead_ore_bob, tungsten_ore_bob, holmium_ore)
 
 -- ORE

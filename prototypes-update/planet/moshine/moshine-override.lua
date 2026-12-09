@@ -1072,7 +1072,7 @@ if mods[moshine_mods] then
     table.insert(data_technology[tech_cosmicscanner_construction_2].unit.ingredients, {electromagnetic_science_pack, 1})
 
     if mods[shchierbin_mods] then
-        table.insert(data_technology[tech_phosphorus_processing_2].prerequisites, tech_vanadinite_processing_2)
+        table.insert(data_technology[tech_phosphorus_processing_3].prerequisites, tech_vanadinite_processing_2)
     end
 
     -- ADD
