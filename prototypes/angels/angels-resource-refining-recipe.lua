@@ -96,8 +96,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = silicon_ore_bob, amount_min = 0, amount_max = 64, independent_probability = 0.5},
-            {type = item, name = aluminium_ore_bob, amount_min = 0, amount_max = 64, independent_probability = 0.5},
-            {type = item, name = calcium, amount_min = 0, amount_max = 32, independent_probability = 0.5}
+            {type = item, name = aluminium_ore_bob, amount_min = 0, amount_max = 64, independent_probability = 0.5}
         },
         hide_from_signal_gui = false
     },
@@ -122,7 +121,11 @@ TIMSABA.functions.create_recipes
         allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂Ca)(Fe₂,Mg,Al₂)[SiO₄] --> 2K(s)
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
-        results = {{type = item, name = potassium, amount_min = 0, amount_max = 32, independent_probability = 0.5}},
+        results =
+        {
+            {type = item, name = calcium, amount_min = 0, amount_max = 32, independent_probability = 0.5},
+            {type = item, name = potassium, amount_min = 0, amount_max = 32, independent_probability = 0.5}
+        },
         hide_from_signal_gui = false
     },
     {
