@@ -75,11 +75,10 @@ TIMSABA.functions.create_recipes
         icons = RECYCLING_I(recycling_png, stone_crushed_angels, number_1),
         order = e_a,
         allow_productivity = true,
-        energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> Ca(s) + 2Fe(s) + Mg(s)
+        energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 2Fe(s) + Mg(s)
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
         results =
         {
-            {type = item, name = calcium, amount_min = 0, amount_max = 32, independent_probability = 0.5},
             {type = item, name = iron_ore, amount_min = 0, amount_max = 64, independent_probability = 0.5},
             {type = item, name = magnesium_ore, amount_min = 0, amount_max = 32, independent_probability = 0.5}
         },
@@ -93,12 +92,13 @@ TIMSABA.functions.create_recipes
         icons = RECYCLING_I(recycling_png, stone_crushed_angels, number_2),
         order = e_b,
         allow_productivity = true,
-        energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 2Si(s) + 2Al(s)
+        energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 2Si(s) + 2Al(s) + Ca(s)
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
         results =
         {
             {type = item, name = silicon_ore_bob, amount_min = 0, amount_max = 64, independent_probability = 0.5},
-            {type = item, name = aluminium_ore_bob, amount_min = 0, amount_max = 64, independent_probability = 0.5}
+            {type = item, name = aluminium_ore_bob, amount_min = 0, amount_max = 64, independent_probability = 0.5},
+            {type = item, name = calcium, amount_min = 0, amount_max = 32, independent_probability = 0.5}
         },
         main_product = silicon_ore_bob,
         hide_from_signal_gui = false
