@@ -2095,8 +2095,7 @@ data_technology[tech_water_treatment_3].effects =
     {type = unlock_recipe, recipe = washing_plant_3},
     {type = unlock_recipe, recipe = salination_plant_1},
     {type = unlock_recipe, recipe = water_saline_from_water},
-    {type = unlock_recipe, recipe = salt_angels},
-    {type = unlock_recipe, recipe = magnesium_chloride_from_water_thermal}
+    {type = unlock_recipe, recipe = salt_angels}
 }
 
 data_technology[tech_water_treatment_4].prerequisites = {tech_stone_smelting_3, tech_titanium_processing, tech_water_treatment_3, processing_unit}
@@ -2105,7 +2104,8 @@ data_technology[tech_water_treatment_4].effects =
     {type = unlock_recipe, recipe = hydro_plant_4},
     {type = unlock_recipe, recipe = washing_plant_4},
     {type = unlock_recipe, recipe = salination_plant_2},
-    {type = unlock_recipe, recipe = solid_salt_from_saline}
+    {type = unlock_recipe, recipe = solid_salt_from_saline},
+    {type = unlock_recipe, recipe = magnesium_chloride_from_water_thermal}
 }
 
 table.insert(data_technology[tech_water_treatment_6].prerequisites, tech_molybdenum_rhenium_processing)
