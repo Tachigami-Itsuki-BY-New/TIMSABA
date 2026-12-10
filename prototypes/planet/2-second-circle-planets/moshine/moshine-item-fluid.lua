@@ -151,49 +151,6 @@ if mods[moshine_mods] then
         }
     })
 
-    -- SMELTING ITEM
-    lead_sulfate_II = "lead-sulfate-II"
-    TIMSABA.functions.create_items
-    ({
-        {
-            localised_description = show_formula and {chemical_formula, "PbSO[font=default-tiny-bold]4[/font]"} or nil,
-            name = lead_sulfate_II,
-            subgroup = is_lead_chemistry,
-            icon = graphics_moshine .. lead_sulfate_II .. ".png",
-            order = g
-        }
-    })
-
-    -- WATER TREATMENT (Phosphoric Waste Water)
-    water_orange_waste = "water-orange-waste"
-    TIMSABA.functions.create_fluids
-    ({
-        {
-            localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O(Ca[font=default-tiny-bold]3[/font](PO[font=default-tiny-bold]4[/font])[font=default-tiny-bold]2[/font])"} or nil,
-            name = water_orange_waste,
-            subgroup = is_water_cleaning_fluid,
-            icon = graphics_moshine .. water_orange_waste .. ".png",
-            order = e,
-            base_color = TIMSABA.functions.fluid_color("WpPOWp"),
-            flow_color = TIMSABA.functions.flow_color("WpPOWp")
-        }
-    })
-    TIMSABA.barreling.add_simple_fluid(water_orange_waste)
-
-    local graphics_boron = "__TIMSABA__/graphics/icons/angels/petrochem/boron/"
-    -- BORON
-    boron = "boron"
-    TIMSABA.functions.create_items
-    ({
-        {
-            localised_description = show_formula and {chemical_formula, "B"} or nil,
-            name = boron,
-            subgroup = is_boron,
-            icon = graphics_boron .. boron .. ".png",
-            order = c
-        }
-    })
-
     -- BARITE
     barite = "barite"
     barium_sulfate = "barium-sulfate"
@@ -228,29 +185,97 @@ if mods[moshine_mods] then
         }
     })
 
-    -- POTASSIUM
-    potassium_oxide = "potassium-oxide"
-    TIMSABA.functions.create_items
-    ({
-        {
-            localised_description = show_formula and {chemical_formula, "K[font=default-tiny-bold]2[/font]O"} or nil,
-            name = potassium_oxide,
-            subgroup = is_potassium,
-            icon = graphics_moshine .. potassium_oxide .. ".png",
-            order = j
-        }
-    })
-
-    -- IRON CHEMISTRY
+    -- SMELTING ITEM 
     iron_oxide_II = "iron-oxide-II"
+    lead_sulfate_II = "lead-sulfate-II"
     TIMSABA.functions.create_items
     ({
+        -- IRON CHEMISTRY
         {
             localised_description = show_formula and {chemical_formula, "FeO"} or nil,
             name = iron_oxide_II,
             subgroup = is_iron_chemistry,
             icon = graphics_moshine .. iron_oxide_II .. ".png",
             order = i
+        },
+        -- LEAD CHEMISTRY
+        {
+            localised_description = show_formula and {chemical_formula, "PbSO[font=default-tiny-bold]4[/font]"} or nil,
+            name = lead_sulfate_II,
+            subgroup = is_lead_chemistry,
+            icon = graphics_moshine .. lead_sulfate_II .. ".png",
+            order = g
         }
+    })
+
+    -- WATER TREATMENT (Phosphoric Waste Water)
+    water_orange_waste = "water-orange-waste"
+    TIMSABA.functions.create_fluids
+    ({
+        {
+            localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O(Ca[font=default-tiny-bold]3[/font](PO[font=default-tiny-bold]4[/font])[font=default-tiny-bold]2[/font])"} or nil,
+            name = water_orange_waste,
+            subgroup = is_water_cleaning_fluid,
+            icon = graphics_moshine .. water_orange_waste .. ".png",
+            order = e,
+            base_color = TIMSABA.functions.fluid_color("WpPOWp"),
+            flow_color = TIMSABA.functions.flow_color("WpPOWp")
+        }
+    })
+    TIMSABA.barreling.add_simple_fluid(water_orange_waste)
+
+    -- CHEMISTRY ITEM
+    boron = "boron"
+    potassium_oxide = "potassium-oxide"
+    red_phosphorus = "red-phosphorus"
+    phosphorus_oxide_V = "phosphorus-oxide-V"
+    TIMSABA.functions.create_items
+    ({
+        -- BORON
+        {
+            localised_description = show_formula and {chemical_formula, "B"} or nil,
+            name = boron,
+            subgroup = is_boron,
+            icon = graphics_moshine .. boron .. ".png",
+            order = c
+        },
+        -- POTASSIUM
+        {
+            localised_description = show_formula and {chemical_formula, "K[font=default-tiny-bold]2[/font]O"} or nil,
+            name = potassium_oxide,
+            subgroup = is_potassium,
+            icon = graphics_moshine .. potassium_oxide .. ".png",
+            order = j
+        },
+        -- PHOSPHORUS
+        {
+            localised_description = show_formula and {chemical_formula, "P"} or nil,
+            name = red_phosphorus,
+            subgroup = is_phosphorus,
+            icon = graphics_moshine .. red_phosphorus .. ".png",
+            order = c
+        },
+        {
+            localised_description = show_formula and {chemical_formula, "P[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]10[/font]"} or nil,
+            name = phosphorus_oxide_V,
+            subgroup = is_phosphorus,
+            icon = graphics_moshine .. phosphorus_oxide_V .. ".png",
+            order = e
+        }
+    })
+
+    -- CHEMISTRY FLUID
+    red_phosphorus_gas = "red-phosphorus-gas"
+    TIMSABA.functions.create_fluids
+    ({
+        {
+            localised_description = show_formula and {chemical_formula, "P"} or nil,
+            name = red_phosphorus_gas,
+            subgroup = is_phosphorus_fluid,
+            icon = graphics_moshine .. red_phosphorus_gas .. ".png",
+            order = b,
+            base_color = TIMSABA.functions.fluid_color("PPP"),
+            flow_color = TIMSABA.functions.flow_color("PPP")
+        },
     })
 end

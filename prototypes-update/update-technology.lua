@@ -2165,16 +2165,15 @@ data_technology[tech_nitrogen_processing_2].effects =
     {type = unlock_recipe, recipe = gaseous_nitric_acid_cooling}
 }
 
+table.insert(data_technology[tech_nitrogen_processing_3].prerequisites, tech_chlorine_processing_3)
 data_technology[tech_nitrogen_processing_3].effects =
 {
     {type = unlock_recipe, recipe = air_filter_3},
     {type = unlock_recipe, recipe = melamine_solution_angels},
-    {type = unlock_recipe, recipe = sodium_hypochlorite_solution},
     {type = unlock_recipe, recipe = monochloramine_angels},
     {type = unlock_recipe, recipe = hydrazine_angels},
     {type = unlock_recipe, recipe = solid_fuel_hydrazine},
     {type = unlock_recipe, recipe = nitrogen_oxide_III_liquid},
-    {type = unlock_recipe, recipe = nitrous_acid},
     {type = unlock_recipe, recipe = nitric_acid_2}
 }
 
@@ -2264,6 +2263,7 @@ table.insert(data_technology[tech_chlorine_processing_3].prerequisites, tech_exp
 data_technology[tech_chlorine_processing_3].effects =
 {
     {type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride},
+    {type = unlock_recipe, recipe = sodium_hypochlorite_solution},
     {type = unlock_recipe, recipe = sodium_chlorate_solution},
     {type = unlock_recipe, recipe = sodium_perchlorate_solution}
 }
@@ -2338,6 +2338,7 @@ data_technology[tech_advanced_chemistry_4].effects =
     {type = unlock_recipe, recipe = oil_refinery_3},
     {type = unlock_recipe, recipe = separator_3},
     {type = unlock_recipe, recipe = steam_cracker_3},
+    {type = unlock_recipe, recipe = nitrous_acid},
     {type = unlock_recipe, recipe = nitric_acid_3}
 }
 

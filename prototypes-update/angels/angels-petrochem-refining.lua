@@ -2377,6 +2377,7 @@ data_item[catalyst_carrier].order = e
 data_recipe[catalyst_carrier].subgroup = is_buildings_chemical_plant
 data_recipe[catalyst_carrier].icons = TWO_I(iron_plate, catalyst_carrier)
 data_recipe[catalyst_carrier].order = e
+data_recipe[catalyst_carrier].energy_required = 1
 data_recipe[catalyst_carrier].ingredients[1].amount = 4
 data_recipe[catalyst_carrier].results[1].amount = 8
 
@@ -2385,6 +2386,7 @@ data_item[catalyst_red].order = f
 data_recipe[catalyst_red].subgroup = is_buildings_chemical_plant
 data_recipe[catalyst_red].icons = AR_FOUR_I(catalyst_carrier, iron_ore, copper_ore, catalyst_red)
 data_recipe[catalyst_red].order = f
+data_recipe[catalyst_red].energy_required = 4
 data_recipe[catalyst_red].ingredients[1].amount = 8
 data_recipe[catalyst_red].results[1].amount = 8
 
@@ -2393,6 +2395,7 @@ data_item[catalyst_green].order = g
 data_recipe[catalyst_green].subgroup = is_buildings_chemical_plant
 data_recipe[catalyst_green].icons = AR_FOUR_I(catalyst_carrier, aluminium_ore_bob, silver_ore_bob, catalyst_green)
 data_recipe[catalyst_green].order = g
+data_recipe[catalyst_green].energy_required = 4
 data_recipe[catalyst_green].ingredients[1].amount = 8
 data_recipe[catalyst_green].results[1].amount = 8
 
@@ -2401,6 +2404,7 @@ data_item[catalyst_blue].order = h
 data_recipe[catalyst_blue].subgroup = is_buildings_chemical_plant
 data_recipe[catalyst_blue].icons = AR_FOUR_I(catalyst_carrier, titanium_ore_bob, gold_ore_bob, catalyst_blue)
 data_recipe[catalyst_blue].order = h
+data_recipe[catalyst_blue].energy_required = 4
 data_recipe[catalyst_blue].ingredients[1].amount = 8
 data_recipe[catalyst_blue].results[1].amount = 8
 
@@ -2409,6 +2413,7 @@ data_item[catalyst_yellow].order = i
 data_recipe[catalyst_yellow].subgroup = is_buildings_chemical_plant
 data_recipe[catalyst_yellow].icons = AR_FOUR_I(catalyst_carrier, tungsten_ore_bob, platinum_ore_angels, catalyst_yellow)
 data_recipe[catalyst_yellow].order = h
+data_recipe[catalyst_yellow].energy_required = 4
 data_recipe[catalyst_yellow].ingredients[1].amount = 8
 data_recipe[catalyst_yellow].ingredients[2].name = tungsten_ore_bob
 data_recipe[catalyst_yellow].ingredients[3].name = platinum_ore_angels

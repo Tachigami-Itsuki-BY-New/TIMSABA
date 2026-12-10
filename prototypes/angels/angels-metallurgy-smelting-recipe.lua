@@ -725,7 +725,7 @@ TIMSABA.functions.create_recipes
         icons = THREE_R_I(orthosilicic_acid, moist_silica_gel, steam),
         order = e,
         energy_required = 4, -- H₄SiO₄(s) --> SiO₂*H₂O(s) + H₂O(g)
-        ingredients = {{type = item, name = moist_silica_gel, amount = 4}},
+        ingredients = {{type = item, name = orthosilicic_acid, amount = 4}},
         results =
         {
             {type = item, name = moist_silica_gel, amount = 4},

@@ -754,7 +754,6 @@ data:extend
 tech_potassium_processing = "potassium-processing"
 tech_boron_processing = "boron-processing"
 tech_phosphorus_processing_1 = "phosphorus-processing-1"
-tech_phosphorus_processing_2 = "phosphorus-processing-2"
 data:extend
 ({
     -- POTASSIUM
@@ -836,32 +835,6 @@ data:extend
                 {logistic_science_pack, 1},
                 {chemical_science_pack, 1},
                 {production_science_pack, 1}
-            },
-            time = 30
-        }
-    },
-    {
-        type = technology,
-        name = tech_phosphorus_processing_2,
-        icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-        prerequisites = {tech_phosphorus_processing_1, utility_science_pack},
-        effects =
-        {
-            {type = unlock_recipe, recipe = red_phosphorus_gas},
-            {type = unlock_recipe, recipe = red_phosphorus},
-            {type = unlock_recipe, recipe = phosphorus_oxide_V},
-            {type = unlock_recipe, recipe = orthophosphoric_acid_2}
-        },
-        unit =
-        {
-            count = 200,
-            ingredients =
-            {
-                {automation_science_pack, 1},
-                {logistic_science_pack, 1},
-                {chemical_science_pack, 1},
-                {production_science_pack, 1},
-                {utility_science_pack, 1}
             },
             time = 30
         }
