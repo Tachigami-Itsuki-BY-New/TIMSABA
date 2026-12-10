@@ -161,6 +161,7 @@ tech_chlorine_processing_1 = "angels-chlorine-processing-1"
 tech_chlorine_processing_2 = "angels-chlorine-processing-2"
 tech_chlorine_processing_3 = "angels-chlorine-processing-3"
 tech_chlorine_processing_4 = "angels-chlorine-processing-4"
+tech_chlorine_processing_5 = "angels-chlorine-processing-5"
 
 tech_advanced_chemistry_1 = "angels-advanced-chemistry-1"
 tech_advanced_chemistry_2 = "angels-advanced-chemistry-2"
@@ -170,6 +171,9 @@ tech_advanced_chemistry_5 = "angels-advanced-chemistry-5"
 tech_advanced_chemistry_6 = "advanced-chemistry-6"
 tech_advanced_chemistry_7 = "advanced-chemistry-7"
 tech_steam_cracking_1 = "angels-steam-cracking-1"
+
+tech_explosives_2 = "angels-explosives-2"
+tech_explosives_3 = "angels-explosives-3"
 
 tech_plastic_1 = "angels-plastic-1"
 tech_plastic_2 = "angels-plastic-2"

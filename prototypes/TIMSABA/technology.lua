@@ -753,7 +753,7 @@ data:extend
 -- ANGELS PETROCHEM REFINING
 tech_potassium_processing = "potassium-processing"
 tech_boron_processing = "boron-processing"
-tech_phosphorus_processing = "phosphorus-processing"
+tech_phosphorus_processing_1 = "phosphorus-processing-1"
 data:extend
 ({
     -- POTASSIUM
@@ -814,11 +814,12 @@ data:extend
     -- PHOSPHORUS
     {
         type = technology,
-        name = tech_phosphorus_processing,
+        name = tech_phosphorus_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
         prerequisites = {tech_advanced_ore_refining_3, tech_metallurgy_4},
         effects =
         {
+            {type = unlock_recipe, recipe = calcium_phosphate},
             {type = unlock_recipe, recipe = white_phosphorus_gas},
             {type = unlock_recipe, recipe = white_phosphorus},
             {type = unlock_recipe, recipe = phosphorus_chloride_III_liquid},

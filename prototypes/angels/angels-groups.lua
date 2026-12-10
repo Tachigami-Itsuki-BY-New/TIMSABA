@@ -150,6 +150,7 @@ TIMSABA.functions.create_subgroups(ig_casting,
 })
 
 -- ANGELS WATER TREATMENT
+is_water_treatment = "angels-water-treatment-fluid"
 is_water_salination = "angels-water-salination"
 is_water_cleaning_fluid = "angels-water-cleaning-fluid"
 is_water_cleaning = "angels-water-cleaning"
@@ -170,6 +171,7 @@ TIMSABA.functions.create_subgroups("angels-water-treatment",
 
 -- ANGELS PETROCHEM REFINING
 ig_petrochem_refining = "angels-petrochem-refining"
+is_basics = "angels-petrochem-basics"
 is_basic_fluids = "angels-petrochem-basic-fluids"
 is_coal = "angels-petrochem-coal"
 is_carbon_fluid_1 = "is-carbon-fluid-1"

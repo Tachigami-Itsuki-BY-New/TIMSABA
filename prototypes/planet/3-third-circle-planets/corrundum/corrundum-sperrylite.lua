@@ -39,9 +39,9 @@ if mods[corrundum_mods] then
     ANGELS.functions.create_crystal(sperrylite_crystals, is_sperrylite, d, sperrylite_chunks, hydrofluoric_acid_angels)
     ANGELS.functions.create_purified(sperrylite_purified, is_sperrylite, e, sperrylite_crystals)
     -- Sperrylite ore / Pt + As + Sn + Cu + Fe + Ir
-    ANGELS.functions.create_ore_processing(sperrylite_ore, is_sperrylite, f, calcium_silicate)
-    ANGELS.functions.create_crushed_processing(sperrylite_crushed, is_sperrylite, g, platinum_ore_angels, arsenic, calcium_silicate)
-    ANGELS.functions.create_chunk_processing(sperrylite_chunks, is_sperrylite, h, platinum_ore_angels, arsenic, tin_ore_bob, copper_ore, calcium_silicate)
-    ANGELS.functions.create_crystal_processing(sperrylite_crystals, is_sperrylite, i, platinum_ore_angels, arsenic, tin_ore_bob, copper_ore, iron_ore, calcium_silicate)
+    ANGELS.functions.create_ore_processing(sperrylite_ore, is_sperrylite, f, slag_angels)
+    ANGELS.functions.create_crushed_processing(sperrylite_crushed, is_sperrylite, g, platinum_ore_angels, arsenic, slag_angels)
+    ANGELS.functions.create_chunk_processing(sperrylite_chunks, is_sperrylite, h, platinum_ore_angels, arsenic, tin_ore_bob, copper_ore, slag_angels)
+    ANGELS.functions.create_crystal_processing(sperrylite_crystals, is_sperrylite, i, platinum_ore_angels, arsenic, tin_ore_bob, copper_ore, iron_ore, slag_angels)
     ANGELS.functions.create_purified_processing(sperrylite_purified, is_sperrylite, j, platinum_ore_angels, arsenic, tin_ore_bob, copper_ore, iron_ore, iridium_ore)
 end

@@ -147,6 +147,7 @@ data_recipe[magnesium_boride].categories = {smelting_filtering}
 
 -- SPACE AGE
 data_recipe[lithium_plate].categories = {chemistry}
+data_technology[tech_lithium_processing_aquilo].prerequisites = {planet_discovery_aquilo}
 
 data_armor[mech_armor].resistances =
 {

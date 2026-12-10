@@ -441,6 +441,7 @@ if mods[bobwarfare] then
             subgroup = is_turret_3,
             order = d,
             enabled = false,
+            allow_quality = true,
             energy_required = 16,
             ingredients =
             {
@@ -485,6 +486,7 @@ if mods[bobwarfare] then
 
     data_ammo_turret[sniper_turret_3].next_upgrade = sniper_turret_4
     data_ammo_turret[sniper_turret_4].next_upgrade = nil
+    data_ammo_turret[sniper_turret_4].attack_parameters.ammo_consumption_modifier = nil
 
     -- ARTILLERY TURRET T4
     TIMSABA.functions.create_items
@@ -512,6 +514,7 @@ if mods[bobwarfare] then
             subgroup = is_turret_4,
             order = d,
             enabled = false,
+            allow_quality = true,
             energy_required = 32,
             ingredients =
             {

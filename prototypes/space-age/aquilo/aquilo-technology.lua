@@ -1,4 +1,5 @@
 planet_discovery_aquilo = "planet-discovery-aquilo"
+tech_lithium_processing_aquilo = "lithium-processing"
 
 -- ANTIMONITE
 local graphics_antimonite_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/antimonite-processing.png"

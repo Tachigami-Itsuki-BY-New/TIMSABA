@@ -540,10 +540,11 @@ TIMSABA.functions.create_recipes
 })
 
 -- SILICON
-silicon_oxide_IV_from_silicon_chloride_IV_gas = "silicon-oxide-IV-from-silicon-chloride-IV-gas"
+silicon_oxide_IV_from_silicon_chloride_IV_liquid = "silicon-oxide-IV-from-silicon-chloride-IV-liquid"
 silicon_oxide_IV_from_silicon_fluoride_IV_gas = "silicon-oxide-IV-from-silicon-fluoride-IV-gas"
 silane_gas_from_magnesium_silicide = "silane-gas-from-magnesium-silicide"
 hexafluorosilicic_acid_from_silicon_fluoride_IV_gas = "hexafluorosilicic-acid-from-silicon-fluoride-IV-gas"
+silica_gel_from_moist_silica_gel = silica_gel .. "-from-" .. moist_silica_gel
 TIMSABA.functions.create_recipes
 ({
      {
@@ -562,15 +563,15 @@ TIMSABA.functions.create_recipes
         main_product = silicon_oxide_IV
     },
     {
-        name = silicon_oxide_IV_from_silicon_chloride_IV_gas,
+        name = silicon_oxide_IV_from_silicon_chloride_IV_liquid,
         categories = {angels_chemical_smelting_2},
         subgroup = is_silicon_chemistry,
-        icons = TWO_D_I(silicon_chloride_IV_gas, water_purified_angels, silicon_oxide_IV, hydrogen_chloride_angels),
+        icons = TWO_D_I(silicon_chloride_IV_liquid, water_purified_angels, silicon_oxide_IV, hydrogen_chloride_angels),
         order = a_a,
-        energy_required = 8, -- SiCl₄(g) + 2H₂O(l) --> SiO₂(s) + 4HCl(g)
+        energy_required = 8, -- SiCl₄(l) + 2H₂O(l) --> SiO₂(s) + 4HCl(g)
         ingredients =
         {
-            {type = fluid, name = silicon_chloride_IV_gas, amount = 240},
+            {type = fluid, name = silicon_chloride_IV_liquid, amount = 240},
             {type = fluid, name = water_purified_angels, amount = 480}
         },
         results =
@@ -598,6 +599,26 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_fluoride, amount = 16} -- 32
         },
         main_product = silicon_oxide_IV
+    },
+    {
+        name = silicon_chloride_IV_liquid,
+        categories = {angels_chemical_smelting_1},
+        subgroup = is_silicon_chemistry,
+        icons = THREE_D_I(silicon_oxide_IV, coke_angels, chlorine_angels, silicon_chloride_IV_liquid, nil, carbon_monoxide_angels),
+        order = c,
+        energy_required = 8, -- SiO₂(s) + 2C(s) + 2Cl₂(g) --> SiCl₄(l) + 2CO(g)
+        ingredients =
+        {
+            {type = item, name = silicon_oxide_IV, amount = 16},
+            {type = item, name = coke_angels, amount = 32},
+            {type = fluid, name = chlorine_angels, amount = 480}
+        },
+        results =
+        {
+            {type = fluid, name = silicon_chloride_IV_liquid, amount = 240},
+            {type = fluid, name = carbon_monoxide_angels, amount = 240} -- 480
+        },
+        main_product = silicon_chloride_IV_liquid
     },
     {
         name = silane_gas_from_magnesium_silicide,
@@ -676,6 +697,56 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 120} -- 240
         },
         main_product = metasilicic_acid
+    },
+    {
+        name = orthosilicic_acid,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_silicon_chemistry,
+        icons = TWO_D_I(silicon_chloride_IV_liquid, water_purified_angels, orthosilicic_acid, hydrogen_chloride_angels),
+        order = k,
+        energy_required = 8, -- SiCl₄(l) + 4H₂O(l) --> H₄SiO₄(s) + 4HCl(g)
+        ingredients =
+        {
+            {type = fluid, name = silicon_chloride_IV_liquid, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 960}
+        },
+        results =
+        {
+            {type = item, name = orthosilicic_acid, amount = 16},
+            {type = fluid, name = hydrogen_chloride_angels, amount = 480} -- 960
+        },
+        main_product = orthosilicic_acid
+    },
+    -- CHEMISTRY BUILDINGS
+    {
+        name = moist_silica_gel,
+        categories = {chemistry},
+        subgroup = is_buildings_advanced_chemical_plant,
+        icons = THREE_R_I(orthosilicic_acid, moist_silica_gel, steam),
+        order = e,
+        energy_required = 4, -- H₄SiO₄(s) --> SiO₂*H₂O(s) + H₂O(g)
+        ingredients = {{type = item, name = orthosilicic_acid, amount = 4}},
+        results =
+        {
+            {type = item, name = moist_silica_gel, amount = 4},
+            {type = fluid, name = steam, amount = 30} -- 60
+        },
+        main_product = moist_silica_gel
+    },
+    {
+        name = silica_gel,
+        categories = {chemistry},
+        subgroup = is_buildings_advanced_chemical_plant,
+        icons = THREE_R_I(moist_silica_gel, silica_gel, steam),
+        order = f,
+        energy_required = 4, -- SiO₂*H₂O(s) --> SiO₂(s) + H₂O(g)
+        ingredients = {{type = item, name = moist_silica_gel, amount = 4}},
+        results =
+        {
+            {type = item, name = silica_gel, amount = 4},
+            {type = fluid, name = steam, amount = 30} -- 60
+        },
+        main_product = silica_gel
     }
 })
 

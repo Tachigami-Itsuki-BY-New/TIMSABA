@@ -1,0 +1,10 @@
+{
+    "fluid":
+    [
+        ["silicon-chloride-IV-gas", "silicon-chloride-IV-liquid"]
+    ],
+    "technology":
+    [
+        ["phosphorus-processing", "phosphorus-processing-1"]
+    ]
+}

@@ -411,12 +411,22 @@ data_furnace[clarifier].allowed_module_categories = {speed, efficiency, pollutio
 -- ANGELS PETROCHEM REFINING
 local electrolysers = {electrolyser_1, electrolyser_2, electrolyser_3, electrolyser_4}
 for _, name in ipairs(electrolysers) do
-    if mods[quality_mods] then
-        data_assembling[name].allowed_effects = {speed, productivity, quality}
-        data_assembling[name].allowed_module_categories = {speed, productivity, quality}
+    if settings.startup[setting_add_efficiency_modules_to_electrolyzers].value then
+        if mods[quality_mods] then
+            data_assembling[name].allowed_effects = {speed, consumption, quality}
+            data_assembling[name].allowed_module_categories = {speed, efficiency, quality}
+        else
+            data_assembling[name].allowed_effects = {speed, consumption}
+            data_assembling[name].allowed_module_categories = {speed, efficiency}
+        end
     else
-        data_assembling[name].allowed_effects = {speed, productivity}
-        data_assembling[name].allowed_module_categories = {speed, productivity}
+        if mods[quality_mods] then
+            data_assembling[name].allowed_effects = {speed, quality}
+            data_assembling[name].allowed_module_categories = {speed, quality}
+        else
+            data_assembling[name].allowed_effects = {speed}
+            data_assembling[name].allowed_module_categories = {speed}
+        end
     end
 end
 

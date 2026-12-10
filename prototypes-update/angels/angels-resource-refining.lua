@@ -734,6 +734,7 @@ data_item[filter_coal].order = b
 data_recipe[filter_coal].subgroup = is_catalysts_filters
 data_recipe[filter_coal].icons = BUILDING_R_I(filter_coal, coal)
 data_recipe[filter_coal].order = b
+data_recipe[filter_coal].energy_required = 4
 data_recipe[filter_coal].ingredients[2].amount = 4
 data_recipe[filter_coal].results[1].amount = 4
 
@@ -743,6 +744,7 @@ data_item[filter_ceramic].weight = 5000
 data_recipe[filter_ceramic].subgroup = is_catalysts_filters
 data_recipe[filter_ceramic].icons = BUILDING_R_I(filter_ceramic, silicon_nitride_bob)
 data_recipe[filter_ceramic].order = c
+data_recipe[filter_ceramic].energy_required = 4
 data_recipe[filter_ceramic].ingredients =
 {
     {type = item, name = filter_frame, amount = 1},
@@ -770,8 +772,8 @@ data_item[filter_lime].order = e
 data_recipe[filter_lime].subgroup = is_catalysts_filters
 data_recipe[filter_lime].icons = BUILDING_R_I(filter_lime, lime_angels)
 data_recipe[filter_lime].order = e
+data_recipe[filter_lime].energy_required = 4
 
-local filter_lime_used_cleaning = "angels-filter-lime-used-cleaning"
 data_recipe[filter_lime_used_cleaning].localised_name = {"item-name." .. filter_lime}
 data_recipe[filter_lime_used_cleaning].categories = {crafting_fluid}
 data_recipe[filter_lime_used_cleaning].subgroup = is_catalysts_filters

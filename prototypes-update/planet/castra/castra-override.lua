@@ -162,6 +162,8 @@ if mods[castra_mods] then
         {type = item, name = uranium_rounds_magazine, amount = 4},
         {type = item, name = castra_data, amount = 1}
     }
+    data_recipe[battlefield_science_pack].results[1].amount = 8
+    data_recipe[battlefield_science_pack].surface_conditions = {{property = pressure, min = 2254, max = 2254}}
 
     local jammer_interference = "jammer-interference"
     data_item[jammer_interference].subgroup = is_castra_recipe

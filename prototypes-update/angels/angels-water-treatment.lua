@@ -12,6 +12,14 @@ data_recipe[water_purified_angels].ingredients[1].amount = 480
 data_recipe[water_purified_angels].results[1].amount = 240
 data_recipe[water_purified_angels].results[2].amount = 240
 
+local coolant_cool_steam = "angels-coolant-cool-steam"
+data_recipe[coolant_cool_steam].subgroup = is_water_treatment_fluid
+data_recipe[coolant_cool_steam].icons = TWO_I(steam, water_purified_angels)
+data_recipe[coolant_cool_steam].order = b_a
+data_recipe[coolant_cool_steam].energy_required = 4
+data_recipe[coolant_cool_steam].ingredients[1].amount = 60
+data_recipe[coolant_cool_steam].results[1].amount = 60
+
 data_fluid[steam].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O"} or nil
 data_fluid[steam].subgroup = is_water_treatment_fluid
 data_fluid[steam].order = c
@@ -33,14 +41,6 @@ data_recipe[steam_water_purified].energy_required = 4
 data_recipe[steam_water_purified].ingredients[1].amount = 60
 data_recipe[steam_water_purified].results[1].amount = 60
 
-local coolant_cool_steam = "angels-coolant-cool-steam"
-data_recipe[coolant_cool_steam].subgroup = is_water_treatment_fluid
-data_recipe[coolant_cool_steam].icons = TWO_I(steam, water_purified_angels)
-data_recipe[coolant_cool_steam].order = c_c
-data_recipe[coolant_cool_steam].energy_required = 4
-data_recipe[coolant_cool_steam].ingredients[1].amount = 60
-data_recipe[coolant_cool_steam].results[1].amount = 60
-
 data_fluid[water_mineralized_angels].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O"} or nil
 TIMSABA.barreling.add_simple_fluid(water_mineralized_angels)
 data_recipe[water_mineralized_angels].icons = THREE_I(stone_crushed_angels, water_purified_angels, water_mineralized_angels)
@@ -59,7 +59,7 @@ data_recipe[water_saline_from_water].results[1].amount = 240
 
 data_recipe[solid_salt_from_saline].subgroup = is_water_treatment_fluid
 data_recipe[solid_salt_from_saline].icons = TWO_I(water_saline_angels, salt_angels)
-data_recipe[solid_salt_from_saline].order = e_b
+data_recipe[solid_salt_from_saline].order = f_a
 data_recipe[solid_salt_from_saline].energy_required = 8
 data_recipe[solid_salt_from_saline].ingredients[1].amount = 480
 data_recipe[solid_salt_from_saline].results[1].amount = 16
@@ -111,7 +111,7 @@ data_recipe[water_thin_mud].ingredients[2].amount = 240
 data_recipe[water_thin_mud].results[1].amount = 480
 data_recipe[water_thin_mud].results[2].amount_max = 8
 
-data_fluid[water_saline_angels].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O(NaCl)"} or nil
+data_fluid[water_saline_angels].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O(nMeCl[font=default-tiny-bold]n[/font])"} or nil
 TIMSABA.barreling.add_simple_fluid(water_saline_angels)
 data_recipe[water_saline_angels].icons = THREE_I(water_thin_mud, water, water_saline_angels)
 data_recipe[water_saline_angels].energy_required = 8
@@ -119,7 +119,7 @@ data_recipe[water_saline_angels].ingredients[1].amount = 240
 data_recipe[water_saline_angels].ingredients[2].amount = 240
 data_recipe[water_saline_angels].results = {{type = fluid, name = water_saline_angels, amount = 480}}
 
-data_fluid[water_thermal_angels].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O(LiCl)"} or nil
+data_fluid[water_thermal_angels].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O(nMeCl[font=default-tiny-bold]n[/font])"} or nil
 data_fluid[water_thermal_angels].subgroup = is_water_washing_fluid
 data_fluid[water_thermal_angels].order = g
 TIMSABA.barreling.add_simple_fluid(water_thermal_angels)

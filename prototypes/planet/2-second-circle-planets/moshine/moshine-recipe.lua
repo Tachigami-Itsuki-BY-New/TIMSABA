@@ -324,23 +324,79 @@ if mods[moshine_mods] then
         },
         -- PHOSPHORUS
         {
+            name = red_phosphorus,
+            categories = {angels_cooling},
+            subgroup = is_phosphorus,
+            icons = TWO_I(red_phosphorus_gas, red_phosphorus),
+            order = c,
+            -- P(g) -H₂O-> P(s)
+            ingredients =
+            {
+                {type = fluid, name = red_phosphorus_gas, amount = 60},
+                {type = fluid, name = water_purified_angels, amount = 60}
+            },
+            results =
+            {
+                {type = item, name = red_phosphorus, amount = 4},
+                {type = fluid, name = steam, amount = 30} -- 60
+            },
+            main_product = red_phosphorus
+        },
+        {
+            name = phosphorus_oxide_V,
+            categories = {chemistry},
+            subgroup = is_phosphorus,
+            icons = THREE_I(red_phosphorus, oxygen_angels, phosphorus_oxide_V),
+            order = e,
+            -- 4P(s) + 5O₂(g) --> P₄O₁₀(s)
+            ingredients =
+            {
+                {type = item, name = red_phosphorus, amount = 4},
+                {type = fluid, name = oxygen_angels, amount = 75}
+            },
+            results = {{type = item, name = phosphorus_oxide_V, amount = 1}},
+            main_product = phosphorus_oxide_V
+        },
+        -- FLUID
+        {
+            name = red_phosphorus_gas,
+            categories = {chemistry},
+            subgroup = is_phosphorus,
+            icons = THREE_D_I(calcium_phosphate, sand_angels, coke_angels, red_phosphorus_gas, calcium_silicate, carbon_monoxide_angels),
+            order = b,
+            -- Ca₃(PO₄)₂(s) + 3SiO₂(s) + 5C(s) --> 2P(g) + 3CaSiO₃(s) + 5CO(g)
+            ingredients =
+            {
+                {type = item, name = calcium_phosphate, amount = 2},
+                {type = item, name = sand_angels, amount = 6},
+                {type = item, name = coke_angels, amount = 10}
+            },
+            results =
+            {
+                {type = fluid, name = red_phosphorus_gas, amount = 60},
+                {type = item, name = calcium_silicate, amount = 6},
+                {type = fluid, name = carbon_monoxide_angels, amount = 150}
+            },
+            main_product = red_phosphorus_gas
+        },
+        {
             localised_name = {"fluid-name." .. orthophosphoric_acid},
             name = orthophosphoric_acid_2,
             categories = {chemistry},
             subgroup = is_phosphorus_fluid,
             icons = THREE_D_I(calcium_phosphate, sulfuric_acid_angels, water_purified_angels, orthophosphoric_acid, nil, calcium_sulfate_angels),
-            order = e_a,
-            -- Ca₃(PO₄)₂(s) + 3H₂SO₄(l) + H₂O(l) --> H₃PO₄(aq) + 3CaSO₄(s)
+            order = f_a,
+            -- Ca₃(PO₄)₂(s) + 3H₂SO₄(l) + 2H₂O(l) --> 2H₃PO₄(aq) + 3CaSO₄(s)
             ingredients =
             {
-                {type = item, name = calcium_phosphate, amount = 4},
-                {type = fluid, name = sulfuric_acid_angels, amount = 180},
-                {type = fluid, name = water_purified_angels, amount = 180}
+                {type = item, name = calcium_phosphate, amount = 2},
+                {type = fluid, name = sulfuric_acid_angels, amount = 90},
+                {type = fluid, name = water_purified_angels, amount = 60}
             },
             results =
             {
                 {type = fluid, name = orthophosphoric_acid, amount = 60},
-                {type = item, name = calcium_sulfate_angels, amount = 8} -- 12
+                {type = item, name = calcium_sulfate_angels, amount = 4} -- 6
             },
             main_product = orthophosphoric_acid
         },
@@ -348,22 +404,16 @@ if mods[moshine_mods] then
             localised_name = {"fluid-name." .. orthophosphoric_acid},
             name = orthophosphoric_acid_3,
             categories = {chemistry},
-            subgroup = is_phosphorus_fluid,
-            icons = THREE_D_I(fluorapatite, sulfuric_acid_angels, water_purified_angels, orthophosphoric_acid, hydrofluoric_acid_angels, calcium_sulfate_angels),
-            order = e_b,
-            -- Ca₅(PO₄)₃F + 5H₂SO₄(l) + 4H₂O(l) --> 3H₃PO₄(aq) + HF(aq) + 5CaSO₄(s)
+            subgroup = is_phosphorus,
+            icons = THREE_I(phosphorus_oxide_V, water_purified_angels, orthophosphoric_acid),
+            order = f_b,
+            -- P₄O₁₀(s) + 10H₂O(g) --> 4H₃PO₄(aq)
             ingredients =
             {
-                {type = item, name = fluorapatite, amount = 4},
-                {type = fluid, name = sulfuric_acid_angels, amount = 300},
-                {type = fluid, name = water_purified_angels, amount = 240}
+                {type = item, name = phosphorus_oxide_V, amount = 1},
+                {type = fluid, name = water_purified_angels, amount = 150}
             },
-            results =
-            {
-                {type = fluid, name = orthophosphoric_acid, amount = 180},
-                {type = fluid, name = hydrofluoric_acid_angels, amount = 30}, -- 60
-                {type = item, name = calcium_sulfate_angels, amount = 12} -- 20
-            },
+            results = {{type = fluid, name = orthophosphoric_acid, amount = 60}},
             main_product = orthophosphoric_acid
         }
     })

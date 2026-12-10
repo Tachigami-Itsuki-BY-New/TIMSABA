@@ -86,7 +86,8 @@ if mods[muria_mods] then
                 {type = fluid, name = hydrogen_chloride_angels, amount = (15/4)}
             },
             results = {{type = item, name = acidworking_science_pack, amount = 1}},
-            main_product = acidworking_science_pack
+            main_product = acidworking_science_pack,
+            surface_conditions = table.deepcopy(data_recipe[inert_acidworking_science_pack].surface_conditions)
         }
     })
 end

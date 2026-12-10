@@ -279,11 +279,12 @@ data:extend
         name = tech_water_treatment_5,
         icon = "__angelsrefininggraphics__/graphics/technology/water-treatment.png",
         icon_size = 256,
-        prerequisites = {electric_boiler_3, tech_water_treatment_4, tech_stone_smelting_4},
+        prerequisites = {electric_boiler_3, tech_water_treatment_4, tech_stone_smelting_4, tech_potassium_processing},
         effects =
         {
             {type = unlock_recipe, recipe = salination_plant_3},
-            {type = unlock_recipe, recipe = electric_boiler_4}
+            {type = unlock_recipe, recipe = electric_boiler_4},
+            {type = unlock_recipe, recipe = potassium_chloride_from_water_thermal}
         },
         unit =
         {
@@ -310,6 +311,7 @@ data:extend
         effects =
         {
             {type = unlock_recipe, recipe = salination_plant_4},
+            {type = unlock_recipe, recipe = calcium_chloride_from_water_thermal}
         },
         unit =
         {
@@ -539,6 +541,28 @@ data:extend
             {type = unlock_recipe, recipe = graphene_oxide},
             {type = unlock_recipe, recipe = graphene}
         },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 15
+        }
+    },
+    {
+        localised_name = {"technology-name.chlorine-processing-5"},
+        localised_description = {"technology-description.angels-chlorine-processing"},
+        type = technology,
+        name = tech_chlorine_processing_5,
+        icons = TIMSABA.functions.create_gas_tech_icon("ClClCl"),
+        prerequisites = {tech_chlorine_processing_4, utility_science_pack},
+        effects = {{type = unlock_recipe, recipe = calcium_chloride_angels}},
         unit =
         {
             count = 100,

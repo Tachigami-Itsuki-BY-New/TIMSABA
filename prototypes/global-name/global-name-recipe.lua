@@ -47,6 +47,8 @@ thermal_water_filtering_2 = "angels-thermal-water-filtering-2"
 slag_processing_dissolution = "angels-slag-processing-dissolution"
 stone_crushed_dissolution = "angels-stone-crushed-dissolution"
 
+filter_lime_used_cleaning = "angels-filter-lime-used-cleaning"
+
 -- ANGELS METALLURGY SMELTING
 iron_ingot_2 = "angels-ingot-iron-2"
 iron_ingot_3 = "angels-ingot-iron-3"
@@ -121,7 +123,7 @@ coolant_cool_200 = "angels-coolant-cool-200"
 coolant_cool_300 = "angels-coolant-cool-300"
 
 -- ANGELS PETROCHEM REFINING
-water_saline_separation = "angels-water-saline-separation"
+water_saline_electrolysis = "angels-water-saline-separation"
 advanced_decomposition_of_coal_crushed = "angels-solid-coke-sulfur"
 hydrogen_chloride_separation = "angels-gas-hydrogen-chloride-separation"
 sodium_nitrate_processing = "angels-solid-sodium-nitrate-processing"
@@ -130,7 +132,7 @@ solid_fuel_hydrazine = "angels-solid-fuel-hydrazine"
 sodium_sulfate_solution_electrolysis = "angels-solid-sodium-sulfate-separation"
 sodium_chloride_solution_electrolysis = "angels-solid-salt-separation"
 sodium_hypochlorite_decomposition = "angels-solid-sodium-hypochlorite-decomposition"
-sodium_hydroxide_solution_reverse = "angels-liquid-aqueous-sodium-hydroxide-reverse"
+sodium_hydroxide_2 = "angels-liquid-aqueous-sodium-hydroxide-reverse"
 sodium_carbonate_solution_electrolysis = "angels-solid-sodium-carbonate-electrolysis"
 sulfur_gas_calcium_sulfate = "angels-gas-sulfur-dioxide-calcium-sulfate"
 hydrochloric_acid_from_sodium_chloride = "angels-liquid-hydrochloric-acid-solid-sodium-sulfate"
@@ -139,6 +141,7 @@ catalyst_steam_cracking_naphtha = "angels-catalyst-steam-cracking-naphtha"
 steam_cracking_butane = "angels-steam-cracking-butane"
 cumene_process = "angels-cumene-process"
 explosives_nitroglycerin = "angels-solid-nitroglycerin"
+rocket_booster_2 = "angels-rocket-booster-2"
 
 -- ANGELS BIOPROCESSING NAUVIS
 algae_green_simple = "angels-algae-green-simple"

@@ -136,6 +136,7 @@ if mods[shchierbin_mods] then
         {type = item, name = vanadium_plate, amount = 2},
         {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}
     }
+    data_recipe[vanadium_science_pack].surface_conditions = {{property = pressure, min = 1500, max = 1500}}
 
     data_item[vanadium_electro_engine_unit].subgroup = is_shchierbin_recipe
     data_item[vanadium_electro_engine_unit].order = i
@@ -383,7 +384,6 @@ if mods[shchierbin_mods] then
     table.insert(data_technology[plastic .. _productivity].effects, {type = change_recipe_productivity, recipe = plastic_vinylchloride, change = 0.1})
 
     if mods[moshine_mods] then
-        table.insert(data_technology[tech_phosphorus_processing_2].unit.ingredients, {agricultural_science_pack, 1})
         table.insert(data_technology[tech_vanadinite_processing_3].prerequisites, tech_phosphorus_processing_2)
     end
 

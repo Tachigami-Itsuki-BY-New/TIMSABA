@@ -250,6 +250,7 @@ if mods[moshine_mods] then
     tech_neodymium_smelting_3 = "neodymium-smelting-3"
     tech_boron_processing_2 = "boron-processing-2"
     tech_phosphorus_processing_2 = "phosphorus-processing-2"
+    tech_phosphorus_processing_3 = "phosphorus-processing-3"
     data:extend
     ({
         {
@@ -289,7 +290,7 @@ if mods[moshine_mods] then
             name = tech_neodymium_smelting_2,
             icon = graphics_neodymium_smelting_tech,
             icon_size = 256,
-            prerequisites = {tech_monazite_processing_2, tech_aeschynite_processing_2, tech_neodymium_smelting_1},
+            prerequisites = {tech_monazite_processing_2, tech_aeschynite_processing_2, tech_neodymium_smelting_1, tech_chlorine_processing_5},
             effects =
             {
                 {type = unlock_recipe, recipe = neodymium_processed},
@@ -376,12 +377,11 @@ if mods[moshine_mods] then
             type = technology,
             name = tech_phosphorus_processing_2,
             icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-            prerequisites = {tech_monazite_processing_2},
+            prerequisites = {tech_phosphorus_processing_1, tech_monazite_processing_2},
             effects =
             {
                 {type = unlock_recipe, recipe = water_orange_waste_purification},
-                {type = unlock_recipe, recipe = orthophosphoric_acid_2},
-                {type = unlock_recipe, recipe = orthophosphoric_acid_3}
+                {type = unlock_recipe, recipe = orthophosphoric_acid_2}
             },
             unit =
             {
@@ -396,6 +396,37 @@ if mods[moshine_mods] then
                     {space_science_pack, 1},
                     {metallurgic_science_pack, 1},
                     {electromagnetic_science_pack, 1}
+                },
+                time = 30
+            }
+        },
+        {
+            type = technology,
+            name = tech_phosphorus_processing_3,
+            icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
+            prerequisites = {tech_phosphorus_processing_2, cryogenic_science_pack},
+            effects =
+            {
+                {type = unlock_recipe, recipe = red_phosphorus_gas},
+                {type = unlock_recipe, recipe = red_phosphorus},
+                {type = unlock_recipe, recipe = phosphorus_oxide_V},
+                {type = unlock_recipe, recipe = orthophosphoric_acid_3}
+            },
+            unit =
+            {
+                count = 200,
+                ingredients =
+                {
+                    {automation_science_pack, 1},
+                    {logistic_science_pack, 1},
+                    {chemical_science_pack, 1},
+                    {production_science_pack, 1},
+                    {utility_science_pack, 1},
+                    {space_science_pack, 1},
+                    {metallurgic_science_pack, 1},
+                    {agricultural_science_pack, 1},
+                    {electromagnetic_science_pack, 1},
+                    {cryogenic_science_pack, 1}
                 },
                 time = 30
             }

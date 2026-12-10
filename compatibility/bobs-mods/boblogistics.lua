@@ -68,6 +68,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting, metallurgy},
         subgroup = is_logistic_T4,
         order = a,
+        allow_quality = true,
         energy_required = 0.5,
         ingredients =
         {
@@ -85,6 +86,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting, metallurgy},
         subgroup = is_logistic_T4,
         order = b,
+        allow_quality = true,
         energy_required = 1,
         ingredients =
         {
@@ -102,6 +104,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting, metallurgy},
         subgroup = is_logistic_T4,
         order = c,
+        allow_quality = true,
         energy_required = 1,
         ingredients =
         {
@@ -399,6 +402,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting},
         subgroup = is_pipe,
         order = c,
+        allow_quality = true,
         energy_required = 0.5,
         ingredients = {{type = item, name = stone_brick, amount = 1}},
         results = {{type = item, name = stone_pipe, amount = 1}},
@@ -409,6 +413,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting},
         subgroup = is_pipe_to_ground,
         order = c,
+        allow_quality = true,
         ingredients =
         {
             {type = item, name = stone_pipe, amount = 8},
@@ -422,6 +427,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting},
         subgroup = is_pipe,
         order = k,
+        allow_quality = true,
         energy_required = 0.5,
         ingredients = {{type = item, name = nitinol_plate_bob, amount = 1}},
         results = {{type = item, name = nitinol_pipe, amount = 1}},
@@ -432,6 +438,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting},
         subgroup = is_pipe_to_ground,
         order = k,
+        allow_quality = true,
         ingredients =
         {
             {type = item, name = nitinol_pipe, amount = 40},

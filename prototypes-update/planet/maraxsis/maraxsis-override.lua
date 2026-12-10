@@ -67,13 +67,13 @@ if mods[maraxsis_mods] then
         data_recipe[maraxsis_salt].subgroup = is_maraxsis_recipe
         data_recipe[maraxsis_salt].icons = FOUR_R_I(water_brackish_maraxsis, oxygen_angels, salt_angels, hydrogen_angels)
         data_recipe[maraxsis_salt].order = c_a
-        data_recipe[maraxsis_salt].energy_required = 4 -- 2H₂O(NaCl) --> NaCl + 2H₂ + O₂
-        data_recipe[maraxsis_salt].ingredients = {{type = fluid, name = water_brackish_maraxsis, amount = 480}}
+        data_recipe[maraxsis_salt].energy_required = 4 -- 4H₂O(1-2NaCl)(l) --> 1-2NaCl(s) + 4H₂(g) + 2O₂(g)
+        data_recipe[maraxsis_salt].ingredients = {{type = fluid, name = water_brackish_maraxsis, amount = 240}}
         data_recipe[maraxsis_salt].results =
         {
-            {type = item, name = salt_angels, amount = 2},
-            {type = fluid, name = hydrogen_angels, amount = 480},
-            {type = fluid, name = oxygen_angels, amount = 240}
+            {type = item, name = salt_angels, amount_min = 2, amount_max = 4},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120}
         }
         data_recipe[maraxsis_salt].main_product = salt_angels
     end

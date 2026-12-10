@@ -1,3 +1,73 @@
+-- BASIC PETROCHEN
+water_saline_electrolysis_2 = "water-saline-electrolysis-2"
+water_thermal_electrolysis = "water-thermal-electrolysis"
+water_thermal_electrolysis_2 = "water-thermal-electrolysis-2"
+TIMSABA.functions.create_recipes
+({
+    {
+        localised_name = {"recipe-name." .. water_saline_electrolysis},
+        name = water_saline_electrolysis_2,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_2),
+        order = d_b,
+        energy_required = 8, -- 4H₂O(2NaCl)(l) --> Cl₂(g) + 4H₂(g) + 2O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_saline_angels, amount = 240},
+            {type = item, name = electrode, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = chlorine_angels, amount = 60},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
+            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+        }
+    },
+    {
+        name = water_thermal_electrolysis,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_thermal_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1),
+        order = d_b,
+        energy_required = 16, -- 4H₂O(MeCln)(l) --> 4Cl₂(g) + 4H₂(g) + 2O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_thermal_angels, amount = 240}
+        },
+        results =
+        {
+            {type = fluid, name = chlorine_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120}
+        }
+    },
+    {
+        localised_name = {"recipe-name." .. water_thermal_electrolysis},
+        name = water_thermal_electrolysis_2,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_thermal_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_2),
+        order = d_b,
+        energy_required = 8, -- 4H₂O(MeCln)(l) --> 4Cl₂(g) + 4H₂(g) + 2O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_thermal_angels, amount = 240},
+            {type = item, name = electrode, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = chlorine_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
+            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+        }
+    }
+})
+
 -- BASIC PETROCHEN FLUIDS
 hydrogen_liquid_2 = hydrogen_liquid .. "-2"
 oxygen_liquid_2 = oxygen_liquid .. "-2"
@@ -828,25 +898,22 @@ TIMSABA.functions.create_recipes
 })
 
 -- SODIUM
-sodium_hydroxide_2 = "sodium-hydroxide-2"
-sodium_chloride = "sodium-chloride"
-sodium_sulfate = "sodium-sulfate"
-sodium_carbonate = "sodium-carbonate"
-sodium_cyanide_2 = "sodium-cyanide-2"
-sodium_nitrate = "sodium-nitrate"
-sodium_sulfate_solution_3 = sodium_sulfate_solution .. "-3"
-sodium_hypochlorite_solution_from_sodium_hydroxide_solution = "sodium-hypochlorite-solution-from-sodium-hydroxide-solution"
-sodium_chlorate_solution_from_sodium_hypochlorite_solution = "sodium-chlorate-solution-from-sodium-hypochlorite-solution"
-sodium_perchlorate_solution_from_sodium_chlorate_solution = "sodium-perchlorate-solution-from-sodium-chlorate-solution"
-sodium_chloride_solution_from_sodium_bicarbonate_solution = "sodium-chloride-solution-from-sodium-bicarbonate-solution"
+sodium_hydroxide_3 = "sodium-hydroxide-3"
+--sodium_chloride = "sodium-chloride"
+--sodium_sulfate = "sodium-sulfate"
 sodium_sulfate_from_sodium_bicarbonate_solution = "sodium-sulfate-from-sodium-bicarbonate-solution"
+--sodium_carbonate = "sodium-carbonate"
+sodium_cyanide_2 = "sodium-cyanide-2"
+--sodium_nitrate = "sodium-nitrate"
+sodium_sulfate_solution_3 = sodium_sulfate_solution .. "-3"
+sodium_chloride_solution_from_sodium_bicarbonate_solution = "sodium-chloride-solution-from-sodium-bicarbonate-solution"
 sodium_cyanide_solution_2 = sodium_cyanide_solution .. "-2"
 sodium_cyanide_solution_3 = sodium_cyanide_solution .. "-3"
 TIMSABA.functions.create_recipes
 ({
     {
         localised_name = {"item-name." .. sodium_hydroxide_angels},
-        name = sodium_hydroxide_2,
+        name = sodium_hydroxide_3,
         categories = {chemistry},
         subgroup = is_sodium,
         icons = THREE_I(sodium_angels, hydrogen_peroxide, sodium_hydroxide_angels),
@@ -860,51 +927,58 @@ TIMSABA.functions.create_recipes
         results = {{type = item, name = sodium_hydroxide_angels, amount = 4}},
         main_product = sodium_hydroxide_angels
     },
-    {
+    --[[{
         name = sodium_chloride,
         categories = {chemistry},
         subgroup = is_sodium,
-        icons = THREE_R_I(sodium_chloride_solution, salt_angels, steam),
+        icons = ,
         order = c_a,
-        -- NaCl(aq) --> NaCl(s) + H₂O(g)
-        ingredients = {{type = fluid, name = sodium_chloride_solution, amount = 60}},
-        results =
-        {
-            {type = item, name = salt_angels, amount = 4},
-            {type = fluid, name = steam, amount = 30} -- 60
-        },
+        -- 2Na(s) + Cl₂(g) --> 2NaCl(s)
+        ingredients = {{type = , name = , amount = }},
+        results = {{type = , name = , amount = }},
         main_product = salt_angels
     },
     {
         name = sodium_sulfate,
         categories = {chemistry},
         subgroup = is_sodium,
-        icons = THREE_R_I(sodium_sulfate_solution, sodium_sulfate_angels, steam),
+        icons = ,
         order = d_a,
-        -- Na₂SO₄(aq) --> Na₂SO₄(s) + H₂O(g)
-        ingredients = {{type = fluid, name = sodium_sulfate_solution, amount = 60}},
+        -- 
+        ingredients = {{type = , name = , amount = }},
+        results = {{type = , name = , amount = }},
+        main_product = sodium_sulfate_angels
+    },]]
+    {
+        name = sodium_sulfate_from_sodium_bicarbonate_solution,
+        categories = {chemistry},
+        subgroup = is_sodium,
+        icons = TWO_D_I(sodium_bicarbonate_solution, sulfuric_acid_angels, sodium_sulfate_angels, carbonic_acid),
+        order = d_a,
+        -- 4NaHCO₃(aq) + 2H₂SO₄(l) --> 2Na₂SO₄(s) + 4H₂CO₃(aq)
+        ingredients =
+        {
+            {type = fluid, name = sodium_bicarbonate_solution, amount = 60},
+            {type = fluid, name = sulfuric_acid_angels, amount = 30}
+        },
         results =
         {
-            {type = item, name = sodium_sulfate_angels, amount = 4},
-            {type = fluid, name = steam, amount = 30} -- 60
+            {type = item, name = sodium_sulfate_angels, amount = 2},
+            {type = fluid, name = carbonic_acid, amount = 30} -- 60
         },
         main_product = sodium_sulfate_angels
     },
-    {
+    --[[{
         name = sodium_carbonate,
         categories = {chemistry},
         subgroup = is_sodium,
-        icons = THREE_R_I(sodium_carbonate_solution, sodium_carbonate_angels, steam),
+        icons = ,
         order = e_a,
-        -- 2Na₂CO₃(aq) --> Na₂CO₃(s) + 2H₂O(g)
-        ingredients = {{type = fluid, name = sodium_carbonate_solution, amount = 60}},
-        results =
-        {
-            {type = item, name = sodium_carbonate_angels, amount = 4},
-            {type = fluid, name = steam, amount = 30} -- 60
-        },
+        -- 4Na(s) + 3CO₂(g) --> 2Na₂CO₃(s) + 2C(s)
+        ingredients = {{type = , name = , amount = }},
+        results = {{type = , name = , amount = }},
         main_product = sodium_carbonate_angels
-    },
+    },]]
     {
         localised_name = {"item-name." .. sodium_cyanide_angels},
         name = sodium_cyanide_2,
@@ -925,21 +999,17 @@ TIMSABA.functions.create_recipes
         },
         main_product = sodium_cyanide_angels
     },
-    {
+    --[[{
         name = sodium_nitrate,
         categories = {chemistry},
         subgroup = is_sodium,
         icons = THREE_R_I(sodium_nitrate_solution, sodium_nitrate_angels, steam),
         order = g_a,
-        -- NaNO₃(aq) --> NaNO₃(s) + H₂O(g)
-        ingredients = {{type = fluid, name = sodium_nitrate_solution, amount = 60}},
-        results =
-        {
-            {type = item, name = sodium_nitrate_angels, amount = 4},
-            {type = fluid, name = steam, amount = 30} -- 60
-        },
+        -- 
+        ingredients = {{type = , name = , amount = }},
+        results = {{type = , name = , amount = }},
         main_product = sodium_nitrate_angels
-    },
+    },]]
     {
         name = sodium_peroxide,
         categories = {chemistry},
@@ -984,6 +1054,25 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = sodium_chloride_solution, amount = 60}},
+        main_product = sodium_chloride_solution
+    },
+    {
+        name = sodium_chloride_solution_from_sodium_bicarbonate_solution,
+        categories = {chemistry},
+        subgroup = is_sodium_fluid,
+        icons = TWO_D_I(sodium_bicarbonate_solution, hydrochloric_acid_angels, sodium_chloride_solution, carbonic_acid),
+        order = b_a,
+        -- NaHCO₃(aq) + HCl(aq) --> NaCl(aq) + H₂CO₃(aq)
+        ingredients =
+        {
+            {type = fluid, name = sodium_bicarbonate_solution, amount = 60},
+            {type = fluid, name = hydrochloric_acid_angels, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = sodium_chloride_solution, amount = 60},
+            {type = fluid, name = carbonic_acid, amount = 30} -- 60
+        },
         main_product = sodium_chloride_solution
     },
     {
@@ -1053,25 +1142,10 @@ TIMSABA.functions.create_recipes
     },
     {
         name = sodium_hypochlorite_solution,
-        categories = {angels_liquifying},
-        subgroup = is_sodium_fluid,
-        icons = THREE_I(sodium_hypochlorite_angels, water_purified_angels, sodium_hypochlorite_solution),
-        order = f,
-        -- NaClO(s) + H₂O(l) --> NaClO(aq)
-        ingredients =
-        {
-            {type = item, name = sodium_hypochlorite_angels, amount = 4},
-            {type = fluid, name = water_purified_angels, amount = 60}
-        },
-        results = {{type = fluid, name = sodium_hypochlorite_solution, amount = 60}},
-        main_product = sodium_hypochlorite_solution
-    },
-    {
-        name = sodium_hypochlorite_solution_from_sodium_hydroxide_solution,
         categories = {angels_advanced_chemistry},
         subgroup = is_sodium_fluid,
         icons = THREE_D_I(sodium_hydroxide_solution_angels, nil, chlorine_angels, sodium_hypochlorite_solution, sodium_chloride_solution, water_purified_angels),
-        order = f_a,
+        order = f,
         energy_required = 8, -- 2NaOH(aq) + Cl₂(g) --> NaClO(aq) + NaCl(aq) + H₂O(l)
         ingredients =
         {
@@ -1088,25 +1162,10 @@ TIMSABA.functions.create_recipes
     },
     {
         name = sodium_chlorate_solution,
-        categories = {angels_liquifying},
-        subgroup = is_sodium_fluid,
-        icons = THREE_I(sodium_chlorate_angels, water_purified_angels, sodium_chlorate_solution),
-        order = g,
-        -- NaClO₃(s) + H₂O(l) --> NaClO₃(aq)
-        ingredients =
-        {
-            {type = item, name = sodium_chlorate_angels, amount = 4},
-            {type = fluid, name = water_purified_angels, amount = 60}
-        },
-        results = {{type = fluid, name = sodium_chlorate_solution, amount = 60}},
-        main_product = sodium_chlorate_solution
-    },
-    {
-        name = sodium_chlorate_solution_from_sodium_hypochlorite_solution,
         categories = {chemistry},
         subgroup = is_sodium_fluid,
         icons = THREE_R_I(sodium_hypochlorite_solution, sodium_chlorate_solution, sodium_chloride_solution),
-        order = g_a,
+        order = g,
         -- 3NaClO(aq) --> NaClO₃(aq) + 2NaCl(aq)
         ingredients = {{type = fluid, name = sodium_hypochlorite_solution, amount = 90}},
         results =
@@ -1118,25 +1177,10 @@ TIMSABA.functions.create_recipes
     },
     {
         name = sodium_perchlorate_solution,
-        categories = {angels_liquifying},
-        subgroup = is_sodium_fluid,
-        icons = THREE_I(sodium_perchlorate_angels, water_purified_angels, sodium_perchlorate_solution),
-        order = h,
-        -- NaClO₄(s) + H₂O(l) --> NaClO₄(aq)
-        ingredients =
-        {
-            {type = item, name = sodium_perchlorate_angels, amount = 4},
-            {type = fluid, name = water_purified_angels, amount = 60}
-        },
-        results = {{type = fluid, name = sodium_perchlorate_solution, amount = 60}},
-        main_product = sodium_perchlorate_solution
-    },
-    {
-        name = sodium_perchlorate_solution_from_sodium_chlorate_solution,
         categories = {chemistry},
         subgroup = is_sodium_fluid,
         icons = TWO_D_I(sodium_chlorate_solution, water_purified_angels, sodium_perchlorate_solution, hydrogen_angels),
-        order = h_a,
+        order = h,
         -- NaClO₃(aq) + H₂O(l) -cat-> NaClO₄(aq) + H₂(g)
         ingredients =
         {
@@ -1152,44 +1196,6 @@ TIMSABA.functions.create_recipes
             {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
         },
         main_product = sodium_perchlorate_solution
-    },
-    {
-        name = sodium_chloride_solution_from_sodium_bicarbonate_solution,
-        categories = {chemistry},
-        subgroup = is_sodium_fluid,
-        icons = TWO_D_I(sodium_bicarbonate_solution, hydrochloric_acid_angels, sodium_chloride_solution, carbonic_acid),
-        order = i_a,
-        -- NaHCO₃(aq) + HCl(aq) --> NaCl(aq) + H₂CO₃(aq)
-        ingredients =
-        {
-            {type = fluid, name = sodium_bicarbonate_solution, amount = 60},
-            {type = fluid, name = hydrochloric_acid_angels, amount = 60}
-        },
-        results =
-        {
-            {type = fluid, name = sodium_chloride_solution, amount = 60},
-            {type = fluid, name = carbonic_acid, amount = 30} -- 60
-        },
-        main_product = sodium_chloride_solution
-    },
-    {
-        name = sodium_sulfate_from_sodium_bicarbonate_solution,
-        categories = {chemistry},
-        subgroup = is_sodium_fluid,
-        icons = TWO_D_I(sodium_bicarbonate_solution, sulfuric_acid_angels, sodium_sulfate_angels, carbonic_acid),
-        order = i_b,
-        -- 4NaHCO₃(aq) + 2H₂SO₄ --> 2Na₂SO₄ + 4H₂CO₃(aq)
-        ingredients =
-        {
-            {type = fluid, name = sodium_bicarbonate_solution, amount = 60},
-            {type = fluid, name = sulfuric_acid_angels, amount = 30}
-        },
-        results =
-        {
-            {type = item, name = sodium_sulfate_angels, amount = 2},
-            {type = fluid, name = carbonic_acid, amount = 30} -- 60
-        },
-        main_product = sodium_sulfate_angels
     },
     {
         name = sodium_cyanide_solution,
@@ -1714,6 +1720,26 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
         main_product = calcium_fluoride
+    },
+    {
+        name = calcium_phosphate,
+        categories = {chemistry},
+        subgroup = is_calcium,
+        icons = THREE_D_I(fluorapatite, nil, steam, calcium_phosphate, calcium_oxide, hydrogen_fluoride_angels),
+        order = k,
+        -- 2Ca₅(PO₄)₃F(s) + H₂O(g) --> 3Ca₃(PO₄)₂(s) + CaO(s) + 2HF(g)
+        ingredients =
+        {
+            {type = item, name = fluorapatite, amount = 4},
+            {type = fluid, name = steam, amount = 30}
+        },
+        results =
+        {
+            {type = item, name = calcium_phosphate, amount = 6},
+            {type = item, name = calcium_oxide, amount = 2},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 60}
+        },
+        main_product = calcium_phosphate
     },
     -- FLUID
     {

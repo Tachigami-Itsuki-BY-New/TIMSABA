@@ -562,14 +562,14 @@ data_recipe[silicon_ingot].results =
 data_recipe[silicon_ingot].main_product = silicon_ingot
 
 local silicon_ingot_2 = "angels-ingot-silicon-2"
-data_recipe[silicon_ingot_2].icons = THREE_D_I(trichlorosilane, nil, nil, silicon_ingot, silicon_chloride_IV_gas, hydrogen_angels)
+data_recipe[silicon_ingot_2].icons = THREE_D_I(trichlorosilane, nil, nil, silicon_ingot, silicon_chloride_IV_liquid, hydrogen_angels)
 data_recipe[silicon_ingot_2].order = d_a
 data_recipe[silicon_ingot_2].energy_required = 8 -- 4HSiCl₃ --> Si + 3SiCl₄ + 2H₂
 data_recipe[silicon_ingot_2].ingredients = {{type = fluid, name = trichlorosilane, amount = 240}}
 data_recipe[silicon_ingot_2].results =
 {
     {type = item, name = silicon_ingot, amount = 4},
-    {type = fluid, name = silicon_chloride_IV_gas, amount = 180},
+    {type = fluid, name = silicon_chloride_IV_liquid, amount = 180},
     {type = fluid, name = hydrogen_angels, amount = 60} -- 120
 }
 
@@ -1909,12 +1909,12 @@ data_item_subgroup[is_alloys].order = v
 data_item_subgroup["angels-glass"].order = w
 
 data_recipe[glass_mixture].icons = TWO_I(silicon_oxide_IV, glass_mixture, number_1)
-data_recipe[glass_mixture].energy_required = 8 -- 2 = 1
+data_recipe[glass_mixture].energy_required = 8 -- 2 : 1
 data_recipe[glass_mixture].ingredients[1].name = silicon_oxide_IV
 data_recipe[glass_mixture].results[1].amount = 1
 
 data_recipe[glass_mixture_2].icons = TWO_D_I(silicon_oxide_IV, lead_oxide_II, glass_mixture, nil, number_2)
-data_recipe[glass_mixture_2].energy_required = 8 -- 4 = 4
+data_recipe[glass_mixture_2].energy_required = 8 -- 1 : 1
 data_recipe[glass_mixture_2].ingredients[1].name = silicon_oxide_IV
 data_recipe[glass_mixture_2].ingredients[1].amount = 2
 data_recipe[glass_mixture_2].ingredients[2].name = lead_oxide_II
@@ -1922,7 +1922,7 @@ data_recipe[glass_mixture_2].ingredients[2].amount = 2
 data_recipe[glass_mixture_2].results[1].amount = 4
 
 data_recipe[glass_mixture_3].icons = THREE_D_I(silicon_oxide_IV, aluminium_oxide, lead_oxide_II, glass_mixture, nil, nil, number_3)
-data_recipe[glass_mixture_3].energy_required = 8 -- 6 = 8
+data_recipe[glass_mixture_3].energy_required = 8 -- 3 : 4
 data_recipe[glass_mixture_3].ingredients[1].name = silicon_oxide_IV
 data_recipe[glass_mixture_3].ingredients[1].amount = 2
 data_recipe[glass_mixture_3].ingredients[2].name = lead_oxide_II
@@ -1930,11 +1930,11 @@ data_recipe[glass_mixture_3].ingredients[2].amount = 2
 data_recipe[glass_mixture_3].ingredients[3].amount = 2
 data_recipe[glass_mixture_3].results[1].amount = 8
 
-data_recipe[glass_mixture_4].icons = FOUR_D_I(sand_angels, sodium_sulfate_angels, sodium_carbonate_angels, limestone_angels, glass_mixture)
-data_recipe[glass_mixture_4].energy_required = 8 -- 70%SiO₂ + 15%Na₂CO₃ + 10%CaCO₃ + 5%Na₂SO₄ / 12 = 16
+data_recipe[glass_mixture_4].icons = FOUR_D_I(silicon_oxide_IV, sodium_sulfate_angels, sodium_carbonate_angels, limestone_angels, glass_mixture, nil, nil, nil, number_4)
+data_recipe[glass_mixture_4].energy_required = 16 -- 70%SiO₂(s) + 15%Na₂CO₃(s) + 10%CaCO₃(s) + 5%Na₂SO₄(s) / 5 : 8
 data_recipe[glass_mixture_4].ingredients =
 {
-    {type = item, name = sand_angels, amount = 4},
+    {type = item, name = silicon_oxide_IV, amount = 4},
     {type = item, name = sodium_sulfate_angels, amount = 1},
     {type = item, name = sodium_carbonate_angels, amount = 1},
     {type = item, name = limestone_angels, amount = 4}
@@ -1947,7 +1947,7 @@ data_item_subgroup["angels-stone"].order = x
 data_item[cement].order = a
 data_recipe[cement].icons = THREE_D_I(lime_angels, silicon_oxide_IV, slag_angels, cement, nil, nil, number_1)
 data_recipe[cement].order = a
-data_recipe[cement].energy_required = 16
+data_recipe[cement].energy_required = 4
 data_recipe[cement].ingredients =
 {
     {type = item, name = lime_angels, amount = 2},
@@ -1967,4 +1967,4 @@ data_recipe[cement_2].ingredients =
     {type = item, name = titanium_oxide_IV, amount = 2},
     {type = item, name = iron_oxide_III, amount = 1}
 }
-data_recipe[cement_2].results[1].amount = 64
+data_recipe[cement_2].results[1].amount = 32
