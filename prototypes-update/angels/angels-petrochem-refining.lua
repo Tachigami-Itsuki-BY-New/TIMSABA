@@ -1161,7 +1161,7 @@ data_item[calcium_chloride_angels].order = c
 data_recipe[calcium_chloride_angels].subgroup = is_calcium
 data_recipe[calcium_chloride_angels].icons = TWO_D_I(calcium_chloride_solution, phosphorus_oxide_V, calcium_chloride_angels, orthophosphoric_acid)
 data_recipe[calcium_chloride_angels].order = c
-data_recipe[calcium_chloride_angels].energy_required = 10 -- 10CaCl₂(aq) + P₄O₁₀(s) --> 4CaCl₂(s) + 4H₃PO₄(aq)
+data_recipe[calcium_chloride_angels].energy_required = 10 -- 10CaCl₂(aq) + P₄O₁₀(s) --> 10CaCl₂(s) + 4H₃PO₄(aq)
 data_recipe[calcium_chloride_angels].ingredients =
 {
     {type = fluid, name = calcium_chloride_solution, amount = 150},

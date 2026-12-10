@@ -1931,7 +1931,7 @@ data_recipe[glass_mixture_3].ingredients[3].amount = 2
 data_recipe[glass_mixture_3].results[1].amount = 8
 
 data_recipe[glass_mixture_4].icons = FOUR_D_I(silicon_oxide_IV, sodium_sulfate_angels, sodium_carbonate_angels, limestone_angels, glass_mixture, nil, nil, nil, number_4)
-data_recipe[glass_mixture_4].energy_required = 8 -- 70%SiO₂(s) + 15%Na₂CO₃(s) + 10%CaCO₃(s) + 5%Na₂SO₄(s) / 5 : 8
+data_recipe[glass_mixture_4].energy_required = 16 -- 70%SiO₂(s) + 15%Na₂CO₃(s) + 10%CaCO₃(s) + 5%Na₂SO₄(s) / 5 : 8
 data_recipe[glass_mixture_4].ingredients =
 {
     {type = item, name = silicon_oxide_IV, amount = 4},
@@ -1947,7 +1947,7 @@ data_item_subgroup["angels-stone"].order = x
 data_item[cement].order = a
 data_recipe[cement].icons = THREE_D_I(lime_angels, silicon_oxide_IV, slag_angels, cement, nil, nil, number_1)
 data_recipe[cement].order = a
-data_recipe[cement].energy_required = 16
+data_recipe[cement].energy_required = 4
 data_recipe[cement].ingredients =
 {
     {type = item, name = lime_angels, amount = 2},
@@ -1967,4 +1967,4 @@ data_recipe[cement_2].ingredients =
     {type = item, name = titanium_oxide_IV, amount = 2},
     {type = item, name = iron_oxide_III, amount = 1}
 }
-data_recipe[cement_2].results[1].amount = 64
+data_recipe[cement_2].results[1].amount = 32
