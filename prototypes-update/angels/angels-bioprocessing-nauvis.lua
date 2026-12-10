@@ -836,27 +836,41 @@ data_recipe[cellulose_pulp_3].results[1].amount = 32
 data_recipe[cellulose_pulp_3].results[2].amount = 60
 
 data_recipe[paper].icons = TWO_I(cellulose_pulp, paper, number_1)
+data_recipe[paper].energy_required = 4
 data_recipe[paper].results[1].amount = 2
 
 local paper_2 = "angels-solid-paper-2"
 data_recipe[paper_2].categories = {chemistry}
-data_recipe[paper_2].icons = THREE_D_I(cellulose_pulp, sodium_hydroxide_solution_angels, chlorine_angels, paper, nil, sodium_hypochlorite_solution, number_2)
-data_recipe[paper_2].ingredients[2].type = fluid
-data_recipe[paper_2].ingredients[2].name = sodium_hydroxide_solution_angels
-data_recipe[paper_2].ingredients[2].amount = 30
-data_recipe[paper_2].ingredients[3].amount = 60
-data_recipe[paper_2].results[2].type = fluid
-data_recipe[paper_2].results[2].name = sodium_hypochlorite_solution
-data_recipe[paper_2].results[2].amount = 30
+data_recipe[paper_2].icons = TWO_I(cellulose_pulp, paper, number_2)
+data_recipe[paper_2].energy_required = 4
+data_recipe[paper_2].ingredients =
+{
+    {type = item, name = cellulose_pulp, amount = 2},
+    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60},
+    {type = fluid, name = chlorine_angels, amount = 60}
+}
+data_recipe[paper_2].results =
+{
+    {type = item, name = paper, amount = 2},
+    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
+    {type = fluid, name = chlorine_angels, amount = 30} -- 60
+}
 
 local paper_3 = "angels-solid-paper-3"
-data_recipe[paper_3].icons = FOUR_D_I(cellulose_pulp, sodium_hydroxide_angels, sulfur_dioxide_angels, water, paper, sodium_angels, oxygen_angels, water_yellow_waste, number_3)
-data_recipe[paper_3].ingredients[3].amount = 60
-data_recipe[paper_3].ingredients[4].amount = 240
-data_recipe[paper_3].results[1].amount = 4
-data_recipe[paper_3].results[2].name = sodium_angels
-data_recipe[paper_3].results[3].amount = 60
-data_recipe[paper_3].results[4].amount = 240
+data_recipe[paper_3].icons = TWO_I(cellulose_pulp, paper, number_3)
+data_recipe[paper_3].energy_required = 4
+data_recipe[paper_3].ingredients =
+{
+    {type = item, name = cellulose_pulp, amount = 2},
+    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60},
+    {type = fluid, name = sulfur_dioxide_angels, amount = 60}
+}
+data_recipe[paper_3].results =
+{
+    {type = item, name = paper, amount = 4},
+    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
+    {type = fluid, name = sulfur_dioxide_angels, amount = 30} -- 60
+}
 
 -- ALIEN ARTIFACTS
 data_item_subgroup[is_bio_processing_paste].group = ig_bio_processing_nauvis

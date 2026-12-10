@@ -1403,8 +1403,11 @@ data_technology[tech_thermal_water_extraction_1].prerequisites = {tech_slag_proc
 data_technology[tech_thermal_water_extraction_1].effects =
 {
     {type = unlock_recipe, recipe = thermal_extractor_1},
-    {type = unlock_recipe, recipe = thermal_water_filtering_1}
+    {type = unlock_recipe, recipe = thermal_water_filtering_1},
+    {type = unlock_recipe, recipe = water_thermal_electrolysis}
 }
+
+table.insert(data_technology[tech_thermal_water_extraction_2].effects, {type = unlock_recipe, recipe = water_thermal_electrolysis_2})
 
 data_technology[tech_thermal_water_processing].effects = {{type = unlock_recipe, recipe = thermal_water_filtering_2}}
 
@@ -2255,18 +2258,16 @@ data_technology[tech_chlorine_processing_2].effects =
 }
 
 table.insert(data_technology[tech_chlorine_processing_3].prerequisites, tech_sodium_processing_1)
+table.insert(data_technology[tech_chlorine_processing_3].prerequisites, tech_advanced_chemistry_3)
 data_technology[tech_chlorine_processing_3].effects =
 {
-    {type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride},
-    --{type = unlock_recipe, recipe = sodium_chlorate_angels}
-}
-
-table.insert(data_technology[tech_chlorine_processing_4].prerequisites, production_science_pack)
-data_technology[tech_chlorine_processing_4].effects =
-{
+    --{type = unlock_recipe, recipe = sodium_chlorate_angels},
     {type = unlock_recipe, recipe = sodium_chlorate_solution},
     {type = unlock_recipe, recipe = sodium_perchlorate_solution}
 }
+
+data_technology[tech_chlorine_processing_4].prerequisites = {tech_chlorine_processing_3, tech_advanced_chemistry_4}
+data_technology[tech_chlorine_processing_4].effects = {{type = unlock_recipe, recipe = hydrochloric_acid_from_sodium_chloride}}
 table.insert(data_technology[tech_chlorine_processing_4].unit.ingredients, {production_science_pack, 1})
 
 data_technology[rocket_booster_2].prerequisites = {tech_chlorine_processing_5}

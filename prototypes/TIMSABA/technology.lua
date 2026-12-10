@@ -844,7 +844,7 @@ data:extend
         type = technology,
         name = tech_phosphorus_processing_2,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-        prerequisites = {tech_phosphorus_processing_1, utility_science_pack},
+        prerequisites = {tech_phosphorus_processing_1, utility_science_pack, tech_chlorine_processing_4},
         effects =
         {
             {type = unlock_recipe, recipe = red_phosphorus_gas},

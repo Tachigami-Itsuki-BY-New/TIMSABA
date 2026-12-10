@@ -715,6 +715,21 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_chloride_angels, amount = 480} -- 960
         },
         main_product = orthosilicic_acid
+    },
+    {
+        name = silica_gel,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_silicon_chemistry,
+        icons = THREE_R_I(orthosilicic_acid, silica_gel, steam),
+        order = k,
+        energy_required = 8, -- H₄SiO₄(s) --> SiO₂(s) + 2H₂O(g)
+        ingredients = {{type = item, name = orthosilicic_acid, amount = 16}},
+        results =
+        {
+            {type = item, name = silica_gel, amount = 16},
+            {type = fluid, name = steam, amount = 240} -- 480
+        },
+        main_product = silica_gel
     }
 })
 

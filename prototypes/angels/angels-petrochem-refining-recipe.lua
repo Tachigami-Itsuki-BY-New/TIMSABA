@@ -1,5 +1,7 @@
 -- BASIC PETROCHEN
-water_saline_electrolysis_2 = "water-saline-2"
+water_saline_electrolysis_2 = "water-saline-electrolysis-2"
+water_thermal_electrolysis = "water-thermal-electrolysis"
+water_thermal_electrolysis_2 = "water-thermal-electrolysis-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -18,6 +20,46 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = chlorine_angels, amount = 60},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
+            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+        }
+    },
+    {
+        name = water_thermal_electrolysis,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_thermal_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1),
+        order = d_b,
+        energy_required = 16, -- 4H₂O(MeCln)(l) --> 4Cl₂(g) + 4H₂(g) + 2O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_thermal_angels, amount = 240}
+        },
+        results =
+        {
+            {type = fluid, name = chlorine_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120}
+        }
+    },
+    {
+        localised_name = {"recipe-name." .. water_thermal_electrolysis},
+        name = water_thermal_electrolysis_2,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_thermal_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_2),
+        order = d_b,
+        energy_required = 8, -- 4H₂O(MeCln)(l) --> 4Cl₂(g) + 4H₂(g) + 2O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_thermal_angels, amount = 240},
+            {type = item, name = electrode, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = chlorine_angels, amount = 240},
             {type = fluid, name = hydrogen_angels, amount = 240},
             {type = fluid, name = oxygen_angels, amount = 120},
             {type = item, name = electrode, amount = 1, independent_probability = 0.875},

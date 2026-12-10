@@ -181,7 +181,7 @@ TIMSABA.functions.create_recipes
         name = magnesium_ingot,
         categories = {angels_blast_smelting_1},
         subgroup = is_magnesium,
-        icons = TWO_I(magnesium_oxide, magnesium_ingot),
+        icons = TWO_D_I(magnesium_oxide, coke_angels, magnesium_ingot, carbon_monoxide_angels),
         order = d,
         energy_required = 8, -- MgO(s) + C(s) --> Mg(s) + CO(g)
         ingredients =
