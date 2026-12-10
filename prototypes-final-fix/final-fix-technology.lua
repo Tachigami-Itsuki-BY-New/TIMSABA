@@ -181,6 +181,19 @@ TIMSABA.functions.auto_added_science_pack(promethium_science_pack, promethium_sc
 -- MULUNA
 if mods[muluna_mods] then
     TIMSABA.functions.auto_added_science_pack(interstellar_science_pack, interstellar_science_pack)
+
+    if Muluna and Muluna.exploration_science and Muluna.exploration_science.refresh then
+        local target_science_techs = {metallurgic_science_pack, agricultural_science_pack, electromagnetic_science_pack}
+
+        for _, tech_name in ipairs(target_science_techs) do
+            local tech = data_technology[tech_name]
+            if tech then
+                tech.muluna_adds_progress_to_exploration_science_pack = true
+            end
+        end
+
+        Muluna.exploration_science.refresh()
+    end
 end
 
 -- MOSHINE

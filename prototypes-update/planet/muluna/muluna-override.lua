@@ -1619,6 +1619,10 @@ if mods[muluna_mods] then
     table.insert(data_technology[tech_advanced_stone_processing].unit.ingredients, {production_science_pack, 1})
     table.insert(data_technology[tech_advanced_stone_processing].unit.ingredients, {utility_science_pack, 1})
 
+    data_technology["muluna-nanofoamed-polymers"].prerequisites = {space_science_pack}
+
+    table.insert(data_technology[interstellar_science_pack].prerequisites, tech_automation_6)
+
     -- METALLIC
     data_technology[metallic_asteroid_crushing_1].localised_name = {"technology-name.metallic-asteroid-processing"}
     data_technology[metallic_asteroid_crushing_1].effects =

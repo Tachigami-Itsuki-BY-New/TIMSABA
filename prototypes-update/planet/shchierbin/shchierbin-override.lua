@@ -136,6 +136,7 @@ if mods[shchierbin_mods] then
         {type = item, name = vanadium_plate, amount = 2},
         {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}
     }
+    data_recipe[vanadium_science_pack].surface_conditions = {{property = pressure, min = 1500, max = 1500}}
 
     data_item[vanadium_electro_engine_unit].subgroup = is_shchierbin_recipe
     data_item[vanadium_electro_engine_unit].order = i
