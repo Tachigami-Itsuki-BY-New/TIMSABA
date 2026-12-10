@@ -134,17 +134,9 @@ if mods[asteroid_belt_mods] then
 
     update_space_connection(planet_nauvis, 16, planet_vulcanus, 8, 22.5)
 
-    if settings.startup[setting_space_connection_all].value or not mods[muria_mods] then
-        update_space_connection(planet_nauvis, 16, planet_gleba, 21, 90)
-    else
-        remove_space_connection(planet_nauvis, planet_gleba)
-    end
+    update_space_connection(planet_nauvis, 16, planet_gleba, 21, 90)
 
-    if settings.startup[setting_space_connection_all].value or (not mods[arig_mods] and not mods[castra_mods]) then
-        update_space_connection(planet_nauvis, 16, planet_fulgora, 25, 90)
-    else
-        remove_space_connection(planet_nauvis, planet_fulgora)
-    end
+    update_space_connection(planet_nauvis, 16, planet_fulgora, 25, 90)
 
     if settings.startup[setting_space_connection_all].value or (not mods[arig_mods] and not mods[castra_mods]) then
         if mods[moshine_mods] then
@@ -154,7 +146,7 @@ if mods[asteroid_belt_mods] then
         remove_space_connection(planet_nauvis, planet_moshine)
     end
 
-    if mods[arig_mods] then
+    if settings.startup[setting_space_connection_all].value and mods[arig_mods] then
         update_space_connection(planet_nauvis, 16, planet_arig, 14, 45)
     end
 
@@ -226,7 +218,7 @@ if mods[asteroid_belt_mods] then
         remove_space_connection(planet_vulcanus, planet_castra)
     end
 
-    if mods[muria_mods] then
+    if settings.startup[setting_space_connection_all].value and mods[muria_mods] then
         Planet(planet_vulcanus):create_space_connection(Planet(planet_muria))
         update_space_connection(planet_vulcanus, 8, planet_muria, 20, 22.5)
     end
@@ -333,8 +325,10 @@ if mods[asteroid_belt_mods] then
     if mods[arig_mods] then
         update_planet_or_space_location(planet_arig, 50, 200, nil, 14, 0.625, 0.125)
 
-        Planet(planet_arig):create_space_connection(Planet(planet_fulgora))
-        update_space_connection(planet_arig, 14, planet_fulgora, 25, 45)
+        if settings.startup[setting_space_connection_all].value then
+            Planet(planet_arig):create_space_connection(Planet(planet_fulgora))
+            update_space_connection(planet_arig, 14, planet_fulgora, 25, 45)
+        end
 
         if mods[moshine_mods] then
             Planet(planet_arig):create_space_connection(Planet(planet_moshine))
@@ -435,7 +429,7 @@ if mods[asteroid_belt_mods] then
     if mods[muria_mods] then
         update_planet_or_space_location(planet_muria, 100, 200, nil, 19, 0.875, 0.5)
 
-        if mods[tellus_mods] then
+        if settings.startup[setting_space_connection_all].value and mods[tellus_mods] then
             Planet(planet_muria):create_space_connection(Planet(planet_tellus))
             update_space_connection(planet_muria, 19, planet_tellus, 17, 67.5)
         end

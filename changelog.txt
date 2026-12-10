@@ -8,6 +8,7 @@ Date: 10.12.2026
   Bugfixes:
     - [All] Fixed errors described in the issue #436.
     - [All] Fixed errors described in the issue #438.
+    - [All] Fixed errors described in the issue #440.
 
   Balancing:
     - [All] Balanced from the branchs "Silicon", "Saline Water", "Coal", "Sodium", "Chlorine", "Phosphorus", "Wood" and "Paper" recipes.
