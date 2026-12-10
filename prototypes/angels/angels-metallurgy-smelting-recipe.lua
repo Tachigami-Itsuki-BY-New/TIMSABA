@@ -544,6 +544,7 @@ silicon_oxide_IV_from_silicon_chloride_IV_liquid = "silicon-oxide-IV-from-silico
 silicon_oxide_IV_from_silicon_fluoride_IV_gas = "silicon-oxide-IV-from-silicon-fluoride-IV-gas"
 silane_gas_from_magnesium_silicide = "silane-gas-from-magnesium-silicide"
 hexafluorosilicic_acid_from_silicon_fluoride_IV_gas = "hexafluorosilicic-acid-from-silicon-fluoride-IV-gas"
+silica_gel_from_moist_silica_gel = silica_gel .. "-from-" .. moist_silica_gel
 TIMSABA.functions.create_recipes
 ({
      {
@@ -716,18 +717,34 @@ TIMSABA.functions.create_recipes
         },
         main_product = orthosilicic_acid
     },
+    -- CHEMISTRY BUILDINGS
     {
-        name = silica_gel,
-        categories = {angels_chemical_smelting_2},
-        subgroup = is_silicon_chemistry,
-        icons = THREE_R_I(orthosilicic_acid, silica_gel, steam),
-        order = k,
-        energy_required = 8, -- H₄SiO₄(s) --> SiO₂(s) + 2H₂O(g)
-        ingredients = {{type = item, name = orthosilicic_acid, amount = 16}},
+        name = moist_silica_gel,
+        categories = {chemistry},
+        subgroup = is_buildings_advanced_chemical_plant,
+        icons = THREE_R_I(orthosilicic_acid, moist_silica_gel, steam),
+        order = e,
+        energy_required = 4, -- H₄SiO₄(s) --> SiO₂*H₂O(s) + H₂O(g)
+        ingredients = {{type = item, name = moist_silica_gel, amount = 4}},
         results =
         {
-            {type = item, name = silica_gel, amount = 16},
-            {type = fluid, name = steam, amount = 240} -- 480
+            {type = item, name = moist_silica_gel, amount = 4},
+            {type = fluid, name = steam, amount = 30} -- 60
+        },
+        main_product = moist_silica_gel
+    },
+    {
+        name = silica_gel,
+        categories = {chemistry},
+        subgroup = is_buildings_advanced_chemical_plant,
+        icons = THREE_R_I(moist_silica_gel, silica_gel, steam),
+        order = f,
+        energy_required = 4, -- SiO₂*H₂O(s) --> SiO₂(s) + H₂O(g)
+        ingredients = {{type = item, name = moist_silica_gel, amount = 4}},
+        results =
+        {
+            {type = item, name = silica_gel, amount = 4},
+            {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = silica_gel
     }

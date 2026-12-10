@@ -148,6 +148,8 @@ if mods[asteroid_belt_mods] then
 
     if settings.startup[setting_space_connection_all].value and mods[arig_mods] then
         update_space_connection(planet_nauvis, 16, planet_arig, 14, 45)
+    else
+        remove_space_connection(planet_nauvis, planet_arig)
     end
 
     if settings.startup[setting_space_connection_all].value or not mods[muria_mods] then

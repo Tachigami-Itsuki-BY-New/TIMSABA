@@ -355,7 +355,7 @@ data_item[rocket_booster_angels].fuel_categories = {transport_fuel}
 data_item[rocket_booster_angels].fuel_value = 7680 .. kJ
 data_item[rocket_booster_angels].fuel_acceleration_multiplier = 1.75
 data_recipe[rocket_booster_angels].subgroup = is_nitrogen
-data_recipe[rocket_booster_angels].icons = THREE_I(iron_plate, ammonium_nitrate_angels, rocket_booster_angels)
+data_recipe[rocket_booster_angels].icons = THREE_I(steel_plate, ammonium_nitrate_angels, rocket_booster_angels)
 data_recipe[rocket_booster_angels].order = z
 data_recipe[rocket_booster_angels].energy_required = 4
 data_recipe[rocket_booster_angels].ingredients =
@@ -366,7 +366,7 @@ data_recipe[rocket_booster_angels].ingredients =
 data_recipe[rocket_booster_angels].results[1].amount = 4
 
 data_recipe[rocket_booster_2].subgroup = is_nitrogen
-data_recipe[rocket_booster_2].icons = THREE_I(iron_plate, ammonium_perchlorate_angels, rocket_booster_angels)
+data_recipe[rocket_booster_2].icons = THREE_I(steel_plate, ammonium_perchlorate_angels, rocket_booster_angels)
 data_recipe[rocket_booster_2].order = z_a
 data_recipe[rocket_booster_2].energy_required = 4
 data_recipe[rocket_booster_2].ingredients =
@@ -846,52 +846,54 @@ data_item[sodium_nitrate_angels].order = g
 data_item[sodium_hypochlorite_angels].localised_description = show_formula and {chemical_formula, "NaClO"} or nil
 data_item[sodium_hypochlorite_angels].order = h
 data_recipe[sodium_hypochlorite_angels].categories = {chemistry}
-data_recipe[sodium_hypochlorite_angels].icons = TWO_D_I(sodium_hypochlorite_solution, silica_gel, sodium_hypochlorite_angels, orthosilicic_acid)
+data_recipe[sodium_hypochlorite_angels].icons = TWO_D_I(sodium_hypochlorite_solution, silica_gel, sodium_hypochlorite_angels, moist_silica_gel)
 data_recipe[sodium_hypochlorite_angels].order = h
-data_recipe[sodium_hypochlorite_angels].energy_required = 4 -- 2NaClO(aq) + SiO₂(s) --> 2NaClO(s) + H₄SiO₄(s)
+data_recipe[sodium_hypochlorite_angels].energy_required = 4 -- NaClO(aq) + SiO₂(s) --> NaClO(s) + SiO₂*H₂O(s)
 data_recipe[sodium_hypochlorite_angels].ingredients =
 {
     {type = fluid, name = sodium_hypochlorite_solution, amount = 60},
-    {type = item, name = silica_gel, amount = 2}
+    {type = item, name = silica_gel, amount = 4}
 }
 data_recipe[sodium_hypochlorite_angels].results =
 {
     {type = item, name = sodium_hypochlorite_angels, amount = 4},
-    {type = item, name = orthosilicic_acid, amount = 2}
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[sodium_hypochlorite_angels].main_product = sodium_hypochlorite_angels
 
 data_item[sodium_chlorate_angels].localised_description = show_formula and {chemical_formula, "NaClO[font=default-tiny-bold]3[/font]"} or nil
 data_item[sodium_chlorate_angels].order = i
 data_recipe[sodium_chlorate_angels].categories = {chemistry}
-data_recipe[sodium_chlorate_angels].icons = THREE_R_I(sodium_chlorate_solution, sodium_chlorate_angels, steam)
+data_recipe[sodium_chlorate_angels].icons = TWO_D_I(sodium_chlorate_solution, silica_gel, sodium_chlorate_angels, moist_silica_gel)
 data_recipe[sodium_chlorate_angels].order = i
-data_recipe[sodium_chlorate_angels].energy_required = 4 -- NaClO₃(aq) --> NaClO₃ + H₂O
-data_recipe[sodium_chlorate_angels].ingredients = {{type = fluid, name = sodium_chlorate_solution, amount = 60}}
+data_recipe[sodium_chlorate_angels].energy_required = 4 -- NaClO₃(aq) + SiO₂(s) --> NaClO₃(s) + SiO₂*H₂O(s)
+data_recipe[sodium_chlorate_angels].ingredients =
+{
+    {type = fluid, name = sodium_chlorate_solution, amount = 60},
+    {type = item, name = silica_gel, amount = 4}
+}
 data_recipe[sodium_chlorate_angels].results =
 {
     {type = item, name = sodium_chlorate_angels, amount = 4},
-    {type = fluid, name = steam, amount = 30} -- 60
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[sodium_chlorate_angels].main_product = sodium_chlorate_angels
-data_recipe[sodium_chlorate_angels].hidden = true
-data_recipe[sodium_chlorate_angels].hidden_in_factoriopedia = true
 
 data_item[sodium_perchlorate_angels].localised_description = show_formula and {chemical_formula, "NaClO[font=default-tiny-bold]4[/font]"} or nil
 data_item[sodium_perchlorate_angels].order = j
 data_recipe[sodium_perchlorate_angels].categories = {chemistry}
-data_recipe[sodium_perchlorate_angels].icons = TWO_D_I(sodium_perchlorate_solution, phosphorus_oxide_V, sodium_perchlorate_angels, orthophosphoric_acid)
+data_recipe[sodium_perchlorate_angels].icons = TWO_D_I(sodium_perchlorate_solution, silica_gel, sodium_perchlorate_angels, moist_silica_gel)
 data_recipe[sodium_perchlorate_angels].order = j
-data_recipe[sodium_perchlorate_angels].energy_required = 10 -- 10NaClO₄(aq) + P₄O₁₀(s) --> 10NaClO₄(s) + 4H₃PO₄(aq)
+data_recipe[sodium_perchlorate_angels].energy_required = 4 -- NaClO₄(aq) + SiO₂(s) --> NaClO₄(s) + SiO₂*H₂O(s)
 data_recipe[sodium_perchlorate_angels].ingredients =
 {
-    {type = fluid, name = sodium_perchlorate_solution, amount = 150},
-    {type = item, name = phosphorus_oxide_V, amount = 1}
+    {type = fluid, name = sodium_perchlorate_solution, amount = 60},
+    {type = item, name = silica_gel, amount = 4}
 }
 data_recipe[sodium_perchlorate_angels].results =
 {
-    {type = item, name = sodium_perchlorate_angels, amount = 10},
-    {type = fluid, name = orthophosphoric_acid, amount = 60}
+    {type = item, name = sodium_perchlorate_angels, amount = 4},
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[sodium_perchlorate_angels].main_product = sodium_perchlorate_angels
 
@@ -1159,18 +1161,18 @@ data_item[calcium_chloride_angels].localised_description = show_formula and {che
 data_item[calcium_chloride_angels].subgroup = is_calcium
 data_item[calcium_chloride_angels].order = c
 data_recipe[calcium_chloride_angels].subgroup = is_calcium
-data_recipe[calcium_chloride_angels].icons = TWO_D_I(calcium_chloride_solution, phosphorus_oxide_V, calcium_chloride_angels, orthophosphoric_acid)
+data_recipe[calcium_chloride_angels].icons = TWO_D_I(calcium_chloride_solution, silica_gel, calcium_chloride_angels, moist_silica_gel)
 data_recipe[calcium_chloride_angels].order = c
-data_recipe[calcium_chloride_angels].energy_required = 10 -- 10CaCl₂(aq) + P₄O₁₀(s) --> 10CaCl₂(s) + 4H₃PO₄(aq)
+data_recipe[calcium_chloride_angels].energy_required = 4 -- CaCl₂(aq) + SiO₂(s) --> CaCl₂(s) + SiO₂*H₂O(s)
 data_recipe[calcium_chloride_angels].ingredients =
 {
-    {type = fluid, name = calcium_chloride_solution, amount = 150},
-    {type = item, name = phosphorus_oxide_V, amount = 1}
+    {type = fluid, name = calcium_chloride_solution, amount = 60},
+    {type = item, name = silica_gel, amount = 4}
 }
 data_recipe[calcium_chloride_angels].results =
 {
-    {type = item, name = calcium_chloride_angels, amount = 10},
-    {type = fluid, name = orthophosphoric_acid, amount = 60}
+    {type = item, name = calcium_chloride_angels, amount = 4},
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[calcium_chloride_angels].main_product = calcium_chloride_angels
 

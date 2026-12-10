@@ -561,8 +561,8 @@ data:extend
         type = technology,
         name = tech_chlorine_processing_5,
         icons = TIMSABA.functions.create_gas_tech_icon("ClClCl"),
-        prerequisites = {tech_chlorine_processing_4, utility_science_pack, tech_phosphorus_processing_2},
-        effects = {{type = unlock_recipe, recipe = perchloric_acid_angels}},
+        prerequisites = {tech_chlorine_processing_4, utility_science_pack},
+        effects = {{type = unlock_recipe, recipe = calcium_chloride_angels}},
         unit =
         {
             count = 100,

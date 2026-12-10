@@ -844,14 +844,13 @@ data:extend
         type = technology,
         name = tech_phosphorus_processing_2,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-        prerequisites = {tech_phosphorus_processing_1, utility_science_pack, tech_chlorine_processing_4},
+        prerequisites = {tech_phosphorus_processing_1, utility_science_pack},
         effects =
         {
             {type = unlock_recipe, recipe = red_phosphorus_gas},
             {type = unlock_recipe, recipe = red_phosphorus},
             {type = unlock_recipe, recipe = phosphorus_oxide_V},
-            {type = unlock_recipe, recipe = sodium_perchlorate_angels},
-            {type = unlock_recipe, recipe = calcium_chloride_angels}
+            {type = unlock_recipe, recipe = orthophosphoric_acid_2}
         },
         unit =
         {

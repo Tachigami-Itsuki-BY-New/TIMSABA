@@ -172,6 +172,9 @@ tech_advanced_chemistry_6 = "advanced-chemistry-6"
 tech_advanced_chemistry_7 = "advanced-chemistry-7"
 tech_steam_cracking_1 = "angels-steam-cracking-1"
 
+tech_explosives_2 = "angels-explosives-2"
+tech_explosives_3 = "angels-explosives-3"
+
 tech_plastic_1 = "angels-plastic-1"
 tech_plastic_2 = "angels-plastic-2"
 tech_plastic_3 = "angels-plastic-3"

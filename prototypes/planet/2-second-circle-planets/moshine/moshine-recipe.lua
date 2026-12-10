@@ -283,7 +283,7 @@ if mods[moshine_mods] then
     })
 
     -- CHEMISTRY
-    orthophosphoric_acid_2 = orthophosphoric_acid .. "-2"
+    orthophosphoric_acid_3 = orthophosphoric_acid .. "-3"
     TIMSABA.functions.create_recipes
     ({
         -- BORON
@@ -324,22 +324,22 @@ if mods[moshine_mods] then
         -- PHOSPHORUS
         {
             localised_name = {"fluid-name." .. orthophosphoric_acid},
-            name = orthophosphoric_acid_2,
+            name = orthophosphoric_acid_3,
             categories = {chemistry},
             subgroup = is_phosphorus_fluid,
             icons = THREE_D_I(calcium_phosphate, sulfuric_acid_angels, water_purified_angels, orthophosphoric_acid, nil, calcium_sulfate_angels),
-            order = e_a,
-            -- Ca₃(PO₄)₂(s) + 3H₂SO₄(l) + H₂O(l) --> H₃PO₄(aq) + 3CaSO₄(s)
+            order = f_b,
+            -- Ca₃(PO₄)₂(s) + 3H₂SO₄(l) + 2H₂O(l) --> 2H₃PO₄(aq) + 3CaSO₄(s)
             ingredients =
             {
-                {type = item, name = calcium_phosphate, amount = 4},
-                {type = fluid, name = sulfuric_acid_angels, amount = 180},
-                {type = fluid, name = water_purified_angels, amount = 180}
+                {type = item, name = calcium_phosphate, amount = 2},
+                {type = fluid, name = sulfuric_acid_angels, amount = 90},
+                {type = fluid, name = water_purified_angels, amount = 60}
             },
             results =
             {
                 {type = fluid, name = orthophosphoric_acid, amount = 60},
-                {type = item, name = calcium_sulfate_angels, amount = 8} -- 12
+                {type = item, name = calcium_sulfate_angels, amount = 4} -- 6
             },
             main_product = orthophosphoric_acid
         }

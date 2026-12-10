@@ -289,7 +289,7 @@ if mods[moshine_mods] then
             name = tech_neodymium_smelting_2,
             icon = graphics_neodymium_smelting_tech,
             icon_size = 256,
-            prerequisites = {tech_monazite_processing_2, tech_aeschynite_processing_2, tech_neodymium_smelting_1, tech_phosphorus_processing_2},
+            prerequisites = {tech_monazite_processing_2, tech_aeschynite_processing_2, tech_neodymium_smelting_1, tech_chlorine_processing_5},
             effects =
             {
                 {type = unlock_recipe, recipe = neodymium_processed},
@@ -380,7 +380,7 @@ if mods[moshine_mods] then
             effects =
             {
                 {type = unlock_recipe, recipe = water_orange_waste_purification},
-                {type = unlock_recipe, recipe = orthophosphoric_acid_2}
+                {type = unlock_recipe, recipe = orthophosphoric_acid_3}
             },
             unit =
             {

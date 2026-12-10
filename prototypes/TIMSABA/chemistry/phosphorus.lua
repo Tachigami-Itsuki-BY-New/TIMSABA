@@ -141,6 +141,7 @@ TIMSABA.barreling.add_dangerous_fluid(orthophosphoric_acid)
 TIMSABA.barreling.add_dangerous_fluid(hexafluorophosphoric_acid)
 
 -- RECIPE
+orthophosphoric_acid_2 = orthophosphoric_acid .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -294,7 +295,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_phosphorus,
         icons = TWO_D_I(phosphorus_oxychloride_liquid, water_purified_angels, orthophosphoric_acid, hydrogen_chloride_angels),
         order = f,
-        -- POCl₃(l) + 4H₂O(g) --> H₃PO₄(aq) + 3HCl(g)
+        -- POCl₃(l) + 4H₂O(l) --> H₃PO₄(aq) + 3HCl(g)
         ingredients =
         {
             {type = fluid, name = phosphorus_oxychloride_liquid, amount = 60},
@@ -305,6 +306,22 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = orthophosphoric_acid, amount = 60},
             {type = fluid, name = hydrogen_chloride_angels, amount = 120} -- 180
         },
+        main_product = orthophosphoric_acid
+    },
+    {
+        localised_name = {"fluid-name." .. orthophosphoric_acid},
+        name = orthophosphoric_acid_2,
+        categories = {chemistry},
+        subgroup = is_phosphorus,
+        icons = THREE_I(phosphorus_oxide_V, water_purified_angels, orthophosphoric_acid),
+        order = f_a,
+        -- P₄O₁₀(s) + 10H₂O(g) --> 4H₃PO₄(aq)
+        ingredients =
+        {
+            {type = item, name = phosphorus_oxide_V, amount = 1},
+            {type = fluid, name = water_purified_angels, amount = 150}
+        },
+        results = {{type = fluid, name = orthophosphoric_acid, amount = 60}},
         main_product = orthophosphoric_acid
     },
     {

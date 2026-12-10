@@ -279,6 +279,7 @@ calcium_silicate = "calcium-silicate"
 metasilicic_acid = "metasilicic-acid"
 orthosilicic_acid = "orthosilicic-acid"
 silica_gel = "silica-gel"
+moist_silica_gel = "moist-silica-gel"
 TIMSABA.functions.create_items
 ({
     {
@@ -309,12 +310,20 @@ TIMSABA.functions.create_items
         icon = graphics_silicon .. orthosilicic_acid .. ".png",
         order = k
     },
+    -- CHEMISTRY BUILDINGS
+    {
+        localised_description = show_formula and {chemical_formula, "SiO[font=default-tiny-bold]2[/font]*H[font=default-tiny-bold]2[/font]O"} or nil,
+        name = moist_silica_gel,
+        subgroup = is_buildings_advanced_chemical_plant,
+        icon = graphics_silicon .. moist_silica_gel .. ".png",
+        order = e
+    },
     {
         localised_description = show_formula and {chemical_formula, "SiO[font=default-tiny-bold]2[/font]"} or nil,
         name = silica_gel,
-        subgroup = is_silicon_chemistry,
+        subgroup = is_buildings_advanced_chemical_plant,
         icon = graphics_silicon .. silica_gel .. ".png",
-        order = l
+        order = f
     }
 })
 
