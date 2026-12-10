@@ -15,6 +15,7 @@ setting_loot_from_spaceship = "setting-loot-from-spaceship"
 setting_space_connection_multiplier_length = "setting-space-connection-multiplier-length"
 setting_space_connection_use_line = "setting-space-connection-use-line"
 setting_space_connection_all = "setting-space-connection-all"
+setting_add_efficiency_modules_to_electrolyzers = "setting-add-efficiency-modules-to-electrolyzers"
 
 easy = "easy"
 normal = "normal"

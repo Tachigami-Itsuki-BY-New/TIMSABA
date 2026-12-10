@@ -33,6 +33,7 @@ create_bool_setting(setting_early_quality)
 create_bool_setting(setting_loot_from_spaceship)
 create_bool_setting(setting_space_connection_use_line, true)
 create_bool_setting(setting_space_connection_all)
+create_bool_setting(setting_add_efficiency_modules_to_electrolyzers)
 
 data:extend
 ({
