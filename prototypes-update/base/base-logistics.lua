@@ -458,12 +458,12 @@ local entities =
     {type_1 = data_transport_belt, name = T4_transport_belt},
     {type_1 = data_transport_belt, name = T5_transport_belt},
 
-    {type_1 = data_underground_belt, name = T0_underground_belt, simulation = simulations.factoriopedia_T0_underground_belt, max_distance = 4},
-    {type_1 = data_underground_belt, name = T1_underground_belt, simulation = simulations.factoriopedia_T1_underground_belt, max_distance = 8},
-    {type_1 = data_underground_belt, name = T2_underground_belt, simulation = simulations.factoriopedia_T2_underground_belt, max_distance = 16},
-    {type_1 = data_underground_belt, name = T3_underground_belt, simulation = simulations.factoriopedia_T3_underground_belt, max_distance = 24},
-    {type_1 = data_underground_belt, name = T4_underground_belt, simulation = simulations.factoriopedia_T4_underground_belt, max_distance = 32},
-    {type_1 = data_underground_belt, name = T5_underground_belt, simulation = simulations.factoriopedia_T5_underground_belt, max_distance = 40},
+    {type_1 = data_underground_belt, name = T0_underground_belt, simulation = simulations.factoriopedia_T0_underground_belt},
+    {type_1 = data_underground_belt, name = T1_underground_belt, simulation = simulations.factoriopedia_T1_underground_belt},
+    {type_1 = data_underground_belt, name = T2_underground_belt, simulation = simulations.factoriopedia_T2_underground_belt},
+    {type_1 = data_underground_belt, name = T3_underground_belt, simulation = simulations.factoriopedia_T3_underground_belt},
+    {type_1 = data_underground_belt, name = T4_underground_belt, simulation = simulations.factoriopedia_T4_underground_belt},
+    {type_1 = data_underground_belt, name = T5_underground_belt, simulation = simulations.factoriopedia_T5_underground_belt},
 
     {type_1 = data_splitter, name = T0_splitter},
     {type_1 = data_splitter, name = T1_splitter},
@@ -492,11 +492,8 @@ for _, BUILD in pairs(entities) do
         if BUILD.type_1 == data_underground_belt and data_underground_belt[BUILD.name] then
             data_item[BUILD.name].stack_size = 64
             data_item[BUILD.name].weight = 15625
-            data_recipe[BUILD.name].energy_required = 1
+            data_recipe[BUILD.name].energy_required = 2
             data_underground_belt[BUILD.name].localised_description = {"entity-description.underground-belt"}
-            if settings.startup[setting_rebalance_belts_and_pipes].value then
-                data_underground_belt[BUILD.name].max_distance = BUILD.max_distance
-            end
             data_underground_belt[BUILD.name].factoriopedia_simulation = BUILD.simulation
         end
         if BUILD.type_1 == data_splitter and data_splitter[BUILD.name] then

@@ -1,6 +1,9 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.18
 Date: ??.12.2026
+  Changes:
+    - [All] Changed mod setting "Rebalanced Belts and Pipes". Uniform range for all Underground Belts: 16
+
   Bugfixes:
     - [All] Fixed errors described in the issue #447.
 ---------------------------------------------------------------------------------------------------
@@ -9,7 +12,7 @@ Date: 10.12.2026
   Features:
     - [All] Added new items.
     - [All] Added new recipes.
-    - [All] Added mod setting "Efficiency modules to electrolyzers".
+    - [All] Added mod setting "Efficiency modules to Electrolyzers".
 
   Changes:
     - [All] Electrolyzers can no longer use productivity modules.

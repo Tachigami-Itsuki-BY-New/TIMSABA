@@ -147,6 +147,7 @@ TIMSABA.functions.create_recipes
         main_product = reinforced_concrete
     },
     {
+        localised_name = {"item-name." .. reinforced_concrete},
         name = reinforced_concrete_2,
         categories = {crafting_fluid},
         subgroup = is_stone_casting,

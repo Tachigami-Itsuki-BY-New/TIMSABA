@@ -197,7 +197,7 @@ if mods[castra_mods] then
     data_item[military_underground_belt_mods].weight = 15625
     data_recipe[military_underground_belt_mods].subgroup = is_castra_logistic
     data_recipe[military_underground_belt_mods].order = b
-    data_recipe[military_underground_belt_mods].energy_required = 1
+    data_recipe[military_underground_belt_mods].energy_required = 2
     data_recipe[military_underground_belt_mods].ingredients =
     {
         {type = item, name = engine_unit, amount = 4},
@@ -206,9 +206,6 @@ if mods[castra_mods] then
     }
     data_underground_belt[military_underground_belt_mods].subgroup = is_castra_logistic
     data_underground_belt[military_underground_belt_mods].order = b
-    if settings.startup[setting_rebalance_belts_and_pipes].value then
-        data_underground_belt[military_underground_belt_mods].max_distance = 24
-    end
     data_underground_belt[military_underground_belt_mods].factoriopedia_simulation = simulations.factoriopedia_military_underground_belt_arig
 
     data_item[military_splitter_mods].subgroup = is_castra_logistic

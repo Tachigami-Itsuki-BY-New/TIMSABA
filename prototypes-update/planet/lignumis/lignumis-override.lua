@@ -270,6 +270,7 @@ if mods[lignumis_mods] then
     end
     data_recipe[wood_underground_belt].subgroup = is_lignumis_logistic
     data_recipe[wood_underground_belt].order = b
+    data_recipe[wood_underground_belt].energy_required = 2
     data_recipe[wood_underground_belt].ingredients =
     {
         {type = item, name = wooden_gear_wheel, amount = 8},

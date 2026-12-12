@@ -1612,8 +1612,8 @@ TIMSABA.functions.create_recipes
 })
 
 -- PLATINUM
-platinum_ingot_2 = "angels-ingot-platinum-2"
-platinum_ingot_3 = "angels-ingot-platinum-3"
+platinum_ingot_2 = platinum_ingot .. "-2"
+platinum_ingot_3 = platinum_ingot .. "-3"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -1656,6 +1656,7 @@ TIMSABA.functions.create_recipes
         main_product = platinum_ingot
     },
     {
+        localised_name = {"item-name." .. platinum_ingot},
         name = platinum_ingot_2,
         categories = {angels_chemical_smelting_4},
         subgroup = is_platinum,
@@ -1677,6 +1678,7 @@ TIMSABA.functions.create_recipes
         main_product = platinum_ingot
     },
     {
+        localised_name = {"item-name." .. platinum_ingot},
         name = platinum_ingot_3,
         categories = {angels_advanced_chemistry},
         subgroup = is_platinum,
