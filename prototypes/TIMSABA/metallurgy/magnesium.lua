@@ -252,17 +252,17 @@ TIMSABA.functions.create_recipes
         subgroup = is_magnesium_chemistry,
         icons = THREE_D_I(magnesium_sulfate, nil, carbon_angels, magnesium_oxide, sulfur_dioxide_angels, carbon_dioxide_angels),
         order = a_a,
-        energy_required = 8, -- 2MgSO₄(s) + C(s) --> 2MgO(s) + 2SO₂(g) + CO₂(g)
+        energy_required = 8, -- MgSO₄(s) + C(s) --> MgO(s) + SO₂(g) + CO₂(g)
         ingredients =
         {
             {type = item, name = magnesium_sulfate, amount = 16},
-            {type = item, name = carbon_angels, amount = 8}
+            {type = item, name = carbon_angels, amount = 16}
         },
         results =
         {
             {type = item, name = magnesium_oxide, amount = 16},
             {type = fluid, name = sulfur_dioxide_angels, amount = 120}, -- 240
-            {type = fluid, name = carbon_dioxide_angels, amount = 60} -- 120
+            {type = fluid, name = carbon_dioxide_angels, amount = 120} -- 240
         },
         main_product = magnesium_oxide
     },

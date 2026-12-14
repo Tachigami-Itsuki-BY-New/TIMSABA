@@ -431,7 +431,13 @@ local electric_blast_furnace_fluid_boxes =
         production_type = input,
         pipe_covers = pipecoverspictures(),
         volume = 120,
-        pipe_connections = {{flow_direction = input, position = {0, -2}, direction = defines.direction.north}}
+        pipe_connections = {{flow_direction = input, position = {-1, -2}, direction = defines.direction.north}}
+    },
+    {
+        production_type = input,
+        pipe_covers = pipecoverspictures(),
+        volume = 120,
+        pipe_connections = {{flow_direction = input, position = {1, -2}, direction = defines.direction.north}}
     },
     {
         production_type = output,

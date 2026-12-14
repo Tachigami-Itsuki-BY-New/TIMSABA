@@ -548,7 +548,13 @@ for _, BUILD in pairs(blast_furnaces) do
             production_type = input,
             pipe_covers = pipecoverspictures(),
             volume = 120,
-            pipe_connections = {{flow_direction = input, position = {0, -2}, direction = defines.direction.north}}
+            pipe_connections = {{flow_direction = input, position = {-1, -2}, direction = defines.direction.north}}
+        },
+        {
+            production_type = input,
+            pipe_covers = pipecoverspictures(),
+            volume = 120,
+            pipe_connections = {{flow_direction = input, position = {1, -2}, direction = defines.direction.north}}
         },
         {
             production_type = output,
