@@ -11,7 +11,7 @@ local function water_rolls_recipe(name, order, molten, roll, element)
     }
     data_recipe[name].results =
     {
-        {type = item, name = roll, amount = 4},
+        {type = item, name = roll, amount = 8},
         {type = fluid, name = steam, amount = 120} -- 240
     }
     data_recipe[name].main_product = roll
@@ -28,7 +28,7 @@ local function coolant_rolls_recipe(name, order, molten, roll)
     }
     data_recipe[name].results =
     {
-        {type = item, name = roll, amount = 8},
+        {type = item, name = roll, amount = 16},
         {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
     }
     data_recipe[name].main_product = roll
