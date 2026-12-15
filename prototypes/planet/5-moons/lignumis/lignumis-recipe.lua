@@ -269,7 +269,7 @@ if mods[lignumis_mods] then
         -- CASTING Ta-W
         {
             name = tantalum_tungsten_plate,
-            categories = {sintering_6},
+            categories = {angels_sintering_3},
             subgroup = is_tantalum_tungsten,
             icons = TWO_I(tantalum_tungsten_powder_mixture, tantalum_tungsten_plate),
             order = a,
@@ -282,7 +282,7 @@ if mods[lignumis_mods] then
         },
         {
             name = tantalum_tungsten_gear_wheel,
-            categories = {sintering_6},
+            categories = {angels_sintering_3},
             subgroup = is_tantalum_tungsten,
             icons = TWO_I(tantalum_tungsten_powder_mixture, tantalum_tungsten_gear_wheel),
             order = b,
@@ -296,7 +296,7 @@ if mods[lignumis_mods] then
         -- CASTING Ta-Mo-Re
         {
             name = tantalum_molybdenum_rhenium_plate,
-            categories = {sintering_6},
+            categories = {angels_sintering_3},
             subgroup = is_tantalum_molybdenum_rhenium,
             icons = TWO_I(tantalum_molybdenum_rhenium_powder_mixture, tantalum_molybdenum_rhenium_plate),
             order = a,
@@ -310,7 +310,7 @@ if mods[lignumis_mods] then
         -- CASTING Ta-Nb
         {
             name = tantalum_niobium_plate,
-            categories = {sintering_6},
+            categories = {angels_sintering_3},
             subgroup = is_tantalum_niobium,
             icons = TWO_I(tantalum_niobium_powder_mixture, tantalum_niobium_plate),
             order = a,

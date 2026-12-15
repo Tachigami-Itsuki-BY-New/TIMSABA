@@ -216,7 +216,7 @@ if mods[lignumis_mods] then
             --icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/tantalum-tungsten-processing.png",
             icon_size = 64,
             --icon_size = 256,
-            prerequisites = {tech_tantalum_smelting_1, tech_tungsten_smelting_3},
+            prerequisites = {tech_tantalum_smelting_1, tech_tungsten_smelting_3, tech_powder_metallurgy_6},
             effects =
             {
                 {type = unlock_recipe, recipe = tantalum_tungsten_powder_mixture},
@@ -246,7 +246,7 @@ if mods[lignumis_mods] then
             --icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/tantalum-molybdenum-rhenium-processing.png",
             icon_size = 64,
             --icon_size = 256,
-            prerequisites = {tech_tantalum_smelting_1, tech_molybdenum_smelting_2, tech_rhenium_smelting_2},
+            prerequisites = {tech_tantalum_smelting_1, tech_molybdenum_smelting_2, tech_rhenium_smelting_2, tech_powder_metallurgy_6},
             effects =
             {
                 {type = unlock_recipe, recipe = tantalum_molybdenum_rhenium_powder_mixture},
@@ -275,7 +275,7 @@ if mods[lignumis_mods] then
             --icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/tantalum-niobium-processing.png",
             icon_size = 64,
             --icon_size = 256,
-            prerequisites = {tech_tantalum_smelting_1, tech_niobium_smelting_1},
+            prerequisites = {tech_tantalum_smelting_1, tech_niobium_smelting_1, tech_powder_metallurgy_6},
             effects =
             {
                 {type = unlock_recipe, recipe = tantalum_niobium_powder_mixture},

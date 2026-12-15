@@ -17,7 +17,6 @@ local function create_bool_setting(name, default_value)
         }
     })
 end
-create_bool_setting(setting_early_sintering_oven, true)
 create_bool_setting(setting_no_spoilage)
 create_bool_setting(setting_early_cliff_explosives, true)
 if mods[space_age_science_packs] then

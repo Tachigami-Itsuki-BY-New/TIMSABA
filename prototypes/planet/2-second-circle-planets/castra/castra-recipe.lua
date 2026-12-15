@@ -201,7 +201,7 @@ if mods[castra_mods] then
         {
             localised_name = {"item-name." .. nickel_plate_bob},
             name = nickel_plate_castra,
-            categories = {sintering_6},
+            categories = {angels_sintering_4},
             subgroup = is_castra_nickel,
             icons = TWO_I(nickel_powder, nickel_plate_bob),
             order = b,

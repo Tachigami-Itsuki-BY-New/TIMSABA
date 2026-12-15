@@ -301,7 +301,7 @@ if mods[muria_mods] then
 
     local lead_plate_muria = "muria-lead-plate"
     data_recipe[lead_plate_muria].localised_name = data_item[lead_plate_bob].localised_name
-    data_recipe[lead_plate_muria].categories = {sintering_6}
+    data_recipe[lead_plate_muria].categories = {angels_sintering_4}
     data_recipe[lead_plate_muria].subgroup = is_muria_lead
     data_recipe[lead_plate_muria].icons = TWO_I(lead_powder, lead_plate_bob)
     data_recipe[lead_plate_muria].order = c

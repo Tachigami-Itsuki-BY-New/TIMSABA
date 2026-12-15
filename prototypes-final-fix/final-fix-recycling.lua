@@ -127,7 +127,6 @@ end
 
 local recycling_items =
 {
-    stone_pipe, stone_pipe_to_ground,
     plastic_pipe, plastic_pipe_to_ground,
     ceramic_pipe, ceramic_pipe_to_ground,
     tungsten_pipe, tungsten_pipe_to_ground,

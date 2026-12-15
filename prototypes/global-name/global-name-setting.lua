@@ -1,4 +1,3 @@
-setting_early_sintering_oven = "setting-early-sintering-oven"
 setting_no_spoilage = "setting-no-spoilage"
 setting_early_cliff_explosives = "setting-early-cliff-explosives"
 setting_science_pack_nostalgia = "setting-science-pack-nostalgia"

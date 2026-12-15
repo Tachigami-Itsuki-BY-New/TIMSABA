@@ -1,8 +1,16 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.18
 Date: ??.12.2026
+  Features:
+    - [All] Added new recipes.
+
   Changes:
-    - [All] Changed mod setting "Rebalanced Belts and Pipes". Uniform range for all Underground Belts: 16
+    - [All] Changed mod setting "Rebalance Belts and Pipes". Uniform range for all Underground Belts: 16
+    - [All] Deleted addon "Early Sintering Oven".
+
+  Balancing:
+    - [All] Balanced from the branchs "Pipe", "Gear Wheel", "Bearing" and "Wire".
+    - [All] Deleted Stone Pipe and Stone Pipe to Ground.
 
   Bugfixes:
     - [All] Fixed errors described in the issue #447.
@@ -59,7 +67,7 @@ Date: 06.12.2026
     - [All] Recipe Nitric Gasses from Sodium Nitrate Solution replaced with recipe Sodium Sulfate Solution 3.
     - [All] Increased for T2–T5 Radars, the constant surveillance radius.
     - [All] Recipe Desulfurization of Coal replaced with recipe Advanced Decomposition of Coal Crushed.
-    - [All] Removed the Desulfurization of Coke recipe.
+    - [All] Deleted the Desulfurization of Coke recipe.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.14
 Date: 03.12.2026
@@ -211,7 +219,7 @@ Date: 17.11.2026
 Version: 2.0.3
 Date: 15.11.2026
   Changes:
-    - [All] Removed spoiling from puffer eggs.
+    - [All] Deleted spoiling from puffer eggs.
 
   Bugfixes:
     - [All] Fixed an error where the recipe for Tinned Wire required water instead of purified water.

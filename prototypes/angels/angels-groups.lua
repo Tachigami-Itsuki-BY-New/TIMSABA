@@ -122,8 +122,11 @@ TIMSABA.functions.create_subgroups(ig_smelting,
 
 -- ANGELS METTALURGY CASTING
 ig_casting = "angels-casting"
+is_iron_casting = "angels-iron-casting"
+is_steel_casting = "angels-steel-casting"
 is_copper_casting = "angels-copper-casting"
 is_tin_casting = "angels-tin-casting"
+is_aluminium_casting = "angels-aluminium-casting"
 is_silver_casting = "angels-silver-casting"
 is_titanium_casting = "angels-titanium-casting"
 is_gold_casting = "angels-gold-casting"

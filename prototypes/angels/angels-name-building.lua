@@ -81,13 +81,10 @@ strand_casting_machine_1 = "angels-strand-casting-machine"
 strand_casting_machine_2 = "angels-strand-casting-machine-2"
 strand_casting_machine_3 = "angels-strand-casting-machine-3"
 strand_casting_machine_4 = "angels-strand-casting-machine-4"
-sintering_oven_1 = "angels-sintering-oven"
-sintering_oven_2 = "angels-sintering-oven-2"
-sintering_oven_3 = "angels-sintering-oven-3"
-sintering_oven_4 = "angels-sintering-oven-4"
-sintering_oven_5 = "angels-sintering-oven-5"
-sintering_oven_6 = "sintering-oven-6"
-sintering_oven_7 = "sintering-oven-7"
+sintering_oven_1 = "angels-sintering-oven-4" -- 1
+sintering_oven_2 = "angels-sintering-oven-5" -- 2
+sintering_oven_3 = "sintering-oven-6" -- 3
+sintering_oven_4 = "sintering-oven-7" -- 4
 
 -- ANGELS WATER TREATMENT
 hydro_plant_1 = "angels-hydro-plant"

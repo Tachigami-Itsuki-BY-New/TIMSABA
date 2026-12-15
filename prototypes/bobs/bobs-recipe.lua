@@ -5,15 +5,15 @@ TIMSABA.functions.create_recipes
 ({
     {
         name = copper_tungsten_gear_wheel,
-        categories = {angels_sintering_4},
+        categories = {crafting},
         subgroup = is_gears,
-        icons = TWO_I(copper_tungsten_powder, copper_tungsten_gear_wheel),
+        icons = TWO_I(copper_tungsten_plate_bob, copper_tungsten_gear_wheel),
         order = i,
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
         energy_required = 1,
-        ingredients = {{type = item, name = copper_tungsten_powder, amount = 1}},
+        ingredients = {{type = item, name = copper_tungsten_plate_bob, amount = 1}},
         results = {{type = item, name = copper_tungsten_gear_wheel, amount = 1}},
         main_product = copper_tungsten_gear_wheel
     },
@@ -49,29 +49,29 @@ TIMSABA.functions.create_recipes
     },
     {
         name = tungsten_bearing_ball,
-        categories = {angels_sintering_4},
+        categories = {crafting},
         subgroup = is_bearing_ball,
-        icons = TWO_I(tungsten_powder, tungsten_bearing_ball),
+        icons = TWO_I(tungsten_plate_bob, tungsten_bearing_ball),
         order = g,
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
         energy_required = 1,
-        ingredients = {{type = item, name = tungsten_powder, amount = 1}},
+        ingredients = {{type = item, name = tungsten_plate_bob, amount = 1}},
         results = {{type = item, name = tungsten_bearing_ball, amount = 8}},
         main_product = tungsten_bearing_ball
     },
     {
         name = copper_tungsten_bearing_ball,
-        categories = {angels_sintering_4},
+        categories = {crafting},
         subgroup = is_bearing_ball,
-        icons = TWO_I(copper_tungsten_powder, copper_tungsten_bearing_ball),
+        icons = TWO_I(copper_tungsten_plate_bob, copper_tungsten_bearing_ball),
         order = i,
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
         energy_required = 1,
-        ingredients = {{type = item, name = copper_tungsten_powder, amount = 1}},
+        ingredients = {{type = item, name = copper_tungsten_plate_bob, amount = 1}},
         results = {{type = item, name = copper_tungsten_bearing_ball, amount = 8}},
         main_product = copper_tungsten_bearing_ball
     },
@@ -86,7 +86,7 @@ TIMSABA.functions.create_recipes
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
-        energy_required = 1,
+        energy_required = 2,
         ingredients =
         {
             {type = item, name = iron_bearing_ball, amount = 16},
@@ -104,52 +104,53 @@ TIMSABA.functions.create_recipes
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
-        energy_required = 1,
+        energy_required = 2,
         ingredients =
         {
             {type = item, name = brass_bearing_ball, amount = 16},
             {type = item, name = brass_plate_bob, amount = 2},
-            {type = fluid, name = lubricant, amount = 15}
+            {type = fluid, name = lubricant, amount = 30}
         },
         results = {{type = item, name = brass_bearing, amount = 2}},
         main_product = brass_bearing
     },
     {
         name = tungsten_bearing,
-        categories = {angels_sintering_4},
+        categories = {crafting},
         subgroup = is_bearing,
-        icons = B_F_L(nil, tungsten_bearing_ball, tungsten_powder, tungsten_bearing),
+        icons = B_F_L(nil, tungsten_bearing_ball, tungsten_plate_bob, tungsten_bearing),
         order = g,
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
-        energy_required = 1,
+        energy_required = 2,
         ingredients =
         {
             {type = item, name = tungsten_bearing_ball, amount = 16},
-            {type = item, name = tungsten_powder, amount = 2}
+            {type = item, name = tungsten_plate_bob, amount = 2}
         },
         results = {{type = item, name = tungsten_bearing, amount = 2}},
         main_product = tungsten_bearing
     },
     {
         name = copper_tungsten_bearing,
-        categories = {angels_sintering_4},
+        categories = {crafting},
         subgroup = is_bearing,
-        icons = B_F_L(nil, copper_tungsten_bearing_ball, copper_tungsten_powder, copper_tungsten_bearing),
+        icons = B_F_L(nil, copper_tungsten_bearing_ball, copper_tungsten_plate_bob, copper_tungsten_bearing),
         order = i,
         auto_recycle = true,
         allow_productivity = true,
         allow_quality = true,
-        energy_required = 1,
+        energy_required = 2,
         ingredients =
         {
             {type = item, name = copper_tungsten_bearing_ball, amount = 16},
-            {type = item, name = copper_tungsten_powder, amount = 2}
+            {type = item, name = copper_tungsten_plate_bob, amount = 2}
         },
         results = {{type = item, name = copper_tungsten_bearing, amount = 2}},
         main_product = copper_tungsten_bearing
     },
+    -- BATTERY
     {
         name = battery_graphene,
         categories = {chemistry, cryogenics},
@@ -168,6 +169,7 @@ TIMSABA.functions.create_recipes
         results = {{type = item, name = battery_graphene, amount = 1}},
         main_product = battery_graphene
     },
+    -- FUEL CELL
     {
         name = advanced_deuterium_fuel_cell_reprocessing,
         categories = {angels_advanced_chemistry},

@@ -311,7 +311,6 @@ bobmods.lib.recipe.update_recycling_recipe
 if settings.startup[setting_bobmods_power_accumulators].value then
     table.insert(data_technology[planet_discovery_fulgora].prerequisites, tech_electric_energy_accumulators_4)
 end
-table.insert(data_technology[planet_discovery_fulgora].effects, {type = unlock_recipe, recipe = steel_rod})
 table.insert(data_technology[planet_discovery_fulgora].effects, {type = unlock_recipe, recipe = fulgora_air})
 table.insert(data_technology[planet_discovery_fulgora].effects, {type = unlock_recipe, recipe = fulgora_air_separation})
 data_technology[planet_discovery_fulgora].unit.ingredients =

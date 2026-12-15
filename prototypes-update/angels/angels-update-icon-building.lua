@@ -688,25 +688,13 @@ do
         make_remnants = false
     }
     local tier_map = {}
-    if settings.startup[setting_early_sintering_oven].value then
-        tier_map =
-        {
-            [sintering_oven_1] = {tier = 1, prog_tier = 1},
-            [sintering_oven_2] = {tier = 2, prog_tier = 2},
-            [sintering_oven_3] = {tier = 3, prog_tier = 3},
-            [sintering_oven_4] = {tier = 4, prog_tier = 4},
-            [sintering_oven_5] = {tier = 5, prog_tier = 5},
-            [sintering_oven_6] = {tier = 6, prog_tier = 6}
-        }
-    else
-        tier_map =
-        {
-            [sintering_oven_4] = {tier = 1, prog_tier = 4, defer_to_data_updates = true},
-            [sintering_oven_5] = {tier = 2, prog_tier = 5, defer_to_data_updates = true},
-            [sintering_oven_6] = {tier = 3, prog_tier = 6, defer_to_data_updates = false},
-            [sintering_oven_7] = {tier = 4, prog_tier = 6, defer_to_data_updates = false}
-        }
-    end
+    tier_map =
+    {
+        [sintering_oven_1] = {tier = 1, prog_tier = 3, defer_to_data_updates = true},
+        [sintering_oven_2] = {tier = 2, prog_tier = 4, defer_to_data_updates = true},
+        [sintering_oven_3] = {tier = 3, prog_tier = 5, defer_to_data_updates = false},
+        [sintering_oven_4] = {tier = 4, prog_tier = 6, defer_to_data_updates = false}
+    }
     for name, map in pairs(tier_map) do
         ---@type data.AssemblingMachinePrototype
         local entity = data.raw[inputs.type][name]

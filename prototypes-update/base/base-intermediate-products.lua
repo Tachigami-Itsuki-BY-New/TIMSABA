@@ -171,9 +171,7 @@ data_item[titanium_gear_wheel].localised_description = show_formula and {chemica
 data_recipe[titanium_gear_wheel].icons = TWO_I(titanium_plate_bob, titanium_gear_wheel)
 
 data_item[tungsten_gear_wheel].localised_description = show_formula and {chemical_formula, "W"} or nil
-data_recipe[tungsten_gear_wheel].categories = {angels_sintering_4}
-data_recipe[tungsten_gear_wheel].icons = TWO_I(tungsten_powder, tungsten_gear_wheel)
-data_recipe[tungsten_gear_wheel].ingredients[1].name = tungsten_powder
+data_recipe[tungsten_gear_wheel].icons = TWO_I(tungsten_plate_bob, tungsten_gear_wheel)
 
 data_item[nitinol_gear_wheel].localised_description = show_formula and {chemical_formula, "NiTi"} or nil
 data_recipe[nitinol_gear_wheel].icons = TWO_I(nitinol_plate_bob, nitinol_gear_wheel)
@@ -230,7 +228,7 @@ for _, ITEM in pairs(bearings) do
     data_item[ITEM.name].stack_size = 200
     data_recipe[ITEM.name].subgroup = is_bearing
     data_recipe[ITEM.name].order = ITEM.order
-    data_recipe[ITEM.name].energy_required = 1
+    data_recipe[ITEM.name].energy_required = 2
 end
 
 data_item[steel_bearing].localised_description = show_formula and {chemical_formula, "FeC"} or nil
@@ -252,7 +250,7 @@ local function bearing_recipe(name, bearing_ball, plate)
     {
         {type = item, name = bearing_ball, amount = 16},
         {type = item, name = plate, amount = 2},
-        {type = fluid, name = lubricant, amount = 15}
+        {type = fluid, name = lubricant, amount = 30}
     }
 end
 bearing_recipe(cobalt_steel_bearing, cobalt_steel_bearing_ball, cobalt_steel_plate_bob)
@@ -335,6 +333,7 @@ data_recipe[low_density_structure].ingredients =
 }
 
 data_item[heat_shielding_tile].order = h
+data_recipe[heat_shielding_tile].categories = {angels_sintering_1}
 data_recipe[heat_shielding_tile].order = h
 data_recipe[heat_shielding_tile].icons = THREE_I(silicon_nitride_bob, tungsten_carbide_bob, heat_shielding_tile)
 data_recipe[heat_shielding_tile].energy_required = 8

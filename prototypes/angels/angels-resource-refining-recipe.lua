@@ -1,20 +1,18 @@
 -- STONE
-if settings.startup[setting_early_sintering_oven].value then
-    TIMSABA.functions.create_recipes
-    ({
-        {
-            name = stone,
-            categories = {angels_sintering_1},
-            subgroup = is_processing_crafting,
-            icons = TWO_I(stone_crushed_angels, stone),
-            order = d,
-            energy_required = 8,
-            ingredients = {{type = item, name = stone_crushed_angels, amount = 16}},
-            results = {{type = item, name = stone, amount = 8}},
-            main_product = stone
-        }
-    })
-end
+TIMSABA.functions.create_recipes
+({
+    {
+        name = stone,
+        categories = {angels_sintering_1},
+        subgroup = is_processing_crafting,
+        icons = TWO_I(stone_crushed_angels, stone),
+        order = d,
+        energy_required = 8,
+        ingredients = {{type = item, name = stone_crushed_angels, amount = 16}},
+        results = {{type = item, name = stone, amount = 8}},
+        main_product = stone
+    }
+})
 
 slag_sorting_1 = "slag-sorting-1"
 slag_sorting_2 = "slag-sorting-2"

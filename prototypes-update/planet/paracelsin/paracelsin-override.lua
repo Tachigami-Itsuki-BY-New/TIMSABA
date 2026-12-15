@@ -119,7 +119,7 @@ if mods[paracelsin_mods] then
 
     -- GALVANIZED
     data_recipe[zinc_plate_mods].localised_name = data_item[zinc_plate_bob].localised_name
-    data_recipe[zinc_plate_mods].categories = {sintering_6}
+    data_recipe[zinc_plate_mods].categories = {angels_sintering_4}
     data_recipe[zinc_plate_mods].subgroup = is_paracelsin_zinc
     data_recipe[zinc_plate_mods].icons = TWO_I(zinc_powder, zinc_plate_bob)
     data_recipe[zinc_plate_mods].order = b

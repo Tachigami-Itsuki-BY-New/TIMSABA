@@ -279,7 +279,7 @@ if mods[vesta_mods] then
         data_item[ceramic].subgroup = is_vesta_recipe
         data_item[ceramic].order = f
         data_item[ceramic].stack_size = 200
-        data_recipe[ceramic].categories = {sintering_6}
+        data_recipe[ceramic].categories = {angels_sintering_4}
         data_recipe[ceramic].subgroup = is_vesta_recipe
         data_recipe[ceramic].icons = TWO_I(silicon_nitride_bob, ceramic)
         data_recipe[ceramic].order = f
@@ -536,7 +536,7 @@ if mods[vesta_mods] then
     data_item[iridium_plate_mods].subgroup = is_iridium_casting
     data_item[iridium_plate_mods].order = a
     data_item[iridium_plate_mods].stack_size = 200
-    data_recipe[iridium_plate_mods].categories = {sintering_6}
+    data_recipe[iridium_plate_mods].categories = {angels_sintering_4}
     data_recipe[iridium_plate_mods].subgroup = is_iridium_casting
     data_recipe[iridium_plate_mods].icons = TWO_I(iridium_powder, iridium_plate_mods)
     data_recipe[iridium_plate_mods].order = a

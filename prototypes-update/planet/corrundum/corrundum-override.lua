@@ -138,7 +138,7 @@ if mods[corrundum_mods] then
     -- PLATINUM
     data_recipe[platinum_plate_mods].localised_name = data_item[platinum_plate].localised_name
     data_recipe[platinum_plate_mods].localised_description = show_formula and {chemical_formula, "Pt"} or nil
-    data_recipe[platinum_plate_mods].categories = {sintering_6}
+    data_recipe[platinum_plate_mods].categories = {angels_sintering_4}
     data_recipe[platinum_plate_mods].subgroup = is_corrundum_platinum
     data_recipe[platinum_plate_mods].icons = TWO_I(platinum_powder, platinum_plate)
     data_recipe[platinum_plate_mods].order = b

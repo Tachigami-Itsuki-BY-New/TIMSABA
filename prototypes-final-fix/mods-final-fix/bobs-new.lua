@@ -59,12 +59,21 @@ data_technology[tech_cobalt_processing].effects =
     {type = unlock_recipe, recipe = cobalt_steel_bearing}
 }
 
+data_recipe[cobalt_steel_gear_wheel_casting].results[1].name = cobalt_steel_gear_wheel
+data_recipe[cobalt_steel_gear_wheel_casting].main_product = cobalt_steel_gear_wheel
+data_recipe[cobalt_steel_bearing_ball_casting].results[1].name = cobalt_steel_bearing_ball
+data_recipe[cobalt_steel_bearing_ball_casting].main_product = cobalt_steel_bearing_ball
+data_recipe[cobalt_steel_bearing_casting].results[1].name = cobalt_steel_bearing
+data_recipe[cobalt_steel_bearing_casting].main_product = cobalt_steel_bearing
+
 data_recipe[casting_cobalt_steel_gear_wheel].results[1].name = cobalt_steel_gear_wheel
 data_recipe[casting_cobalt_steel_gear_wheel].main_product = cobalt_steel_gear_wheel
 data_recipe[casting_cobalt_steel_bearing_ball].results[1].name = cobalt_steel_bearing_ball
 data_recipe[casting_cobalt_steel_bearing_ball].main_product = cobalt_steel_bearing_ball
 data_recipe[casting_cobalt_steel_bearing].results[1].name = cobalt_steel_bearing
 data_recipe[casting_cobalt_steel_bearing].main_product = cobalt_steel_bearing
+
+data_recipe[tungsten_gear_wheel_casting].icons = TWO_I(tungsten_powder, tungsten_gear_wheel)
 
 local brass_bearing_ball = "bob-brass-bearing-ball"
 for _, recipe in pairs(data_recipe) do
@@ -287,7 +296,6 @@ end
 local simulations = require("prototypes.factoriopedia-simulations")
 
 data_underground_belt[T4_underground_belt].factoriopedia_simulation = simulations.factoriopedia_T4_underground_belt_2_1_0
-data_pipe_to_ground[stone_pipe_to_ground].factoriopedia_simulation = simulations.factoriopedia_stone_pipe_to_ground_2_1_0
 data_pipe_to_ground[nitinol_pipe_to_ground].factoriopedia_simulation = simulations.factoriopedia_nitinol_pipe_to_ground_2_1_0
 
 if not mods[muluna_mods] and not mods["flow-config"] then
@@ -337,7 +345,7 @@ local function tech_prerequisites(name, tech)
 
     table.insert(data_technology[name].prerequisites, tech)
 end
--- COPPER-TUNGSTEN PROCESSING
+-- COPPER TUNGSTEN PROCESSING
 tech_prerequisites(boiler_5, tech_copper_tungsten_processing)
 tech_prerequisites(hydrazine_generator, tech_copper_tungsten_processing)
 tech_prerequisites(heat_exchanger_4, tech_copper_tungsten_processing)

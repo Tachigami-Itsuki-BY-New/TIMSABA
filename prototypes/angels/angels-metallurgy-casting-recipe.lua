@@ -1,3 +1,176 @@
+local function rod_recipe(name, categories, subgroup, order, molten, rod)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. rod},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = TWO_I(molten, rod),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 4,
+            ingredients = {{type = fluid, name = molten, amount = 60}},
+            results = {{type = item, name = rod, amount = 16}},
+            main_product = rod
+        }
+    })
+end
+
+local function gear_wheel_molten_recipe(name, categories, subgroup, order, molten, gear_wheel)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. gear_wheel},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = TWO_I(molten, gear_wheel),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 4,
+            ingredients = {{type = fluid, name = molten, amount = 60}},
+            results = {{type = item, name = gear_wheel, amount = 8}},
+            main_product = gear_wheel
+        }
+    })
+end
+
+local function gear_wheel_sintering_recipe(name, categories, subgroup, order, powder, gear_wheel)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. gear_wheel},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = TWO_I(powder, gear_wheel),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 8,
+            ingredients = {{type = item, name = powder, amount = 16}},
+            results = {{type = item, name = gear_wheel, amount = 32}},
+            main_product = gear_wheel
+        }
+    })
+end
+
+local function bearing_ball_molten_recipe(name, categories, subgroup, order, molten, bearing_ball)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. bearing_ball},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = TWO_I(molten, bearing_ball),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 4,
+            ingredients = {{type = fluid, name = molten, amount = 60}},
+            results = {{type = item, name = bearing_ball, amount = 32}},
+            main_product = bearing_ball
+        }
+    })
+end
+
+local function bearing_ball_sintering_recipe(name, categories, subgroup, order, powder, bearing_ball)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. bearing_ball},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = TWO_I(powder, bearing_ball),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 8,
+            ingredients = {{type = item, name = powder, amount = 16}},
+            results = {{type = item, name = bearing_ball, amount = 128}},
+            main_product = bearing_ball
+        }
+    })
+end
+
+local function bearing_molten_recipe(name, categories, subgroup, order, molten, bearing_ball, bearing, fluid_lubricant)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. bearing},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = B_F_L(nil, bearing_ball, molten, bearing),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 4,
+            ingredients =
+            {
+                {type = item, name = bearing_ball, amount = 32},
+                {type = fluid, name = molten, amount = 60}
+            },
+            results = {{type = item, name = bearing, amount = 8}},
+            main_product = bearing
+        }
+    })
+    if fluid_lubricant then
+        data_recipe[name].icons = B_F_L(lubricant, bearing_ball, molten, bearing)
+        table.insert(data_recipe[name].ingredients, {type = fluid, name = lubricant, amount = 60})
+    end
+end
+
+local function bearing_sintering_recipe(name, categories, subgroup, order, powder, bearing_ball, bearing)
+    TIMSABA.functions.create_recipes
+    ({
+        {
+            localised_name = {"item-name." .. bearing},
+            name = name,
+            categories = {categories},
+            subgroup = subgroup,
+            icons = B_F_L(nil, bearing_ball, powder, bearing),
+            order = order,
+            allow_productivity = true,
+            allow_quality = true,
+            energy_required = 8,
+            ingredients =
+            {
+                {type = item, name = bearing_ball, amount = 128},
+                {type = item, name = powder, amount = 16}
+            },
+            results = {{type = item, name = bearing, amount = 32}},
+            main_product = bearing
+        }
+    })
+end
+
+-- IRON and STEEL
+iron_rod_casting = "iron-rod-casting"
+steel_rod_casting = "steel-rod-casting"
+rod_recipe(iron_rod_casting, angels_casting_3, is_iron_casting, d_a, iron_molten_angels, iron_rod)
+rod_recipe(steel_rod_casting, angels_casting_3, is_steel_casting, d_a, steel_molten_angels, steel_rod)
+
+iron_gear_wheel_casting = "iron-gear-wheel-casting"
+steel_gear_wheel_casting = "steel-gear-wheel-casting"
+gear_wheel_molten_recipe(iron_gear_wheel_casting, angels_casting_2, is_iron_casting, e, iron_molten_angels, iron_gear_wheel)
+gear_wheel_molten_recipe(steel_gear_wheel_casting, angels_casting_2, is_steel_casting, e, steel_molten_angels, steel_gear_wheel)
+
+iron_bearing_ball_casting = "iron-bearing-ball-casting"
+steel_bearing_ball_casting = "steel-bearing-ball-casting"
+bearing_ball_molten_recipe(iron_bearing_ball_casting, angels_casting_2, is_iron_casting, f, iron_molten_angels, iron_bearing_ball)
+bearing_ball_molten_recipe(steel_bearing_ball_casting, angels_casting_2, is_steel_casting, f, steel_molten_angels, steel_bearing_ball)
+
+iron_bearing_casting = "iron-bearing-casting"
+steel_bearing_casting = "steel-bearing-casting"
+bearing_molten_recipe(iron_bearing_casting, angels_casting_2, is_iron_casting, g, iron_molten_angels, iron_bearing_ball, iron_bearing)
+bearing_molten_recipe(steel_bearing_casting, angels_casting_2, is_steel_casting, g, steel_molten_angels, steel_bearing_ball, steel_bearing)
+
 -- TIN
 TIMSABA.functions.create_recipes
 ({
@@ -42,7 +215,47 @@ TIMSABA.functions.create_recipes
     }
 })
 
+-- ALUMINIUM
+aluminium_molten_4 = "aluminium-molten-4"
+TIMSABA.functions.create_recipes
+({
+    {
+        localised_name = {"fluid-name." .. aluminium_molten_angels},
+        name = aluminium_molten_4,
+        categories = {angels_induction_smelting_4},
+        subgroup = is_aluminium_casting,
+        icons = TWO_I(aluminium_ingot, aluminium_molten_angels, number_4),
+        order = a_c,
+        allow_productivity = true,
+        allow_quality = true,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = item, name = aluminium_ingot, amount = 16},
+            {type = item, name = manganese_ingot, amount = 2},
+            {type = item, name = magnesium_ingot, amount = 2},
+            {type = item, name = nickel_ingot, amount = 4},
+            {type = item, name = cobalt_ingot, amount = 4},
+            {type = item, name = chromium_ingot, amount = 4}
+        },
+        results = {{type = fluid, name = aluminium_molten_angels, amount = 480}},
+        main_product = aluminium_molten_angels
+    }
+})
+
 -- TITANIUM
+titanium_rod_casting = "titanium-rod-casting"
+rod_recipe(titanium_rod_casting, angels_casting_4, is_titanium_casting, d_a, titanium_molten_angels, titanium_rod)
+
+titanium_gear_wheel_casting = "titanium-gear-wheel-casting"
+gear_wheel_molten_recipe(titanium_gear_wheel_casting, angels_casting_4, is_titanium_casting, e, titanium_molten_angels, titanium_gear_wheel)
+
+titanium_bearing_ball_casting = "titanium-bearing-ball-casting"
+bearing_ball_molten_recipe(titanium_bearing_ball_casting, angels_casting_4, is_titanium_casting, f, titanium_molten_angels, titanium_bearing_ball)
+
+titanium_bearing_casting = "titanium-bearing-casting"
+bearing_molten_recipe(titanium_bearing_casting, angels_casting_4, is_titanium_casting, g, titanium_molten_angels, titanium_bearing_ball, titanium_bearing, lubricant)
+
 TIMSABA.functions.create_recipes
 ({
     {
@@ -82,6 +295,22 @@ TIMSABA.functions.create_recipes
     }
 })
 
+-- TUNGSTEN and COPPER TUNGSTEN
+tungsten_gear_wheel_casting = "tungsten-gear-wheel-casting"
+copper_tungsten_gear_wheel_casting = "copper-tungsten-gear-wheel-casting"
+gear_wheel_sintering_recipe(tungsten_gear_wheel_casting, angels_sintering_2, is_tungsten_casting, b, tungsten_powder, tungsten_gear_wheel)
+gear_wheel_sintering_recipe(copper_tungsten_gear_wheel_casting, angels_sintering_3, is_tungsten_casting, f, copper_tungsten_powder, copper_tungsten_gear_wheel)
+
+tungsten_bearing_ball_casting = "tungsten-bearing-ball-casting"
+copper_tungsten_bearing_ball_casting = "copper-tungsten-bearing-ball-casting"
+bearing_ball_sintering_recipe(tungsten_bearing_ball_casting, angels_sintering_2, is_tungsten_casting, c, tungsten_powder, tungsten_bearing_ball)
+bearing_ball_sintering_recipe(copper_tungsten_bearing_ball_casting, angels_sintering_3, is_tungsten_casting, g, copper_tungsten_powder, copper_tungsten_bearing_ball)
+
+tungsten_bearing_casting = "tungsten-bearing-casting"
+copper_tungsten_bearing_casting = "copper-tungsten-bearing-casting"
+bearing_sintering_recipe(tungsten_bearing_casting, angels_sintering_2, is_tungsten_casting, d, tungsten_powder, tungsten_bearing_ball, tungsten_bearing)
+bearing_sintering_recipe(copper_tungsten_bearing_casting, angels_sintering_3, is_tungsten_casting, h, copper_tungsten_powder, copper_tungsten_bearing_ball, copper_tungsten_bearing)
+
 -- PLATINUM
 platinum_plate_2 = "platinum-plate-2"
 TIMSABA.functions.create_recipes
@@ -115,6 +344,62 @@ TIMSABA.functions.create_recipes
         results = {{type = item, name = platinum_insulated_cable, amount = 8}},
         main_product = platinum_insulated_cable,
         hide_from_signal_gui = true
+    }
+})
+
+-- ALLOYS
+brass_gear_wheel_casting = "brass-gear-wheel-casting"
+cobalt_steel_gear_wheel_casting = "cobalt-steel-gear-wheel-casting"
+nitinol_gear_wheel_casting = "nitinol-gear-wheel-casting"
+gear_wheel_molten_recipe(brass_gear_wheel_casting, angels_casting_3, is_alloys_casting_2, c, brass_molten_angels, brass_gear_wheel)
+gear_wheel_molten_recipe(cobalt_steel_gear_wheel_casting, angels_casting_4, is_alloys_casting_5, c, cobalt_steel_molten_angels, cobalt_steel_gear_wheel)
+gear_wheel_molten_recipe(nitinol_gear_wheel_casting, angels_casting_4, is_alloys_casting_6, c, nitinol_molten_angels, nitinol_gear_wheel)
+
+brass_bearing_ball_casting = "brass-bearing-ball-casting"
+cobalt_steel_bearing_ball_casting = "cobalt-steel-bearing-ball-casting"
+nitinol_bearing_ball_casting = "nitinol-bearing-ball-casting"
+bearing_ball_molten_recipe(brass_bearing_ball_casting, angels_casting_3, is_alloys_casting_2, d, brass_molten_angels, brass_bearing_ball)
+bearing_ball_molten_recipe(cobalt_steel_bearing_ball_casting, angels_casting_4, is_alloys_casting_5, d, cobalt_steel_molten_angels, cobalt_steel_bearing_ball)
+bearing_ball_molten_recipe(nitinol_bearing_ball_casting, angels_casting_4, is_alloys_casting_6, d, nitinol_molten_angels, nitinol_bearing_ball)
+
+brass_bearing_casting = "brass-bearing-casting"
+cobalt_steel_bearing_casting = "cobalt-steel-bearing-casting"
+nitinol_bearing_casting = "nitinol-bearing-casting"
+bearing_molten_recipe(brass_bearing_casting, angels_casting_3, is_alloys_casting_2, e, brass_molten_angels, brass_bearing_ball, brass_bearing, lubricant)
+bearing_molten_recipe(cobalt_steel_bearing_casting, angels_casting_4, is_alloys_casting_5, e, cobalt_steel_molten_angels, cobalt_steel_bearing_ball, cobalt_steel_bearing, lubricant)
+bearing_molten_recipe(nitinol_bearing_casting, angels_casting_4, is_alloys_casting_6, e, nitinol_molten_angels, nitinol_bearing_ball, nitinol_bearing, lubricant)
+
+aluminium_lithium_plate_2 = "aluminium-lithium-plate-2"
+TIMSABA.functions.create_recipes
+({
+    {
+        name = aluminium_lithium_molten,
+        categories = {angels_induction_smelting_4},
+        subgroup = is_alloys_casting_7,
+        icons = THREE_I(aluminium_ingot, lithium_bob, aluminium_lithium_molten),
+        order = a,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = item, name = aluminium_ingot, amount = 16},
+            {type = item, name = lithium_bob, amount = 16}
+        },
+        results = {{type = fluid, name = aluminium_lithium_molten, amount = 240}},
+        main_product = aluminium_lithium_molten,
+        hide_from_signal_gui = true
+    },
+    {
+        localised_name = {"item-name." .. aluminium_lithium_plate},
+        name = aluminium_lithium_plate_2,
+        categories = {angels_casting_4},
+        subgroup = is_alloys_casting_7,
+        icons = TWO_I(aluminium_lithium_molten, aluminium_lithium_plate),
+        order = b_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = fluid, name = aluminium_lithium_molten, amount = 60}},
+        results = {{type = item, name = aluminium_lithium_plate, amount = 4}},
+        main_product = aluminium_lithium_plate
     }
 })
 
@@ -246,40 +531,5 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = item, name = reinforced_graphene_concrete_brick, amount = 4}},
         main_product = reinforced_graphene_concrete_brick
-    }
-})
-
--- ALLOYS
-aluminium_lithium_plate_2 = "aluminium-lithium-plate-2"
-TIMSABA.functions.create_recipes
-({
-    {
-        name = aluminium_lithium_molten,
-        categories = {angels_induction_smelting_4},
-        subgroup = is_alloys_casting_7,
-        icons = THREE_I(aluminium_ingot, lithium_bob, aluminium_lithium_molten),
-        order = a,
-        energy_required = 8,
-        ingredients =
-        {
-            {type = item, name = aluminium_ingot, amount = 16},
-            {type = item, name = lithium_bob, amount = 16}
-        },
-        results = {{type = fluid, name = aluminium_lithium_molten, amount = 240}},
-        main_product = aluminium_lithium_molten,
-        hide_from_signal_gui = true
-    },
-    {
-        localised_name = {"item-name." .. aluminium_lithium_plate},
-        name = aluminium_lithium_plate_2,
-        categories = {angels_casting_4},
-        subgroup = is_alloys_casting_7,
-        icons = TWO_I(aluminium_lithium_molten, aluminium_lithium_plate),
-        order = b_a,
-        allow_productivity = true,
-        allow_quality = true,
-        ingredients = {{type = fluid, name = aluminium_lithium_molten, amount = 60}},
-        results = {{type = item, name = aluminium_lithium_plate, amount = 4}},
-        main_product = aluminium_lithium_plate
     }
 })

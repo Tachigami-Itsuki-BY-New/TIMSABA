@@ -145,6 +145,14 @@ data_item[nuclear_fuel].fuel_categories = {transport_fuel}
 
 data_recipe[magnesium_boride].categories = {smelting_filtering}
 
+data_assembling[sintering_oven_1].crafting_categories = {angels_sintering_1}
+data_assembling[sintering_oven_2].crafting_categories = {angels_sintering_1, angels_sintering_2}
+data_assembling[sintering_oven_3].crafting_categories = {angels_sintering_1, angels_sintering_2, angels_sintering_3}
+data_assembling[sintering_oven_4].crafting_categories = {angels_sintering_1, angels_sintering_2, angels_sintering_3, angels_sintering_4}
+
+data_technology[tech_cobalt_steel_smelting_1].icons = nil
+data_technology[tech_cobalt_steel_smelting_1].icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt.png"
+
 -- SPACE AGE
 data_recipe[lithium_plate].categories = {chemistry}
 data_technology[tech_lithium_processing_aquilo].prerequisites = {planet_discovery_aquilo}

@@ -921,7 +921,7 @@ if mods[tellus_mods] then
             data_recipe[prototypes.name].ingredients =
             {
                 {type = item, name = prototypes.dye, amount = 1},
-                {type = item, name = stone_pipe, amount = 32}
+                {type = item, name = iron_pipe, amount = 32}
             }
             data_recipe[prototypes.name].results[1].amount = 32
             data_pipe[prototypes.name].subgroup = is_tellus_pipe
@@ -955,7 +955,7 @@ if mods[tellus_mods] then
             data_recipe[prototypes.name].ingredients =
             {
                 {type = item, name = prototypes.dye, amount = 1},
-                {type = item, name = stone_pipe_to_ground, amount = 8}
+                {type = item, name = iron_pipe_to_ground, amount = 8}
             }
             data_recipe[prototypes.name].results[1].amount = 8
             data_pipe_to_ground[prototypes.name].subgroup = is_tellus_pipe_to_ground

@@ -218,7 +218,7 @@ data_recipe[tungsten_carbide].results[1].amount = 16
 data_recipe[tungsten_carbide].surface_conditions = {{property = pressure, min = 4000, max = 4000}}
 
 data_recipe[tungsten_plate].localised_name = data_item[tungsten_plate_bob].localised_name
-data_recipe[tungsten_plate].categories = {sintering_6}
+data_recipe[tungsten_plate].categories = {angels_sintering_3}
 data_recipe[tungsten_plate].subgroup = is_vulcanus_tungsten
 data_recipe[tungsten_plate].icons = TWO_I(tungsten_powder, tungsten_plate_bob)
 data_recipe[tungsten_plate].order = c
@@ -415,7 +415,7 @@ data_technology[planet_discovery_vulcanus].unit.ingredients =
 
 data_technology[tungsten_carbide].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png"
 data_technology[tungsten_carbide].icon_size = 64
-data_technology[tungsten_carbide].prerequisites = {tech_wolframite_processing_1, tech_powder_metallurgy_6}
+data_technology[tungsten_carbide].prerequisites = {tech_wolframite_processing_1}
 data_technology[tungsten_carbide].effects =
 {
     {type = unlock_recipe, recipe = carbon},
@@ -549,6 +549,7 @@ end
 local tech_tungsten_steel = "tungsten-steel"
 data_technology[tech_tungsten_steel].icon = "__reskins-angels__/graphics/icons/smelting/plates/angels-plate-tungsten.png"
 data_technology[tech_tungsten_steel].icon_size = 64
+table.insert(data_technology[tech_tungsten_steel].prerequisites, tech_powder_metallurgy_6)
 
 table.insert(data_technology[metallurgic_science_pack].effects, {type = unlock_recipe, recipe = vulcanus_slag_processing})
 data_technology[metallurgic_science_pack].research_trigger = {type = craft_item, item = tungsten_plate_bob}

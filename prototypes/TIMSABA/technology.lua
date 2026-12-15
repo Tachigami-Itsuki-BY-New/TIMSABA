@@ -538,7 +538,8 @@ data:extend
             {type = unlock_recipe, recipe = potassium_molybdate},
             {type = unlock_recipe, recipe = molybdenum_chloride_III_solution},
             {type = unlock_recipe, recipe = molybdic_acid},
-            {type = unlock_recipe, recipe = molybdenum_oxide_VI_2}
+            {type = unlock_recipe, recipe = molybdenum_oxide_VI_2},
+            {type = unlock_recipe, recipe = molybdenum_gear_wheel .. "-casting"}
         },
         unit =
         {
@@ -649,7 +650,9 @@ data:extend
             {type = unlock_recipe, recipe = rhenium_oxide_IV},
             {type = unlock_recipe, recipe = rhenium_oxide_VI_2},
             {type = unlock_recipe, recipe = potassium_perrhenate},
-            {type = unlock_recipe, recipe = rhenium_powder_2}
+            {type = unlock_recipe, recipe = rhenium_powder_2},
+            {type = unlock_recipe, recipe = rhenium_bearing_ball .. "-casting"},
+            {type = unlock_recipe, recipe = rhenium_bearing .. "-casting"}
         },
         unit =
         {

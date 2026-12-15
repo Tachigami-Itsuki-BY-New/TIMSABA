@@ -953,16 +953,15 @@ local pipes =
 {
     {name = iron_pipe,            order = a},
     {name = copper_pipe,          order = b},
-    {name = stone_pipe,           order = c},
-    {name = steel_pipe,           order = d},
-    {name = bronze_pipe,          order = e},
-    {name = plastic_pipe,         order = f},
-    {name = brass_pipe,           order = g},
-    {name = titanium_pipe,        order = h},
-    {name = ceramic_pipe,         order = i},
-    {name = tungsten_pipe,        order = j},
-    {name = nitinol_pipe,         order = k},
-    {name = copper_tungsten_pipe, order = l}
+    {name = steel_pipe,           order = c},
+    {name = bronze_pipe,          order = d},
+    {name = plastic_pipe,         order = e},
+    {name = brass_pipe,           order = f},
+    {name = titanium_pipe,        order = g},
+    {name = ceramic_pipe,         order = h},
+    {name = tungsten_pipe,        order = i},
+    {name = nitinol_pipe,         order = j},
+    {name = copper_tungsten_pipe, order = k}
 }
 for _, pipe in pairs(pipes) do
     data_item[pipe.name].order = pipe.order
@@ -970,33 +969,21 @@ for _, pipe in pairs(pipes) do
     data_recipe[pipe.name].order = pipe.order
     data_pipe[pipe.name].order = pipe.order
 end
-data_recipe[stone_pipe].categories = {smelting_filtering}
-data_recipe[plastic_pipe].categories = {crafting_fluid}
-data_recipe[plastic_pipe].ingredients = {{type = fluid, name = liquid_plastic_angels, amount = 15}}
-data_recipe[plastic_pipe].auto_recycle = false
-if settings.startup[setting_early_sintering_oven].value then
-    data_recipe[ceramic_pipe].categories = {angels_sintering_2}
-end
-data_recipe[tungsten_pipe].categories = {angels_sintering_4}
-data_recipe[tungsten_pipe].ingredients[1].name = tungsten_powder
-data_recipe[copper_tungsten_pipe].categories = {angels_sintering_4}
-data_recipe[copper_tungsten_pipe].ingredients[1].name = copper_tungsten_powder
 
 data_item_subgroup[is_pipe_to_ground].order = e_a
 local pipes_to_ground =
 {
-    {name = iron_pipe_to_ground,            order = a, max_underground_distance = 8,  simulations = simulations.factoriopedia_iron_pipe_to_ground},
-    {name = copper_pipe_to_ground,          order = b, max_underground_distance = 8,  simulations = simulations.factoriopedia_copper_pipe_to_ground},
-    {name = stone_pipe_to_ground,           order = c, max_underground_distance = 8,  simulations = simulations.factoriopedia_stone_pipe_to_ground},
-    {name = steel_pipe_to_ground,           order = d, max_underground_distance = 16, simulations = simulations.factoriopedia_steel_pipe_to_ground},
-    {name = bronze_pipe_to_ground,          order = e, max_underground_distance = 16, simulations = simulations.factoriopedia_bronze_pipe_to_ground},
-    {name = plastic_pipe_to_ground,         order = f, max_underground_distance = 24, simulations = simulations.factoriopedia_plastic_pipe_to_ground},
-    {name = brass_pipe_to_ground,           order = g, max_underground_distance = 24, simulations = simulations.factoriopedia_brass_pipe_to_ground},
-    {name = titanium_pipe_to_ground,        order = h, max_underground_distance = 32, simulations = simulations.factoriopedia_titanium_pipe_to_ground},
-    {name = ceramic_pipe_to_ground,         order = i, max_underground_distance = 32, simulations = simulations.factoriopedia_ceramic_pipe_to_ground},
-    {name = tungsten_pipe_to_ground,        order = j, max_underground_distance = 32, simulations = simulations.factoriopedia_tungsten_pipe_to_ground},
-    {name = nitinol_pipe_to_ground,         order = k, max_underground_distance = 40, simulations = simulations.factoriopedia_nitinol_pipe_to_ground},
-    {name = copper_tungsten_pipe_to_ground, order = l, max_underground_distance = 40, simulations = simulations.factoriopedia_copper_tungsten_pipe_to_ground}
+    {name = iron_pipe_to_ground,            order = a, simulations = simulations.factoriopedia_iron_pipe_to_ground},
+    {name = copper_pipe_to_ground,          order = b, simulations = simulations.factoriopedia_copper_pipe_to_ground},
+    {name = steel_pipe_to_ground,           order = c, simulations = simulations.factoriopedia_steel_pipe_to_ground},
+    {name = bronze_pipe_to_ground,          order = d, simulations = simulations.factoriopedia_bronze_pipe_to_ground},
+    {name = plastic_pipe_to_ground,         order = e, simulations = simulations.factoriopedia_plastic_pipe_to_ground},
+    {name = brass_pipe_to_ground,           order = f, simulations = simulations.factoriopedia_brass_pipe_to_ground},
+    {name = titanium_pipe_to_ground,        order = g, simulations = simulations.factoriopedia_titanium_pipe_to_ground},
+    {name = ceramic_pipe_to_ground,         order = h, simulations = simulations.factoriopedia_ceramic_pipe_to_ground},
+    {name = tungsten_pipe_to_ground,        order = i, simulations = simulations.factoriopedia_tungsten_pipe_to_ground},
+    {name = nitinol_pipe_to_ground,         order = j, simulations = simulations.factoriopedia_nitinol_pipe_to_ground},
+    {name = copper_tungsten_pipe_to_ground, order = k, simulations = simulations.factoriopedia_copper_tungsten_pipe_to_ground}
 }
 for _, pipe in pairs(pipes_to_ground) do
     data_item[pipe.name].order = pipe.order
@@ -1005,18 +992,9 @@ for _, pipe in pairs(pipes_to_ground) do
     data_recipe[pipe.name].order = pipe.order
     data_recipe[pipe.name].energy_required = 4
     data_pipe_to_ground[pipe.name].order = pipe.order
-    if settings.startup[setting_rebalance_belts_and_pipes].value then
-        data_pipe_to_ground[pipe.name].fluid_box.pipe_connections[2].max_underground_distance = pipe.max_underground_distance
-    end
     data_pipe_to_ground[pipe.name].factoriopedia_simulation = pipe.simulations
 end
-if settings.startup[setting_rebalance_belts_and_pipes].value then
-    data_pipe_to_ground[molybdenum_rhenium_pipe_to_ground].fluid_box.pipe_connections[2].max_underground_distance = 48
-else
-    data_pipe_to_ground[brass_pipe_to_ground].fluid_box.pipe_connections[2].max_underground_distance = 19
-    data_pipe_to_ground[tungsten_pipe_to_ground].fluid_box.pipe_connections[2].max_underground_distance = 23
-    data_pipe_to_ground[molybdenum_rhenium_pipe_to_ground].fluid_box.pipe_connections[2].max_underground_distance = 31
-end
+
 local function pipe_to_ground_recipe(name, pipe, plate, count)
     data_recipe[name].ingredients =
     {
@@ -1026,7 +1004,6 @@ local function pipe_to_ground_recipe(name, pipe, plate, count)
 end
 pipe_to_ground_recipe(iron_pipe_to_ground,                       iron_pipe,             iron_plate, 8)
 pipe_to_ground_recipe(copper_pipe_to_ground,                   copper_pipe,           copper_plate, 8)
-pipe_to_ground_recipe(stone_pipe_to_ground,                     stone_pipe,            stone_brick, 8)
 pipe_to_ground_recipe(steel_pipe_to_ground,                     steel_pipe,            steel_plate, 16)
 pipe_to_ground_recipe(bronze_pipe_to_ground,                   bronze_pipe,       bronze_plate_bob, 16)
 pipe_to_ground_recipe(plastic_pipe_to_ground,                 plastic_pipe,                plastic, 24)
@@ -1036,21 +1013,6 @@ pipe_to_ground_recipe(ceramic_pipe_to_ground,                 ceramic_pipe,    s
 pipe_to_ground_recipe(tungsten_pipe_to_ground,               tungsten_pipe,        tungsten_powder, 32)
 pipe_to_ground_recipe(nitinol_pipe_to_ground,                 nitinol_pipe,      nitinol_plate_bob, 40)
 pipe_to_ground_recipe(copper_tungsten_pipe_to_ground, copper_tungsten_pipe, copper_tungsten_powder, 40)
-
-data_recipe[stone_pipe_to_ground].categories = {smelting_filtering}
-
-data_recipe[plastic_pipe_to_ground].categories = {crafting_fluid}
-data_recipe[plastic_pipe_to_ground].ingredients[2].type = fluid
-data_recipe[plastic_pipe_to_ground].ingredients[2].name = liquid_plastic_angels
-data_recipe[plastic_pipe_to_ground].ingredients[2].amount = 60
-
-if settings.startup[setting_early_sintering_oven].value then
-    data_recipe[ceramic_pipe_to_ground].categories = {angels_sintering_2}
-end
-
-data_recipe[tungsten_pipe_to_ground].categories = {angels_sintering_4}
-
-data_recipe[copper_tungsten_pipe_to_ground].categories = {angels_sintering_4}
 
 bobmods.lib.recipe.update_recycling_recipe
 ({
@@ -1117,7 +1079,6 @@ bobmods.lib.recipe.update_recycling_recipe
     substation_4,
     iron_pipe_to_ground,
     copper_pipe_to_ground,
-    stone_pipe_to_ground,
     bronze_pipe_to_ground,
     steel_pipe_to_ground,
     brass_pipe_to_ground,

@@ -211,7 +211,6 @@ if settings.startup[setting_rebalance_belts_and_pipes].value then
     end
     set_pipe_distance(iron_pipe_to_ground,               8)
     set_pipe_distance(copper_pipe_to_ground,             8)
-    set_pipe_distance(stone_pipe_to_ground,              8)
     set_pipe_distance(orange_pipe_to_ground,             8)
     set_pipe_distance(blue_pipe_to_ground,               8)
     set_pipe_distance(yellow_pipe_to_ground,             8)
@@ -237,7 +236,6 @@ else
     if settings.startup[setting_bobmods_logistics_ugdistanceoverhaul].value then
         bobmods.logistics.set_pipe_distance(iron_pipe_to_ground,               1)
         bobmods.logistics.set_pipe_distance(copper_pipe_to_ground,             1)
-        bobmods.logistics.set_pipe_distance(stone_pipe_to_ground,              1)
         bobmods.logistics.set_pipe_distance(orange_pipe_to_ground,             1)
         bobmods.logistics.set_pipe_distance(blue_pipe_to_ground,               1)
         bobmods.logistics.set_pipe_distance(yellow_pipe_to_ground,             1)
@@ -271,7 +269,6 @@ else
         end
         set_pipe_distance(iron_pipe_to_ground,               10)
         set_pipe_distance(copper_pipe_to_ground,             10)
-        set_pipe_distance(stone_pipe_to_ground,              10)
         set_pipe_distance(orange_pipe_to_ground,             10)
         set_pipe_distance(blue_pipe_to_ground,               10)
         set_pipe_distance(yellow_pipe_to_ground,             10)
