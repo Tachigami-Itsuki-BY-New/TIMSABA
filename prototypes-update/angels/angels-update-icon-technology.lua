@@ -66,10 +66,10 @@ do
 		[tech_gold_smelting_1] = get_smelting_overrides("gold"),
 		[tech_platinum_smelting_1] = get_smelting_overrides("platinum")
 	}
-	technologies[tech_powder_metallurgy_2] = {tier = 2, prog_tier = 2, icon_name = powder_metallurgy_special_vanilla, defer_to_data_updates = true}
-	technologies[tech_powder_metallurgy_3] = {tier = 3, prog_tier = 3, icon_name = powder_metallurgy_special_vanilla, defer_to_data_updates = true}
-	technologies[tech_powder_metallurgy_4] = {tier = 1, prog_tier = 3, icon_name = powder_metallurgy, defer_to_data_updates = true}
-	technologies[tech_powder_metallurgy_5] = {tier = 2, prog_tier = 4, icon_name = powder_metallurgy, defer_to_data_updates = true}
+	technologies[tech_powder_metallurgy_2] = {tier = 1, prog_tier = 2, icon_name = powder_metallurgy_special_vanilla, defer_to_data_updates = false}
+	technologies[tech_powder_metallurgy_3] = {tier = 2, prog_tier = 3, icon_name = powder_metallurgy_special_vanilla, defer_to_data_updates = false}
+	technologies[tech_powder_metallurgy_4] = {tier = 1, prog_tier = 3, icon_name = powder_metallurgy, defer_to_data_updates = false}
+	technologies[tech_powder_metallurgy_5] = {tier = 2, prog_tier = 4, icon_name = powder_metallurgy, defer_to_data_updates = false}
 	technologies[tech_powder_metallurgy_6] = {tier = 3, prog_tier = 5, icon_name = powder_metallurgy, defer_to_data_updates = false}
 	technologies[tech_powder_metallurgy_7] = {tier = 4, prog_tier = 6, icon_name = powder_metallurgy, defer_to_data_updates = false}
 	reskins.internal.create_icons_from_list(technologies, inputs)

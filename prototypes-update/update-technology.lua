@@ -2089,7 +2089,25 @@ data_technology[tech_ore_processing_2].effects =
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_molybdenum_processing)
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_stone_smelting_5)
 
+data_technology[tech_powder_metallurgy_2].localised_name = {"technology-name." .. tech_powder_metallurgy_2}
+data_technology[tech_powder_metallurgy_2].prerequisites = {tech_metallurgy_2}
+data_technology[tech_powder_metallurgy_2].effects =
+{
+    {type = unlock_recipe, recipe = powder_mixer_1},
+    {type = unlock_recipe, recipe = powderizer_1}
+}
+
+data_technology[tech_powder_metallurgy_3].localised_name = {"technology-name." .. tech_powder_metallurgy_3}
+data_technology[tech_powder_metallurgy_3].effects =
+{
+    {type = unlock_recipe, recipe = powder_mixer_2},
+    {type = unlock_recipe, recipe = powderizer_2}
+}
+
+data_technology[tech_powder_metallurgy_4].localised_name = {"technology-name." .. tech_powder_metallurgy_4}
 table.insert(data_technology[tech_powder_metallurgy_4].effects, {type = unlock_recipe, recipe = stone})
+
+data_technology[tech_powder_metallurgy_5].localised_name = {"technology-name." .. tech_powder_metallurgy_5}
 
 table.insert(data_technology[tech_powder_metallurgy_6].prerequisites, tech_molybdenum_rhenium_processing)
 

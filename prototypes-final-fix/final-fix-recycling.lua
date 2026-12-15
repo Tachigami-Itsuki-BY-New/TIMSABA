@@ -127,6 +127,8 @@ end
 
 local recycling_items =
 {
+    iron_plate, copper_plate,
+
     plastic_pipe, plastic_pipe_to_ground,
     ceramic_pipe, ceramic_pipe_to_ground,
     tungsten_pipe, tungsten_pipe_to_ground,

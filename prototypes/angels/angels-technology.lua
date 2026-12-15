@@ -323,7 +323,7 @@ data:extend
         name = tech_powder_metallurgy_7,
         icon = "__angelssmeltinggraphics__/graphics/technology/sintering-oven-tech.png",
         icon_size = 256,
-        prerequisites = {tech_powder_metallurgy_6, tech_niobium_tungsten_molybdenum_processing, tech_stone_smelting_6},
+        prerequisites = {tech_powder_metallurgy_6, tech_stone_smelting_6},
         effects = {{type = unlock_recipe, recipe = sintering_oven_4}},
         unit =
         {

@@ -473,5 +473,7 @@ table.insert(data_technology[tech_advanced_ore_refining_6].prerequisites, tech_n
 table.insert(data_technology[tech_advanced_ore_refining_6].prerequisites, tech_niobium_iron_processing)
 table.insert(data_technology[tech_advanced_ore_refining_6].prerequisites, tech_niobium_tungsten_molybdenum_processing)
 
+table.insert(data_technology[tech_powder_metallurgy_7].prerequisites, tech_niobium_tungsten_molybdenum_processing)
+
 table.insert(data_technology[tech_bio_refugium_biter_6].prerequisites, tech_niobium_iron_processing)
 table.insert(data_technology[tech_bio_refugium_biter_6].prerequisites, tech_niobium_tungsten_molybdenum_processing)

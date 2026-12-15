@@ -531,7 +531,7 @@ data:extend
         name = tech_molybdenum_smelting_2,
         icon = graphics_molybdenum_smelting_tech,
         icon_size = 256,
-        prerequisites = {tech_powellite_processing_2, tech_molybdenum_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_potassium_processing},
+        prerequisites = {tech_powellite_processing_2, tech_molybdenum_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_powder_metallurgy_6},
         effects =
         {
             {type = unlock_recipe, recipe = molybdenum_processed},
@@ -642,7 +642,7 @@ data:extend
         name = tech_rhenium_smelting_2,
         icon = graphics_rhenium_tech,
         icon_size = 256,
-        prerequisites = {tech_rhenium_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5},
+        prerequisites = {tech_rhenium_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_powder_metallurgy_6},
         effects =
         {
             {type = unlock_recipe, recipe = rhenium_processed},

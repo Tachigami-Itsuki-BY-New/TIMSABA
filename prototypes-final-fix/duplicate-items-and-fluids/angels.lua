@@ -112,19 +112,6 @@ local delete_prototypes =
 }
 TIMSABA.functions.delete_prototypes(delete_prototypes)
 
-data_technology[tech_powder_metallurgy_2].prerequisites = {tech_metallurgy_2}
-data_technology[tech_powder_metallurgy_2].effects =
-{
-    {type = unlock_recipe, recipe = powder_mixer_1},
-    {type = unlock_recipe, recipe = powderizer_1}
-}
-
-data_technology[tech_powder_metallurgy_3].effects =
-{
-    {type = unlock_recipe, recipe = powder_mixer_2},
-    {type = unlock_recipe, recipe = powderizer_2}
-}
-
 -- REPLACEMENT RECIPE (FLUID --> ITEM)
 local polyethylene_angels = "angels-liquid-polyethylene"
 local phenol_angels = "angels-liquid-phenol"
