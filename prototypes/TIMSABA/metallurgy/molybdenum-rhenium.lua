@@ -251,7 +251,7 @@ TIMSABA.functions.create_recipes
         order = i,
         allow_productivity = true,
         allow_quality = true,
-        energy_required = 1,
+        energy_required = 2,
         ingredients =
         {
             {type = item, name = rhenium_bearing_ball, amount = 16},
