@@ -16,6 +16,14 @@ Date: 16.12.2026
   Bugfixes:
     - [All] Fixed errors described in the issue #447.
     - [All] Fixed errors described in the issue #449.
+
+  Modding:
+    - [Mods] Updated "Better Asteroid Belt" mod dependency to version 1.0.18.
+    - [Mods] Updated "Muluna, Moon of Nauvis" mod dependency to version 2.9.19.
+    - [Mods] Updated "Planet Paracelsin" mod dependency to version 1.13.6.
+    - [Mods] Updated "Planet Muria" mod dependency to version 1.11.9.
+    - [Mods] Updated "Lignumis" mod dependency to version 2.13.4.
+    - [Mods] Updated "Aegis & Bellicos" mod dependency to version 0.5.1.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.17
 Date: 10.12.2026

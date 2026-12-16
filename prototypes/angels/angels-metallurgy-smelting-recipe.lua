@@ -720,6 +720,7 @@ TIMSABA.functions.create_recipes
         main_product = orthosilicic_acid
     },
     {
+        localised_name = {"item-name." .. orthosilicic_acid},
         name = orthosilicic_acid_2,
         categories = {angels_chemical_smelting_3},
         subgroup = is_silicon_chemistry,
@@ -740,6 +741,7 @@ TIMSABA.functions.create_recipes
         main_product = orthosilicic_acid
     },
     {
+        localised_name = {"item-name." .. orthosilicic_acid},
         name = orthosilicic_acid_3,
         categories = {angels_chemical_smelting_3},
         subgroup = is_silicon_chemistry,
@@ -966,7 +968,7 @@ TIMSABA.functions.create_recipes
         energy_required = 8, -- Ca[Al₂Si₂O₈](s) + 8HCl(aq) --> 2AlCl₃(aq) + CaCl₂(s) + 2H₂SiO₃(s) + 8H₂O(g)
         ingredients =
         {
-            {type = item, name = sodium_aluminate, amount = 8},
+            {type = item, name = calcium_aluminosilicate, amount = 8},
             {type = fluid, name = hydrochloric_acid_angels, amount = 960}
         },
         results =
