@@ -152,6 +152,7 @@ data_assembling[sintering_oven_4].crafting_categories = {angels_sintering_1, ang
 
 data_technology[tech_cobalt_steel_smelting_1].icons = nil
 data_technology[tech_cobalt_steel_smelting_1].icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt.png"
+data_technology[tech_cobalt_steel_smelting_1].icon_size = 256
 
 -- SPACE AGE
 data_recipe[lithium_plate].categories = {chemistry}

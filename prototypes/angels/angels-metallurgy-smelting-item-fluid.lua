@@ -420,6 +420,8 @@ calcium_aluminate = "calcium-aluminate"
 aluminium_carbide = "aluminium-carbide"
 aluminium_sulfate = "aluminium-sulfate"
 aluminium_chloride = "aluminium-chloride"
+calcium_aluminosilicate = "calcium-aluminosilicate"
+aluminium_fluoride = "aluminium-fluoride"
 tripropylaluminium = "tripropylaluminium"
 tridodecylaluminium = "tridodecylaluminium"
 tridodecylaluminium_oxide = "tridodecylaluminium-oxide"
@@ -452,6 +454,20 @@ TIMSABA.functions.create_items
         subgroup = is_aluminium_chemistry,
         icon = graphics_aluminium .. aluminium_chloride .. ".png",
         order = i
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "Ca[Al[font=default-tiny-bold]2[/font]Si[font=default-tiny-bold]2[/font]O[font=default-tiny-bold]8[/font]]"} or nil,
+        name = calcium_aluminosilicate,
+        subgroup = is_aluminium_chemistry,
+        icon = graphics_aluminium .. calcium_aluminosilicate .. ".png",
+        order = j
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "AlF[font=default-tiny-bold]3[/font]"} or nil,
+        name = aluminium_fluoride,
+        subgroup = is_aluminium_chemistry,
+        icon = graphics_aluminium .. aluminium_fluoride .. ".png",
+        order = k
     },
     -- ADVACNED
     {

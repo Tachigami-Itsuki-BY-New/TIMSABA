@@ -159,7 +159,6 @@ data_recipe[limestone_angels].energy_required = 8
 data_recipe[limestone_angels].ingredients = {{type = fluid, name = water_light_mud, amount = 240}}
 data_recipe[limestone_angels].results[1].amount = 8
 
-data_item[sand_angels].localised_description = show_formula and {chemical_formula, "SiO[font=default-tiny-bold]2[/font]"} or nil
 data_item[sand_angels].order = e
 data_recipe[sand_angels].icons = TWO_I(water_thin_mud, sand_angels)
 data_recipe[sand_angels].order = e

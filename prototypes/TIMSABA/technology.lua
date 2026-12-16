@@ -764,7 +764,7 @@ data:extend
         type = technology,
         name = tech_potassium_processing,
         icons = TIMSABA.functions.create_gas_tech_icon("KKK"),
-        prerequisites = {tech_water_treatment_4},
+        prerequisites = {tech_water_treatment_4, tech_coal_processing_4},
         effects =
         {
             {type = unlock_recipe, recipe = carnallite_reprocessing},
@@ -819,7 +819,7 @@ data:extend
         type = technology,
         name = tech_phosphorus_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-        prerequisites = {tech_advanced_ore_refining_3, tech_metallurgy_4},
+        prerequisites = {tech_coal_processing_3, tech_chlorine_processing_3, tech_sulfur_processing_3, production_science_pack},
         effects =
         {
             {type = unlock_recipe, recipe = calcium_phosphate},

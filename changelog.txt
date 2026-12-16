@@ -9,7 +9,7 @@ Date: ??.12.2026
     - [All] Deleted addon "Early Sintering Oven".
 
   Balancing:
-    - [All] Balanced from the branchs "Pipe", "Gear Wheel", "Bearing" and "Wire".
+    - [All] Balanced from the branchs "Pipe", "Gear Wheel", "Bearing", "Slag Sorting", "Stone Sorting" and "Wire".
     - [All] Deleted Stone Pipe and Stone Pipe to Ground.
 
   Bugfixes:

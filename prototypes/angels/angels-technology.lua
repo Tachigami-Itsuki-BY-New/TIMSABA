@@ -232,6 +232,8 @@ data:extend
         prerequisites = {tech_stone_smelting_4, space_science_pack},
         effects =
         {
+            {type = unlock_recipe, recipe = argon_gas},
+            {type = unlock_recipe, recipe = carbon_nanotube},
             {type = unlock_recipe, recipe = epoxy_resin_liquid},
             {type = unlock_recipe, recipe = adiponitrile_liquid},
             {type = unlock_recipe, recipe = hexamethylenediamine},
@@ -620,12 +622,12 @@ data:extend
         }
     },
     {
-        localised_name = {"technology-name.coal-processing-4"},
+        localised_name = {"technology-name." .. tech_coal_processing_4},
         localised_description = {"technology-description.angels-coal-processing"},
         type = technology,
         name = tech_coal_processing_4,
         icons = TIMSABA.functions.create_gas_tech_icon("CcCcCc"),
-        prerequisites = {tech_potassium_processing, tech_coal_processing_3, tech_nitrogen_processing_4},
+        prerequisites = {tech_coal_processing_3, tech_advanced_chemistry_4},
         effects =
         {
             {type = unlock_recipe, recipe = coal_tar_liquid},
@@ -633,10 +635,31 @@ data:extend
             {type = unlock_recipe, recipe = raw_graphite_block},
             {type = unlock_recipe, recipe = raw_graphite_block_2},
             {type = unlock_recipe, recipe = graphite_block},
+            {type = unlock_recipe, recipe = graphite_electrode}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1}
+            },
+            time = 15
+        }
+    },
+    {
+        localised_name = {"technology-name." .. tech_coal_processing_5},
+        localised_description = {"technology-description.angels-coal-processing"},
+        type = technology,
+        name = tech_coal_processing_5,
+        icons = TIMSABA.functions.create_gas_tech_icon("CcCcCc"),
+        prerequisites = {tech_potassium_processing, tech_coal_processing_4, tech_nitrogen_processing_4},
+        effects =
+        {
             {type = unlock_recipe, recipe = graphite_plate},
-            {type = unlock_recipe, recipe = graphite_electrode},
-            {type = unlock_recipe, recipe = argon_gas},
-            {type = unlock_recipe, recipe = carbon_nanotube},
             {type = unlock_recipe, recipe = graphene_oxide},
             {type = unlock_recipe, recipe = graphene}
         },
@@ -655,12 +678,12 @@ data:extend
         }
     },
     {
-        localised_name = {"technology-name.chlorine-processing-5"},
+        localised_name = {"technology-name." .. tech_chlorine_processing_5},
         localised_description = {"technology-description.angels-chlorine-processing"},
         type = technology,
         name = tech_chlorine_processing_5,
         icons = TIMSABA.functions.create_gas_tech_icon("ClClCl"),
-        prerequisites = {tech_chlorine_processing_4, utility_science_pack},
+        prerequisites = {tech_chlorine_processing_4, tech_advanced_chemistry_5},
         effects = {{type = unlock_recipe, recipe = calcium_chloride_angels}},
         unit =
         {

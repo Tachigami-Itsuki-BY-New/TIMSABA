@@ -652,10 +652,10 @@ data_item[silicon_nitride_bob].stack_size = 200
 data_recipe[silicon_nitride_bob].subgroup = is_silicon_chemistry
 data_recipe[silicon_nitride_bob].icons = THREE_I(silicon_powder, nitrogen_angels, silicon_nitride_bob)
 data_recipe[silicon_nitride_bob].order = f
-data_recipe[silicon_nitride_bob].energy_required = 8 -- 3Si + 2N₂ --> Si₃N₄
-data_recipe[silicon_nitride_bob].ingredients[1].amount = 12
-data_recipe[silicon_nitride_bob].ingredients[2].amount = 120
-data_recipe[silicon_nitride_bob].results[1].amount = 4
+data_recipe[silicon_nitride_bob].energy_required = 8 -- 3Si(s) + 2N₂(g) --> Si₃N₄(s)
+data_recipe[silicon_nitride_bob].ingredients[1].amount = 48
+data_recipe[silicon_nitride_bob].ingredients[2].amount = 480
+data_recipe[silicon_nitride_bob].results[1].amount = 16
 
 data_fluid[hexafluorosilicic_acid].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]SiF[font=default-tiny-bold]6(aq)[/font]"} or nil
 data_fluid[hexafluorosilicic_acid].subgroup = is_silicon_chemistry
@@ -858,7 +858,7 @@ data_recipe[aluminium_hydroxide].main_product = aluminium_hydroxide
 
 data_recipe[aluminium_hydroxide_2].categories = {angels_chemical_smelting_2}
 data_recipe[aluminium_hydroxide_2].subgroup = is_aluminium_chemistry
-data_recipe[aluminium_hydroxide_2].icons = THREE_D_I(aluminium_chloride_solution, sodium_carbonate_solution, water_purified_angels, aluminium_hydroxide, carbon_dioxide_angels, sodium_chloride_solution)
+data_recipe[aluminium_hydroxide_2].icons = THREE_D_I(aluminium_sulfate, ammonia_angels, water_purified_angels, aluminium_hydroxide, nil, ammonium_sulfate)
 data_recipe[aluminium_hydroxide_2].order = c_a
 data_recipe[aluminium_hydroxide_2].energy_required = 8 -- Al₂(SO₄)₃(s) + 6NH₃(g) + 6H₂O(l) --> 2Al(OH)₃(s) + 3(NH₄)₂SO₄(s)
 data_recipe[aluminium_hydroxide_2].ingredients =
