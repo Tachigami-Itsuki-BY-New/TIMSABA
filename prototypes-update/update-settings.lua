@@ -201,10 +201,10 @@ end
 
 if settings.startup[setting_rebalance_belts_and_pipes].value then
     local function set_pipe_distance(pipe_to_ground, distance)
-        if data_pipe_to_ground[pipe] then
-            for index, connection in pairs(data_pipe_to_ground[pipe].fluid_box.pipe_connections) do
+        if data_pipe_to_ground[pipe_to_ground] then
+            for index, connection in pairs(data_pipe_to_ground[pipe_to_ground].fluid_box.pipe_connections) do
                 if connection.max_underground_distance then
-                    data_pipe_to_ground[pipe].fluid_box.pipe_connections[index].max_underground_distance = distance
+                    data_pipe_to_ground[pipe_to_ground].fluid_box.pipe_connections[index].max_underground_distance = distance
                 end
             end
         end
