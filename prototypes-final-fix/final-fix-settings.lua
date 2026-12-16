@@ -116,3 +116,18 @@ for _, resource in pairs(data_resource) do
         end
     end
 end
+
+-- VOLUME PIPE and STORAGE TANK
+local pipe_types = {pipe, pipe_to_ground}
+for _, type_name in pairs(pipe_types) do
+    for _, pipe in pairs(data.raw[type_name]) do
+        if pipe.fluid_box and pipe.fluid_box.volume then
+            pipe.fluid_box.volume = 60
+        end
+    end
+end
+for _, storage_tank in pairs(data_storage_tank) do
+    if storage_tank.fluid_box and storage_tank.fluid_box.volume then
+        storage_tank.fluid_box.volume = storage_tank.fluid_box.volume * 4
+    end
+end
