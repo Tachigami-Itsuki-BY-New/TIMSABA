@@ -13,6 +13,7 @@ Date: ??.12.2026
     - [All] Deleted Stone Pipe and Stone Pipe to Ground.
 
   Bugfixes:
+    - [All] Fixed errors described in the issue #446.
     - [All] Fixed errors described in the issue #447.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.17
