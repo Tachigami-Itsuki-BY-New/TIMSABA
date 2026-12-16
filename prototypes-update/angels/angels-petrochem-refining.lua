@@ -857,7 +857,7 @@ data_recipe[sodium_hypochlorite_angels].ingredients =
 data_recipe[sodium_hypochlorite_angels].results =
 {
     {type = item, name = sodium_hypochlorite_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[sodium_hypochlorite_angels].main_product = sodium_hypochlorite_angels
 
@@ -875,7 +875,7 @@ data_recipe[sodium_chlorate_angels].ingredients =
 data_recipe[sodium_chlorate_angels].results =
 {
     {type = item, name = sodium_chlorate_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[sodium_chlorate_angels].main_product = sodium_chlorate_angels
 
@@ -893,7 +893,7 @@ data_recipe[sodium_perchlorate_angels].ingredients =
 data_recipe[sodium_perchlorate_angels].results =
 {
     {type = item, name = sodium_perchlorate_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[sodium_perchlorate_angels].main_product = sodium_perchlorate_angels
 
@@ -1172,7 +1172,7 @@ data_recipe[calcium_chloride_angels].ingredients =
 data_recipe[calcium_chloride_angels].results =
 {
     {type = item, name = calcium_chloride_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[calcium_chloride_angels].main_product = calcium_chloride_angels
 

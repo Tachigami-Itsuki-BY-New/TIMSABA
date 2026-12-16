@@ -1035,7 +1035,7 @@ TIMSABA.functions.create_recipes
         main_product = aluminium_sulfate
     },
     {
-        localised_name = {"item-name." .. aluminium_sulfate_2},
+        localised_name = {"item-name." .. aluminium_sulfate},
         name = aluminium_sulfate_2,
         categories = {angels_chemical_smelting_2},
         subgroup = is_aluminium_chemistry,
