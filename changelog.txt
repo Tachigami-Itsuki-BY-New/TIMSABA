@@ -14,6 +14,7 @@ Date: ??.12.2026
 
   Bugfixes:
     - [All] Fixed errors described in the issue #447.
+    - [All] Fixed errors described in the issue #449.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.17
 Date: 10.12.2026
