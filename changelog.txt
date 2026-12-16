@@ -1,7 +1,8 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.18
-Date: ??.12.2026
+Date: 16.12.2026
   Features:
+    - [All] Added new items.
     - [All] Added new recipes.
 
   Changes:
@@ -13,7 +14,6 @@ Date: ??.12.2026
     - [All] Deleted Stone Pipe and Stone Pipe to Ground.
 
   Bugfixes:
-    - [All] Fixed errors described in the issue #446.
     - [All] Fixed errors described in the issue #447.
     - [All] Fixed errors described in the issue #449.
 ---------------------------------------------------------------------------------------------------

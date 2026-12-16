@@ -1630,7 +1630,11 @@ data_technology[tech_aluminium_smelting_2].effects =
     {type = unlock_recipe, recipe = aluminium_sulfate},
     {type = unlock_recipe, recipe = aluminium_hydroxide_2},
     {type = unlock_recipe, recipe = aluminium_powder},
-    {type = unlock_recipe, recipe = aluminium_chloride}
+    {type = unlock_recipe, recipe = aluminium_chloride},
+    {type = unlock_recipe, recipe = aluminium_fluoride},
+    {type = unlock_recipe, recipe = aluminium_sulfate_2},
+    {type = unlock_recipe, recipe = aluminium_chloride_solution_3},
+    {type = unlock_recipe, recipe = aluminium_hydroxide_3}
 }
 
 data_technology[tech_aluminium_smelting_3].effects =
@@ -1639,7 +1643,10 @@ data_technology[tech_aluminium_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_aluminate},
     {type = unlock_recipe, recipe = aluminium_chloride_solution_2},
     {type = unlock_recipe, recipe = aluminium_oxide_2},
-    {type = unlock_recipe, recipe = aluminium_chloride_2}
+    {type = unlock_recipe, recipe = aluminium_chloride_2},
+    {type = unlock_recipe, recipe = sodium_aluminate_2},
+    {type = unlock_recipe, recipe = orthosilicic_acid_2},
+    {type = unlock_recipe, recipe = orthosilicic_acid_3}
 }
 
 -- ZINC

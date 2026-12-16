@@ -278,6 +278,7 @@ silicon_oxide_IV = "silicon-oxide-IV"
 calcium_silicate = "calcium-silicate"
 metasilicic_acid = "metasilicic-acid"
 orthosilicic_acid = "orthosilicic-acid"
+sodium_metasilicate = "sodium-metasilicate"
 silica_gel = "silica-gel"
 moist_silica_gel = "moist-silica-gel"
 TIMSABA.functions.create_items
@@ -309,6 +310,13 @@ TIMSABA.functions.create_items
         subgroup = is_silicon_chemistry,
         icon = graphics_silicon .. orthosilicic_acid .. ".png",
         order = k
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "Na[font=default-tiny-bold]2[/font]SiO[font=default-tiny-bold]3[/font]"} or nil,
+        name = sodium_metasilicate,
+        subgroup = is_silicon_chemistry,
+        icon = graphics_silicon .. sodium_metasilicate .. ".png",
+        order = l
     },
     -- CHEMISTRY BUILDINGS
     {
