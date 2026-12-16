@@ -409,7 +409,7 @@ data:extend
         --icon = graphics_vulcanus_tech .. tech_niobium_tungsten_molybdenum_processing .. ".png",
         icon_size = 64,
         --icon_size = 256,
-        prerequisites = {tech_niobium_smelting_1, metallurgic_science_pack},
+        prerequisites = {tech_niobium_smelting_1, metallurgic_science_pack, tech_powder_metallurgy_6},
         effects =
         {
             {type = unlock_recipe, recipe = niobium_tungsten_molybdenum_powder_mixture},
@@ -472,6 +472,8 @@ data:extend
 table.insert(data_technology[tech_advanced_ore_refining_6].prerequisites, tech_niobium_titanium_processing)
 table.insert(data_technology[tech_advanced_ore_refining_6].prerequisites, tech_niobium_iron_processing)
 table.insert(data_technology[tech_advanced_ore_refining_6].prerequisites, tech_niobium_tungsten_molybdenum_processing)
+
+table.insert(data_technology[tech_powder_metallurgy_7].prerequisites, tech_niobium_tungsten_molybdenum_processing)
 
 table.insert(data_technology[tech_bio_refugium_biter_6].prerequisites, tech_niobium_iron_processing)
 table.insert(data_technology[tech_bio_refugium_biter_6].prerequisites, tech_niobium_tungsten_molybdenum_processing)

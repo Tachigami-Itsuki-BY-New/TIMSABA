@@ -127,62 +127,42 @@ end
 
 local recycling_items =
 {
-    stone_pipe, stone_pipe_to_ground,
+    iron_plate, copper_plate,
+
     plastic_pipe, plastic_pipe_to_ground,
     ceramic_pipe, ceramic_pipe_to_ground,
     tungsten_pipe, tungsten_pipe_to_ground,
     copper_tungsten_pipe, copper_tungsten_pipe_to_ground,
     molybdenum_rhenium_pipe, molybdenum_rhenium_pipe_to_ground,
 
-    tungsten_gear_wheel, tungsten_bearing_ball, tungsten_bearing,
-    copper_tungsten_gear_wheel, copper_tungsten_bearing_ball, copper_tungsten_bearing,
-    molybdenum_gear_wheel, rhenium_bearing_ball, rhenium_bearing,
+    tungsten_gear_wheel,
 
     uranium_ore, uranium_235_fuel_cell,
     stone, stone_crushed_angels,
     tungsten_ore_bob, wolframite_ore,
-    concrete_brick, reinforced_concrete_brick
+    concrete_brick, reinforced_concrete_brick,
+
+    heat_shielding_tile,
+
+    silicon_cell_mods,
+
+    neodymium_magnet,
+
+    universe_precursor,
+
+    silica_arig,
+
+    polished_bismuth,
+
+    blue_dye, yellow_dye, magenta_dye, green_dye, red_dye, cyan_dye,
+
+    vanadium_oxide_V, vanadium_steel_plate,
+
+    biosynthesizer
 }
-
-if mods[muluna_mods] or mods[moshine_mods] then
-    table.insert(recycling_items, silicon_cell_mods)
-end
-
-if mods[moshine_mods] then
-    table.insert(recycling_items, neodymium_magnet)
-end
-
-if mods[panglia_mods] then
-    table.insert(recycling_items, universe_precursor)
-end
-
-if mods[arig_mods] then
-    table.insert(recycling_items, silica_arig)
-end
-
-if mods[hyarion_mods] then
-    table.insert(recycling_items, polished_bismuth)
-end
-
-if mods[tellus_mods] then
-    table.insert(recycling_items, blue_dye)
-    table.insert(recycling_items, yellow_dye)
-    table.insert(recycling_items, magenta_dye)
-    table.insert(recycling_items, green_dye)
-    table.insert(recycling_items, red_dye)
-    table.insert(recycling_items, cyan_dye)
-end
-
-if mods[shchierbin_mods] then
-    table.insert(recycling_items, vanadium_oxide_V)
-    table.insert(recycling_items, vanadium_steel_plate)
-end
-
-if mods[apia_carnova_mods] then
-    table.insert(recycling_items, biosynthesizer)
-end
-
 for _, name in ipairs(recycling_items) do
-    data_recipe[name .. _recycling].results = {{type = item, name = name, amount = 1, independent_probability = 0.25}}
-    data_recipe[name .. _recycling].main_product = ""
+    if data_recipe[name .. _recycling] then
+        data_recipe[name .. _recycling].results = {{type = item, name = name, amount = 1, independent_probability = 0.25}}
+        data_recipe[name .. _recycling].main_product = ""
+    end
 end

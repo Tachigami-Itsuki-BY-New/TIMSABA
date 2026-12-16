@@ -116,11 +116,11 @@ if mods[tellus_mods] then
     end
     if settings.startup[setting_dye_secondary_color].value then
         if settings.startup[setting_dye_pipes].value then
-            colored_recipe(orange_pipe, is_tellus_pipe, a, orange_dye, stone_pipe, 32)
-            colored_recipe(black_pipe,  is_tellus_pipe, z,  black_dye, stone_pipe, 32)
+            colored_recipe(orange_pipe, is_tellus_pipe, a, orange_dye, iron_pipe, 32)
+            colored_recipe(black_pipe,  is_tellus_pipe, z,  black_dye, iron_pipe, 32)
 
-            colored_recipe(orange_pipe_to_ground, is_tellus_pipe_to_ground, a, orange_dye, stone_pipe_to_ground, 8)
-            colored_recipe(black_pipe_to_ground,  is_tellus_pipe_to_ground, z,  black_dye, stone_pipe_to_ground, 8)
+            colored_recipe(orange_pipe_to_ground, is_tellus_pipe_to_ground, a, orange_dye, iron_pipe_to_ground, 8)
+            colored_recipe(black_pipe_to_ground,  is_tellus_pipe_to_ground, z,  black_dye, iron_pipe_to_ground, 8)
         end
         if settings.startup[setting_dye_stone_path].value then
             colored_recipe(orange_stone_brick, is_tellus_stone_brick, a, orange_dye, stone_brick, 4)

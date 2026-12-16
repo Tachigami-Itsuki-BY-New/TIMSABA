@@ -60,8 +60,141 @@ data:extend
             },
             time = 30
         }
+    }
+})
+
+-- ANGELS METALLURGY CASTING
+data:extend
+({
+    -- IRON and STEEL
+    {
+        localised_name = {"technology-name." .. tech_iron_casting_5},
+        localised_description = {"technology-description.angels-iron-casting"},
+        type = technology,
+        name = tech_iron_casting_5,
+        icon = "__reskins-assets-angels__/graphics/technology/casting/casting-iron.png",
+        icon_size = 256,
+        prerequisites = {tech_iron_casting_4, tech_chromium_smelting_1},
+        effects = {{type = unlock_recipe, recipe = iron_molten_5}},
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
     },
-    -- ANGELS METALLURGY CASTING
+    {
+        localised_name = {"technology-name." .. tech_steel_smelting_5},
+        localised_description = {"technology-description.angels-steel-smelting"},
+        type = technology,
+        name = tech_steel_smelting_5,
+        icon = "__reskins-assets-angels__/graphics/technology/casting/casting-steel.png",
+        icon_size = 256,
+        prerequisites = {tech_steel_smelting_4, tech_chromium_smelting_1},
+        effects = {{type = unlock_recipe, recipe = steel_molten_5}},
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    -- ALUMINIUM
+    {
+        localised_name = {"technology-name." .. tech_aluminium_casting_4},
+        localised_description = {"technology-description.angels-aluminium-casting"},
+        type = technology,
+        name = tech_aluminium_casting_4,
+        icon = "__reskins-assets-angels__/graphics/technology/casting/casting-aluminium.png",
+        icon_size = 256,
+        prerequisites = {tech_aluminium_casting_3, tech_chromium_smelting_1},
+        effects = {{type = unlock_recipe, recipe = aluminium_molten_4}},
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    -- COBALT-STEEL
+    {
+        localised_name = {"technology-name." .. tech_cobalt_steel_smelting_2},
+        localised_description = {"technology-description.angels-cobalt-steel-smelting"},
+        type = technology,
+        name = tech_cobalt_steel_smelting_2,
+        icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt.png",
+        icon_size = 256,
+        prerequisites = {tech_cobalt_steel_smelting_1, tech_metallurgy_4},
+        effects =
+        {
+            {type = unlock_recipe, recipe = cobalt_steel_gear_wheel_casting},
+            {type = unlock_recipe, recipe = cobalt_steel_bearing_ball_casting},
+            {type = unlock_recipe, recipe = cobalt_steel_bearing_casting}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    -- NITINOL
+    {
+        localised_name = {"technology-name." .. tech_nitinol_smelting_2},
+        localised_description = {"technology-description.angels-nitinol-smelting"},
+        type = technology,
+        name = tech_nitinol_smelting_2,
+        icon = "__reskins-assets-angels__/graphics/technology/casting/casting-nitinol.png",
+        icon_size = 256,
+        prerequisites = {tech_nitinol_smelting_1, tech_metallurgy_5},
+        effects =
+        {
+            {type = unlock_recipe, recipe = nitinol_gear_wheel_casting},
+            {type = unlock_recipe, recipe = nitinol_bearing_ball_casting},
+            {type = unlock_recipe, recipe = nitinol_bearing_casting}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    -- STONE
     {
         localised_name = {"technology-name.stone-smelting-4"},
         localised_description = {"technology-description.angels-stone-smelting"},
@@ -99,6 +232,8 @@ data:extend
         prerequisites = {tech_stone_smelting_4, space_science_pack},
         effects =
         {
+            {type = unlock_recipe, recipe = argon_gas},
+            {type = unlock_recipe, recipe = carbon_nanotube},
             {type = unlock_recipe, recipe = epoxy_resin_liquid},
             {type = unlock_recipe, recipe = adiponitrile_liquid},
             {type = unlock_recipe, recipe = hexamethylenediamine},
@@ -157,94 +292,60 @@ data:extend
                 },
             time = 30
         }
+    },
+    -- BUILDINGS
+    {
+        localised_name = {"technology-name.powder-metallurgy-6-3"},
+        localised_description = {"technology-description.angels-powder-metallurgy"},
+        type = technology,
+        name = tech_powder_metallurgy_6,
+        icon = "__angelssmeltinggraphics__/graphics/technology/sintering-oven-tech.png",
+        icon_size = 256,
+        prerequisites = {tech_powder_metallurgy_5, space_science_pack, tech_stone_smelting_5},
+        effects = {{type = unlock_recipe, recipe = sintering_oven_3}},
+        unit =
+        {
+            count = 200,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1},
+                {space_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    {
+        localised_name = {"technology-name.powder-metallurgy-7-4"},
+        localised_description = {"technology-description.angels-powder-metallurgy"},
+        type = technology,
+        name = tech_powder_metallurgy_7,
+        icon = "__angelssmeltinggraphics__/graphics/technology/sintering-oven-tech.png",
+        icon_size = 256,
+        prerequisites = {tech_powder_metallurgy_6, tech_stone_smelting_6},
+        effects = {{type = unlock_recipe, recipe = sintering_oven_4}},
+        unit =
+        {
+            count = 200,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1},
+                {space_science_pack, 1},
+                {electromagnetic_science_pack, 1},
+                {agricultural_science_pack, 1},
+                {metallurgic_science_pack, 1}
+            },
+            time = 30
+        }
     }
 })
-
--- ANGELS METALLURGY CASTING
-if settings.startup[setting_early_sintering_oven].value then
-    data:extend
-    ({
-        {
-            localised_name = {"technology-name.powder-metallurgy-6"},
-            localised_description = {"technology-description.angels-powder-metallurgy"},
-            type = technology,
-            name = tech_powder_metallurgy_6,
-            icon = "__angelssmeltinggraphics__/graphics/technology/sintering-oven-tech.png",
-            icon_size = 256,
-            prerequisites = {tech_powder_metallurgy_5, space_science_pack, tech_stone_smelting_5},
-            effects = {{type = unlock_recipe, recipe = sintering_oven_6}},
-            unit =
-            {
-                count = 200,
-                ingredients =
-                {
-                    {automation_science_pack, 1},
-                    {logistic_science_pack, 1},
-                    {chemical_science_pack, 1},
-                    {production_science_pack, 1},
-                    {utility_science_pack, 1},
-                    {space_science_pack, 1}
-                },
-                time = 30
-            }
-        }
-    })
-else
-    data:extend
-    ({
-        {
-            localised_name = {"technology-name.powder-metallurgy-6-3"},
-            localised_description = {"technology-description.angels-powder-metallurgy"},
-            type = technology,
-            name = tech_powder_metallurgy_6,
-            icon = "__angelssmeltinggraphics__/graphics/technology/sintering-oven-tech.png",
-            icon_size = 256,
-            prerequisites = {tech_powder_metallurgy_5, space_science_pack, tech_stone_smelting_5},
-            effects = {{type = unlock_recipe, recipe = sintering_oven_6}},
-            unit =
-            {
-                count = 200,
-                ingredients =
-                {
-                    {automation_science_pack, 1},
-                    {logistic_science_pack, 1},
-                    {chemical_science_pack, 1},
-                    {production_science_pack, 1},
-                    {utility_science_pack, 1},
-                    {space_science_pack, 1}
-                },
-                time = 30
-            }
-        },
-        {
-            localised_name = {"technology-name.powder-metallurgy-7-4"},
-            localised_description = {"technology-description.angels-powder-metallurgy"},
-            type = technology,
-            name = tech_powder_metallurgy_7,
-            icon = "__angelssmeltinggraphics__/graphics/technology/sintering-oven-tech.png",
-            icon_size = 256,
-            prerequisites = {tech_powder_metallurgy_6, electromagnetic_science_pack, agricultural_science_pack, metallurgic_science_pack},
-            effects = {{type = unlock_recipe, recipe = sintering_oven_7}},
-            unit =
-            {
-                count = 200,
-                ingredients =
-                {
-                    {automation_science_pack, 1},
-                    {logistic_science_pack, 1},
-                    {chemical_science_pack, 1},
-                    {production_science_pack, 1},
-                    {utility_science_pack, 1},
-                    {space_science_pack, 1},
-                    {electromagnetic_science_pack, 1},
-                    {agricultural_science_pack, 1},
-                    {metallurgic_science_pack, 1}
-                },
-                time = 30
-            }
-        }
-    })
-end
 
 data:extend
 ({
@@ -521,12 +622,12 @@ data:extend
         }
     },
     {
-        localised_name = {"technology-name.coal-processing-4"},
+        localised_name = {"technology-name." .. tech_coal_processing_4},
         localised_description = {"technology-description.angels-coal-processing"},
         type = technology,
         name = tech_coal_processing_4,
         icons = TIMSABA.functions.create_gas_tech_icon("CcCcCc"),
-        prerequisites = {tech_potassium_processing, tech_coal_processing_3, tech_nitrogen_processing_4},
+        prerequisites = {tech_coal_processing_3, tech_advanced_chemistry_4},
         effects =
         {
             {type = unlock_recipe, recipe = coal_tar_liquid},
@@ -534,10 +635,31 @@ data:extend
             {type = unlock_recipe, recipe = raw_graphite_block},
             {type = unlock_recipe, recipe = raw_graphite_block_2},
             {type = unlock_recipe, recipe = graphite_block},
+            {type = unlock_recipe, recipe = graphite_electrode}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1}
+            },
+            time = 15
+        }
+    },
+    {
+        localised_name = {"technology-name." .. tech_coal_processing_5},
+        localised_description = {"technology-description.angels-coal-processing"},
+        type = technology,
+        name = tech_coal_processing_5,
+        icons = TIMSABA.functions.create_gas_tech_icon("CcCcCc"),
+        prerequisites = {tech_potassium_processing, tech_coal_processing_4, tech_nitrogen_processing_4},
+        effects =
+        {
             {type = unlock_recipe, recipe = graphite_plate},
-            {type = unlock_recipe, recipe = graphite_electrode},
-            {type = unlock_recipe, recipe = argon_gas},
-            {type = unlock_recipe, recipe = carbon_nanotube},
             {type = unlock_recipe, recipe = graphene_oxide},
             {type = unlock_recipe, recipe = graphene}
         },
@@ -556,12 +678,12 @@ data:extend
         }
     },
     {
-        localised_name = {"technology-name.chlorine-processing-5"},
+        localised_name = {"technology-name." .. tech_chlorine_processing_5},
         localised_description = {"technology-description.angels-chlorine-processing"},
         type = technology,
         name = tech_chlorine_processing_5,
         icons = TIMSABA.functions.create_gas_tech_icon("ClClCl"),
-        prerequisites = {tech_chlorine_processing_4, utility_science_pack},
+        prerequisites = {tech_chlorine_processing_4, tech_advanced_chemistry_5},
         effects = {{type = unlock_recipe, recipe = calcium_chloride_angels}},
         unit =
         {

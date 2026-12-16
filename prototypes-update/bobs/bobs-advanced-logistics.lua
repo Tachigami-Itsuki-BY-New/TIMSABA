@@ -65,6 +65,13 @@ data_recipe[programmable_speaker].ingredients =
 }
 
 data_rail_planner[rail].stack_size = 200
+data_recipe[rail].ingredients =
+{
+    {type = item, name = wood, amount = 1},
+    {type = item, name = stone, amount = 1},
+    {type = item, name = steel_rod, amount = 2},
+    {type = item, name = steel_plate, amount = 1}
+}
 
 local rail_ramp = "rail-ramp"
 data_rail_planner[rail_ramp].stack_size = 32
@@ -72,9 +79,9 @@ data_rail_planner[rail_ramp].weight = 31250
 data_recipe[rail_ramp].energy_required = 8
 data_recipe[rail_ramp].ingredients =
 {
-    {type = item, name = rail,                amount = 8},
+    {type = item, name = rail, amount = 8},
     {type = item, name = reinforced_concrete, amount = 128},
-    {type = item, name = steel_plate,         amount = 16}
+    {type = item, name = steel_plate, amount = 16}
 }
 
 local rail_support = "rail-support"
@@ -84,7 +91,7 @@ data_recipe[rail_support].energy_required = 4
 data_recipe[rail_support].ingredients =
 {
     {type = item, name = reinforced_concrete, amount = 32},
-    {type = item, name = steel_plate,         amount = 16}
+    {type = item, name = steel_plate, amount = 16}
 }
 
 local train_stop = "train-stop"
@@ -93,9 +100,9 @@ data_item[train_stop].weight = 62500
 data_recipe[train_stop].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = iron_plate,         amount = 8},
-    {type = item, name = iron_rod,           amount = 8},
-    {type = item, name = steel_plate,        amount = 4}
+    {type = item, name = iron_plate, amount = 8},
+    {type = item, name = steel_rod, amount = 8},
+    {type = item, name = steel_plate, amount = 4}
 }
 
 local rail_signal = "rail-signal"
@@ -104,7 +111,7 @@ data_item[rail_signal].weight = 15625
 data_recipe[rail_signal].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 1},
-    {type = item, name = iron_plate,         amount = 4}
+    {type = item, name = iron_plate, amount = 4}
 }
 
 local rail_chain_signal = "rail-chain-signal"
@@ -113,7 +120,7 @@ data_item[rail_chain_signal].weight = 15625
 data_recipe[rail_chain_signal].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 1},
-    {type = item, name = iron_plate,         amount = 4}
+    {type = item, name = iron_plate, amount = 4}
 }
 
 local locomotives =

@@ -16,7 +16,6 @@ if settings.startup[setting_dynamic_pipe_to_ground] and settings.startup[setting
 
     remove_pipe_from_recipe(iron_pipe_to_ground, iron_pipe)
     remove_pipe_from_recipe(copper_pipe_to_ground, copper_pipe)
-    remove_pipe_from_recipe(stone_pipe_to_ground, stone_pipe)
     remove_pipe_from_recipe(bronze_pipe_to_ground, bronze_pipe)
     remove_pipe_from_recipe(steel_pipe_to_ground, steel_pipe)
     remove_pipe_from_recipe(plastic_pipe_to_ground, plastic_pipe)
@@ -32,7 +31,6 @@ if settings.startup[setting_dynamic_pipe_to_ground] and settings.startup[setting
     ({
         iron_pipe_to_ground,
         copper_pipe_to_ground,
-        stone_pipe_to_ground,
         bronze_pipe_to_ground,
         steel_pipe_to_ground,
         plastic_pipe_to_ground,

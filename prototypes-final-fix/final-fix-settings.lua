@@ -116,3 +116,37 @@ for _, resource in pairs(data_resource) do
         end
     end
 end
+
+-- VOLUME PIPE and STORAGE TANK
+for _, pipe in pairs(data_pipe) do
+    if pipe.fluid_box and pipe.fluid_box.volume then
+        pipe.fluid_box.volume = 60
+    end
+end
+for _, pipe in pairs(data_pipe_to_ground) do
+    if pipe.fluid_box and pipe.fluid_box.volume then
+        pipe.fluid_box.volume = 240
+    end
+end
+for _, storage_tank in pairs(data_storage_tank) do
+    if storage_tank.fluid_box and storage_tank.fluid_box.volume then
+        storage_tank.fluid_box.volume = storage_tank.fluid_box.volume * 4
+    end
+end
+for _, wagon_fluid in pairs(data_wagon_fluid) do
+    if wagon_fluid.capacity then
+        wagon_fluid.capacity = wagon_fluid.capacity * 4
+    end
+end
+
+-- TECHNOLOGY
+for _, tech in pairs(data_technology) do
+    if tech.prerequisites then
+        for i = #tech.prerequisites, 1, -1 do
+            local prereq_name = tech.prerequisites[i]
+            if not data_technology[prereq_name] then
+                table.remove(tech.prerequisites, i)
+            end
+        end
+    end
+end

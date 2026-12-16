@@ -139,15 +139,15 @@ TIMSABA.functions.create_recipes
         ingredients =
         {
             {type = fluid, name = potassium_chloride_solution, amount = 240},
-            {type = item, name = electrode, amount = 1}
+            {type = item, name = graphite_electrode, amount = 1}
         },
         results =
         {
             {type = item, name = potassium_hydroxide, amount = 16},
             {type = fluid, name = hydrogen_angels, amount = 120},
             {type = fluid, name = chlorine_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = graphite_electrode, amount = 1, independent_probability = 0.875},
+            {type = item, name = graphite_chips, amount = 1, independent_probability = 0.125}
         },
         main_product = potassium_hydroxide
     },

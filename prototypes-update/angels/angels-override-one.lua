@@ -548,7 +548,13 @@ for _, BUILD in pairs(blast_furnaces) do
             production_type = input,
             pipe_covers = pipecoverspictures(),
             volume = 120,
-            pipe_connections = {{flow_direction = input, position = {0, -2}, direction = defines.direction.north}}
+            pipe_connections = {{flow_direction = input, position = {-1, -2}, direction = defines.direction.north}}
+        },
+        {
+            production_type = input,
+            pipe_covers = pipecoverspictures(),
+            volume = 120,
+            pipe_connections = {{flow_direction = input, position = {1, -2}, direction = defines.direction.north}}
         },
         {
             production_type = output,
@@ -732,83 +738,39 @@ strand_casting_machine_recipe(strand_casting_machine_2, brass_gear_wheel, advanc
 strand_casting_machine_recipe(strand_casting_machine_3, titanium_gear_wheel, processing_unit, titanium_pipe, reinforced_concrete_brick, titanium_plate_bob, strand_casting_machine_2)
 strand_casting_machine_recipe(strand_casting_machine_4, copper_tungsten_gear_wheel, advanced_processing_unit, copper_tungsten_pipe, reinforced_titanium_concrete_brick, copper_tungsten_plate_bob, strand_casting_machine_3)
 
-if settings.startup[setting_early_sintering_oven].value then
-    local sintering_ovens =
-    {
-        {name = sintering_oven_1, crafting_speed = 1, energy_usage = 120, order = a},
-        {name = sintering_oven_2, crafting_speed = 2, energy_usage = 240, order = b},
-        {name = sintering_oven_3, crafting_speed = 3, energy_usage = 360, order = c},
-        {name = sintering_oven_4, crafting_speed = 4, energy_usage = 480, order = d},
-        {name = sintering_oven_5, crafting_speed = 5, energy_usage = 600, order = e}
-    }
-    for _, BUILD in pairs(sintering_ovens) do
-        data_item[BUILD.name].order = BUILD.order
-        data_item[BUILD.name].stack_size = 32
-        data_item[BUILD.name].weight = 31250
-        data_recipe[BUILD.name].order = BUILD.order
-        data_recipe[BUILD.name].energy_required = 4
-        data_assembling[BUILD.name].order = BUILD.order
-        data_assembling[BUILD.name].crafting_speed = BUILD.crafting_speed
-        data_assembling[BUILD.name].module_slots = BUILD.crafting_speed
-        data_assembling[BUILD.name].energy_usage = ((BUILD.energy_usage * 4) - (BUILD.crafting_speed * drain)) .. kW
-        data_assembling[BUILD.name].energy_source.emissions_per_minute.pollution = BUILD.crafting_speed
-        data_assembling[BUILD.name].energy_source.drain = (BUILD.crafting_speed * drain) .. kW
-        data_assembling[BUILD.name].heating_energy = data_assembling[assembling_machine_1].heating_energy
-    end
-    local function sintering_oven_recipe(name, circuit, brick, plate, sintering_oven)
-        local ingredients =
-        {
-            {type = item, name = circuit, amount = 4},
-            {type = item, name = brick, amount = 64},
-            {type = item, name = plate, amount = 32}
-        }
-        if sintering_oven then
-            table.insert(ingredients, {type = item, name = sintering_oven, amount = 1})
-        end
-        data_recipe[name].ingredients = ingredients
-    end
-    sintering_oven_recipe(sintering_oven_1,      basic_circuit_board,                        stone_brick,                iron_plate)
-    sintering_oven_recipe(sintering_oven_2,       electronic_circuit,                         clay_brick,          bronze_plate_bob, sintering_oven_1)
-    sintering_oven_recipe(sintering_oven_3,         advanced_circuit,                     concrete_brick,       aluminium_plate_bob, sintering_oven_2)
-    sintering_oven_recipe(sintering_oven_4,          processing_unit,          reinforced_concrete_brick,        titanium_plate_bob, sintering_oven_3)
-    sintering_oven_recipe(sintering_oven_5, advanced_processing_unit, reinforced_titanium_concrete_brick, copper_tungsten_plate_bob, sintering_oven_4)
-    bobmods.lib.recipe.update_recycling_recipe({sintering_oven_1, sintering_oven_2, sintering_oven_3, sintering_oven_4, sintering_oven_5})
-else
-    local sintering_ovens =
-    {
-        {name = sintering_oven_4, crafting_speed = 1, energy_usage = 120, order = a},
-        {name = sintering_oven_5, crafting_speed = 2, energy_usage = 240, order = b}
-    }
-    for _, BUILD in pairs(sintering_ovens) do
-        data_item[BUILD.name].order = BUILD.order
-        data_item[BUILD.name].stack_size = 32
-        data_item[BUILD.name].weight = 31250
-        data_recipe[BUILD.name].order = BUILD.order
-        data_recipe[BUILD.name].energy_required = 4
-        data_assembling[BUILD.name].order = BUILD.order
-        data_assembling[BUILD.name].crafting_speed = BUILD.crafting_speed
-        data_assembling[BUILD.name].module_slots = BUILD.crafting_speed
-        data_assembling[BUILD.name].energy_usage = ((BUILD.energy_usage * 4) - (BUILD.crafting_speed * drain)) .. kW
-        data_assembling[BUILD.name].energy_source.emissions_per_minute.pollution = BUILD.crafting_speed
-        data_assembling[BUILD.name].energy_source.drain = (BUILD.crafting_speed * drain) .. kW
-        data_assembling[BUILD.name].heating_energy = data_assembling[assembling_machine_1].heating_energy
-    end
-    local function sintering_oven_recipe(name, circuit, brick, plate, sintering_oven)
-        local ingredients =
-        {
-            {type = item, name = circuit, amount = 4},
-            {type = item, name = brick, amount = 64},
-            {type = item, name = plate, amount = 32}
-        }
-        if sintering_oven then
-            table.insert(ingredients, {type = item, name = sintering_oven, amount = 1})
-        end
-        data_recipe[name].ingredients = ingredients
-    end
-    sintering_oven_recipe(sintering_oven_4,          processing_unit,        titanium_plate_bob,          reinforced_concrete_brick)
-    sintering_oven_recipe(sintering_oven_5, advanced_processing_unit, copper_tungsten_plate_bob, reinforced_titanium_concrete_brick, sintering_oven_4)
-    bobmods.lib.recipe.update_recycling_recipe({sintering_oven_4, sintering_oven_5})
+local sintering_ovens =
+{
+    {name = sintering_oven_1, crafting_speed = 1, energy_usage = 120, order = a},
+    {name = sintering_oven_2, crafting_speed = 2, energy_usage = 240, order = b}
+}
+for _, BUILD in pairs(sintering_ovens) do
+    data_item[BUILD.name].order = BUILD.order
+    data_item[BUILD.name].stack_size = 32
+    data_item[BUILD.name].weight = 31250
+    data_recipe[BUILD.name].order = BUILD.order
+    data_recipe[BUILD.name].energy_required = 4
+    data_assembling[BUILD.name].order = BUILD.order
+    data_assembling[BUILD.name].crafting_speed = BUILD.crafting_speed
+    data_assembling[BUILD.name].module_slots = BUILD.crafting_speed
+    data_assembling[BUILD.name].energy_usage = ((BUILD.energy_usage * 4) - (BUILD.crafting_speed * drain)) .. kW
+    data_assembling[BUILD.name].energy_source.emissions_per_minute.pollution = BUILD.crafting_speed
+    data_assembling[BUILD.name].energy_source.drain = (BUILD.crafting_speed * drain) .. kW
+    data_assembling[BUILD.name].heating_energy = data_assembling[assembling_machine_1].heating_energy
 end
+local function sintering_oven_recipe(name, circuit, brick, plate, sintering_oven)
+    local ingredients =
+    {
+        {type = item, name = circuit, amount = 4},
+        {type = item, name = brick, amount = 64},
+        {type = item, name = plate, amount = 32}
+    }
+    if sintering_oven then
+        table.insert(ingredients, {type = item, name = sintering_oven, amount = 1})
+    end
+    data_recipe[name].ingredients = ingredients
+end
+sintering_oven_recipe(sintering_oven_1,          processing_unit,        titanium_plate_bob,          reinforced_concrete_brick)
+sintering_oven_recipe(sintering_oven_2, advanced_processing_unit, copper_tungsten_plate_bob, reinforced_titanium_concrete_brick, sintering_oven_1)
 
 -- ANGELS WATER TREATMENT
 local water_treatments =
@@ -1642,6 +1604,8 @@ bobmods.lib.recipe.update_recycling_recipe
     strand_casting_machine_2,
     strand_casting_machine_3,
     strand_casting_machine_4,
+    sintering_oven_1,
+    sintering_oven_2,
     seafloor_pump,
     offshore_pump,
     ground_water_pump,

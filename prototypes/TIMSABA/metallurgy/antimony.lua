@@ -260,7 +260,7 @@ TIMSABA.functions.create_recipes
         main_product = antimony_chloride_III
     },
     {
-        localsied_name = {"item-name." .. antimony_chloride_III},
+        localised_name = {"item-name." .. antimony_chloride_III},
         name = antimony_chloride_III_2,
         categories = {angels_chemical_smelting_4},
         subgroup = is_antimony_chemistry,
@@ -276,7 +276,7 @@ TIMSABA.functions.create_recipes
         main_product = antimony_chloride_III
     },
     {
-        localsied_name = {"item-name." .. antimony_chloride_III},
+        localised_name = {"item-name." .. antimony_chloride_III},
         name = antimony_chloride_III_3,
         categories = {angels_chemical_smelting_4},
         subgroup = is_antimony_chemistry,

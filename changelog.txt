@@ -1,10 +1,36 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.18
+Date: 16.12.2026
+  Features:
+    - [All] Added new items.
+    - [All] Added new recipes.
+
+  Changes:
+    - [All] Changed mod setting "Rebalance Belts and Pipes". Uniform range for all Underground Belts: 16
+    - [All] Deleted addon "Early Sintering Oven".
+
+  Balancing:
+    - [All] Balanced from the branchs "Pipe", "Gear Wheel", "Bearing", "Slag Sorting", "Stone Sorting" and "Wire".
+    - [All] Deleted Stone Pipe and Stone Pipe to Ground.
+
+  Bugfixes:
+    - [All] Fixed errors described in the issue #447.
+    - [All] Fixed errors described in the issue #449.
+
+  Modding:
+    - [Mods] Updated "Better Asteroid Belt" mod dependency to version 1.0.18.
+    - [Mods] Updated "Muluna, Moon of Nauvis" mod dependency to version 2.9.19.
+    - [Mods] Updated "Planet Paracelsin" mod dependency to version 1.13.6.
+    - [Mods] Updated "Planet Muria" mod dependency to version 1.11.9.
+    - [Mods] Updated "Lignumis" mod dependency to version 2.13.4.
+    - [Mods] Updated "Aegis & Bellicos" mod dependency to version 0.5.1.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.17
 Date: 10.12.2026
   Features:
     - [All] Added new items.
     - [All] Added new recipes.
-    - [All] Added new mod setting (Efficiency modules to electrolyzers).
+    - [All] Added mod setting "Efficiency modules to Electrolyzers".
 
   Changes:
     - [All] Electrolyzers can no longer use productivity modules.
@@ -51,7 +77,7 @@ Date: 06.12.2026
     - [All] Recipe Nitric Gasses from Sodium Nitrate Solution replaced with recipe Sodium Sulfate Solution 3.
     - [All] Increased for T2–T5 Radars, the constant surveillance radius.
     - [All] Recipe Desulfurization of Coal replaced with recipe Advanced Decomposition of Coal Crushed.
-    - [All] Removed the Desulfurization of Coke recipe.
+    - [All] Deleted the Desulfurization of Coke recipe.
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.14
 Date: 03.12.2026
@@ -203,7 +229,7 @@ Date: 17.11.2026
 Version: 2.0.3
 Date: 15.11.2026
   Changes:
-    - [All] Removed spoiling from puffer eggs.
+    - [All] Deleted spoiling from puffer eggs.
 
   Bugfixes:
     - [All] Fixed an error where the recipe for Tinned Wire required water instead of purified water.

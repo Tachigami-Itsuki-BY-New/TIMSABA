@@ -38,58 +38,6 @@ data:extend
 ({
     {
         type = corpse,
-        name = stone_pipe .. _remnants,
-        icon = "__boblogistics__/graphics/icons/pipe/stone-pipe.png",
-        flags = {flag_placeable_neutral, flag_not_on_map},
-        hidden_in_factoriopedia = true,
-        subgroup = is_energy_pipe_distribution_remnants,
-        order = "a-d-a",
-        collision_box = {{-0.4, -0.4}, {0.4, 0.4}},
-        selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
-        selectable_in_game = false,
-        time_before_removed = 15 * minute,
-        expires = false,
-        final_render_layer = remnants,
-        remove_on_tile_placement = false,
-        animation = make_rotated_animation_variations_from_sheet(2,
-        {
-            filename = "__TIMSABA__/graphics/entity/pipes/stone/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
-            width = 122,
-            height = 120,
-            line_length = 1,
-            direction_count = 2,
-            shift = util.by_pixel(1.5, 2.5),
-            scale = 0.5
-        })
-    },
-    {
-        type = corpse,
-        name = stone_pipe_to_ground .. _remnants,
-        icon = "__boblogistics__/graphics/icons/pipe/stone-pipe-to-ground.png",
-        flags = {flag_placeable_neutral, flag_not_on_map},
-        hidden_in_factoriopedia = true,
-        subgroup = is_energy_pipe_distribution_remnants,
-        order = "a-d-a",
-        collision_box = {{-0.4, -0.4}, {0.4, 0.4}},
-        selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
-        selectable_in_game = false,
-        time_before_removed = 15 * minute,
-        expires = false,
-        final_render_layer = remnants,
-        remove_on_tile_placement = false,
-        animation =
-        {
-            filename = "__TIMSABA__/graphics/entity/pipes/stone/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
-            width = 90,
-            height = 80,
-            line_length = 1,
-            direction_count = 1,
-            shift = util.by_pixel(0.5, -3),
-            scale = 0.5
-        }
-    },
-    {
-        type = corpse,
         name = nitinol_pipe .. _remnants,
         icon = "__boblogistics__/graphics/icons/pipe/nitinol-pipe.png",
         flags = {flag_placeable_neutral, flag_not_on_map},

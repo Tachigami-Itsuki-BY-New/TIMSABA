@@ -531,14 +531,15 @@ data:extend
         name = tech_molybdenum_smelting_2,
         icon = graphics_molybdenum_smelting_tech,
         icon_size = 256,
-        prerequisites = {tech_powellite_processing_2, tech_molybdenum_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_potassium_processing},
+        prerequisites = {tech_powellite_processing_2, tech_molybdenum_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_powder_metallurgy_6},
         effects =
         {
             {type = unlock_recipe, recipe = molybdenum_processed},
             {type = unlock_recipe, recipe = potassium_molybdate},
             {type = unlock_recipe, recipe = molybdenum_chloride_III_solution},
             {type = unlock_recipe, recipe = molybdic_acid},
-            {type = unlock_recipe, recipe = molybdenum_oxide_VI_2}
+            {type = unlock_recipe, recipe = molybdenum_oxide_VI_2},
+            {type = unlock_recipe, recipe = molybdenum_gear_wheel .. "-casting"}
         },
         unit =
         {
@@ -641,7 +642,7 @@ data:extend
         name = tech_rhenium_smelting_2,
         icon = graphics_rhenium_tech,
         icon_size = 256,
-        prerequisites = {tech_rhenium_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5},
+        prerequisites = {tech_rhenium_smelting_1, tech_molybdenite_processing_2, tech_ore_processing_5, tech_powder_metallurgy_6},
         effects =
         {
             {type = unlock_recipe, recipe = rhenium_processed},
@@ -649,7 +650,9 @@ data:extend
             {type = unlock_recipe, recipe = rhenium_oxide_IV},
             {type = unlock_recipe, recipe = rhenium_oxide_VI_2},
             {type = unlock_recipe, recipe = potassium_perrhenate},
-            {type = unlock_recipe, recipe = rhenium_powder_2}
+            {type = unlock_recipe, recipe = rhenium_powder_2},
+            {type = unlock_recipe, recipe = rhenium_bearing_ball .. "-casting"},
+            {type = unlock_recipe, recipe = rhenium_bearing .. "-casting"}
         },
         unit =
         {
@@ -761,7 +764,7 @@ data:extend
         type = technology,
         name = tech_potassium_processing,
         icons = TIMSABA.functions.create_gas_tech_icon("KKK"),
-        prerequisites = {tech_water_treatment_4},
+        prerequisites = {tech_water_treatment_4, tech_coal_processing_4},
         effects =
         {
             {type = unlock_recipe, recipe = carnallite_reprocessing},
@@ -816,7 +819,7 @@ data:extend
         type = technology,
         name = tech_phosphorus_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),
-        prerequisites = {tech_advanced_ore_refining_3, tech_metallurgy_4},
+        prerequisites = {tech_coal_processing_3, tech_chlorine_processing_3, tech_sulfur_processing_3, production_science_pack},
         effects =
         {
             {type = unlock_recipe, recipe = calcium_phosphate},

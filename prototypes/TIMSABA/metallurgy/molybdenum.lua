@@ -105,8 +105,8 @@ TIMSABA.barreling.add_dangerous_fluid(molybdenum_chloride_III_solution)
 TIMSABA.barreling.add_dangerous_fluid(molybdenum_fluoride_IV)
 
 -- RECIPE
-molybdenum_powder_2 = "timsaba-molybdenum-powder-2"
-molybdenum_oxide_VI_2 = "timsaba-molybdenum-oxide-VI-2"
+molybdenum_powder_2 = molybdenum_powder .. "-2"
+molybdenum_oxide_VI_2 = molybdenum_oxide_VI .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -149,6 +149,7 @@ TIMSABA.functions.create_recipes
         main_product = molybdenum_powder
     },
     {
+        localised_name = {"item-name." .. molybdenum_powder},
         name = molybdenum_powder_2,
         categories = {angels_chemical_smelting_4},
         subgroup = is_molybdenum,
@@ -184,6 +185,7 @@ TIMSABA.functions.create_recipes
         main_product = molybdenum_oxide_VI
     },
     {
+        localised_name = {"item-name." .. molybdenum_oxide_VI},
         name = molybdenum_oxide_VI_2,
         categories = {angels_blast_smelting_4},
         subgroup = is_molybdenum_chemistry,

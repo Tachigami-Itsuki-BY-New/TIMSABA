@@ -16,7 +16,7 @@ data:extend
         subgroup = is_pipe,
         icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe .. ".png",
         icon_size = 64,
-        order = m,
+        order = l,
         flags = {flag_placeable_neutral, flag_player_creation},
         minable = {mining_time = 0.5, result = molybdenum_rhenium_pipe},
         max_health = 350,
@@ -54,7 +54,7 @@ data:extend
         subgroup = is_pipe_to_ground,
         icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe_to_ground .. ".png",
         icon_size = 64,
-        order = m,
+        order = l,
         flags = {flag_placeable_neutral, flag_player_creation},
         minable = {mining_time = 0.5, result = molybdenum_rhenium_pipe_to_ground},
         max_health = 400,
@@ -109,10 +109,6 @@ if mods["space-age"] then
     end
     data_pipe[molybdenum_rhenium_pipe].fluid_box.pipe_covers_frozen = frozenpatch2()
     data_pipe_to_ground[molybdenum_rhenium_pipe_to_ground].fluid_box.pipe_covers_frozen = frozenpatch2()
-end
-
-if settings.startup[setting_bobmods_logistics_ugdistanceoverhaul].value then
-    bobmods.logistics.set_pipe_distance(molybdenum_rhenium_pipe_to_ground, 6)
 end
 
 if not reskins or not reskins.lib then

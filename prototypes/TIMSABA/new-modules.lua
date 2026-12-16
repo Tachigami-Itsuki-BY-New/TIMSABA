@@ -125,7 +125,6 @@ if mods[bobmodules] then
                 subgroup = subgroup,
                 order = order,
                 auto_recycle = true,
-                allow_productivity = true,
                 allow_quality = true,
                 energy_required = 32,
                 ingredients =
@@ -174,7 +173,6 @@ if mods[bobmodules] then
                 subgroup = is_agricultural_module,
                 order = order,
                 auto_recycle = true,
-                allow_productivity = true,
                 allow_quality = true,
                 energy_required = 32,
                 ingredients =

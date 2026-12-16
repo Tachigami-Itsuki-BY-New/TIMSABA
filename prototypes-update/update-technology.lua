@@ -12,11 +12,6 @@ if settings.startup[setting_flow_control_new].value then
         {type = unlock_recipe, recipe = copper_pipe .. _straight},
         {type = unlock_recipe, recipe = copper_pipe .. _elbow},
         {type = unlock_recipe, recipe = copper_pipe .. _junction},
-        {type = unlock_recipe, recipe = stone_pipe},
-        {type = unlock_recipe, recipe = stone_pipe_to_ground},
-        {type = unlock_recipe, recipe = stone_pipe .. _straight},
-        {type = unlock_recipe, recipe = stone_pipe .. _elbow},
-        {type = unlock_recipe, recipe = stone_pipe .. _junction},
         {type = unlock_recipe, recipe = offshore_pump},
         {type = unlock_recipe, recipe = boiler_1},
         {type = unlock_recipe, recipe = steam_engine_1}
@@ -28,8 +23,6 @@ else
         {type = unlock_recipe, recipe = iron_pipe_to_ground},
         {type = unlock_recipe, recipe = copper_pipe},
         {type = unlock_recipe, recipe = copper_pipe_to_ground},
-        {type = unlock_recipe, recipe = stone_pipe},
-        {type = unlock_recipe, recipe = stone_pipe_to_ground},
         {type = unlock_recipe, recipe = offshore_pump},
         {type = unlock_recipe, recipe = boiler_1},
         {type = unlock_recipe, recipe = steam_engine_1}
@@ -131,6 +124,14 @@ data_technology[tech_lamp].prerequisites = {tech_rubbers}
 table.insert(data_technology[tech_lamp].unit.ingredients, {logistic_science_pack, 1})
 
 data_technology["circuit-network"].prerequisites = {tech_rubbers}
+
+data_technology[tech_railway].effects =
+{
+    {type = unlock_recipe, recipe = steel_rod},
+    {type = unlock_recipe, recipe = rail},
+    {type = unlock_recipe, recipe = locomotive_1},
+    {type = unlock_recipe, recipe = cargo_wagon_1}
+}
 
 if data_technology[tech_robotics_1] then
     if mods[bobmodules] then
@@ -506,7 +507,7 @@ if mods[bobtech] then
     data_technology[transport_science_pack].prerequisites = {tech_robots_1, "bob-bulk-inserter-2", roboport_eq_2, vehicle_roboport_eq_2, tech_robo_modular_2, tech_fluid_handling_2, "bob-railway-2", tech_electric_substation_2, tech_electric_pole_2}
 end
 
-data_technology[production_science_pack].prerequisites = {"railway", tech_advanced_material_processing_2, productivity_module_1}
+data_technology[production_science_pack].prerequisites = {tech_railway, tech_advanced_material_processing_2, productivity_module_1}
 
 table.insert(data_technology[advanced_circuit].prerequisites, tech_iron_smelting_2)
 table.insert(data_technology[advanced_circuit].prerequisites, tech_rubbers)
@@ -1135,6 +1136,7 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = ore_senaite .. _sorting},
         {type = unlock_recipe, recipe = ore_franckeite .. _sorting},
         {type = unlock_recipe, recipe = crushed_stone_sorting_1},
+        {type = unlock_recipe, recipe = sand_sorting_1},
         {type = unlock_recipe, recipe = crushed_jivolite},
         {type = unlock_recipe, recipe = crushed_crotinnium},
         {type = unlock_recipe, recipe = crushed_senaite},
@@ -1161,6 +1163,7 @@ else
         {type = unlock_recipe, recipe = ore_franckeite .. _sorting},
         {type = unlock_recipe, recipe = slag_sorting_1},
         {type = unlock_recipe, recipe = crushed_stone_sorting_1},
+        {type = unlock_recipe, recipe = sand_sorting_1},
         {type = unlock_recipe, recipe = crushed_jivolite},
         {type = unlock_recipe, recipe = crushed_crotinnium},
         {type = unlock_recipe, recipe = crushed_senaite},
@@ -1182,6 +1185,7 @@ data_technology[tech_ore_floatation].effects =
     {type = unlock_recipe, recipe = ore_floatation_cell_1},
     {type = unlock_recipe, recipe = slag_sorting_2},
     {type = unlock_recipe, recipe = crushed_stone_sorting_2},
+    {type = unlock_recipe, recipe = sand_sorting_2},
     {type = unlock_recipe, recipe = chunk_saphirite},
     {type = unlock_recipe, recipe = chunk_jivolite},
     {type = unlock_recipe, recipe = chunk_stiratite},
@@ -1205,6 +1209,7 @@ data_technology[tech_ore_leaching].effects =
     {type = unlock_recipe, recipe = ore_leaching_plant_1},
     {type = unlock_recipe, recipe = slag_sorting_3},
     {type = unlock_recipe, recipe = crushed_stone_sorting_3},
+    {type = unlock_recipe, recipe = sand_sorting_3},
     {type = unlock_recipe, recipe = crystal_saphirite},
     {type = unlock_recipe, recipe = crystal_jivolite},
     {type = unlock_recipe, recipe = crystal_stiratite},
@@ -1223,11 +1228,12 @@ data_technology[tech_ore_leaching].effects =
     {type = unlock_recipe, recipe = crystal_franckeite .. _sorting}
 }
 
-table.insert(data_technology[tech_ore_refining].prerequisites, tech_phosphorus_processing_1)
 data_technology[tech_ore_refining].effects =
 {
     {type = unlock_recipe, recipe = ore_refinery_1},
+    {type = unlock_recipe, recipe = slag_sorting_4},
     {type = unlock_recipe, recipe = crushed_stone_sorting_4},
+    {type = unlock_recipe, recipe = sand_sorting_4},
     {type = unlock_recipe, recipe = calcium_carbide},
     {type = unlock_recipe, recipe = calcium_hydroxide},
     {type = unlock_recipe, recipe = calcium_chloride_solution},
@@ -1356,8 +1362,7 @@ data_technology[tech_advanced_ore_refining_4].effects =
     {type = unlock_recipe, recipe = thorium_ore_recipe},
     {type = unlock_recipe, recipe = chromium_ore_recipe},
     {type = unlock_recipe, recipe = tungsten_ore_recipe},
-    {type = unlock_recipe, recipe = platinum_ore_recipe},
-    {type = unlock_recipe, recipe = crystal_dust_sorting}
+    {type = unlock_recipe, recipe = platinum_ore_recipe}
 }
 
 table.insert(data_technology[tech_advanced_ore_refining_5].prerequisites, tech_molybdenum_processing)
@@ -1625,7 +1630,11 @@ data_technology[tech_aluminium_smelting_2].effects =
     {type = unlock_recipe, recipe = aluminium_sulfate},
     {type = unlock_recipe, recipe = aluminium_hydroxide_2},
     {type = unlock_recipe, recipe = aluminium_powder},
-    {type = unlock_recipe, recipe = aluminium_chloride}
+    {type = unlock_recipe, recipe = aluminium_chloride},
+    {type = unlock_recipe, recipe = aluminium_fluoride},
+    {type = unlock_recipe, recipe = aluminium_sulfate_2},
+    {type = unlock_recipe, recipe = aluminium_chloride_solution_3},
+    {type = unlock_recipe, recipe = aluminium_hydroxide_3}
 }
 
 data_technology[tech_aluminium_smelting_3].effects =
@@ -1634,7 +1643,10 @@ data_technology[tech_aluminium_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_aluminate},
     {type = unlock_recipe, recipe = aluminium_chloride_solution_2},
     {type = unlock_recipe, recipe = aluminium_oxide_2},
-    {type = unlock_recipe, recipe = aluminium_chloride_2}
+    {type = unlock_recipe, recipe = aluminium_chloride_2},
+    {type = unlock_recipe, recipe = sodium_aluminate_2},
+    {type = unlock_recipe, recipe = orthosilicic_acid_2},
+    {type = unlock_recipe, recipe = orthosilicic_acid_3}
 }
 
 -- ZINC
@@ -1709,7 +1721,7 @@ data_technology[tech_titanium_smelting_2].effects =
     {type = unlock_recipe, recipe = titanium_powder}
 }
 
-data_technology[tech_titanium_smelting_3].prerequisites = {tech_ore_processing_4, tech_titanium_smelting_2, tech_bio_processing_blue, tech_potassium_processing, tech_sulfur_processing_3, tech_manganese_smelting_3}
+data_technology[tech_titanium_smelting_3].prerequisites = {tech_ore_processing_4, tech_titanium_smelting_2, tech_bio_processing_blue, tech_potassium_processing, tech_sulfur_processing_3}
 data_technology[tech_titanium_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = titanium_pellet},
@@ -1802,22 +1814,29 @@ data_technology[tech_tungsten_smelting_1].effects =
     {type = unlock_recipe, recipe = silane_gas_from_magnesium_silicide}
 }
 
-data_technology[tech_tungsten_smelting_2].prerequisites = {tech_metallurgy_5, tech_ore_processing_4}
+data_technology[tech_tungsten_smelting_2].prerequisites = {tech_metallurgy_5, tech_ore_processing_4, tech_powder_metallurgy_5}
 data_technology[tech_tungsten_smelting_2].effects =
 {
     {type = unlock_recipe, recipe = tungsten_processed},
     {type = unlock_recipe, recipe = ammonium_paratungstate},
-    {type = unlock_recipe, recipe = tungsten_oxide_VI_2}
+    {type = unlock_recipe, recipe = tungsten_oxide_VI_2},
+    {type = unlock_recipe, recipe = tungsten_gear_wheel_casting},
+    {type = unlock_recipe, recipe = tungsten_bearing_ball_casting},
+    {type = unlock_recipe, recipe = tungsten_bearing_casting}
 }
 
 table.insert(data_technology[tech_tungsten_smelting_3].prerequisites, tech_sulfur_processing_3)
+table.insert(data_technology[tech_tungsten_smelting_3].prerequisites, tech_powder_metallurgy_6)
 data_technology[tech_tungsten_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = tungsten_pellet},
     {type = unlock_recipe, recipe = peroxo_tungstic_acid},
     {type = unlock_recipe, recipe = tungstic_acid},
     {type = unlock_recipe, recipe = ammonium_tungstate_solution},
-    {type = unlock_recipe, recipe = ammonium_paratungstate_2}
+    {type = unlock_recipe, recipe = ammonium_paratungstate_2},
+    {type = unlock_recipe, recipe = copper_tungsten_gear_wheel_casting},
+    {type = unlock_recipe, recipe = copper_tungsten_bearing_ball_casting},
+    {type = unlock_recipe, recipe = copper_tungsten_bearing_casting}
 }
 
 -- PLATINUM
@@ -1858,23 +1877,29 @@ table.insert(data_technology[tech_molybdenum_rhenium_processing].effects, {type 
 
 -- ANGELS METALLURGY CASTING
 -- IRON and STEEL
-local tech_iron_casting_2 = "angels-iron-casting-2"
-data_technology[tech_iron_casting_2].prerequisites = {tech_manganese_smelting_1, tech_magnesium_smelting_1, tech_strand_casting_1}
+data_technology[tech_iron_casting_2].prerequisites = {tech_iron_smelting_2, tech_manganese_smelting_1, tech_magnesium_smelting_1, tech_strand_casting_1}
 data_technology[tech_iron_casting_2].effects =
 {
     {type = unlock_recipe, recipe = iron_molten_2},
     {type = unlock_recipe, recipe = iron_roll},
-    {type = unlock_recipe, recipe = iron_plate_2}
+    {type = unlock_recipe, recipe = iron_plate_2},
+    {type = unlock_recipe, recipe = iron_gear_wheel_casting},
+    {type = unlock_recipe, recipe = iron_bearing_ball_casting},
+    {type = unlock_recipe, recipe = iron_bearing_casting}
 }
 
-local tech_iron_casting_3 = "angels-iron-casting-3"
-data_technology[tech_iron_casting_3].prerequisites = {tech_iron_casting_2, tech_strand_casting_2}
+data_technology[tech_iron_casting_3].prerequisites = {tech_iron_smelting_3, tech_iron_casting_2, tech_strand_casting_2, tech_nickel_smelting_1}
 data_technology[tech_iron_casting_3].effects =
 {
-    {type = unlock_recipe, recipe = iron_roll_2}
+    {type = unlock_recipe, recipe = iron_molten_3},
+    {type = unlock_recipe, recipe = iron_roll_2},
+    {type = unlock_recipe, recipe = iron_rod_casting}
 }
 
-data_technology[tech_steel_smelting_1].prerequisites = {tech_metallurgy_1, tech_coal_processing_1}
+data_technology[tech_iron_casting_4].prerequisites = {tech_iron_casting_3, tech_strand_casting_3, tech_cobalt_smelting_1}
+data_technology[tech_iron_casting_4].effects = {{type = unlock_recipe, recipe = iron_molten_4}}
+
+data_technology[tech_steel_smelting_1].prerequisites = {tech_metallurgy_1, tech_coal_processing_1, tech_iron_smelting_1}
 
 data_technology[tech_steel_smelting_2].prerequisites = {tech_strand_casting_1, tech_steel_smelting_1, tech_iron_smelting_2, tech_manganese_smelting_1, tech_magnesium_smelting_1}
 data_technology[tech_steel_smelting_2].effects =
@@ -1882,18 +1907,26 @@ data_technology[tech_steel_smelting_2].effects =
     {type = unlock_recipe, recipe = steel_ingot_2},
     {type = unlock_recipe, recipe = steel_molten_2},
     {type = unlock_recipe, recipe = steel_roll},
-    {type = unlock_recipe, recipe = steel_plate_2}
+    {type = unlock_recipe, recipe = steel_plate_2},
+    {type = unlock_recipe, recipe = steel_gear_wheel_casting},
+    {type = unlock_recipe, recipe = steel_bearing_ball_casting},
+    {type = unlock_recipe, recipe = steel_bearing_casting}
 }
 
-data_technology[tech_steel_smelting_3].prerequisites = {tech_strand_casting_2, tech_steel_smelting_2, tech_iron_smelting_3}
+data_technology[tech_steel_smelting_3].prerequisites = {tech_strand_casting_2, tech_steel_smelting_2, tech_iron_smelting_3, tech_nickel_smelting_1}
 data_technology[tech_steel_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = iron_chloride_III},
     {type = unlock_recipe, recipe = iron_hydroxide_III},
     {type = unlock_recipe, recipe = iron_oxide_III},
     {type = unlock_recipe, recipe = steel_ingot_3},
-    {type = unlock_recipe, recipe = steel_roll_2}
+    {type = unlock_recipe, recipe = steel_molten_3},
+    {type = unlock_recipe, recipe = steel_roll_2},
+    {type = unlock_recipe, recipe = steel_rod_casting}
 }
+
+data_technology[tech_steel_smelting_4].prerequisites = {tech_steel_smelting_3, tech_strand_casting_3, tech_cobalt_smelting_1}
+data_technology[tech_steel_smelting_4].effects = {{type = unlock_recipe, recipe = steel_molten_4}}
 
 -- COPPER
 
@@ -1909,7 +1942,7 @@ data_technology[tech_steel_smelting_3].effects =
 
 -- ALUMINIUM
 local tech_aluminium_casting_2 = "angels-aluminium-casting-2"
-data_technology[tech_aluminium_casting_2].prerequisites = {tech_strand_casting_2, tech_aluminium_smelting_1, tech_manganese_smelting_2, tech_magnesium_smelting_2}
+data_technology[tech_aluminium_casting_2].prerequisites = {tech_strand_casting_2, tech_aluminium_smelting_2, tech_manganese_smelting_2, tech_magnesium_smelting_2, tech_nickel_smelting_1}
 data_technology[tech_aluminium_casting_2].effects =
 {
     {type = unlock_recipe, recipe = aluminium_molten_2},
@@ -1918,7 +1951,7 @@ data_technology[tech_aluminium_casting_2].effects =
 }
 
 local tech_aluminium_casting_3 = "angels-aluminium-casting-3"
-data_technology[tech_aluminium_casting_3].prerequisites = {tech_strand_casting_3, tech_aluminium_casting_2, tech_chromium_smelting_1}
+data_technology[tech_aluminium_casting_3].prerequisites = {tech_strand_casting_3, tech_aluminium_casting_2, tech_aluminium_smelting_3, tech_cobalt_smelting_1}
 data_technology[tech_aluminium_casting_3].effects =
 {
     {type = unlock_recipe, recipe = aluminium_molten_3},
@@ -1932,20 +1965,24 @@ data_technology[tech_aluminium_casting_3].effects =
 -- TITANIUM
 
 local tech_titanium_casting_2 = "angels-titanium-casting-2"
-data_technology[tech_titanium_casting_2].prerequisites = {tech_strand_casting_3, tech_titanium_smelting_1, tech_manganese_smelting_3, tech_magnesium_smelting_3}
+data_technology[tech_titanium_casting_2].prerequisites = {tech_strand_casting_3, tech_titanium_smelting_2, tech_manganese_smelting_3, tech_magnesium_smelting_3, tech_nickel_smelting_2, tech_cobalt_smelting_1}
 data_technology[tech_titanium_casting_2].effects =
 {
     {type = unlock_recipe, recipe = titanium_molten_2},
     {type = unlock_recipe, recipe = titanium_roll},
-    {type = unlock_recipe, recipe = titanium_plate_2}
+    {type = unlock_recipe, recipe = titanium_plate_2},
+    {type = unlock_recipe, recipe = titanium_gear_wheel_casting},
+    {type = unlock_recipe, recipe = titanium_bearing_ball_casting},
+    {type = unlock_recipe, recipe = titanium_bearing_casting}
 }
 
 local tech_titanium_casting_3 = "angels-titanium-casting-3"
-data_technology[tech_titanium_casting_3].prerequisites = {tech_strand_casting_4, tech_titanium_casting_2, tech_chromium_smelting_1}
+data_technology[tech_titanium_casting_3].prerequisites = {tech_strand_casting_4, tech_titanium_casting_2, tech_titanium_smelting_3, tech_chromium_smelting_1}
 data_technology[tech_titanium_casting_3].effects =
 {
     {type = unlock_recipe, recipe = titanium_molten_3},
-    {type = unlock_recipe, recipe = titanium_roll_2}
+    {type = unlock_recipe, recipe = titanium_roll_2},
+    {type = unlock_recipe, recipe = titanium_rod_casting}
 }
 
 -- GOLD
@@ -1980,10 +2017,6 @@ data_technology[concrete].effects =
     {type = unlock_recipe, recipe = reinforced_hazard_concrete},
     {type = unlock_recipe, recipe = reinforced_hazard_concrete_processing}
 }
-
-if settings.startup[setting_early_sintering_oven].value then
-    data_technology[tech_stone_smelting_1].prerequisites = {tech_water_washing_1, logistic_science_pack}
-end
 
 data_technology[tech_stone_smelting_2].effects =
 {
@@ -2027,10 +2060,15 @@ data_technology[tech_solder_smelting_3].effects =
 -- ALLOYS
 -- BRONZE
 data_technology[tech_bronze_smelting_2].prerequisites = {tech_bronze_smelting_1, tech_lead_smelting_2}
-data_technology[tech_bronze_smelting_3].prerequisites = {tech_bronze_smelting_2, tech_metallurgy_3, tech_zinc_smelting_1}
+
+data_technology[tech_bronze_smelting_3].prerequisites = {tech_bronze_smelting_2, tech_metallurgy_3, tech_zinc_smelting_3}
 
 -- BRASS
-data_technology[tech_brass_smelting_2].prerequisites = {tech_tin_smelting_3, tech_metallurgy_3}
+data_technology[tech_brass_smelting_2].prerequisites = {tech_brass_smelting_1, tech_tin_smelting_3, tech_metallurgy_3}
+table.insert(data_technology[tech_brass_smelting_2].effects, {type = unlock_recipe, recipe = brass_gear_wheel_casting})
+table.insert(data_technology[tech_brass_smelting_2].effects, {type = unlock_recipe, recipe = brass_bearing_ball_casting})
+table.insert(data_technology[tech_brass_smelting_2].effects, {type = unlock_recipe, recipe = brass_bearing_casting})
+
 data_technology[tech_brass_smelting_3].prerequisites = {tech_brass_smelting_2, tech_metallurgy_4, tech_lead_smelting_3}
 
 -- GUNMETAL
@@ -2062,11 +2100,25 @@ data_technology[tech_ore_processing_2].effects =
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_molybdenum_processing)
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_stone_smelting_5)
 
-if settings.startup[setting_early_sintering_oven].value then
-    data_technology[tech_powder_metallurgy_1].prerequisites = {tech_metallurgy_1}
-    table.insert(data_technology[tech_powder_metallurgy_1].effects, {type = unlock_recipe, recipe = stone})
-    data_technology[tech_powder_metallurgy_1].unit.ingredients = {{automation_science_pack, 1}}
-end
+data_technology[tech_powder_metallurgy_2].localised_name = {"technology-name." .. tech_powder_metallurgy_2}
+data_technology[tech_powder_metallurgy_2].prerequisites = {tech_metallurgy_2}
+data_technology[tech_powder_metallurgy_2].effects =
+{
+    {type = unlock_recipe, recipe = powder_mixer_1},
+    {type = unlock_recipe, recipe = powderizer_1}
+}
+
+data_technology[tech_powder_metallurgy_3].localised_name = {"technology-name." .. tech_powder_metallurgy_3}
+data_technology[tech_powder_metallurgy_3].effects =
+{
+    {type = unlock_recipe, recipe = powder_mixer_2},
+    {type = unlock_recipe, recipe = powderizer_2}
+}
+
+data_technology[tech_powder_metallurgy_4].localised_name = {"technology-name." .. tech_powder_metallurgy_4}
+table.insert(data_technology[tech_powder_metallurgy_4].effects, {type = unlock_recipe, recipe = stone})
+
+data_technology[tech_powder_metallurgy_5].localised_name = {"technology-name." .. tech_powder_metallurgy_5}
 
 table.insert(data_technology[tech_powder_metallurgy_6].prerequisites, tech_molybdenum_rhenium_processing)
 
@@ -2268,7 +2320,7 @@ data_technology[tech_chlorine_processing_3].effects =
     {type = unlock_recipe, recipe = sodium_perchlorate_solution}
 }
 
-data_technology[tech_chlorine_processing_4].prerequisites = {tech_chlorine_processing_3, production_science_pack}
+data_technology[tech_chlorine_processing_4].prerequisites = {tech_chlorine_processing_3, tech_advanced_chemistry_4}
 data_technology[tech_chlorine_processing_4].effects =
 {
     {type = unlock_recipe, recipe = sodium_chlorate_angels},
@@ -2343,6 +2395,7 @@ data_technology[tech_advanced_chemistry_4].effects =
 }
 
 table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_stone_smelting_4)
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_potassium_processing)
 data_technology[tech_advanced_chemistry_5].effects =
 {
     {type = unlock_recipe, recipe = advanced_chemical_plant_4},

@@ -350,28 +350,6 @@ local item_sounds = require("__base__.prototypes.item_sounds")
 TIMSABA.functions.create_items
 ({
     {
-        name = stone_pipe,
-        subgroup = is_pipe,
-        icon = "__boblogistics__/graphics/icons/pipe/stone-pipe.png",
-        order = c,
-        place_result = stone_pipe,
-        drop_sound = item_sounds.brick_inventory_move,
-        inventory_move_sound = item_sounds.brick_inventory_pickup,
-        pick_sound = item_sounds.brick_inventory_move
-    },
-    {
-        name = stone_pipe_to_ground,
-        subgroup = is_pipe_to_ground,
-        icon = "__boblogistics__/graphics/icons/pipe/stone-pipe-to-ground.png",
-        order = c,
-        stack_size = 64,
-        weight = 15625,
-        place_result = stone_pipe_to_ground,
-        drop_sound = item_sounds.brick_inventory_move,
-        inventory_move_sound = item_sounds.brick_inventory_pickup,
-        pick_sound = item_sounds.brick_inventory_move
-    },
-    {
         name = nitinol_pipe,
         subgroup = is_pipe,
         icon = "__boblogistics__/graphics/icons/pipe/nitinol-pipe.png",
@@ -397,31 +375,6 @@ TIMSABA.functions.create_items
 
 TIMSABA.functions.create_recipes
 ({
-    {
-        name = stone_pipe,
-        categories = {crafting},
-        subgroup = is_pipe,
-        order = c,
-        allow_quality = true,
-        energy_required = 0.5,
-        ingredients = {{type = item, name = stone_brick, amount = 1}},
-        results = {{type = item, name = stone_pipe, amount = 1}},
-        main_product = stone_pipe
-    },
-    {
-        name = stone_pipe_to_ground,
-        categories = {crafting},
-        subgroup = is_pipe_to_ground,
-        order = c,
-        allow_quality = true,
-        ingredients =
-        {
-            {type = item, name = stone_pipe, amount = 8},
-            {type = item, name = stone_brick, amount = 4}
-        },
-        results = {{type = item, name = stone_pipe_to_ground, amount = 2}},
-        main_product = stone_pipe_to_ground
-    },
     {
         name = nitinol_pipe,
         categories = {crafting},
@@ -451,89 +404,6 @@ TIMSABA.functions.create_recipes
 
 data:extend
 ({
-    {
-        type = pipe,
-        name = stone_pipe,
-        subgroup = is_pipe,
-        icon = "__boblogistics__/graphics/icons/pipe/stone-pipe.png",
-        icon_size = 64,
-        order = c,
-        flags = {flag_placeable_neutral, flag_player_creation},
-        minable = {mining_time = 0.5, result = stone_pipe},
-        max_health = 100,
-        corpse = stone_pipe .. _remnants,
-        dying_explosion = "pipe-explosion",
-        icon_draw_specification = {scale = 0.5},
-        resistances = {{type = "fire", percent = 90}},
-        fast_replaceable_group = pipe,
-        collision_box = {{-0.29, -0.29}, {0.29, 0.29}},
-        selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
-        damaged_trigger_effect = hit_effects.entity(),
-        fluid_box =
-        {
-            volume = 120,
-            pipe_connections =
-            {
-                {position = {0, 0}, direction = defines.direction.north},
-                {position = {0, 0}, direction = defines.direction.east},
-                {position = {0, 0}, direction = defines.direction.south},
-                {position = {0, 0}, direction = defines.direction.west}
-            },
-            hide_connection_info = true
-        },
-        pictures = TIMSABA_pipepictures("stone"),
-        impact_category = "metal",
-        working_sound = sounds.pipe,
-        open_sound = sounds.metal_small_open,
-        close_sound = sounds.metal_small_close,
-        horizontal_window_bounding_box = {{-0.25, -0.28125}, {0.25, 0.15625}},
-        vertical_window_bounding_box = {{-0.28125, -0.5}, {0.03125, 0.125}}
-    },
-    {
-        type = pipe_to_ground,
-        name = stone_pipe_to_ground,
-        subgroup = is_pipe_to_ground,
-        icon = "__boblogistics__/graphics/icons/pipe/stone-pipe-to-ground.png",
-        icon_size = 64,
-        order = c,
-        flags = {flag_placeable_neutral, flag_player_creation},
-        minable = {mining_time = 0.5, result = stone_pipe_to_ground},
-        max_health = 150,
-        corpse = stone_pipe_to_ground .. _remnants,
-        dying_explosion = "pipe-to-ground-explosion",
-        icon_draw_specification = {scale = 0.5},
-        resistances = {{type = "fire", percent = 80}},
-        fast_replaceable_group = pipe,
-        collision_box = {{-0.29, -0.29}, {0.29, 0.2}},
-        selection_box = {{-0.5, -0.5}, {0.5, 0.5}},
-        fluid_box =
-        {
-            volume = 120,
-            pipe_covers = TIMSABA_pipecoverspictures("stone"),
-            pipe_connections =
-            {
-                {
-                    position = {0, 0},
-                    direction = defines.direction.north
-                },
-                {
-                    position = {0, 0},
-                    direction = defines.direction.south,
-                    connection_type = "underground",
-                    max_underground_distance = 10
-                }
-            },
-            hide_connection_info = true
-        },
-        working_sound = sounds.pipe,
-        open_sound = sounds.metal_small_open,
-        close_sound = sounds.metal_small_close,
-        pictures = TIMSABA_pipetogroundpictures("stone"),
-        visualization = TIMSABA_pipetoground_visualization(),
-        disabled_visualization = TIMSABA_pipetoground_disabled_visualizaton(),
-        impact_category = "metal",
-        factoriopedia_simulation = {}
-    },
     {
         type = pipe,
         name = nitinol_pipe,
@@ -619,36 +489,23 @@ data:extend
     }
 })
 
-data_pipe[stone_pipe].heating_energy = 1 .. kW
 data_pipe[nitinol_pipe].heating_energy = 1 .. kW
-data_pipe_to_ground[stone_pipe_to_ground].heating_energy = 100 .. kW
 data_pipe_to_ground[nitinol_pipe_to_ground].heating_energy = 300 .. kW
 
 local function frozenpatch()
     local result = util.table.deepcopy(data_pipe_to_ground[iron_pipe_to_ground].frozen_patch)
     return result
 end
-data_pipe_to_ground[stone_pipe_to_ground].frozen_patch = frozenpatch()
 data_pipe_to_ground[nitinol_pipe_to_ground].frozen_patch = frozenpatch()
 local function frozenpatch2()
     local result = util.table.deepcopy(data_pipe[iron_pipe].fluid_box.pipe_covers_frozen)
     return result
 end
-data_pipe[stone_pipe].fluid_box.pipe_covers_frozen = frozenpatch2()
 data_pipe[nitinol_pipe].fluid_box.pipe_covers_frozen = frozenpatch2()
-data_pipe_to_ground[stone_pipe_to_ground].fluid_box.pipe_covers_frozen = frozenpatch2()
 data_pipe_to_ground[nitinol_pipe_to_ground].fluid_box.pipe_covers_frozen = frozenpatch2()
-
-if settings.startup[setting_bobmods_logistics_ugdistanceoverhaul].value then
-    bobmods.logistics.set_pipe_distance(stone_pipe_to_ground, 1)
-    bobmods.logistics.set_pipe_distance(nitinol_pipe_to_ground, 5)
-end
 
 local icons_pipe =
 {
-    {name = stone_pipe,    type = item,   color = util.color("#cfcfcf"), number = 1},
-    {name = stone_pipe,    type = recipe, color = util.color("#cfcfcf"), number = 1},
-    {name = stone_pipe,    type = pipe,   color = util.color("#cfcfcf"), number = 1},
     {name = brass_pipe,    type = item,   color = util.color("#f9c854"), number = 3},
     {name = brass_pipe,    type = recipe, color = util.color("#f9c854"), number = 3},
     {name = brass_pipe,    type = pipe,   color = util.color("#f9c854"), number = 3},
@@ -662,9 +519,6 @@ local icons_pipe =
     {name = nitinol_pipe,  type = recipe, color = util.color("#706f6b"), number = 5},
     {name = nitinol_pipe,  type = pipe,   color = util.color("#706f6b"), number = 5},
 
-    {name = stone_pipe_to_ground,    type = item,           color = util.color("#cfcfcf"), number = 1},
-    {name = stone_pipe_to_ground,    type = recipe,         color = util.color("#cfcfcf"), number = 1},
-    {name = stone_pipe_to_ground,    type = pipe_to_ground, color = util.color("#cfcfcf"), number = 1},
     {name = brass_pipe_to_ground,    type = item,           color = util.color("#f9c854"), number = 3},
     {name = brass_pipe_to_ground,    type = recipe,         color = util.color("#f9c854"), number = 3},
     {name = brass_pipe_to_ground,    type = pipe_to_ground, color = util.color("#f9c854"), number = 3},

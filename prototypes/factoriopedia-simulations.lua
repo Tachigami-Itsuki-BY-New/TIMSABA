@@ -122,19 +122,6 @@ simulations.factoriopedia_copper_pipe_to_ground =
         }
     ]]
 }
-simulations.factoriopedia_stone_pipe_to_ground =
-{
-    init =
-    [[
-        game.simulation.camera_position = {0, 0.5}
-        game.simulation.camera_zoom = 1.8
-        game.surfaces[1].create_entities_from_blueprint_string
-        {
-            string = "0eNqdkNsKgzAMht8l11Vs1w71VcYYHoIEZiptHRPpu68q7GaMwe5y+Pk+khXa+4yTIw5Qr0CdZQ/1ZQVPAzf3bcbNiFBDa9vMB8uYTTRhFmw2ODtzD1EAcY9PqGW8CkAOFAgPyt4sN57HFl0KiJ80AZP1CWB5cyeo0rkRsKRC5ia5enLYHXupovhwqD8cJ/nVobebKOC4Ad+vEvBA5/eAOatKV5UpdaEKXcb4Ap7Jb/g=",
-            position = {0, 0}
-        }
-    ]]
-}
 simulations.factoriopedia_bronze_pipe_to_ground =
 {
     init =
@@ -276,19 +263,6 @@ simulations.factoriopedia_T4_underground_belt_2_1_0 =
         game.surfaces[1].create_entities_from_blueprint_string
         {
             string = "0eNqdkMEKgzAMht8l5zo2qaK+yhjDapCAptKmYyK++1o97LDDxk4hf9PvS7uCGQPOjligWYE6yx6a6wqeBm7HlHE7ITQgNPnWtJkEZ2wWuEc3OBtrZnAU2BRQzJ7QXLabAmQhITxYe7PcOUwGXRxQPzIVzNZHjOW0R0KfCgXLXqOvJ4fdcaoVyDInJPEc0jYf1vxva/ndaoPs2vhyEpxi8v5WBQ90fr9QlHmt67qo9Dk/62rbXsb1gWs=",
-            position = {0, 0}
-        }
-    ]]
-}
-simulations.factoriopedia_stone_pipe_to_ground_2_1_0 =
-{
-    init =
-    [[
-        game.simulation.camera_position = {0, 0.5}
-        game.simulation.camera_zoom = 1.8
-        game.surfaces[1].create_entities_from_blueprint_string
-        {
-            string = "0eNqdkM0KgzAMgN8l5ypO2k19lTFG1SABm0pbx0T67qt62GEMxo75+74kK7TjjJMjDtCsQJ1lD811BU8D63HLsTYIDQQyXrc688EyZhNNmAWbDc7O3EMUQNzjE5pTvAlADhQID9IeLHeeTYsuNYifiAIm6xPE8rZDAhe5ErCk+VwlW08Ou6N6KqP4sJR/Wi7fLHK7iwKahHy/TMADnd8b1LmsZV2rShZlIasYX1rddDs=",
             position = {0, 0}
         }
     ]]

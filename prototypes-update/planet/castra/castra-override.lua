@@ -185,10 +185,6 @@ if mods[castra_mods] then
     }
     data_transport_belt[military_transport_belt_mods].subgroup = is_castra_logistic
     data_transport_belt[military_transport_belt_mods].order = a
-    if settings.startup[setting_rebalance_belts_and_pipes].value then
-        data_transport_belt[military_transport_belt_mods].speed = 6/60
-        data_transport_belt[military_transport_belt_mods].animation_speed_coefficient = 31.25
-    end
 
     local simulations = require("prototypes.factoriopedia-simulations")
     data_item[military_underground_belt_mods].subgroup = is_castra_logistic
@@ -197,7 +193,7 @@ if mods[castra_mods] then
     data_item[military_underground_belt_mods].weight = 15625
     data_recipe[military_underground_belt_mods].subgroup = is_castra_logistic
     data_recipe[military_underground_belt_mods].order = b
-    data_recipe[military_underground_belt_mods].energy_required = 1
+    data_recipe[military_underground_belt_mods].energy_required = 2
     data_recipe[military_underground_belt_mods].ingredients =
     {
         {type = item, name = engine_unit, amount = 4},
@@ -206,9 +202,6 @@ if mods[castra_mods] then
     }
     data_underground_belt[military_underground_belt_mods].subgroup = is_castra_logistic
     data_underground_belt[military_underground_belt_mods].order = b
-    if settings.startup[setting_rebalance_belts_and_pipes].value then
-        data_underground_belt[military_underground_belt_mods].max_distance = 24
-    end
     data_underground_belt[military_underground_belt_mods].factoriopedia_simulation = simulations.factoriopedia_military_underground_belt_arig
 
     data_item[military_splitter_mods].subgroup = is_castra_logistic
@@ -227,10 +220,6 @@ if mods[castra_mods] then
     }
     data_splitter[military_splitter_mods].subgroup = is_castra_logistic
     data_splitter[military_splitter_mods].order = c
-    if settings.startup[setting_rebalance_belts_and_pipes].value then
-        data_splitter[military_splitter_mods].speed = 6/60
-        data_splitter[military_splitter_mods].animation_speed_coefficient = 31.25
-    end
 
     -- BUILDING
     data_item[forge].subgroup = is_castra_building

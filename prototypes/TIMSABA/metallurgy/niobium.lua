@@ -514,7 +514,7 @@ TIMSABA.functions.create_recipes
     -- CASTING Nb-W-Mo
     {
         name = niobium_tungsten_molybdenum_plate,
-        categories = {sintering_6},
+        categories = {angels_sintering_3},
         subgroup = is_niobium_tungsten_molybdenum,
         icons = TWO_I(niobium_tungsten_molybdenum_powder_mixture, niobium_tungsten_molybdenum_plate),
         order = a,
@@ -527,7 +527,7 @@ TIMSABA.functions.create_recipes
     },
     {
         name = niobium_tungsten_molybdenum_gear_wheel,
-        categories = {sintering_6},
+        categories = {angels_sintering_3},
         subgroup = is_niobium_tungsten_molybdenum,
         icons = TWO_I(niobium_tungsten_molybdenum_powder_mixture, niobium_tungsten_molybdenum_gear_wheel),
         order = b,

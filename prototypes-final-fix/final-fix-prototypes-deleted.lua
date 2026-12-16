@@ -140,18 +140,6 @@ end
 -- ANGELS METALLURGY SMELTING and CASTING
 data_recipe["angels-solid-iron-hydroxide-smelting"] = nil
 
-data_recipe["angels-liquid-molten-iron-3"] = nil
-data_recipe["angels-liquid-molten-iron-4"] = nil
-data_recipe["angels-liquid-molten-iron-5"] = nil
-
-data_technology["angels-iron-casting-4"] = nil
-
-data_recipe["angels-liquid-molten-steel-3"] = nil
-data_recipe["angels-liquid-molten-steel-4"] = nil
-data_recipe["angels-liquid-molten-steel-5"] = nil
-
-data_technology["angels-steel-smelting-4"] = nil
-
 data_recipe["angels-liquid-molten-titanium-4"] = nil
 data_recipe["angels-liquid-molten-titanium-5"] = nil
 

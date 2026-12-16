@@ -372,7 +372,7 @@ end
 local mettalurgy_with_productivity =
 {
     casting_machine_1, casting_machine_2, casting_machine_3, casting_machine_4,
-    sintering_oven_1, sintering_oven_2, sintering_oven_3, sintering_oven_4, sintering_oven_5, sintering_oven_6, sintering_oven_7
+    sintering_oven_1, sintering_oven_2, sintering_oven_3, sintering_oven_4
 }
 for _, name in ipairs(mettalurgy_with_productivity) do
     if data_assembling[name] then

@@ -544,6 +544,8 @@ silicon_oxide_IV_from_silicon_chloride_IV_liquid = "silicon-oxide-IV-from-silico
 silicon_oxide_IV_from_silicon_fluoride_IV_gas = "silicon-oxide-IV-from-silicon-fluoride-IV-gas"
 silane_gas_from_magnesium_silicide = "silane-gas-from-magnesium-silicide"
 hexafluorosilicic_acid_from_silicon_fluoride_IV_gas = "hexafluorosilicic-acid-from-silicon-fluoride-IV-gas"
+orthosilicic_acid_2 = orthosilicic_acid .. "-2"
+orthosilicic_acid_3 = orthosilicic_acid .. "-3"
 silica_gel_from_moist_silica_gel = silica_gel .. "-from-" .. moist_silica_gel
 TIMSABA.functions.create_recipes
 ({
@@ -693,7 +695,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = metasilicic_acid, amount = 16},
-            {type = fluid, name = calcium_chloride_solution, amount = 120}, -- 240
+            {type = fluid, name = calcium_chloride_solution, amount = 240},
             {type = fluid, name = water_purified_angels, amount = 120} -- 240
         },
         main_product = metasilicic_acid
@@ -714,6 +716,48 @@ TIMSABA.functions.create_recipes
         {
             {type = item, name = orthosilicic_acid, amount = 16},
             {type = fluid, name = hydrogen_chloride_angels, amount = 480} -- 960
+        },
+        main_product = orthosilicic_acid
+    },
+    {
+        localised_name = {"item-name." .. orthosilicic_acid},
+        name = orthosilicic_acid_2,
+        categories = {angels_chemical_smelting_3},
+        subgroup = is_silicon_chemistry,
+        icons = THREE_D_I(sodium_metasilicate, sulfuric_acid_angels, water_purified_angels, orthosilicic_acid, nil, sodium_sulfate_angels),
+        order = k_a,
+        energy_required = 8, -- Na₂SiO₃(s) + H₂SO₄(l) + H₂O(l) --> H₄SiO₄(s) + Na₂SO₄(s)
+        ingredients =
+        {
+            {type = item, name = sodium_metasilicate, amount = 16},
+            {type = fluid, name = sulfuric_acid_angels, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = orthosilicic_acid, amount = 16},
+            {type = item, name = sodium_sulfate_angels, amount = 8} -- 16
+        },
+        main_product = orthosilicic_acid
+    },
+    {
+        localised_name = {"item-name." .. orthosilicic_acid},
+        name = orthosilicic_acid_3,
+        categories = {angels_chemical_smelting_3},
+        subgroup = is_silicon_chemistry,
+        icons = THREE_D_I(sodium_metasilicate, hydrochloric_acid_angels, water_purified_angels, orthosilicic_acid, nil, sodium_chloride_solution),
+        order = k_b,
+        energy_required = 8, -- Na₂SiO₃(s) + 2HCl(aq) + H₂O(l) --> H₄SiO₄(s) + 2NaCl(aq)
+        ingredients =
+        {
+            {type = item, name = sodium_metasilicate, amount = 16},
+            {type = fluid, name = hydrochloric_acid_angels, amount = 480},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = orthosilicic_acid, amount = 16},
+            {type = fluid, name = sodium_chloride_solution, amount = 240} -- 480
         },
         main_product = orthosilicic_acid
     },
@@ -846,7 +890,11 @@ TIMSABA.functions.create_recipes
 
 -- ALUMINIUM
 aluminium_chloride_solution_2 = aluminium_chloride_solution .. "-2"
+aluminium_chloride_solution_3 = aluminium_chloride_solution .. "-3"
+aluminium_hydroxide_3 = "aluminium-hydroxide-3"
+aluminium_sulfate_2 = aluminium_sulfate .. "-2"
 aluminium_chloride_2 = aluminium_chloride .. "-2"
+sodium_aluminate_2 = "sodium-aluminate-2"
 triethylaluminium_liquid_2 = triethylaluminium_liquid .. "-2"
 TIMSABA.functions.create_recipes
 ({
@@ -911,6 +959,48 @@ TIMSABA.functions.create_recipes
         main_product = aluminium_chloride_solution
     },
     {
+        localised_name = {"fluid-name." .. aluminium_chloride_solution},
+        name = aluminium_chloride_solution_3,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_aluminium_chemistry,
+        icons = FOUR_THREE_R_I(calcium_aluminosilicate, nil, hydrochloric_acid_angels, aluminium_chloride_solution, calcium_chloride_angels, metasilicic_acid, steam),
+        order = b_b,
+        energy_required = 8, -- Ca[Al₂Si₂O₈](s) + 8HCl(aq) --> 2AlCl₃(aq) + CaCl₂(s) + 2H₂SiO₃(s) + 8H₂O(g)
+        ingredients =
+        {
+            {type = item, name = calcium_aluminosilicate, amount = 8},
+            {type = fluid, name = hydrochloric_acid_angels, amount = 960}
+        },
+        results =
+        {
+            {type = fluid, name = aluminium_chloride_solution, amount = 240},
+            {type = item, name = calcium_chloride_angels, amount = 8},
+            {type = item, name = metasilicic_acid, amount = 480},
+            {type = fluid, name = steam, amount = 480} -- 960
+        },
+        main_product = aluminium_chloride_solution
+    },
+    {
+        localised_name = {"item-name." .. aluminium_hydroxide},
+        name = aluminium_hydroxide_3,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_aluminium_chemistry,
+        icons = TWO_D_I(aluminium_fluoride, steam, aluminium_hydroxide, hydrogen_fluoride_angels),
+        order = c_b,
+        energy_required = 8, -- AlF₃(s) + 3H₂O(g) --> Al(OH)₃(s) + 3HF(g)
+        ingredients =
+        {
+            {type = item, name = aluminium_fluoride, amount = 16},
+            {type = fluid, name = steam, amount = 720}
+        },
+        results =
+        {
+            {type = item, name = aluminium_hydroxide, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 480} -- 720
+        },
+        main_product = aluminium_hydroxide
+    },
+    {
         name = aluminium_carbide,
         categories = {angels_blast_smelting_3},
         subgroup = is_aluminium_chemistry,
@@ -943,6 +1033,50 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = methane_angels, amount = 180}
         },
         main_product = aluminium_sulfate
+    },
+    {
+        localised_name = {"item-name." .. aluminium_sulfate},
+        name = aluminium_sulfate_2,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_aluminium_chemistry,
+        icons = FOUR_THREE_R_I(calcium_aluminosilicate, nil, sulfuric_acid_angels, aluminium_sulfate, calcium_sulfate_angels, metasilicic_acid, steam),
+        order = g_a,
+        energy_required = 8, -- Ca[Al₂Si₂O₈](s) + 4H₂SO₄(l) --> Al₂(SO₄)₃(s) + CaSO₄(s) + 2H₂SiO₃(s) + 2H₂O(g)
+        ingredients =
+        {
+            {type = item, name = calcium_aluminosilicate, amount = 8},
+            {type = fluid, name = sulfuric_acid_angels, amount = 480}
+        },
+        results =
+        {
+            {type = item, name = aluminium_sulfate, amount = 8},
+            {type = item, name = calcium_sulfate_angels, amount = 8},
+            {type = item, name = metasilicic_acid, amount = 16},
+            {type = fluid, name = steam, amount = 120} -- 240
+        },
+        main_product = aluminium_sulfate
+    },
+    {
+        localised_name = {"item-name." .. sodium_aluminate},
+        name = sodium_aluminate_2,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_aluminium_chemistry,
+        icons = FOUR_THREE_R_I(calcium_aluminosilicate, nil, sodium_carbonate_angels, sodium_aluminate, sodium_metasilicate, calcium_oxide, carbon_dioxide_angels),
+        order = h_a,
+        energy_required = 8, -- Ca[Al₂Si₂O₈](s) + 3Na₂CO₃(s) --> 2NaAlO₂(s) + 2Na₂SiO₃(s) + CaO(s) + 3CO₂(g)
+        ingredients =
+        {
+            {type = item, name = calcium_aluminosilicate, amount = 8},
+            {type = item, name = sodium_carbonate_angels, amount = 24}
+        },
+        results =
+        {
+            {type = item, name = sodium_aluminate, amount = 8},
+            {type = item, name = sodium_metasilicate, amount = 8},
+            {type = item, name = calcium_oxide, amount = 16},
+            {type = fluid, name = carbon_dioxide_angels, amount = 360}
+        },
+        main_product = sodium_aluminate
     },
     {
         name = aluminium_chloride,
@@ -983,6 +1117,27 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = carbon_monoxide_angels, amount = 240} -- 360
         },
         main_product = aluminium_chloride
+    },
+    {
+        name = aluminium_fluoride,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_aluminium_chemistry,
+        icons = FOUR_THREE_R_I(calcium_aluminosilicate, nil, hydrofluoric_acid_angels, aluminium_fluoride, calcium_fluoride, silicon_fluoride_IV_gas, water_purified_angels),
+        order = k,
+        energy_required = 8, -- Ca[Al₂Si₂O₈](s) + 16HF(aq) --> 2AlF₃(s) + CaF₂(s) + 2SiF₄(g) + 24H₂O(l)
+        ingredients =
+        {
+            {type = item, name = calcium_aluminosilicate, amount = 8},
+            {type = fluid, name = hydrofluoric_acid_angels, amount = 1920}
+        },
+        results =
+        {
+            {type = item, name = aluminium_fluoride, amount = 16},
+            {type = item, name = calcium_fluoride, amount = 8},
+            {type = fluid, name = silicon_fluoride_IV_gas, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 1920} -- 2880
+        },
+        main_product = aluminium_fluoride
     },
     -- ADVACNED
     {
@@ -1612,8 +1767,8 @@ TIMSABA.functions.create_recipes
 })
 
 -- PLATINUM
-platinum_ingot_2 = "angels-ingot-platinum-2"
-platinum_ingot_3 = "angels-ingot-platinum-3"
+platinum_ingot_2 = platinum_ingot .. "-2"
+platinum_ingot_3 = platinum_ingot .. "-3"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -1656,6 +1811,7 @@ TIMSABA.functions.create_recipes
         main_product = platinum_ingot
     },
     {
+        localised_name = {"item-name." .. platinum_ingot},
         name = platinum_ingot_2,
         categories = {angels_chemical_smelting_4},
         subgroup = is_platinum,
@@ -1677,6 +1833,7 @@ TIMSABA.functions.create_recipes
         main_product = platinum_ingot
     },
     {
+        localised_name = {"item-name." .. platinum_ingot},
         name = platinum_ingot_3,
         categories = {angels_advanced_chemistry},
         subgroup = is_platinum,

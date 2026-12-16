@@ -57,7 +57,11 @@ if mods[aegis_bellicos_mods] then
         "helium-venting",
         "metallic_dense-asteroid-reprocessing",
         "oxyde_rad-asteroid-reprocessing",
-        "aegis-hyarion-beryllium-plate"
+        "aegis-hyarion-beryllium-plate",
+        "tritium-thruster-fuel-canister-filling",
+        "empty-tritium-thruster-fuel-canister",
+        "helium-thruster-fuel-canister-filling",
+        "empty-helium-thruster-fuel-canister"
 	}
 	TIMSABA.functions.delete_prototypes(delete_prototypes)
 

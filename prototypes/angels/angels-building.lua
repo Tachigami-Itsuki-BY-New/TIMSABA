@@ -431,7 +431,13 @@ local electric_blast_furnace_fluid_boxes =
         production_type = input,
         pipe_covers = pipecoverspictures(),
         volume = 120,
-        pipe_connections = {{flow_direction = input, position = {0, -2}, direction = defines.direction.north}}
+        pipe_connections = {{flow_direction = input, position = {-1, -2}, direction = defines.direction.north}}
+    },
+    {
+        production_type = input,
+        pipe_covers = pipecoverspictures(),
+        volume = 120,
+        pipe_connections = {{flow_direction = input, position = {1, -2}, direction = defines.direction.north}}
     },
     {
         production_type = output,
@@ -453,102 +459,61 @@ data_assembling[electric_blast_furnace_3].fluid_boxes = electric_blast_furnace_f
 data_assembling[electric_blast_furnace_4].fluid_boxes = electric_blast_furnace_fluid_boxes
 
 -- ANGELS METALLURGY CASTING
-if settings.startup[setting_early_sintering_oven].value then
-    TIMSABA.functions.create_buildings
-    ({
+TIMSABA.functions.create_buildings
+({
+    {
+        localised_name = {"entity-name.sintering-oven-6"},
+        name = sintering_oven_3, -- 3
+        subgroup = is_sintering_oven,
+        icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/sintering-oven.png", icon_size = 64, scale = 0.5}, 3, angelsmods.smelting.number_tint),
+        order = c,
+
+        ingredients =
         {
-            localised_name = {"entity-name.sintering-oven-6"},
-            name = sintering_oven_6,
-            subgroup = is_sintering_oven,
-            icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/sintering-oven.png", icon_size = 64, scale = 0.5}, 6, angelsmods.smelting.number_tint),
-            order = f,
-
-            ingredients =
-            {
-                {type = item, name = advanced_processing_unit, amount = 4},
-                {type = item, name = molybdenum_rhenium_plate, amount = 64},
-                {type = item, name = carbon_concrete_brick, amount = 32},
-                {type = item, name = sintering_oven_5, amount = 1}
-            },
-
-            base_prototype = data_assembling[sintering_oven_5],
-
-            localised_description = {"entity-description.angels-sintering-oven"},
-            module_slots = 6,
-            crafting_speed = 6,
-            pollution = 6,
-            drain = 90 .. kW,
-            energy_usage = 2790 .. kW,
-            heating_energy = data_assembling[assembling_machine_1].heating_energy,
-            allowed_effects = {speed, consumption, productivity, pollution, quality},
-            allowed_module_categories = {speed, efficiency, productivity, pollution_clean, quality}
-        }
-    })
-else
-    TIMSABA.functions.create_buildings
-    ({
-        {
-            localised_name = {"entity-name.sintering-oven-6-3"},
-            name = sintering_oven_6,
-            subgroup = is_sintering_oven,
-            icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/sintering-oven.png", icon_size = 64, scale = 0.5}, 3, angelsmods.smelting.number_tint),
-            order = c,
-
-            ingredients =
-            {
-                {type = item, name = advanced_processing_unit, amount = 4},
-                {type = item, name = molybdenum_rhenium_plate, amount = 64},
-                {type = item, name = carbon_concrete_brick, amount = 32},
-                {type = item, name = sintering_oven_5, amount = 1}
-            },
-
-            base_prototype = data_assembling[sintering_oven_5],
-
-            localised_description = {"entity-description.angels-sintering-oven"},
-            module_slots = 3,
-            crafting_speed = 3,
-            pollution = 3,
-            drain = 45 .. kW,
-            energy_usage = 1395 .. kW,
-            heating_energy = data_assembling[assembling_machine_1].heating_energy,
-            allowed_effects = {speed, consumption, productivity, pollution, quality},
-            allowed_module_categories = {speed, efficiency, productivity, pollution_clean, quality}
+            {type = item, name = advanced_processing_unit, amount = 4},
+            {type = item, name = molybdenum_rhenium_plate, amount = 64},
+            {type = item, name = carbon_concrete_brick, amount = 32},
+            {type = item, name = sintering_oven_2, amount = 1}
         },
+
+        base_prototype = data_assembling[sintering_oven_2],
+
+        localised_description = {"entity-description.angels-sintering-oven"},
+        module_slots = 3,
+        crafting_speed = 3,
+        pollution = 3,
+        drain = 45 .. kW,
+        energy_usage = (1440 - 45) .. kW,
+        heating_energy = data_assembling[assembling_machine_1].heating_energy,
+        allowed_effects = {speed, consumption, productivity, pollution, quality},
+        allowed_module_categories = {speed, efficiency, productivity, pollution_clean, quality}
+    },
+    {
+        localised_name = {"entity-name.sintering-oven-7"},
+        name = sintering_oven_4, -- 4
+        subgroup = is_sintering_oven,
+        icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/sintering-oven.png", icon_size = 64, scale = 0.5}, 4, angelsmods.smelting.number_tint),
+
+        ingredients =
         {
-            localised_name = {"entity-name.sintering-oven-7-4"},
-            name = sintering_oven_7,
-            subgroup = is_sintering_oven,
-            icons = TIMSABA.numeral_tier({icon = "__angelssmeltinggraphics__/graphics/icons/sintering-oven.png", icon_size = 64, scale = 0.5}, 4, angelsmods.smelting.number_tint),
+            {type = item, name = advanced_processing_unit, amount = 4},
+            {type = item, name = niobium_tungsten_molybdenum_plate, amount = 64},
+            {type = item, name = reinforced_graphene_concrete_brick, amount = 32},
+            {type = item, name = sintering_oven_3, amount = 1}
+        },
 
-            ingredients =
-            {
-                {type = item, name = advanced_processing_unit, amount = 4},
-                {type = item, name = niobium_tungsten_molybdenum_plate, amount = 64},
-                {type = item, name = reinforced_graphene_concrete_brick, amount = 32},
-                {type = item, name = sintering_oven_6, amount = 1}
-            },
+        base_prototype = data_assembling[sintering_oven_1],
 
-            base_prototype = data_assembling[sintering_oven_5],
-
-            localised_description = {"entity-description.angels-sintering-oven"},
-            energy_usage = 1860 .. kW,
-            heating_energy = data_assembling[assembling_machine_1].heating_energy,
-            allowed_effects = {speed, consumption, productivity, pollution, quality},
-            allowed_module_categories = {speed, efficiency, productivity, pollution_clean, quality}
-        }
-    })
-end
-if settings.startup[setting_early_sintering_oven].value then
-    data_assembling[sintering_oven_5].next_upgrade = sintering_oven_6
-    data_assembling[sintering_oven_6].next_upgrade = nil
-    table.insert(data_assembling[sintering_oven_6].crafting_categories, sintering_6)
-else
-    data_assembling[sintering_oven_5].next_upgrade = sintering_oven_6
-    data_assembling[sintering_oven_6].next_upgrade = sintering_oven_7
-    table.insert(data_assembling[sintering_oven_6].crafting_categories, sintering_6)
-    data_assembling[sintering_oven_7].next_upgrade = nil
-    table.insert(data_assembling[sintering_oven_7].crafting_categories, sintering_6)
-end
+        localised_description = {"entity-description.angels-sintering-oven"},
+        energy_usage = (1920 - 60) .. kW,
+        heating_energy = data_assembling[assembling_machine_1].heating_energy,
+        allowed_effects = {speed, consumption, productivity, pollution, quality},
+        allowed_module_categories = {speed, efficiency, productivity, pollution_clean, quality}
+    }
+})
+data_assembling[sintering_oven_2].next_upgrade = sintering_oven_3
+data_assembling[sintering_oven_3].next_upgrade = sintering_oven_4
+data_assembling[sintering_oven_4].next_upgrade = nil
 
 -- ANGELS WATER TREATMENT
 require("prototypes.angels.angels-building-pump")

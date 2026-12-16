@@ -164,6 +164,7 @@ if mods[lignumis_mods] then
         }
     })
     TIMSABA.barreling.add_dangerous_fluid(hexafluorotantalic_acid_solution)
+    TIMSABA.barreling.add_gas(tantalum_chloride_V_gas)
 
     local graphics_aegis_and_bellicos = "__TIMSABA__/graphics/icons/aegis-and-bellicos/"
 

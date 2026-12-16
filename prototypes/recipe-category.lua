@@ -14,10 +14,6 @@ create_recipe_category(powderizing_4)
 crystallizing_4 = "crystallizing-4"
 create_recipe_category(crystallizing_4)
 
--- ANGELS METTALURGY CASTING
-sintering_6 = "sintering-6"
-create_recipe_category(sintering_6)
-
 -- ANGELS WATER TREATMENT
 extract_ground = "extract-ground"
 create_recipe_category(extract_ground)

@@ -186,7 +186,7 @@ if mods[aegis_bellicos_mods] then
     data_item[space_underground_belt].weight = 15625
     data_recipe[space_underground_belt].subgroup = is_bellicos_logistic
     data_recipe[space_underground_belt].order = b
-    data_recipe[space_underground_belt].energy_required = 1
+    data_recipe[space_underground_belt].energy_required = 2
     data_recipe[space_underground_belt].ingredients =
     {
         {type = item, name = beryllium_bronze_gear_wheel, amount = 8},
@@ -201,9 +201,6 @@ if mods[aegis_bellicos_mods] then
     data_underground_belt[space_underground_belt].subgroup = is_bellicos_logistic
     data_underground_belt[space_underground_belt].order = b
     data_underground_belt[space_underground_belt].speed = 22.5/60
-    if settings.startup[setting_rebalance_belts_and_pipes].value then
-        data_underground_belt[space_underground_belt].max_distance = 56
-    end
     data_underground_belt[space_underground_belt].factoriopedia_simulation = simulations.factoriopedia_space_underground_belt
     data_underground_belt[space_underground_belt].surface_conditions = nil
 

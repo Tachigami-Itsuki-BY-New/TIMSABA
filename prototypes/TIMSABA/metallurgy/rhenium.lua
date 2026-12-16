@@ -122,9 +122,9 @@ TIMSABA.barreling.add_dangerous_fluid(potassium_perrhenate_solution)
 TIMSABA.barreling.add_dangerous_fluid(rhenium_acid)
 
 -- RECIPE
-rhenium_powder_2 = "rhenium-powder-2"
-rhenium_powder_3 = "rhenium-powder-3"
-rhenium_oxide_VI_2 = "rhenium-oxide-VI-2"
+rhenium_powder_2 = rhenium_powder .. "-2"
+rhenium_powder_3 = rhenium_powder .. "-3"
+rhenium_oxide_VI_2 = rhenium_oxide_VI .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -167,6 +167,7 @@ TIMSABA.functions.create_recipes
         main_product = rhenium_powder
     },
     {
+        localised_name = {"item-name." .. rhenium_powder},
         name = rhenium_powder_2,
         categories = {angels_blast_smelting_4},
         subgroup = is_rhenium,
@@ -187,6 +188,7 @@ TIMSABA.functions.create_recipes
         main_product = rhenium_powder
     },
     {
+        localised_name = {"item-name." .. rhenium_powder},
         name = rhenium_powder_3,
         categories = {angels_blast_smelting_4},
         subgroup = is_rhenium,
@@ -223,6 +225,7 @@ TIMSABA.functions.create_recipes
         main_product = rhenium_oxide_VI
     },
     {
+        localised_name = {"item-name." .. rhenium_oxide_VI},
         name = rhenium_oxide_VI_2,
         categories = {angels_blast_smelting_4},
         subgroup = is_rhenium_chemistry,

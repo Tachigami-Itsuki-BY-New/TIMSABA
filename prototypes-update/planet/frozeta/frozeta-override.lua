@@ -62,7 +62,7 @@ if mods[secretas_frozeta_mods] then
     end
 
     data_recipe[gold_plate_mods].localised_name = data_item[gold_plate_bob].localised_name
-    data_recipe[gold_plate_mods].categories = {sintering_6}
+    data_recipe[gold_plate_mods].categories = {angels_sintering_4}
     data_recipe[gold_plate_mods].subgroup = is_frozeta_recipe
     data_recipe[gold_plate_mods].icons = TWO_I(gold_powder, gold_plate_bob)
     data_recipe[gold_plate_mods].order = c
