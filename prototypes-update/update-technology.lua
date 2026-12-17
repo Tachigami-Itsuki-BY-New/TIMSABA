@@ -1135,8 +1135,6 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = ore_crotinnium .. _sorting},
         {type = unlock_recipe, recipe = ore_senaite .. _sorting},
         {type = unlock_recipe, recipe = ore_franckeite .. _sorting},
-        {type = unlock_recipe, recipe = crushed_stone_sorting_1},
-        {type = unlock_recipe, recipe = sand_sorting_1},
         {type = unlock_recipe, recipe = crushed_jivolite},
         {type = unlock_recipe, recipe = crushed_crotinnium},
         {type = unlock_recipe, recipe = crushed_senaite},
@@ -1148,7 +1146,9 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = crushed_rubyte .. _processing},
         {type = unlock_recipe, recipe = crushed_bobmonium .. _processing},
         {type = unlock_recipe, recipe = crushed_senaite .. _sorting},
-        {type = unlock_recipe, recipe = crushed_franckeite .. _sorting}
+        {type = unlock_recipe, recipe = crushed_franckeite .. _sorting},
+        {type = unlock_recipe, recipe = crushed_stone_sorting_1},
+        {type = unlock_recipe, recipe = sand_sorting_1}
     }
 else
     data_technology[tech_ore_crushing].effects =
@@ -1161,9 +1161,6 @@ else
         {type = unlock_recipe, recipe = ore_bobmonium .. _sorting},
         {type = unlock_recipe, recipe = ore_senaite .. _sorting},
         {type = unlock_recipe, recipe = ore_franckeite .. _sorting},
-        {type = unlock_recipe, recipe = slag_sorting_1},
-        {type = unlock_recipe, recipe = crushed_stone_sorting_1},
-        {type = unlock_recipe, recipe = sand_sorting_1},
         {type = unlock_recipe, recipe = crushed_jivolite},
         {type = unlock_recipe, recipe = crushed_crotinnium},
         {type = unlock_recipe, recipe = crushed_senaite},
@@ -1175,7 +1172,10 @@ else
         {type = unlock_recipe, recipe = crushed_rubyte .. _processing},
         {type = unlock_recipe, recipe = crushed_bobmonium .. _processing},
         {type = unlock_recipe, recipe = crushed_senaite .. _sorting},
-        {type = unlock_recipe, recipe = crushed_franckeite .. _sorting}
+        {type = unlock_recipe, recipe = crushed_franckeite .. _sorting},
+        {type = unlock_recipe, recipe = slag_sorting_1},
+        {type = unlock_recipe, recipe = crushed_stone_sorting_1},
+        {type = unlock_recipe, recipe = sand_sorting_1}
     }
 end
 
@@ -1183,9 +1183,6 @@ table.insert(data_technology[tech_ore_floatation].prerequisites, tech_chlorine_p
 data_technology[tech_ore_floatation].effects =
 {
     {type = unlock_recipe, recipe = ore_floatation_cell_1},
-    {type = unlock_recipe, recipe = slag_sorting_2},
-    {type = unlock_recipe, recipe = crushed_stone_sorting_2},
-    {type = unlock_recipe, recipe = sand_sorting_2},
     {type = unlock_recipe, recipe = chunk_saphirite},
     {type = unlock_recipe, recipe = chunk_jivolite},
     {type = unlock_recipe, recipe = chunk_stiratite},
@@ -1201,15 +1198,15 @@ data_technology[tech_ore_floatation].effects =
     {type = unlock_recipe, recipe = chunk_rubyte .. _processing},
     {type = unlock_recipe, recipe = chunk_bobmonium .. _processing},
     {type = unlock_recipe, recipe = chunk_senaite .. _sorting},
-    {type = unlock_recipe, recipe = chunk_franckeite .. _sorting}
+    {type = unlock_recipe, recipe = chunk_franckeite .. _sorting},
+    {type = unlock_recipe, recipe = slag_sorting_2},
+    {type = unlock_recipe, recipe = crushed_stone_sorting_2},
+    {type = unlock_recipe, recipe = sand_sorting_2}
 }
 
 data_technology[tech_ore_leaching].effects =
 {
     {type = unlock_recipe, recipe = ore_leaching_plant_1},
-    {type = unlock_recipe, recipe = slag_sorting_3},
-    {type = unlock_recipe, recipe = crushed_stone_sorting_3},
-    {type = unlock_recipe, recipe = sand_sorting_3},
     {type = unlock_recipe, recipe = crystal_saphirite},
     {type = unlock_recipe, recipe = crystal_jivolite},
     {type = unlock_recipe, recipe = crystal_stiratite},
@@ -1225,15 +1222,15 @@ data_technology[tech_ore_leaching].effects =
     {type = unlock_recipe, recipe = crystal_rubyte .. _processing},
     {type = unlock_recipe, recipe = crystal_bobmonium .. _processing},
     {type = unlock_recipe, recipe = crystal_senaite .. _sorting},
-    {type = unlock_recipe, recipe = crystal_franckeite .. _sorting}
+    {type = unlock_recipe, recipe = crystal_franckeite .. _sorting},
+    {type = unlock_recipe, recipe = slag_sorting_3},
+    {type = unlock_recipe, recipe = crushed_stone_sorting_3},
+    {type = unlock_recipe, recipe = sand_sorting_3}
 }
 
 data_technology[tech_ore_refining].effects =
 {
     {type = unlock_recipe, recipe = ore_refinery_1},
-    {type = unlock_recipe, recipe = slag_sorting_4},
-    {type = unlock_recipe, recipe = crushed_stone_sorting_4},
-    {type = unlock_recipe, recipe = sand_sorting_4},
     {type = unlock_recipe, recipe = calcium_carbide},
     {type = unlock_recipe, recipe = calcium_hydroxide},
     {type = unlock_recipe, recipe = calcium_chloride_solution},
@@ -1256,7 +1253,10 @@ data_technology[tech_ore_refining].effects =
     {type = unlock_recipe, recipe = purified_rubyte .. _processing},
     {type = unlock_recipe, recipe = purified_bobmonium .. _processing},
     {type = unlock_recipe, recipe = purified_senaite .. _sorting},
-    {type = unlock_recipe, recipe = purified_franckeite .. _sorting}
+    {type = unlock_recipe, recipe = purified_franckeite .. _sorting},
+    {type = unlock_recipe, recipe = slag_sorting_4},
+    {type = unlock_recipe, recipe = crushed_stone_sorting_4},
+    {type = unlock_recipe, recipe = sand_sorting_4}
 }
 
 data_technology[tech_ore_advanced_crushing].effects =
@@ -1399,10 +1399,12 @@ data_technology[tech_slag_processing_1].effects =
     {type = unlock_recipe, recipe = filter_coal},
     {type = unlock_recipe, recipe = slag_processing_dissolution},
     {type = unlock_recipe, recipe = stone_crushed_dissolution},
-    {type = unlock_recipe, recipe = slag_processing_filtering_1}
+    {type = unlock_recipe, recipe = slag_processing_filtering_1},
+    {type = unlock_recipe, recipe = water_purified_2}
 }
 
 table.insert(data_technology[tech_slag_processing_2].prerequisites, tech_ceramic_processing)
+table.insert(data_technology[tech_slag_processing_2].effects, {type = unlock_recipe, recipe = water_purified_3})
 
 data_technology[tech_thermal_water_extraction_1].prerequisites = {tech_slag_processing_1}
 data_technology[tech_thermal_water_extraction_1].effects =
