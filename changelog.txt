@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.19
+Date: 17.12.2026
+  Features:
+    - [All] Added two recipes: the first is "Purified Water via a Coal Filter" and the second is "Purified Water via a Ceramic Filter".
+
+  Bugfixes:
+    - [All] Fixed minor technical errors.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.18
 Date: 16.12.2026
   Features:
@@ -8,6 +16,8 @@ Date: 16.12.2026
   Changes:
     - [All] Changed mod setting "Rebalance Belts and Pipes". Uniform range for all Underground Belts: 16
     - [All] Deleted addon "Early Sintering Oven".
+    - [All] The volume of all types of Pipes is now 60 units.
+    - [All] The volume and capacity of all Storage Tanks and Fluid Wagon by 4.
 
   Balancing:
     - [All] Balanced from the branchs "Pipe", "Gear Wheel", "Bearing", "Slag Sorting", "Stone Sorting" and "Wire".
