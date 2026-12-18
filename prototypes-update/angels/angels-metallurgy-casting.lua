@@ -47,7 +47,7 @@ local function water_wire_coils_recipe(name, order, molten, wire_coil, element)
     }
     data_recipe[name].results =
     {
-        {type = item, name = wire_coil, amount = 8},
+        {type = item, name = wire_coil, amount = 16},
         {type = fluid, name = steam, amount = 120} -- 240
     }
     data_recipe[name].main_product = wire_coil
@@ -64,7 +64,7 @@ local function coolant_wire_coils_recipe(name, order, molten, wire_coil)
     }
     data_recipe[name].results =
     {
-        {type = item, name = wire_coil, amount = 16},
+        {type = item, name = wire_coil, amount = 32},
         {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
     }
     data_recipe[name].main_product = wire_coil
