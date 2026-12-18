@@ -262,11 +262,6 @@ else
     data_recipe[sand_from_crushed_stone].enabled = true
 end
 
-if mods[moshine_mods] then
-    table.insert(data_recipe[crushed_stone_sorting_4].ingredients, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.0625})
-    table.insert(data_recipe[sand_sorting_4].ingredients, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.015625})
-end
-
 liquid_chlorine_bleach_2 = liquid_chlorine_bleach .. "-2"
 TIMSABA.functions.create_recipes
 ({
