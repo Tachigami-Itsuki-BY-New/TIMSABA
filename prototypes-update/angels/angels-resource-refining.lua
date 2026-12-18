@@ -303,8 +303,8 @@ purified_processing(purified_rubyte,       lead_ore_bob,  tin_ore_bob, sodium_an
 purified_processing(purified_bobmonium,     tin_ore_bob, lead_ore_bob, sodium_angels,    silver_ore_bob,  uranium_ore,      thorium_ore_bob)
 
 if mods[moshine_mods] then
-    table.insert(data_recipe[crushed_stone_sorting_4].ingredients, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.0625})
-    table.insert(data_recipe[sand_sorting_4].ingredients, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.015625})
+    table.insert(data_recipe[crushed_stone_sorting_4].results, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.0625})
+    table.insert(data_recipe[sand_sorting_4].results, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.015625})
 end
 
 -- IRON ITEM
