@@ -52,7 +52,7 @@ TIMSABA.functions.create_recipes
         allow_productivity = true,
         energy_required = 8, -- Slag --> (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂(s)
         ingredients = {{type = item, name = slag_angels, amount = 32}},
-        results = {{type = item, name = stone, amount = 32}},
+        results = {{type = item, name = stone, amount = 32, independent_probability = 0.5}},
         hide_from_signal_gui = false
     },
     {
@@ -66,8 +66,8 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32},
-            {type = item, name = calcium_silicate, amount = 32}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25}
         },
         hide_from_signal_gui = false
     },
@@ -82,9 +82,9 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32},
-            {type = item, name = calcium_silicate, amount = 32},
-            {type = item, name = calcium_aluminosilicate, amount = 32}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25},
+            {type = item, name = calcium_aluminosilicate, amount = 32, independent_probability = 0.125}
         },
         hide_from_signal_gui = false
     },
@@ -99,10 +99,10 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32},
-            {type = item, name = calcium_silicate, amount = 32},
-            {type = item, name = calcium_aluminosilicate, amount = 32},
-            {type = item, name = magnesium_silicide, amount = 32}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25},
+            {type = item, name = calcium_aluminosilicate, amount = 32, independent_probability = 0.125},
+            {type = item, name = magnesium_silicide, amount = 32, independent_probability = 0.125}
         },
         hide_from_signal_gui = false
     },

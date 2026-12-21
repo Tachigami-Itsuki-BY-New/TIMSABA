@@ -388,7 +388,7 @@ data_recipe[tree_seed].surface_conditions = nil
 
 data_item[tree_angels].subgroup = is_bio_arboretum
 data_item[tree_angels].order = b
-data_recipe[tree_angels].icons = THREE_D_I(tree_seed_angels, nil, water, tree_angels, number_1)
+data_recipe[tree_angels].icons = TWO_D_I(tree_seed_angels, water, tree_angels, number_1)
 data_recipe[tree_angels].order = b
 data_recipe[tree_angels].energy_required = 64
 data_recipe[tree_angels].ingredients[1].amount = 4
