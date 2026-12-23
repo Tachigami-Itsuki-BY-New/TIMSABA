@@ -898,25 +898,6 @@ data_recipe[sodium_perchlorate_angels].results =
 }
 data_recipe[sodium_perchlorate_angels].main_product = sodium_perchlorate_angels
 
-data_item[sodium_cobaltate_III_bob].localised_name = {"item-name.sodium-cobaltate-III"}
-data_item[sodium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "NaCoO[font=default-tiny-bold]2[/font]"} or nil
-data_item[sodium_cobaltate_III_bob].order = k
-data_item[sodium_cobaltate_III_bob].stack_size = 200
-data_recipe[sodium_cobaltate_III_bob].icons = THREE_D_I(sodium_carbonate_angels, cobalt_oxide_II_III, oxygen_angels, sodium_cobaltate_III_bob, nil, carbon_dioxide_angels)
-data_recipe[sodium_cobaltate_III_bob].order = k
-data_recipe[sodium_cobaltate_III_bob].energy_required = 6 -- 4Co₃O₄(s) + 6Na₂CO₃(s) + O₂(g) --> 12NaCoO₂(s) + 6CO₂(g)
-data_recipe[sodium_cobaltate_III_bob].ingredients =
-{
-    {type = item, name = sodium_carbonate_angels, amount = 3},
-    {type = item, name = cobalt_oxide_II_III, amount = 2},
-    {type = fluid, name = oxygen_angels, amount = 7.5}
-}
-data_recipe[sodium_cobaltate_III_bob].results =
-{
-    {type = item, name = sodium_cobaltate_III_bob, amount = 6},
-    {type = fluid, name = carbon_dioxide_angels, amount = (45 / 2)}
-}
-
 -- SODIUM FLUIDS
 data_item_subgroup[is_sodium_fluid].order = e_a
 

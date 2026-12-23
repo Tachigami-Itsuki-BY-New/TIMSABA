@@ -146,29 +146,31 @@ TIMSABA.functions.create_recipes
             {type = item, name = potassium_hydroxide, amount = 16},
             {type = fluid, name = hydrogen_angels, amount = 120},
             {type = fluid, name = chlorine_angels, amount = 120},
-            {type = item, name = graphite_electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = graphite_chips, amount = 1, independent_probability = 0.125}
+            {type = item, name = graphite_electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = graphite_chips, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = potassium_hydroxide
+        main_product = potassium_hydroxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KOH", "KClWp", "H2Cl2"})
     },
     {
         name = potassium_chlorate,
         categories = {chemistry},
         subgroup = is_potassium,
-        icons = TWO_D_I(potassium_chlorate_solution, sodium_sulfate_angels, potassium_chlorate, sodium_sulfate_solution),
+        icons = TWO_D_I(potassium_chlorate_solution, silica_gel, potassium_chlorate, moist_silica_gel),
         order = e,
-        -- KClO₃(aq) + Na₂SO₄(s) --> KClO₃(s) + Na₂SO₄(aq)
+        -- KClO₃(aq) + SiO₂(s) --> KClO₃(s) + SiO₂*H₂O(s)
         ingredients =
         {
             {type = fluid, name = potassium_chlorate_solution, amount = 60},
-            {type = item, name = sodium_sulfate_angels, amount = 4}
+            {type = item, name = silica_gel, amount = 4}
         },
         results =
         {
             {type = item, name = potassium_chlorate, amount = 4},
-            {type = fluid, name = sodium_sulfate_solution, amount = 60}
+            {type = item, name = moist_silica_gel, amount = 4}
         },
-        main_product = potassium_chlorate
+        main_product = potassium_chlorate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO3", "KClO3Wp"})
     },
     -- FLUID
     {
@@ -188,7 +190,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = potassium_chloride_solution, amount = 60},
             {type = fluid, name = magnesium_chloride_solution, amount = 60}
         },
-        main_product = potassium_chloride_solution
+        main_product = potassium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClWp", "KClMgCl2", "WpWpWp", "MgCl2Wp"})
     },
     {
         name = potassium_chloride_solution,
@@ -203,7 +206,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = potassium_chloride_solution, amount = 60}},
-        main_product = potassium_chloride_solution
+        main_product = potassium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClWp", "WpWpWp", "KCl"})
     },
     {
         name = potassium_chloride_solution_2,
@@ -222,7 +226,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = potassium_chloride_solution, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 15} -- 30
         },
-        main_product = potassium_chloride_solution
+        main_product = potassium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClWp", "KKK", "HClWp", "HHH"})
     },
     {
         name = potassium_hydroxide_solution,
@@ -237,7 +242,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = potassium_hydroxide_solution, amount = 60}},
-        main_product = potassium_hydroxide_solution
+        main_product = potassium_hydroxide_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KOHWp", "WpWpWp", "KOH"})
     },
     {
         name = potassium_hypochlorite_solution,
@@ -254,10 +260,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = potassium_hypochlorite_solution, amount = 120},
-            {type = fluid, name = potassium_chloride_solution, amount = 120},
+            {type = fluid, name = potassium_chloride_solution, amount = 60}, -- 120
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = potassium_hypochlorite_solution
+        main_product = potassium_hypochlorite_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClOWp", "KOHWpCl2", "KClWp", "WpWpWp"})
     },
     {
         name = potassium_chlorate_solution,
@@ -272,6 +279,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = potassium_chlorate_solution, amount = 30},
             {type = fluid, name = potassium_chloride_solution, amount = 30} -- 60
         },
-        main_product = potassium_chlorate_solution
+        main_product = potassium_chlorate_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO3Wp", "KClOWp", nil, "KClWp"})
     }
 })

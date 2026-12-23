@@ -769,7 +769,6 @@ data:extend
         {
             {type = unlock_recipe, recipe = carnallite_reprocessing},
             {type = unlock_recipe, recipe = potassium_chloride_solution},
-            {type = unlock_recipe, recipe = potassium_chloride_solution_2},
             {type = unlock_recipe, recipe = potassium_hydroxide},
             {type = unlock_recipe, recipe = potassium_hydroxide_solution},
             {type = unlock_recipe, recipe = potassium_hypochlorite_solution},

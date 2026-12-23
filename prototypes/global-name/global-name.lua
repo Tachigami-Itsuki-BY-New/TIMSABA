@@ -465,3 +465,19 @@ pollution_create = "pollution-create"
 quality = "quality"
 agricultural = "angels-bio-yield"
 ai_speed = "ai-speed" -- Moshine
+
+-- TINTS
+tint_green = {r = 000 / 255, g = 255 / 255, b = 000 / 255, a = 1}
+tint_orange = {r = 232 / 255, g = 139 / 255, b = 000 / 255, a = 1}
+tint_red = {r = 244 / 255, g = 008 / 255, b = 000 / 255, a = 1}
+tint_blue = {r = 000 / 255, g = 067 / 255, b = 237 / 255, a = 1}
+tint_purple = {r = 163 / 255, g = 032 / 255, b = 235 / 255, a = 1}
+tint_brown = {r = 139 / 255, g = 069 / 255, b = 019 / 255, a = 1}
+tint_white = {r = 255 / 255, g = 255 / 255, b = 255 / 255, a = 1}
+tint_black = {r = 000 / 255, g = 000 / 255, b = 000 / 255, a = 1}
+tint_turquoise = {r = 000 / 255, g = 255 / 255, b = 128 / 255, a = 1}
+tint_yellow = {r = 255 / 255, g = 240 / 255, b = 000 / 255, a = 1}
+
+tint_compost = {r = 071 / 255, g = 052 / 255, b = 040 / 255, a = 1}
+tint_fertilizer = {r = 028 / 255, g = 060 / 255, b = 067 / 255, a = 1}
+tint_fertilizer_alien = {r = 099 / 255, g = 010 / 255, b = 072 / 255, a = 1}

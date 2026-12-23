@@ -2212,6 +2212,7 @@ data_technology[tech_nitrogen_processing_2].effects =
     {type = unlock_recipe, recipe = nitrogen_dioxide_angels},
     {type = unlock_recipe, recipe = sodium_nitrate_processing},
     {type = unlock_recipe, recipe = sodium_nitrate_solution},
+    {type = unlock_recipe, recipe = sodium_nitrate_solution_electrolysis},
     {type = unlock_recipe, recipe = urea_solution_angels},
     {type = unlock_recipe, recipe = nitric_acid_angels},
     {type = unlock_recipe, recipe = nitrous_acid_decomposition},

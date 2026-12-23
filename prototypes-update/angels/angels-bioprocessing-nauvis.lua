@@ -43,18 +43,21 @@ data_recipe[cellulose_fiber_angels].results[1].amount = 4
 
 data_recipe[methanol_from_wood].icons = TWO_I(cellulose_fiber_angels, methanol_angels)
 data_recipe[methanol_from_wood].order = b_a
-data_recipe[methanol_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n --> CH₄O
+data_recipe[methanol_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n(s) --> CH₄O(l)
 data_recipe[methanol_from_wood].ingredients[1].amount = 16
 data_recipe[methanol_from_wood].results[1].amount = 60
+data_recipe[methanol_from_wood].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4O", nil, tint_brown})
 
 data_item[paste_cellulose].order = c
 data_recipe[paste_cellulose].categories = {chemistry}
 data_recipe[paste_cellulose].icons = THREE_D_I(sodium_hydroxide_angels, cellulose_fiber_angels, chloromethane_angels, paste_cellulose)
 data_recipe[paste_cellulose].order = c
+-- NaOH(s) + (C₆H₁₀O₅)n(s) + CH₃Cl(g) --> Paste Cellulose
 data_recipe[paste_cellulose].ingredients[1].amount = 4
 data_recipe[paste_cellulose].ingredients[2].amount = 4
 data_recipe[paste_cellulose].ingredients[3].amount = 15
 data_recipe[paste_cellulose].results[1].amount = 8
+data_recipe[paste_cellulose].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({nil, tint_brown, "NaOHCH3Cl"})
 
 -- BROWN
 data_item[algae_brown].order = a
@@ -110,6 +113,7 @@ data_recipe[alginic_acid].results =
     {type = fluid, name = hydrochloric_acid_angels, amount = 30}
 }
 data_recipe[alginic_acid].main_product = alginic_acid
+data_recipe[alginic_acid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown})
 
 -- RED
 data_item[algae_red].order = a
@@ -168,6 +172,7 @@ data_recipe[ammonia_from_cellulose_fiber_blue].icons = TWO_I(cellulose_fiber_blu
 data_recipe[ammonia_from_cellulose_fiber_blue].energy_required = 4
 data_recipe[ammonia_from_cellulose_fiber_blue].ingredients[1].amount = 16
 data_recipe[ammonia_from_cellulose_fiber_blue].results[1].amount = 60
+data_recipe[ammonia_from_cellulose_fiber_blue].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", tint_blue})
 
 -- OTHERS
 data_item_subgroup["angels-bio-wood"].order = e
@@ -182,6 +187,7 @@ data_recipe[fertilizer_angels].energy_required = 4
 data_recipe[fertilizer_angels].ingredients[1].amount = 4
 data_recipe[fertilizer_angels].ingredients[2].amount = 60
 data_recipe[fertilizer_angels].results[1].amount = 2
+data_recipe[fertilizer_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer, tint_compost, "N2H4COWp"})
 
 data_item[fertilizer_alienated].order = c
 data_recipe[fertilizer_alienated].categories = {chemistry}
@@ -191,6 +197,7 @@ data_recipe[fertilizer_alienated].energy_required = 4
 data_recipe[fertilizer_alienated].ingredients[1].amount = 2
 data_recipe[fertilizer_alienated].ingredients[2].amount = 60
 data_recipe[fertilizer_alienated].results[1].amount = 2
+data_recipe[fertilizer_alienated].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer_alien, tint_fertilizer, alien_goo})
 
 data_item[soil_angels].order = d
 data_recipe[soil_angels].icons = THREE_I(mud_angels, compost_angels, soil_angels)
@@ -245,8 +252,8 @@ data_recipe[wood_2].order = a_b
 data_recipe[wood_2].results =
 {
     {type = item, name = wood, amount = 16},
-    {type = item, name = saw_crystal_tipped, amount = 1, independent_probability = 0.875},
-    {type = item, name = saw, amount = 1, independent_probability = 0.125}
+    {type = item, name = saw_crystal_tipped, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = saw, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local wood_3 = "angels-wood-sawing-3"
@@ -255,8 +262,8 @@ data_recipe[wood_3].order = a_c
 data_recipe[wood_3].results =
 {
     {type = item, name = wood, amount = 32},
-    {type = item, name = saw_crystal_full, amount = 1, independent_probability = 0.875},
-    {type = item, name = saw_crystal_tipped, amount = 1, independent_probability = 0.125}
+    {type = item, name = saw_crystal_full, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = saw_crystal_tipped, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 if mods[muluna_mods] and mods[lignumis_mods] then
@@ -298,8 +305,9 @@ data_recipe[wood_pellets].results[1].amount = 4
 local carbon_dioxide_from_wood = "angels-gas-carbon-dioxide-from-wood"
 data_recipe[carbon_dioxide_from_wood].icons = TWO_I(wood_pellets, carbon_dioxide_angels)
 data_recipe[carbon_dioxide_from_wood].order = c_a
-data_recipe[carbon_dioxide_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n --> CO₂
+data_recipe[carbon_dioxide_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n(s) --> 4CO₂(g)
 data_recipe[carbon_dioxide_from_wood].results[1].amount = 60
+data_recipe[carbon_dioxide_from_wood].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO2", nil, tint_brown})
 
 local wood_bricks = "angels-wood-bricks"
 data_item[wood_bricks].localised_description = show_formula and {chemical_formula, _C6H10O5n_} or nil
@@ -335,6 +343,7 @@ data_recipe[carbon_from_charcoal].energy_required = 4
 data_recipe[carbon_from_charcoal].ingredients[1].amount = 4
 data_recipe[carbon_from_charcoal].ingredients[2].amount = 60
 data_recipe[carbon_from_charcoal].results[1].amount = 4
+data_recipe[carbon_from_charcoal].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CCC", "CCC", "OOO"})
 
 -- SEED and TREE
 local is_bio_arboretum = "angels-bio-arboretum"
@@ -354,7 +363,7 @@ data_recipe[tree_seed_angels].energy_required = 32
 data_recipe[tree_seed_angels].ingredients[1].name = tree_angels
 data_recipe[tree_seed_angels].ingredients[1].amount = 1
 data_recipe[tree_seed_angels].ingredients[2].amount = 60
-data_recipe[tree_seed_angels].results = {{type = item, name = tree_seed_angels, amount_min = 4, amount_max = 8}}
+data_recipe[tree_seed_angels].results = {{type = item, name = tree_seed_angels, amount = 4}}
 
 local tree_seed_2 = "angels-tree-seed-2"
 data_recipe[tree_seed_2].localised_name = {"item-name." .. tree_seed_angels}
@@ -364,7 +373,7 @@ data_recipe[tree_seed_2].energy_required = 32
 data_recipe[tree_seed_2].ingredients[1].name = tree_angels
 data_recipe[tree_seed_2].ingredients[1].amount = 1
 data_recipe[tree_seed_2].ingredients[3].amount = 60
-data_recipe[tree_seed_2].results = {{type = item, name = tree_seed_angels, amount_min = 8, amount_max = 16}}
+data_recipe[tree_seed_2].results = {{type = item, name = tree_seed_angels, amount = 8}}
 
 local tree_seed_3 = "angels-tree-seed-3"
 data_recipe[tree_seed_3].localised_name = {"item-name." .. tree_seed_angels}
@@ -375,7 +384,7 @@ data_recipe[tree_seed_3].ingredients[1].name = tree_angels
 data_recipe[tree_seed_3].ingredients[1].amount = 1
 data_recipe[tree_seed_3].ingredients[3].amount = 60
 data_recipe[tree_seed_3].ingredients[4].amount = 60
-data_recipe[tree_seed_3].results = {{type = item, name = tree_seed_angels, amount_min = 16, amount_max = 32}}
+data_recipe[tree_seed_3].results = {{type = item, name = tree_seed_angels, amount = 16}}
 
 data_recipe[tree_seed].localised_name = {"item-name." .. tree_seed_angels}
 data_recipe[tree_seed].categories = {angels_seed_extractor, hand_crafting}
@@ -444,7 +453,7 @@ data_recipe[tree_temperate_seed].energy_required = 32
 data_recipe[tree_temperate_seed].ingredients[1].name = tree_temperate
 data_recipe[tree_temperate_seed].ingredients[1].amount = 1
 data_recipe[tree_temperate_seed].ingredients[2].amount = 60
-data_recipe[tree_temperate_seed].results = {{type = item, name = tree_temperate_seed, amount_min = 4, amount_max = 8}}
+data_recipe[tree_temperate_seed].results = {{type = item, name = tree_temperate_seed, amount = 4}}
 
 local tree_temperate_seed_2 = "angels-tree-temperate-seed-2"
 data_recipe[tree_temperate_seed_2].icons = THREE_D_I(tree_temperate, fertilizer_angels, water, tree_temperate_seed, nil, nil, number_2)
@@ -453,7 +462,7 @@ data_recipe[tree_temperate_seed_2].energy_required = 32
 data_recipe[tree_temperate_seed_2].ingredients[1].name = tree_temperate
 data_recipe[tree_temperate_seed_2].ingredients[1].amount = 1
 data_recipe[tree_temperate_seed_2].ingredients[3].amount = 60
-data_recipe[tree_temperate_seed_2].results = {{type = item, name = tree_temperate_seed, amount_min = 8, amount_max = 16}}
+data_recipe[tree_temperate_seed_2].results = {{type = item, name = tree_temperate_seed, amount = 8}}
 
 local tree_temperate_seed_3 = "angels-tree-temperate-seed-3"
 data_recipe[tree_temperate_seed_3].icons = FOUR_D_I(tree_temperate, fertilizer_angels, water, carbon_dioxide_angels, tree_temperate_seed, nil, nil, nil, number_3)
@@ -463,7 +472,7 @@ data_recipe[tree_temperate_seed_3].ingredients[1].name = tree_temperate
 data_recipe[tree_temperate_seed_3].ingredients[1].amount = 1
 data_recipe[tree_temperate_seed_3].ingredients[3].amount = 60
 data_recipe[tree_temperate_seed_3].ingredients[4].amount = 60
-data_recipe[tree_temperate_seed_3].results = {{type = item, name = tree_temperate_seed, amount_min = 16, amount_max = 32}}
+data_recipe[tree_temperate_seed_3].results = {{type = item, name = tree_temperate_seed, amount = 16}}
 
 data_item[tree_temperate].order = b
 data_item[tree_temperate].stack_size = 200
@@ -523,7 +532,7 @@ data_recipe[bio_resin_2].ingredients =
 data_recipe[bio_resin_2].results =
 {
     {type = item, name = bio_resin, amount = 8},
-    {type = item, name = tree_temperate, amount = 4, ignored_by_productivity = 4}
+    {type = item, name = tree_temperate, amount = 2, ignored_by_productivity = 2}
 }
 data_recipe[bio_resin_2].main_product = bio_resin
 
@@ -562,7 +571,7 @@ data_recipe[tree_swamp_seed].energy_required = 32
 data_recipe[tree_swamp_seed].ingredients[1].name = tree_swamp
 data_recipe[tree_swamp_seed].ingredients[1].amount = 1
 data_recipe[tree_swamp_seed].ingredients[2].amount = 60
-data_recipe[tree_swamp_seed].results = {{type = item, name = tree_swamp_seed, amount_min = 4, amount_max = 8}}
+data_recipe[tree_swamp_seed].results = {{type = item, name = tree_swamp_seed, amount = 4}}
 
 local tree_swamp_seed_2 = "angels-tree-swamp-seed-2"
 data_recipe[tree_swamp_seed_2].icons = THREE_D_I(tree_swamp, fertilizer_angels, water_light_mud, tree_swamp_seed, nil, nil, number_2)
@@ -571,7 +580,7 @@ data_recipe[tree_swamp_seed_2].energy_required = 32
 data_recipe[tree_swamp_seed_2].ingredients[1].name = tree_swamp
 data_recipe[tree_swamp_seed_2].ingredients[1].amount = 1
 data_recipe[tree_swamp_seed_2].ingredients[3].amount = 60
-data_recipe[tree_swamp_seed_2].results = {{type = item, name = tree_swamp_seed, amount_min = 8, amount_max = 16}}
+data_recipe[tree_swamp_seed_2].results = {{type = item, name = tree_swamp_seed, amount = 8}}
 
 local tree_swamp_seed_3 = "angels-tree-swamp-seed-3"
 data_recipe[tree_swamp_seed_3].icons = FOUR_D_I(tree_swamp, fertilizer_angels, water_light_mud, nitrogen_angels, tree_swamp_seed, nil, nil, nil, number_3)
@@ -581,7 +590,7 @@ data_recipe[tree_swamp_seed_3].ingredients[1].name = tree_swamp
 data_recipe[tree_swamp_seed_3].ingredients[1].amount = 1
 data_recipe[tree_swamp_seed_3].ingredients[3].amount = 60
 data_recipe[tree_swamp_seed_3].ingredients[4].amount = 60
-data_recipe[tree_swamp_seed_3].results = {{type = item, name = tree_swamp_seed, amount_min = 16, amount_max = 32}}
+data_recipe[tree_swamp_seed_3].results = {{type = item, name = tree_swamp_seed, amount = 16}}
 
 data_item[tree_swamp].subgroup = is_bio_arboretum_swamp
 data_item[tree_swamp].order = b
@@ -643,7 +652,7 @@ data_recipe[bio_plastic_2].ingredients =
 data_recipe[bio_plastic_2].results =
 {
     {type = item, name = bio_plastic, amount = 8},
-    {type = item, name = tree_temperate, amount = 4, ignored_by_productivity = 4}
+    {type = item, name = tree_temperate, amount = 2, ignored_by_productivity = 2}
 }
 data_recipe[bio_plastic_2].main_product = bio_plastic
 
@@ -670,7 +679,7 @@ data_recipe[tree_desert_seed].energy_required = 32
 data_recipe[tree_desert_seed].ingredients[1].name = tree_desert
 data_recipe[tree_desert_seed].ingredients[1].amount = 1
 data_recipe[tree_desert_seed].ingredients[2].amount = 60
-data_recipe[tree_desert_seed].results = {{type = item, name = tree_desert_seed, amount_min = 4, amount_max = 8}}
+data_recipe[tree_desert_seed].results = {{type = item, name = tree_desert_seed, amount = 4}}
 
 local tree_desert_seed_2 = "angels-tree-desert-seed-2"
 data_recipe[tree_desert_seed_2].icons = THREE_D_I(tree_desert, fertilizer_angels, water_saline_angels, tree_desert_seed, nil, nil, number_2)
@@ -679,7 +688,7 @@ data_recipe[tree_desert_seed_2].energy_required = 32
 data_recipe[tree_desert_seed_2].ingredients[1].name = tree_desert
 data_recipe[tree_desert_seed_2].ingredients[1].amount = 1
 data_recipe[tree_desert_seed_2].ingredients[3].amount = 60
-data_recipe[tree_desert_seed_2].results = {{type = item, name = tree_desert_seed, amount_min = 8, amount_max = 16}}
+data_recipe[tree_desert_seed_2].results = {{type = item, name = tree_desert_seed, amount = 8}}
 
 local tree_desert_seed_3 = "angels-tree-desert-seed-3"
 data_recipe[tree_desert_seed_3].icons = FOUR_D_I(tree_desert, fertilizer_angels, water_saline_angels, nitrogen_angels, tree_desert_seed, nil, nil, nil, number_3)
@@ -689,7 +698,7 @@ data_recipe[tree_desert_seed_3].ingredients[1].name = tree_desert
 data_recipe[tree_desert_seed_3].ingredients[1].amount = 1
 data_recipe[tree_desert_seed_3].ingredients[3].amount = 60
 data_recipe[tree_desert_seed_3].ingredients[4].amount = 60
-data_recipe[tree_desert_seed_3].results = {{type = item, name = tree_desert_seed, amount_min = 16, amount_max = 32}}
+data_recipe[tree_desert_seed_3].results = {{type = item, name = tree_desert_seed, amount = 16}}
 
 data_item[tree_desert].subgroup = is_bio_arboretum_desert
 data_item[tree_desert].order = b
@@ -751,7 +760,7 @@ data_recipe[bio_rubber_2].ingredients =
 data_recipe[bio_rubber_2].results =
 {
     {type = item, name = bio_rubber, amount = 8},
-    {type = item, name = tree_desert, amount = 4, ignored_by_productivity = 4}
+    {type = item, name = tree_desert, amount = 2, ignored_by_productivity = 2}
 }
 data_recipe[bio_rubber_2].main_product = bio_rubber
 
@@ -766,10 +775,11 @@ local pulping_liquor = "angels-liquid-pulping-liquor"
 data_fluid[pulping_liquor].order = a
 data_recipe[pulping_liquor].icons = FOUR_I(sulfur_dioxide_angels, oxygen_angels, water, pulping_liquor)
 data_recipe[pulping_liquor].order = a
-data_recipe[pulping_liquor].ingredients[1].amount = 120
-data_recipe[pulping_liquor].ingredients[2].amount = 30
-data_recipe[pulping_liquor].ingredients[3].amount = 60
-data_recipe[pulping_liquor].results[1].amount = 120
+data_recipe[pulping_liquor].energy_required = 8
+data_recipe[pulping_liquor].ingredients[1].amount = 240
+data_recipe[pulping_liquor].ingredients[2].amount = 60
+data_recipe[pulping_liquor].ingredients[3].amount = 120
+data_recipe[pulping_liquor].results[1].amount = 240
 
 local brown_liquor = "angels-liquid-brown-liquor"
 data_fluid[brown_liquor].order = b
@@ -781,13 +791,18 @@ data_recipe[brown_liquor_recovery].order = b_a
 data_recipe[brown_liquor_recovery].ingredients[1].amount = 60
 data_recipe[brown_liquor_recovery].results[2].name = nitrogen_angels
 data_recipe[brown_liquor_recovery].results[2].amount = 60
+data_recipe[brown_liquor_recovery].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2SO4", "NaOH", tint_brown, "NNN"})
 
 local white_liquor = "angels-liquid-white-liquor"
 data_fluid[white_liquor].order = c
 data_recipe[white_liquor].icons = THREE_D_I(water, sodium_hydroxide_angels, sodium_sulfate_angels, white_liquor)
 data_recipe[white_liquor].order = c
-data_recipe[white_liquor].ingredients[3].amount = 30
-data_recipe[white_liquor].results[1].amount = 30
+data_recipe[white_liquor].energy_required = 4
+data_recipe[white_liquor].ingredients[1].amount = 4
+data_recipe[white_liquor].ingredients[2].amount = 4
+data_recipe[white_liquor].ingredients[3].amount = 60
+data_recipe[white_liquor].results[1].amount = 60
+data_recipe[white_liquor].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, "NaOHNa2SO4", water})
 
 local black_liquor = "angels-liquid-black-liquor"
 data_fluid[black_liquor].order = d
@@ -798,77 +813,97 @@ data_recipe[green_liquor].icons = TWO_I(black_liquor, green_liquor)
 data_recipe[green_liquor].order = e
 data_recipe[green_liquor].ingredients[1].amount = 60
 data_recipe[green_liquor].results[1].amount = 30 -- 60
+data_recipe[green_liquor].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, nil, tint_black})
 
 local kraft_process = "angels-kraft-causting"
 data_recipe[kraft_process].icons = THREE_D_I(green_liquor, lime_angels, water, white_liquor, nil, limestone_angels)
 data_recipe[kraft_process].order = e_a
 data_recipe[kraft_process].energy_required = 4
 data_recipe[kraft_process].results[1].amount = 60
+data_recipe[kraft_process].results[2].amount = 2 -- 4
+data_recipe[kraft_process].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_turquoise, "CaO", "CaCO3"})
 
 -- CELLULOSE PULP and PAPER
 data_recipe[cellulose_pulp].categories = {chemistry}
 data_recipe[cellulose_pulp].icons = THREE_D_I(cellulose_fiber_angels, alginic_acid, water, cellulose_pulp, nil, nil, number_1)
-data_recipe[cellulose_pulp].energy_required = 16
-data_recipe[cellulose_pulp].ingredients[1].amount = 16
-data_recipe[cellulose_pulp].ingredients[2].amount = 4
+data_recipe[cellulose_pulp].energy_required = 4
+data_recipe[cellulose_pulp].ingredients[1].amount = 8
+data_recipe[cellulose_pulp].ingredients[2].amount = 2
 data_recipe[cellulose_pulp].ingredients[3].amount = 30
-data_recipe[cellulose_pulp].results[1].amount = 8
+data_recipe[cellulose_pulp].results[1].amount = 4
+data_recipe[cellulose_pulp].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown, water})
 
 local cellulose_pulp_2 = "angels-sulfite-pulping"
 data_recipe[cellulose_pulp_2].icons = FOUR_THREE_I(cellulose_fiber_angels, pulping_liquor, ammonia_angels, water, cellulose_pulp, nil, brown_liquor, number_2)
 data_recipe[cellulose_pulp_2].energy_required = 8
 data_recipe[cellulose_pulp_2].ingredients[1].amount = 16
-data_recipe[cellulose_pulp_2].ingredients[2].amount = 60
-data_recipe[cellulose_pulp_2].ingredients[3].amount = 30
-data_recipe[cellulose_pulp_2].ingredients[4].amount = 60
+data_recipe[cellulose_pulp_2].ingredients[2].amount = 240
+data_recipe[cellulose_pulp_2].ingredients[3].amount = 120
+data_recipe[cellulose_pulp_2].ingredients[4].amount = 240
 data_recipe[cellulose_pulp_2].results[1].amount = 16
-data_recipe[cellulose_pulp_2].results[2].amount = 60
+data_recipe[cellulose_pulp_2].results[2].amount = 240
+data_recipe[cellulose_pulp_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_orange, tint_brown})
 
 local cellulose_pulp_3 = "angels-kraft-cooking-washing"
 data_recipe[cellulose_pulp_3].categories = {chemistry}
 data_recipe[cellulose_pulp_3].icons = TWO_D_I(cellulose_fiber_angels, white_liquor, cellulose_pulp, black_liquor, number_3)
-data_recipe[cellulose_pulp_3].energy_required = 8
-data_recipe[cellulose_pulp_3].ingredients[1].amount = 16
+data_recipe[cellulose_pulp_3].energy_required = 4
+data_recipe[cellulose_pulp_3].ingredients[1].amount = 4
 data_recipe[cellulose_pulp_3].ingredients[2].amount = 60
-data_recipe[cellulose_pulp_3].results[1].amount = 32
+data_recipe[cellulose_pulp_3].results[1].amount = 8
 data_recipe[cellulose_pulp_3].results[2].amount = 60
+data_recipe[cellulose_pulp_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_black, tint_white, tint_brown, tint_brown})
 
+data_recipe[paper].categories = {chemistry}
 data_recipe[paper].icons = TWO_I(cellulose_pulp, paper, number_1)
 data_recipe[paper].energy_required = 4
-data_recipe[paper].results[1].amount = 2
+data_recipe[paper].ingredients =
+{
+    {type = item, name = cellulose_pulp, amount = 4},
+    {type = fluid, name = steam, amount = 60}
+}
+data_recipe[paper].results =
+{
+    {type = item, name = paper, amount = 2},
+    {type = fluid, name = steam, amount = 30}
+}
+data_recipe[paper].main_product = paper
+data_recipe[paper].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown})
 
 local paper_2 = "angels-solid-paper-2"
 data_recipe[paper_2].categories = {chemistry}
 data_recipe[paper_2].icons = TWO_I(cellulose_pulp, paper, number_2)
-data_recipe[paper_2].energy_required = 4
+data_recipe[paper_2].energy_required = 4 -- Cellulose Pulp -NaOH(aq)/Cl₂(g)-> Paper
 data_recipe[paper_2].ingredients =
 {
-    {type = item, name = cellulose_pulp, amount = 2},
-    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60},
+    {type = item, name = cellulose_pulp, amount = 4},
+    {type = fluid, name = sodium_sulfate_solution, amount = 60},
     {type = fluid, name = chlorine_angels, amount = 60}
 }
 data_recipe[paper_2].results =
 {
-    {type = item, name = paper, amount = 2},
-    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
+    {type = item, name = paper, amount = 4},
+    {type = fluid, name = sodium_sulfate_solution, amount = 30}, -- 60
     {type = fluid, name = chlorine_angels, amount = 30} -- 60
 }
+data_recipe[paper_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown})
 
 local paper_3 = "angels-solid-paper-3"
 data_recipe[paper_3].icons = TWO_I(cellulose_pulp, paper, number_3)
 data_recipe[paper_3].energy_required = 4
 data_recipe[paper_3].ingredients =
 {
-    {type = item, name = cellulose_pulp, amount = 2},
+    {type = item, name = cellulose_pulp, amount = 4},
     {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60},
     {type = fluid, name = sulfur_dioxide_angels, amount = 60}
 }
 data_recipe[paper_3].results =
 {
-    {type = item, name = paper, amount = 4},
+    {type = item, name = paper, amount = 8},
     {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
     {type = fluid, name = sulfur_dioxide_angels, amount = 30} -- 60
 }
+data_recipe[paper_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown})
 
 -- ALIEN ARTIFACTS
 data_item_subgroup[is_bio_processing_paste].group = ig_bio_processing_nauvis
@@ -975,46 +1010,53 @@ if data_item[alien_small_artifact] then
     data_item[alien_small_artifact].order = g
 end
 local alien_small_artifact_orange_recipe = "angels-small-alien-artifact-orange"
+data_recipe[alien_small_artifact_orange_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_orange_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_orange_recipe].icons = TWO_I(alien_pre_artifact_orange, alien_small_artifact_orange)
 data_recipe[alien_small_artifact_orange_recipe].order = a
-data_recipe[alien_small_artifact_orange_recipe].energy_required = 4
+data_recipe[alien_small_artifact_orange_recipe].energy_required = 64
 
 local alien_small_artifact_blue_recipe = "angels-small-alien-artifact-blue"
+data_recipe[alien_small_artifact_blue_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_blue_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_blue_recipe].icons = TWO_I(alien_pre_artifact_blue, alien_small_artifact_blue)
 data_recipe[alien_small_artifact_blue_recipe].order = b
-data_recipe[alien_small_artifact_blue_recipe].energy_required = 4
+data_recipe[alien_small_artifact_blue_recipe].energy_required = 64
 
 local alien_small_artifact_yellow_recipe = "angels-small-alien-artifact-yellow"
+data_recipe[alien_small_artifact_yellow_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_yellow_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_yellow_recipe].icons = TWO_I(alien_pre_artifact_yellow, alien_small_artifact_yellow)
 data_recipe[alien_small_artifact_yellow_recipe].order = c
-data_recipe[alien_small_artifact_yellow_recipe].energy_required = 4
+data_recipe[alien_small_artifact_yellow_recipe].energy_required = 64
 
 local alien_small_artifact_purple_recipe = "angels-small-alien-artifact-purple"
+data_recipe[alien_small_artifact_purple_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_purple_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_purple_recipe].icons = TWO_I(alien_pre_artifact_purple, alien_small_artifact_purple)
 data_recipe[alien_small_artifact_purple_recipe].order = d
-data_recipe[alien_small_artifact_purple_recipe].energy_required = 4
+data_recipe[alien_small_artifact_purple_recipe].energy_required = 64
 
 local alien_small_artifact_green_recipe = "angels-small-alien-artifact-green"
+data_recipe[alien_small_artifact_green_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_green_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_green_recipe].icons = TWO_I(alien_pre_artifact_green, alien_small_artifact_green)
 data_recipe[alien_small_artifact_green_recipe].order = e
-data_recipe[alien_small_artifact_green_recipe].energy_required = 4
+data_recipe[alien_small_artifact_green_recipe].energy_required = 64
 
 local alien_small_artifact_red_recipe = "angels-small-alien-artifact-red"
+data_recipe[alien_small_artifact_red_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_red_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_red_recipe].icons = TWO_I(alien_pre_artifact_red, alien_small_artifact_red)
 data_recipe[alien_small_artifact_red_recipe].order = f
-data_recipe[alien_small_artifact_red_recipe].energy_required = 4
+data_recipe[alien_small_artifact_red_recipe].energy_required = 64
 
 local alien_small_artifact_recipe = "angels-small-alien-artifact"
+data_recipe[alien_small_artifact_recipe].categories = {angels_seed_extractor}
 data_recipe[alien_small_artifact_recipe].subgroup = is_bio_processing_alien_small_recipe
 data_recipe[alien_small_artifact_recipe].icons = TWO_I(alien_pre_artifact_base, alien_small_artifact)
 data_recipe[alien_small_artifact_recipe].order = g
-data_recipe[alien_small_artifact_recipe].energy_required = 4
+data_recipe[alien_small_artifact_recipe].energy_required = 64
 
 local is_bio_processing_alien_large = "angels-bio-processing-alien-large"
 data_item_subgroup[is_bio_processing_alien_large].group = ig_bio_processing_nauvis
@@ -1023,43 +1065,43 @@ if data_item[alien_artifact] then
     data_item[alien_artifact_orange].order = a
     data_recipe[alien_artifact_orange].icons = TWO_I(alien_small_artifact_orange, alien_artifact_orange)
     data_recipe[alien_artifact_orange].order = a
-    data_recipe[alien_artifact_orange].ingredients = {{type = item, name = alien_small_artifact_orange, amount = 32}}
+    data_recipe[alien_artifact_orange].ingredients = {{type = item, name = alien_small_artifact_orange, amount = 8}}
     data_recipe[alien_artifact_orange].results[1].amount = 1
 
     data_item[alien_artifact_blue].order = b
     data_recipe[alien_artifact_blue].icons = TWO_I(alien_small_artifact_blue, alien_artifact_blue)
     data_recipe[alien_artifact_blue].order = b
-    data_recipe[alien_artifact_blue].ingredients = {{type = item, name = alien_small_artifact_blue, amount = 32}}
+    data_recipe[alien_artifact_blue].ingredients = {{type = item, name = alien_small_artifact_blue, amount = 8}}
     data_recipe[alien_artifact_blue].results[1].amount = 1
 
     data_item[alien_artifact_yellow].order = c
     data_recipe[alien_artifact_yellow].icons = TWO_I(alien_small_artifact_yellow, alien_artifact_yellow)
     data_recipe[alien_artifact_yellow].order = c
-    data_recipe[alien_artifact_yellow].ingredients = {{type = item, name = alien_small_artifact_yellow, amount = 32}}
+    data_recipe[alien_artifact_yellow].ingredients = {{type = item, name = alien_small_artifact_yellow, amount = 8}}
     data_recipe[alien_artifact_yellow].results[1].amount = 1
 
     data_item[alien_artifact_magenta].order = d
     data_recipe[alien_artifact_magenta].icons = TWO_I(alien_small_artifact_purple, alien_artifact_magenta)
     data_recipe[alien_artifact_magenta].order = d
-    data_recipe[alien_artifact_magenta].ingredients = {{type = item, name = alien_small_artifact_purple, amount = 32}}
+    data_recipe[alien_artifact_magenta].ingredients = {{type = item, name = alien_small_artifact_purple, amount = 8}}
     data_recipe[alien_artifact_magenta].results[1].amount = 1
 
     data_item[alien_artifact_green].order = e
     data_recipe[alien_artifact_green].icons = TWO_I(alien_small_artifact_green, alien_artifact_green)
     data_recipe[alien_artifact_green].order = e
-    data_recipe[alien_artifact_green].ingredients = {{type = item, name = alien_small_artifact_green, amount = 32}}
+    data_recipe[alien_artifact_green].ingredients = {{type = item, name = alien_small_artifact_green, amount = 8}}
     data_recipe[alien_artifact_green].results[1].amount = 1
 
     data_item[alien_artifact_red].order = f
     data_recipe[alien_artifact_red].icons = TWO_I(alien_small_artifact_red, alien_artifact_red)
     data_recipe[alien_artifact_red].order = f
-    data_recipe[alien_artifact_red].ingredients = {{type = item, name = alien_small_artifact_red, amount = 32}}
+    data_recipe[alien_artifact_red].ingredients = {{type = item, name = alien_small_artifact_red, amount = 8}}
     data_recipe[alien_artifact_red].results[1].amount = 1
 
     data_item[alien_artifact].order = g
     data_recipe[alien_artifact].icons = TWO_I(alien_small_artifact, alien_artifact)
     data_recipe[alien_artifact].order = g
-    data_recipe[alien_artifact].ingredients[1].amount = 32
+    data_recipe[alien_artifact].ingredients[1].amount = 8
 
     local alien_artifact_orange_from_small = "bob-alien-artifact-orange-from-small"
     data_recipe[alien_artifact_orange_from_small].subgroup = is_bio_processing_alien_large_recipe
@@ -1070,7 +1112,7 @@ if data_item[alien_artifact] then
         {type = item, name = alien_artifact, amount = 4},
         {type = item, name = alien_artifact_orange, amount = 1}
     }
-    data_recipe[alien_artifact_orange_from_small].results[1].amount = 4
+    data_recipe[alien_artifact_orange_from_small].results[1].amount = 5
 
     local alien_artifact_blue_from_small = "bob-alien-artifact-blue-from-small"
     data_recipe[alien_artifact_blue_from_small].subgroup = is_bio_processing_alien_large_recipe
@@ -1081,7 +1123,7 @@ if data_item[alien_artifact] then
         {type = item, name = alien_artifact, amount = 4},
         {type = item, name = alien_artifact_blue, amount = 1}
     }
-    data_recipe[alien_artifact_blue_from_small].results[1].amount = 4
+    data_recipe[alien_artifact_blue_from_small].results[1].amount = 5
 
     local alien_artifact_yellow_from_small = "bob-alien-artifact-yellow-from-small"
     data_recipe[alien_artifact_yellow_from_small].subgroup = is_bio_processing_alien_large_recipe
@@ -1092,7 +1134,7 @@ if data_item[alien_artifact] then
         {type = item, name = alien_artifact, amount = 4},
         {type = item, name = alien_artifact_yellow, amount = 1}
     }
-    data_recipe[alien_artifact_yellow_from_small].results[1].amount = 4
+    data_recipe[alien_artifact_yellow_from_small].results[1].amount = 5
 
     local alien_artifact_magenta_from_small = "bob-alien-artifact-purple-from-small"
     data_recipe[alien_artifact_magenta_from_small].subgroup = is_bio_processing_alien_large_recipe
@@ -1103,7 +1145,7 @@ if data_item[alien_artifact] then
         {type = item, name = alien_artifact, amount = 4},
         {type = item, name = alien_artifact_magenta, amount = 1}
     }
-    data_recipe[alien_artifact_magenta_from_small].results[1].amount = 4
+    data_recipe[alien_artifact_magenta_from_small].results[1].amount = 5
 
     local alien_artifact_green_from_small = "bob-alien-artifact-green-from-small"
     data_recipe[alien_artifact_green_from_small].subgroup = is_bio_processing_alien_large_recipe
@@ -1114,7 +1156,7 @@ if data_item[alien_artifact] then
         {type = item, name = alien_artifact, amount = 4},
         {type = item, name = alien_artifact_green, amount = 1}
     }
-    data_recipe[alien_artifact_green_from_small].results[1].amount = 4
+    data_recipe[alien_artifact_green_from_small].results[1].amount = 5
 
     local alien_artifact_red_from_small = "bob-alien-artifact-red-from-small"
     data_recipe[alien_artifact_red_from_small].subgroup = is_bio_processing_alien_large_recipe
@@ -1125,7 +1167,7 @@ if data_item[alien_artifact] then
         {type = item, name = alien_artifact, amount = 4},
         {type = item, name = alien_artifact_red, amount = 1}
     }
-    data_recipe[alien_artifact_red_from_small].results[1].amount = 4
+    data_recipe[alien_artifact_red_from_small].results[1].amount = 5
 
     local is_alien_resource = "bob-alien-resource"
     data_item_subgroup[is_alien_resource].group = ig_bio_processing_nauvis
@@ -1134,40 +1176,56 @@ if data_item[alien_artifact] then
     data_item[orange_alloy].order = a
     data_recipe[orange_alloy].icons = TWO_D_I(alien_artifact_orange, gold_plate_bob, orange_alloy)
     data_recipe[orange_alloy].order = a
-    data_recipe[orange_alloy].ingredients[2].amount = 8
-    data_recipe[orange_alloy].results[1].amount = 8
+    data_recipe[orange_alloy].energy_required = 4
+    data_recipe[orange_alloy].ingredients[2].amount = 4
+    data_recipe[orange_alloy].results[1].amount = 4
 
     data_item[blue_alloy].order = b
     data_recipe[blue_alloy].icons = TWO_D_I(alien_artifact_blue, cobalt_steel_plate_bob, blue_alloy)
     data_recipe[blue_alloy].order = b
-    data_recipe[blue_alloy].ingredients[2].amount = 8
-    data_recipe[blue_alloy].results[1].amount = 8
+    data_recipe[blue_alloy].energy_required = 4
+    data_recipe[blue_alloy].ingredients[2].amount = 4
+    data_recipe[blue_alloy].results[1].amount = 4
 
     data_fluid[yellow_fluid].order = c
     data_recipe[yellow_fluid].icons = THREE_D_I(alien_artifact_yellow, coal, sulfur, yellow_fluid)
     data_recipe[yellow_fluid].order = c
-    data_recipe[yellow_fluid].ingredients[2].amount = 4
-    data_recipe[yellow_fluid].ingredients[3].amount = 4
-    data_recipe[yellow_fluid].results[1].amount = 120
+    data_recipe[yellow_fluid].energy_required = 4
+    data_recipe[yellow_fluid].ingredients[2].amount = 2
+    data_recipe[yellow_fluid].ingredients[3].amount = 2
+    data_recipe[yellow_fluid].results[1].amount = 60
+    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_yellow, tint_yellow, "СS"})
 
     data_fluid[purple_fluid].order = d
     data_recipe[purple_fluid].icons = TWO_D_I(alien_artifact_magenta, sulfuric_acid_angels, purple_fluid)
     data_recipe[purple_fluid].order = d
-    data_recipe[purple_fluid].ingredients[2].amount = 120
-    data_recipe[purple_fluid].results[1].amount = 120
+    data_recipe[purple_fluid].energy_required = 4
+    data_recipe[purple_fluid].ingredients[2].amount = 60
+    data_recipe[purple_fluid].results[1].amount = 60
+    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_purple, tint_purple, "H2SO4"})
 
     data_fluid[green_fluid].order = e
-    data_recipe[green_fluid].icons = TWO_D_I(alien_artifact_green, nitric_acid_angels, green_fluid)
+    data_recipe[green_fluid].icons = TWO_D_I(alien_artifact_green, hydrochloric_acid_angels, green_fluid)
     data_recipe[green_fluid].order = e
+    data_recipe[green_fluid].energy_required = 4
     data_recipe[green_fluid].ingredients =
     {
         {type = item, name = alien_artifact_green, amount = 1},
-        {type = fluid, name = nitric_acid_angels, amount = 120}
+        {type = fluid, name = hydrochloric_acid_angels, amount = 60}
     }
-    data_recipe[green_fluid].results[1].amount = 120
+    data_recipe[green_fluid].results[1].amount = 60
+    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, tint_green, "HClWp"})
 
     data_fluid[red_fluid].order = f
     data_recipe[red_fluid].icons = THREE_D_I(alien_artifact_red, naphtha_angels, fuel_oil_angels, red_fluid)
     data_recipe[red_fluid].order = f
-    data_recipe[red_fluid].results[1].amount = 120
+    data_recipe[red_fluid].energy_required = 4
+    data_recipe[red_fluid].ingredients =
+    {
+        {type = item, name = alien_artifact_red, amount = 1},
+        {type = fluid, name = naphtha_angels, amount = 30},
+        {type = fluid, name = fuel_oil_angels, amount = 30}
+    }
+    data_recipe[red_fluid].results[1].amount = 60
+    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_red, tint_red, tint_orange})
 end

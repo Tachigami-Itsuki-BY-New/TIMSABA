@@ -22,8 +22,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = chlorine_angels, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 240},
             {type = fluid, name = oxygen_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HHH", water_saline_angels, "OOO"})
     },
@@ -64,8 +64,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = chlorine_angels, amount = 240},
             {type = fluid, name = hydrogen_angels, amount = 240},
             {type = fluid, name = oxygen_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"ClClCl", water_thermal_angels, "HHH"})
     }
@@ -304,8 +304,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = carbon_nanotube, amount = 8},
             {type = item, name = graphite_chips, amount = 8},
             {type = fluid, name = argon_gas, amount = 120}, -- 240
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_yellow, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = carbon_nanotube,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CCC", "CCC", "CCC"})
@@ -520,7 +520,7 @@ TIMSABA.functions.create_recipes
         ingredients =
         {
             {type = fluid, name = imidazole_solution, amount = 60},
-            {type = item, name = silica_gel, amount = 60}
+            {type = item, name = silica_gel, amount = 4}
         },
         results =
         {
@@ -739,8 +739,8 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = acetone_cyanohydrin, amount = 60},
-            {type = item, name = catalyst_red, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_red, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = acetone_cyanohydrin,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H7NO", "C3H6O", "HCN"})
@@ -941,6 +941,7 @@ TIMSABA.functions.create_recipes
 })
 
 -- SODIUM
+sodium_nitrate_solution_electrolysis = "sodium-nitrate-solution-electrolysis"
 sodium_hydroxide_3 = "sodium-hydroxide-3"
 --sodium_chloride = "sodium-chloride"
 --sodium_sulfate = "sodium-sulfate"
@@ -954,6 +955,30 @@ sodium_cyanide_solution_2 = sodium_cyanide_solution .. "-2"
 sodium_cyanide_solution_3 = sodium_cyanide_solution .. "-3"
 TIMSABA.functions.create_recipes
 ({
+    {
+        name = sodium_nitrate_solution_electrolysis,
+        categories = {angels_electrolysis},
+        subgroup = is_sodium,
+        icons = FOUR_R_I(sodium_nitrate_solution, hydrogen_angels, sodium_angels, oxygen_angels),
+        order = a_d,
+        -- NaNO₃(aq) --> Na(s) + H₂(g) + O₂(g) + NO₂(g)
+        ingredients =
+        {
+            {type = fluid, name = sodium_nitrate_solution, amount = 240},
+            {type = item, name = electrode, amount = 1}
+        },
+        results =
+        {
+            {type = item, name = sodium_angels, amount = 16},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 240},
+            {type = fluid, name = nitrogen_dioxide_angels, amount = 240},
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = sodium_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaNaNa", "NaNO3Wp", "H2O2NO2"})
+    },
     {
         localised_name = {"item-name." .. sodium_hydroxide_angels},
         name = sodium_hydroxide_3,
@@ -1014,6 +1039,7 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2SO4", "NaHCO3Wp", "H2SO4", "H2CO3Wp"})
     },
     {
+        localised_name = {"item-name." .. sodium_carbonate_angels},
         name = sodium_carbonate,
         categories = {chemistry},
         subgroup = is_sodium,
@@ -1232,7 +1258,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_chloride_solution, amount = 120}, -- 240
             {type = fluid, name = water_purified_angels, amount = 120} -- 240
         },
-        main_product = sodium_hypochlorite_solution
+        main_product = sodium_hypochlorite_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaClOWp", "NaOHWpCl2", "NaClWp", "WpWpWp"})
     },
     {
         name = sodium_chlorate_solution,
@@ -1247,7 +1274,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_chlorate_solution, amount = 30},
             {type = fluid, name = sodium_chloride_solution, amount = 30} -- 60
         },
-        main_product = sodium_chlorate_solution
+        main_product = sodium_chlorate_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaClO3Wp", "NaClOWp", nil, "NaClWp"})
     },
     {
         name = sodium_perchlorate_solution,
@@ -1266,10 +1294,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = sodium_perchlorate_solution, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 30}, -- 60
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = sodium_perchlorate_solution
+        main_product = sodium_perchlorate_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaClO4Wp", "NaClO3Wp", "WpWpWp", "HHH"})
     },
     {
         name = sodium_cyanide_solution,
@@ -1284,7 +1313,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = sodium_cyanide_solution, amount = 60}},
-        main_product = sodium_cyanide_solution
+        main_product = sodium_cyanide_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaCNWp", "NaCN", "WpWpWp"})
     },
     {
         localised_name = {"fluid-name." .. sodium_cyanide_solution},
@@ -1304,7 +1334,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_cyanide_solution, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
-        main_product = sodium_cyanide_solution
+        main_product = sodium_cyanide_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaCNWp", "NaOHWp", "HCN", "WpWpWp"})
     },
     {
         localised_name = {"fluid-name." .. sodium_cyanide_solution},
@@ -1324,10 +1355,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = sodium_cyanide_solution, amount = 60},
             {type = fluid, name = hydrogen_peroxide, amount = 30},
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = sodium_cyanide_solution
+        main_product = sodium_cyanide_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaCNWp", "Na2O2", "HCNWp", "H2O2"})
     },
     {
         name = sodium_lauryl_sulfate_solution,
@@ -1346,7 +1378,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_lauryl_sulfate_solution, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
-        main_product = sodium_lauryl_sulfate_solution
+        main_product = sodium_lauryl_sulfate_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaC12H25SO4Wp", "C12H26SO4", "NaOHWp", "WpWpWp"})
     }
 })
 
@@ -1368,10 +1401,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = hydrogen_sulfide_angels, amount = 30},
-            {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
-            {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = filter_lime, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = filter_lime_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = hydrogen_sulfide_angels
+        main_product = hydrogen_sulfide_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H2S", water_thermal_angels})
     },
     {
         name = sulfur_trioxide_gas,
@@ -1386,7 +1420,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = oxygen_angels, amount = 30}
         },
         results = {{type = fluid, name = sulfur_trioxide_gas, amount = 60}},
-        main_product = sulfur_trioxide_gas
+        main_product = sulfur_trioxide_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SO3", "SO2", "O2"})
     },
     {
         name = sulfuric_acid_decomposition,
@@ -1401,7 +1436,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sulfur_trioxide_gas, amount = 60},
             {type = fluid, name = steam, amount = 30} -- 60
         },
-        main_product = sulfur_trioxide_gas
+        main_product = sulfur_trioxide_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SO3", "H2SO4", nil, "StStSt"})
     },
     {
         name = peroxydisulfuric_acid,
@@ -1421,10 +1457,11 @@ TIMSABA.functions.create_recipes
             {type = item, name = peroxydisulfuric_acid, amount = 8},
             {type = fluid, name = hydrogen_angels, amount = 360},
             {type = fluid, name = oxygen_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = peroxydisulfuric_acid
+        main_product = peroxydisulfuric_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H2S2O8", "H2SO4Wp", "H2O2"})
     }
 })
 
@@ -1444,7 +1481,9 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = carbon_monoxide_angels, amount = 60},
             {type = fluid, name = chlorine_angels, amount = 60}
         },
-        results = {{type = fluid, name = phosgene_gas, amount = 60}}
+        results = {{type = fluid, name = phosgene_gas, amount = 60}},
+        main_product = phosgene_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"COCl2", "CO", "ClClCl"})
     },
     {
         name = chlorine_oxide_gas,
@@ -1465,7 +1504,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_chlorate_solution, amount = 120}, -- 240
             {type = fluid, name = sodium_bicarbonate_solution, amount = 120} -- 240
         },
-        main_product = chlorine_oxide_gas
+        main_product = chlorine_oxide_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Cl2O", "Cl2Na2CO3Wp", "NaClWp", "NaHCO3Wp"})
     },
     {
         name = hypochlorous_acid,
@@ -1480,7 +1520,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 180}
         },
         results = {{type = fluid, name = hypochlorous_acid, amount = 120}},
-        main_product = hypochlorous_acid
+        main_product = hypochlorous_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HClOWp", "Cl2O", "WpWpWp"})
     },
     {
         name = chloroethane_gas,
@@ -1495,7 +1536,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_chloride_angels, amount = 60},
         },
         results = {{type = fluid, name = chloroethane_gas, amount = 60}},
-        main_product = chloroethane_gas
+        main_product = chloroethane_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H5Cl", "C2H4", "HCl"})
     },
     {
         name = chloroethane_from_acetylene_gas,
@@ -1513,10 +1555,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = chloroethane_gas, amount = 60},
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_yellow, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = chloroethane_gas
+        main_product = chloroethane_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H3Cl", "C2H2", "HCl"})
     },
     {
         name = chlorobutane_liquid,
@@ -1535,7 +1578,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = chlorobutane_liquid, amount = 60},
             {type = fluid, name = hydrogen_chloride_angels, amount = 30} -- 60
         },
-        main_product = chlorobutane_liquid
+        main_product = chlorobutane_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H9Cl", "C4H10", "ClClCl", "HCl"})
     },
     {
         name = chlorosulfonic_acid,
@@ -1555,7 +1599,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = phosphorus_oxychloride_liquid, amount = 120}, -- 240
             {type = fluid, name = hydrogen_chloride_angels, amount = 120} -- 240
         },
-        main_product = chlorosulfonic_acid
+        main_product = chlorosulfonic_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HSO3Cl", "PCl5H2SO4", "POCl3", "HCl"})
     }
 })
 
@@ -1585,7 +1630,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_sulfate_angels, amount = 4},
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = calcium_sulfate_angels
+        main_product = calcium_sulfate_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaSO4", "CaO2H2", "H2SO4", "WpWpWp"})
     },
     {
         name = calcium_sulfate_from_ammonium_sulfate_solution,
@@ -1605,7 +1651,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = ammonia_angels, amount = 60}, -- 120
             {type = fluid, name = steam, amount = 60} -- 120
         },
-        main_product = calcium_sulfate_angels
+        main_product = calcium_sulfate_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaSO4", "N2H8SO4Wp", "CaO2H2", "NH3Wp"})
     },
     {
         name = calcium,
@@ -1625,10 +1672,11 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_angels, amount = 240},
             {type = fluid, name = chlorine_angels, amount = 240},
             {type = fluid, name = oxygen_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = calcium
+        main_product = calcium,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCaCa", "CaCl2Wp", "H2Cl2O2"})
     },
     {
         name = calcium_oxide,
@@ -1636,14 +1684,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_calcium,
         icons = THREE_R_I(calcium_carbonate_angels, calcium_oxide, carbon_dioxide_angels),
         order = e,
-        -- CaCO₃(s) --> CaO(s) + SO₂(g)
+        -- CaCO₃(s) --> CaO(s) + CO₂(g)
         ingredients = {{type = item, name = calcium_carbonate_angels, amount = 4}},
         results =
         {
             {type = item, name = calcium_oxide, amount = 4},
             {type = fluid, name = carbon_dioxide_angels, amount = 30} -- 60
         },
-        main_product = calcium_oxide
+        main_product = calcium_oxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO", "CaCO3", nil, "CO2"})
     },
     {
         name = calcium_oxide_from_calcium_hydroxide,
@@ -1658,7 +1707,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_oxide, amount = 4},
             {type = fluid, name = steam, amount = 30} -- 60
         },
-        main_product = calcium_oxide
+        main_product = calcium_oxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO", "CaO2H2", nil, "StStSt"})
     },
     {
         name = calcium_carbide,
@@ -1677,7 +1727,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_carbide, amount = 4},
             {type = fluid, name = carbon_monoxide_angels, amount = 60}
         },
-        main_product = calcium_carbide
+        main_product = calcium_carbide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaC2", "CaO", "CCC", "CO"})
     },
     {
         name = calcium_cyanamide,
@@ -1696,7 +1747,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_cyanamide, amount = 4},
             {type = item, name = carbon_angels, amount = 4}
         },
-        main_product = calcium_cyanamide
+        main_product = calcium_cyanamide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCN2", "CaC2", "NNN", "CCC"})
     },
     {
         name = calcium_hydroxide,
@@ -1715,7 +1767,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_hydroxide, amount = 4},
             {type = fluid, name = acetylene_gas, amount = 60}
         },
-        main_product = calcium_hydroxide
+        main_product = calcium_hydroxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO2H2", "CaC2", "WpWpWp", "C2H2"})
     },
     {
         name = calcium_hydroxide_from_calcium_cyanamide,
@@ -1734,27 +1787,28 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_hydroxide, amount = 4},
             {type = fluid, name = urea_solution_angels, amount = 60}
         },
-        main_product = calcium_hydroxide
+        main_product = calcium_hydroxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO2H2", "CaCN2", "WpWpWp", "N2H4COWp"})
     },
     {
         name = calcium_carbonate_from_calcium_cyanamide,
         categories = {chemistry},
         subgroup = is_calcium,
-        icons = THREE_D_I(calcium_cyanamide, water_purified_angels, carbon_dioxide_angels, calcium_carbonate_angels, nil, cyanamide_solution),
+        icons = TWO_D_I(calcium_cyanamide, carbonic_acid, calcium_carbonate_angels, cyanamide_solution),
         order = i_a,
-        -- CaCN₂(s) + 2H₂O(l) + CO₂(g) --> CaCO₃(s) + NH₂CN(aq)
+        -- CaCN₂(s) + H₂CO₃(aq) --> CaCO₃(s) + NH₂CN(aq)
         ingredients =
         {
             {type = item, name = calcium_cyanamide, amount = 4},
-            {type = fluid, name = water_purified_angels, amount = 120},
-            {type = fluid, name = carbon_dioxide_angels, amount = 60}
+            {type = fluid, name = carbonic_acid, amount = 60}
         },
         results =
         {
             {type = item, name = calcium_carbonate_angels, amount = 4},
             {type = fluid, name = cyanamide_solution, amount = 60}
         },
-        main_product = calcium_carbonate_angels
+        main_product = calcium_carbonate_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCO3", "CaCN2", "H2CO3Wp", "NH2CNWp"})
     },
     {
         name = calcium_carbonate_from_calcium_hydroxide_solution,
@@ -1773,7 +1827,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_carbonate_angels, amount = 4},
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = calcium_carbonate_angels
+        main_product = calcium_carbonate_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCO3", "CaO2H2Wp", "CO2", "WpWpWp"})
     },
     {
         name = calcium_fluoride,
@@ -1793,7 +1848,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = ammonia_solution, amount = 60}, -- 120
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = calcium_fluoride
+        main_product = calcium_fluoride,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaF2", "CaO2H2", "NH4FWp", "NH3WpWp"})
     },
     {
         name = calcium_phosphate,
@@ -1813,7 +1869,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_oxide, amount = 2},
             {type = fluid, name = hydrogen_fluoride_angels, amount = 60}
         },
-        main_product = calcium_phosphate
+        main_product = calcium_phosphate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Ca3P2O8", "Ca5P3O12F", "StStSt", "CaOHF"})
     },
     -- FLUID
     {
@@ -1833,7 +1890,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = calcium_chloride_solution, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 120} -- 180
         },
-        main_product = calcium_chloride_solution
+        main_product = calcium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2Wp", "CaO2H2", "HClWp", "WpWpWp"})
     },
     {
         name = calcium_chloride_solution_from_calcium_oxide,
@@ -1852,7 +1910,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = calcium_chloride_solution, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = calcium_chloride_solution
+        main_product = calcium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2Wp", "CaO", "HClWp", "WpWpWp"})
     },
     {
         name = calcium_hydroxide_solution,
@@ -1867,7 +1926,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = calcium_hydroxide_solution, amount = 60}},
-        main_product = calcium_hydroxide_solution
+        main_product = calcium_hydroxide_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO2H2Wp", "CaO2H2", "WpWpWp"})
     },
     {
         name = calcium_hypochlorite_solution,
@@ -1887,7 +1947,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = calcium_chloride_solution, amount = 120}, -- 240
             {type = fluid, name = water_purified_angels, amount = 240} -- 480
         },
-        main_product = calcium_hypochlorite_solution
+        main_product = calcium_hypochlorite_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2O2Wp", "CaO2H2WpCl2", "CaCl2Wp", "WpWpWp"})
     }
 })
 
@@ -1901,14 +1962,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_lithium_fluid,
         icons = THREE_I(lithium_chloride_angels, water_purified_angels, lithium_chloride_solution),
         order = a,
-        -- LiCl + H₂O --> LiCl(aq)
+        -- LiCl(s) + H₂O(l) --> LiCl(aq)
         ingredients =
         {
             {type = item, name = lithium_chloride_angels, amount = 4},
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = lithium_chloride_solution, amount = 60}},
-        main_product = lithium_chloride_solution
+        main_product = lithium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiClWp", "LiCl", "WpWpWp"})
     },
     {
         name = lithium_chloride_solution_from_lithium_hydroxide,
@@ -1916,7 +1978,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_lithium_fluid,
         icons = TWO_D_I(lithium_hydroxide, hydrochloric_acid_angels, lithium_chloride_solution, water_purified_angels),
         order = a_a,
-        -- LiOH(aq) + HCl(aq) --> LiCl(aq) + 2H₂O(l)
+        -- LiOH(s) + HCl(aq) --> LiCl(aq) + H₂O(l)
         ingredients =
         {
             {type = item, name = lithium_hydroxide, amount = 4},
@@ -1925,9 +1987,10 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = lithium_chloride_solution, amount = 60},
-            {type = fluid, name = water_purified_angels, amount = 60} -- 120
+            {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
-        main_product = lithium_chloride_solution
+        main_product = lithium_chloride_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiClWp", "LiOH", "HClWp", "WpWpWp"})
     },
     {
         name = lithium_perchlorate_solution,
@@ -1946,7 +2009,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = lithium_perchlorate_solution, amount = 60},
             {type = fluid, name = sodium_chloride_solution, amount = 60},
         },
-        main_product = lithium_perchlorate_solution
+        main_product = lithium_perchlorate_solution,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiClO4Wp", "NaClO4Wp", "LiClWp", "NaClWp"})
     },
     {
         name = lithium_hydride,
@@ -1961,7 +2025,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_angels, amount = 30}
         },
         results = {{type = item, name = lithium_hydride, amount = 4}},
-        main_product = lithium_hydride
+        main_product = lithium_hydride,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiH", "LiLiLi", "HHH"})
     },
     {
         name = lithium_hydroxide,
@@ -1980,10 +2045,11 @@ TIMSABA.functions.create_recipes
             {type = item, name = lithium_hydroxide, amount = 16},
             {type = fluid, name = hydrogen_angels, amount = 120},
             {type = fluid, name = chlorine_angels, amount = 120},
-            {type = item, name = graphite_electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = graphite_chips, amount = 1, independent_probability = 0.125}
+            {type = item, name = graphite_electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = graphite_chips, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = lithium_hydroxide
+        main_product = lithium_hydroxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiLiLi", "LiClWp", "H2Cl2"})
     },
     {
         name = lithium_fluoride,
@@ -2002,7 +2068,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = lithium_fluoride, amount = 4},
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
-        main_product = lithium_fluoride
+        main_product = lithium_fluoride,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiF", "LiOH", "HFWp", "WpWpWp"})
     },
     {
         name = lithium_hexafluorophosphate,
@@ -2022,7 +2089,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = lithium_hexafluorophosphate, amount = 4},
             {type = fluid, name = hydrogen_fluoride_angels, amount = 30}
         },
-        main_product = lithium_hexafluorophosphate
+        main_product = lithium_hexafluorophosphate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiPF6", "LiF", "PF5"})
     },
     {
         name = lithium_hexafluorophosphate_solution_carbonate,
@@ -2037,11 +2105,13 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = ethylene_carbonate, amount = 60}
         },
         results = {{type = fluid, name = lithium_hexafluorophosphate_solution_carbonate, amount = 60}},
-        main_product = lithium_hexafluorophosphate_solution_carbonate
+        main_product = lithium_hexafluorophosphate_solution_carbonate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"LiPF6Ec", "C3H4O3", "LiPF6"})
     }
 })
 
 -- OTHERS
+hydrogen_peroxide_2 = hydrogen_peroxide .. "-2"
 TIMSABA.functions.create_recipes
 ({
     -- ITEM
@@ -2062,7 +2132,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = dodecanol, amount = 12},
             {type = item, name = aluminium_hydroxide, amount = 2} -- 4
         },
-        main_product = dodecanol
+        main_product = dodecanol,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C12H26O", "AlC36H75O3", "WpWpWp", "AlO3H3"})
     },
     {
         name = lauryl_sulfate,
@@ -2081,7 +2152,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = lauryl_sulfate, amount = 4},
             {type = fluid, name = hydrogen_chloride_angels, amount = 30} -- 60
         },
-        main_product = lauryl_sulfate
+        main_product = lauryl_sulfate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C12H26SO4", "C12H26O", "HSO3Cl", "HCl"})
     },
     -- FLUID
     {
@@ -2101,7 +2173,29 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_peroxide, amount = 60},
             {type = fluid, name = sulfuric_acid_angels, amount = 60} -- 120
         },
-        main_product = hydrogen_peroxide
+        main_product = hydrogen_peroxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H2O2", "H2S2O8", "WpWpWp", "H2SO4"})
+    },
+    {
+        name = hydrogen_peroxide_2,
+        categories = {chemistry},
+        subgroup = is_others_fluid,
+        icons = THREE_D_I(sodium_peroxide, sulfuric_acid_angels, water_purified_angels, hydrogen_peroxide, nil, sodium_sulfate_solution),
+        order = a_a,
+        -- Na₂O₂(s) + H₂SO₄(l) + H₂O(l) --> H₂O₂(l) + Na₂SO₄(aq)
+        ingredients =
+        {
+            {type = item, name = sodium_peroxide, amount = 4},
+            {type = fluid, name = sulfuric_acid_angels, amount = 60},
+            {type = fluid, name = water_purified_angels, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_peroxide, amount = 60},
+            {type = fluid, name = sodium_sulfate_solution, amount = 30} -- 60
+        },
+        main_product = hydrogen_peroxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H2O2", "Na2O2", "H2SO4Wp", "Na2SO4Wp"})
     },
     {
         name = hydrogen_cyanide_gas,
@@ -2140,7 +2234,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = hydrocyanic_acid, amount = 60}},
-        main_product = hydrocyanic_acid
+        main_product = hydrocyanic_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HCNWp", "HCN", "WpWpWp"})
     },
     {
         name = ionic_liquid,
@@ -2159,7 +2254,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = ionic_liquid, amount = 60},
             {type = fluid, name = hydrochloric_acid_angels, amount = 30} -- 60
         },
-        main_product = ionic_liquid
+        main_product = ionic_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C7H13N2PF6", "C7H13N2Cl", "HPF6Wp", "HClWp"})
     }
 })
 
@@ -2179,7 +2275,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = carbon_dioxide_angels, amount = 60}
         },
         results = {{type = fluid, name = residual_angels, amount = 60}},
-        main_product = residual_angels
+        main_product = residual_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({residual_angels, "CH4", "CO2"})
     },
     {
         name = lubricant_from_naphtha,
@@ -2198,10 +2295,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = lubricant, amount = 15},
             {type = fluid, name = steam, amount = 30},
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = lubricant
+        main_product = lubricant,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({lubricant, naphtha_angels, residual_angels, "StStSt"})
     }
 })
 
@@ -2226,7 +2324,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_angels, amount = 720},
             {type = fluid, name = steam, amount = 120} -- 240
         },
-        main_product = acetylene_gas
+        main_product = acetylene_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H2", "CH4", "WpWpWp", "H2St"})
     },
     {
         name = vinyl_acetate_liquid,
@@ -2246,7 +2345,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = vinyl_acetate_liquid, amount = 60},
             {type = item, name = zinc_acetate, amount = 2} -- 4
         },
-        main_product = vinyl_acetate_liquid
+        main_product = vinyl_acetate_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H6O2", "C2H2", "C2H4O2"})
     },
     {
         name = diethyl_ether,
@@ -2266,7 +2366,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 120}, -- 240
             {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
         },
-        main_product = diethyl_ether
+        main_product = diethyl_ether,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H10O", "C2H6O", nil, "StStSt"})
     },
     {
         name = methyl_methacrylate,
@@ -2286,7 +2387,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = methyl_methacrylate, amount = 240},
             {type = item, name = ammonium_hydrosulfate, amount = 8} -- 16
         },
-        main_product = methyl_methacrylate
+        main_product = methyl_methacrylate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C5H8O2", "C4H7NOCH4OH2SO4", "NH4HSO4"})
     },
     {
         name = acetaldehyde,
@@ -2304,10 +2406,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = acetaldehyde, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 30}, -- 60
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = acetaldehyde
+        main_product = acetaldehyde,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4O", "C2H6O", nil, "HHH"})
     },
     {
         name = formic_acid,
@@ -2327,7 +2430,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = copper_oxide_I, amount = 1}, -- 2
             {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
-        main_product = formic_acid
+        main_product = formic_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH2O2", "CH2O", "CuO2H2", "Cu2OWp"})
     }
 })
 
@@ -2352,10 +2456,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = methane_angels, amount = 60},
-            {type = item, name = filter_lime, amount = 1, independent_probability = 0.875},
-            {type = item, name = filter_lime_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = filter_lime, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = filter_lime_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = methane_angels
+        main_product = methane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "SSF"})
     },
     {
         name = methane_from_ethane,
@@ -2373,10 +2478,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = methane_angels, amount = 120},
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = methane_angels
+        main_product = methane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "C2H6", "HHH"})
     },
     {
         name = methane_and_propene_from_butane,
@@ -2394,10 +2500,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = methane_angels, amount = 60},
             {type = fluid, name = propene_angels, amount = 60},
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = methane_angels
+        main_product = methane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "C4H10", nil, "C3H6"})
     },
     {
         name = methane_from_acetylene_gas,
@@ -2415,10 +2522,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = methane_angels, amount = 60},
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_yellow, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = methane_angels
+        main_product = methane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4", "C2H2", "HHH"})
     },
     {
         name = dimethyl_carbonate,
@@ -2437,7 +2545,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = dimethyl_carbonate, amount = 60},
             {type = fluid, name = hydrogen_chloride_angels, amount = 30} -- 60
         },
-        main_product = dimethyl_carbonate
+        main_product = dimethyl_carbonate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6O3", "CH4O", "COCl2", "HCl"})
     },
 })
 
@@ -2463,7 +2572,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = ethane_angels, amount = 60},
             {type = item, name = salt_angels, amount = 4} -- 8
         },
-        main_product = ethane_angels
+        main_product = ethane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "CH3Cl", "Na", "NaCl"})
     },
     {
         name = ethane_and_ethylene_from_butane,
@@ -2481,10 +2591,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = ethane_angels, amount = 60},
             {type = fluid, name = ethylene_angels, amount = 60},
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = ethane_angels
+        main_product = ethane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "C4H10", nil, "C2H4"})
     },
     {
         name = ethane_from_acetylene_gas,
@@ -2502,10 +2613,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = ethane_angels, amount = 60},
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_yellow, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = ethane_angels
+        main_product = ethane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "C2H2", "HHH"})
     },
     {
         name = polyethylene,
@@ -2522,10 +2634,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = polyethylene, amount = 4},
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = polyethylene
+        main_product = polyethylene,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4", "C2H4"})
     },
     {
         name = ethylene_oxide,
@@ -2543,10 +2656,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = ethylene_oxide, amount = 60},
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = ethylene_oxide
+        main_product = ethylene_oxide,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4O", "C2H4", "O2"})
     },
     {
         name = ethylene_carbonate,
@@ -2564,10 +2678,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = ethylene_carbonate, amount = 60},
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = ethylene_carbonate
+        main_product = ethylene_carbonate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H4O3", "C2H4O", "CO2"})
     },
     {
         name = isoprene_liquid,
@@ -2587,7 +2702,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = methane_angels, amount = 60},
             {type = item, name = tripropylaluminium, amount = 2}
         },
-        main_product = isoprene_liquid
+        main_product = isoprene_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C5H8", "C3H6", nil, "CH4"})
     },
     {
         name = ethylene_glycol_liquid,
@@ -2602,7 +2718,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = ethylene_glycol_liquid, amount = 60}},
-        main_product = ethylene_glycol_liquid
+        main_product = ethylene_glycol_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6O2", "C2H4O", "WpWpWp"})
     },
     {
         name = glyoxal_liquid,
@@ -2621,10 +2738,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = glyoxal_liquid, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 60}, -- 120
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = glyoxal_liquid
+        main_product = glyoxal_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H2O2", "C2H6O2", "OOO", "WpWpWp"})
     }
 })
 
@@ -2649,7 +2767,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = butane_angels, amount = 60},
             {type = item, name = salt_angels, amount = 4} -- 8
         },
-        main_product = butane_angels
+        main_product = butane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H10", "C2H5Cl", "NaNaNa", "NaCl"})
     },
     {
         name = butene_gas,
@@ -2666,10 +2785,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = butene_gas, amount = 60},
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = butene_gas
+        main_product = butene_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C2H4"})
     },
     {
         name = butene_gas_from_butane_gas,
@@ -2687,10 +2807,11 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = butene_gas, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 30}, -- 60
-            {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = butene_gas
+        main_product = butene_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C4H10", nil, "HHH"})
     },
     {
         name = acetone_angels,
@@ -2708,10 +2829,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = acetone_angels, amount = 60},
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_yellow, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = acetone_angels
+        main_product = acetone_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6O", "C3H6", "OOO"})
     },
     {
         name = phenol,
@@ -2729,10 +2851,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = phenol, amount = 8},
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_yellow, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = phenol
+        main_product = phenol,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C6H6O", "C6H6", "OOO"})
     },
     {
         name = bisphenol_a,
@@ -2753,7 +2876,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 30}, -- 60
             {type = fluid, name = hydrochloric_acid_angels, amount = 30}, -- 60
         },
-        main_product = bisphenol_a
+        main_product = bisphenol_a,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C15H16O2", "C6H6O", "C3H6O", "WpWpWp"})
     }
 })
 
@@ -2776,10 +2900,11 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = liquid_plastic_angels, amount = 120},
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = liquid_plastic_angels
+        main_product = liquid_plastic_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_plastic_angels, "C5H8O2"})
     }
 })
 
@@ -2805,7 +2930,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_chloride_solution, amount = 240}, -- 480
             {type = fluid, name = water_purified_angels, amount = 240} -- 480
         },
-        main_product = epoxy_resin_liquid
+        main_product = epoxy_resin_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({epoxy_resin_liquid, "С3H5ClO", "C15H16O2NaOHWp", "NaClWpWp"})
     }
 })
 
@@ -2830,7 +2956,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = butadiene_angels, amount = 60}
         },
         results = {{type = fluid, name = liquid_rubber_angels, amount = 60}},
-        main_product = liquid_rubber_angels
+        main_product = liquid_rubber_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_rubber_angels, "C8H8", "C4H6"})
     },
     {
         localised_name = {"fluid-name." .. liquid_rubber_angels},
@@ -2846,7 +2973,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = isoprene_liquid, amount = 60}
         },
         results = {{type = fluid, name = liquid_rubber_angels, amount = 120}},
-        main_product = liquid_rubber_angels
+        main_product = liquid_rubber_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_rubber_angels, "C8H8", "C5H8"})
     },
     {
         localised_name = {"fluid-name." .. liquid_rubber_angels},
@@ -2862,7 +2990,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = acrylonitrile, amount = 60}
         },
         results = {{type = fluid, name = liquid_rubber_angels, amount = 240}},
-        main_product = liquid_rubber_angels
+        main_product = liquid_rubber_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_rubber_angels, "C4H6", "C3H3N"})
     }
 })
 
@@ -2875,7 +3004,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_explosives,
         icons = TWO_D_I(allyl_chloride_angels, hypochlorous_acid, glycerol_dichlorohydrin, water_purified_angels),
         order = b,
-        -- C₃H₅Cl + HClO(aq) --> C₃H₆Cl₂O + H₂O(l)
+        -- C₃H₅Cl(l) + HClO(aq) --> C₃H₆Cl₂O(l) + H₂O(l)
         ingredients =
         {
             {type = fluid, name = allyl_chloride_angels, amount = 60},
@@ -2886,6 +3015,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = glycerol_dichlorohydrin, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 30} -- 60
         },
-        main_product = glycerol_dichlorohydrin
+        main_product = glycerol_dichlorohydrin,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6Cl2O", "C3H5Cl", "HClOWp", "WpWpWp"})
     }
 })

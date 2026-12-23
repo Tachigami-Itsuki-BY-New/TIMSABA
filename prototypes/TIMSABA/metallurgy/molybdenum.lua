@@ -117,7 +117,8 @@ TIMSABA.functions.create_recipes
         order = b,
         ingredients = {{type = item, name = molybdenum_ore, amount = 4}},
         results = {{type = item, name = molybdenum_processed, amount = 4}},
-        main_product = molybdenum_processed
+        main_product = molybdenum_processed,
+        crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("Mo")
     },
     {
         name = molybdenum_pellet,

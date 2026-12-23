@@ -1091,6 +1091,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_gas(ethylene_oxide)
 TIMSABA.barreling.add_dangerous_fluid(ethylene_carbonate)
+TIMSABA.barreling.add_dangerous_fluid(isoprene_liquid)
 TIMSABA.barreling.add_dangerous_fluid(ethylene_glycol_liquid)
 TIMSABA.barreling.add_dangerous_fluid(glyoxal_liquid)
 

@@ -149,7 +149,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = chlorine_angels, amount = 60}
         },
         results = {{type = item, name = phosphorus_chloride_V, amount = 4}},
-        main_product = phosphorus_chloride_V
+        main_product = phosphorus_chloride_V,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PCl5", "PCl3", "ClClCl"})
     },
     -- FLUID
     {
@@ -171,7 +172,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = calcium_silicate, amount = 12},
             {type = fluid, name = carbon_monoxide_angels, amount = 300}
         },
-        main_product = white_phosphorus_gas
+        main_product = white_phosphorus_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PPP", "Ca3P2O8", "SiO2C", "CaSiO3CO"})
     },
     {
         name = phosphorus_chloride_III_liquid,
@@ -186,7 +188,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = chlorine_angels, amount = 90}
         },
         results = {{type = fluid, name = phosphorus_chloride_III_liquid, amount = 60}},
-        main_product = phosphorus_chloride_III_liquid
+        main_product = phosphorus_chloride_III_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PCl3", "PPP", "ClClCl"})
     },
     {
         name = phosphorus_fluoride_V_gas,
@@ -194,7 +197,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_phosphorus_fluid,
         icons = TWO_D_I(phosphorus_chloride_V, hydrogen_fluoride_angels, phosphorus_fluoride_V_gas, hydrogen_chloride_angels),
         order = d,
-        -- PCl₅(s) + 5HF(g) --> PF(g)₅ + 5HCl(g)
+        -- PCl₅(s) + 5HF(g) --> PF₅(g) + 5HCl(g)
         ingredients =
         {
             {type = item, name = phosphorus_chloride_V, amount = 4},
@@ -205,7 +208,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = phosphorus_fluoride_V_gas, amount = 60},
             {type = fluid, name = hydrogen_chloride_angels, amount = 180} -- 300
         },
-        main_product = phosphorus_fluoride_V_gas
+        main_product = phosphorus_fluoride_V_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PF5", "PCl5", "HF", "HCl"})
     },
     {
         name = orthophosphoric_acid,
@@ -224,7 +228,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = orthophosphoric_acid, amount = 60},
             {type = fluid, name = hydrogen_chloride_angels, amount = 120} -- 180
         },
-        main_product = orthophosphoric_acid
+        main_product = orthophosphoric_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3PO4Wp", "POCl3", "WpWpWp", "HCl"})
     },
     {
         name = hexafluorophosphoric_acid,
@@ -239,6 +244,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrofluoric_acid_angels, amount = 60}
         },
         results = {{type = fluid, name = hexafluorophosphoric_acid, amount = 60}},
-        main_product = hexafluorophosphoric_acid
+        main_product = hexafluorophosphoric_acid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HPF6", "PF5", "HFWp"})
     }
 })

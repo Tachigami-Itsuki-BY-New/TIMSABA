@@ -1449,16 +1449,16 @@ data_recipe[cobalt_ingot].results[1].amount = 16
 local cobalt_ingot_2 = "angels-ingot-cobalt-2"
 data_recipe[cobalt_ingot_2].icons = TWO_D_I(cobalt_oxide_II_III, carbon_monoxide_angels, cobalt_ingot, carbon_dioxide_angels)
 data_recipe[cobalt_ingot_2].order = d_a
-data_recipe[cobalt_ingot_2].energy_required = 24 -- Co₃O₄(s) + 4CO(g) --> 3Co(s) + 4CO₂(g)
+data_recipe[cobalt_ingot_2].energy_required = 12 -- Co₃O₄(s) + 4CO(g) --> 3Co(s) + 4CO₂(g)
 data_recipe[cobalt_ingot_2].ingredients =
 {
-    {type = item, name = cobalt_oxide_II_III, amount = 16},
-    {type = fluid, name = carbon_monoxide_angels, amount = 960}
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = fluid, name = carbon_monoxide_angels, amount = 480}
 }
 data_recipe[cobalt_ingot_2].results =
 {
-    {type = item, name = cobalt_ingot, amount = 48},
-    {type = fluid, name = carbon_dioxide_angels, amount = 480} -- 960
+    {type = item, name = cobalt_ingot, amount = 24},
+    {type = fluid, name = carbon_dioxide_angels, amount = 240} -- 480
 }
 
 data_item[cobalt_powder].localised_description = show_formula and {chemical_formula, "Co"} or nil
@@ -1476,13 +1476,13 @@ data_recipe[cobalt_oxide_II_III].categories = {angels_blast_smelting_3}
 data_recipe[cobalt_oxide_II_III].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_oxide_II_III].icons = THREE_I(cobalt_ore_bob, oxygen_angels, cobalt_oxide_II_III)
 data_recipe[cobalt_oxide_II_III].order = a
-data_recipe[cobalt_oxide_II_III].energy_required = 24 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
+data_recipe[cobalt_oxide_II_III].energy_required = 12 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
 data_recipe[cobalt_oxide_II_III].ingredients =
 {
-    {type = item, name = cobalt_ore_bob, amount = 96},
-    {type = fluid, name = oxygen_angels, amount = 480}
+    {type = item, name = cobalt_ore_bob, amount = 48},
+    {type = fluid, name = oxygen_angels, amount = 240}
 }
-data_recipe[cobalt_oxide_II_III].results = {{type = item, name = cobalt_oxide_II_III, amount = 16}}
+data_recipe[cobalt_oxide_II_III].results = {{type = item, name = cobalt_oxide_II_III, amount = 8}}
 data_recipe[cobalt_oxide_II_III].main_product = cobalt_oxide_II_III
 
 local cobalt_oxide_II_III_2 = "angels-solid-cobalt-oxide-2"
@@ -1491,29 +1491,29 @@ data_recipe[cobalt_oxide_II_III_2].categories = {angels_blast_smelting_4}
 data_recipe[cobalt_oxide_II_III_2].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_oxide_II_III_2].icons = THREE_I(cobalt_processed, oxygen_angels, cobalt_oxide_II_III)
 data_recipe[cobalt_oxide_II_III_2].order = a_a
-data_recipe[cobalt_oxide_II_III_2].energy_required = 24 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
+data_recipe[cobalt_oxide_II_III_2].energy_required = 12 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
 data_recipe[cobalt_oxide_II_III_2].ingredients =
 {
-    {type = item, name = cobalt_processed, amount = 48},
-    {type = fluid, name = oxygen_angels, amount = 480}
+    {type = item, name = cobalt_processed, amount = 24},
+    {type = fluid, name = oxygen_angels, amount = 240}
 }
-data_recipe[cobalt_oxide_II_III_2].results = {{type = item, name = cobalt_oxide_II_III, amount = 16}}
+data_recipe[cobalt_oxide_II_III_2].results = {{type = item, name = cobalt_oxide_II_III, amount = 8}}
 
 data_recipe[cobalt_oxide_II_III_3].localised_name = {"item-name.cobalt-oxide-II-III"}
 data_recipe[cobalt_oxide_II_III_3].categories = {angels_blast_smelting_4}
 data_recipe[cobalt_oxide_II_III_3].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_oxide_II_III_3].icons = TWO_D_I(cobalt_hydroxide_II, oxygen_angels, cobalt_oxide_II_III, steam)
 data_recipe[cobalt_oxide_II_III_3].order = a_b
-data_recipe[cobalt_oxide_II_III_3].energy_required = 24 -- 6Co(OH)₂(s) + O₂(g) --> 2Co₃O₄(s) + 6H₂O(g)
+data_recipe[cobalt_oxide_II_III_3].energy_required = 12 -- 6Co(OH)₂(s) + O₂(g) --> 2Co₃O₄(s) + 6H₂O(g)
 data_recipe[cobalt_oxide_II_III_3].ingredients =
 {
-    {type = item, name = cobalt_hydroxide_II, amount = 48},
-    {type = fluid, name = oxygen_angels, amount = 120}
+    {type = item, name = cobalt_hydroxide_II, amount = 24},
+    {type = fluid, name = oxygen_angels, amount = 60}
 }
 data_recipe[cobalt_oxide_II_III_3].results =
 {
-    {type = item, name = cobalt_oxide_II_III, amount = 16},
-    {type = fluid, name = steam, amount = 480} -- 720
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = fluid, name = steam, amount = 240} -- 360
 }
 
 data_item[cobalt_hydroxide_II].localised_name = {"item-name.cobalt-hydroxide-II"}
@@ -1524,7 +1524,7 @@ data_recipe[cobalt_hydroxide_II].categories = {angels_chemical_smelting_4}
 data_recipe[cobalt_hydroxide_II].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_hydroxide_II].icons = THREE_D_I(cobalt_chloride_II_solution, nil, sodium_hydroxide_solution_angels, cobalt_hydroxide_II, sodium_chloride_solution, water_purified_angels)
 data_recipe[cobalt_hydroxide_II].order = c
-data_recipe[cobalt_hydroxide_II].energy_required = 8 -- CoCl₂(aq) + 2NaOH(aq) --> Co(OH)₂ + 2NaCl(aq) + H₂O
+data_recipe[cobalt_hydroxide_II].energy_required = 8 -- CoCl₂(aq) + 2NaOH(aq) --> Co(OH)₂(s) + 2NaCl(aq) + H₂O(l)
 data_recipe[cobalt_hydroxide_II].ingredients =
 {
     {type = fluid, name = cobalt_chloride_II_solution, amount = 240},
@@ -1537,6 +1537,28 @@ data_recipe[cobalt_hydroxide_II].results =
     {type = fluid, name = water_purified_angels, amount = 120} -- 240
 }
 data_recipe[cobalt_hydroxide_II].main_product = cobalt_hydroxide_II
+
+data_item[sodium_cobaltate_III_bob].localised_name = {"item-name.sodium-cobaltate-III"}
+data_item[sodium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "NaCoO[font=default-tiny-bold]2[/font]"} or nil
+data_item[sodium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_item[sodium_cobaltate_III_bob].order = d
+data_item[sodium_cobaltate_III_bob].stack_size = 200
+data_recipe[sodium_cobaltate_III_bob].categories = {angels_chemical_smelting_3}
+data_recipe[sodium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_recipe[sodium_cobaltate_III_bob].icons = THREE_D_I(sodium_carbonate_angels, cobalt_oxide_II_III, oxygen_angels, sodium_cobaltate_III_bob, nil, carbon_dioxide_angels)
+data_recipe[sodium_cobaltate_III_bob].order = d
+data_recipe[sodium_cobaltate_III_bob].energy_required = 12 -- 4Co₃O₄(s) + 6Na₂CO₃(s) + O₂(g) --> 12NaCoO₂(s) + 6CO₂(g)
+data_recipe[sodium_cobaltate_III_bob].ingredients =
+{
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = item, name = sodium_carbonate_angels, amount = 12},
+    {type = fluid, name = oxygen_angels, amount = 30}
+}
+data_recipe[sodium_cobaltate_III_bob].results =
+{
+    {type = item, name = sodium_cobaltate_III_bob, amount = 24},
+    {type = fluid, name = carbon_dioxide_angels, amount = 180}
+}
 
 -- URANIUM
 data_item[uranium_ore].localised_description = show_formula and {chemical_formula, "U"} or nil

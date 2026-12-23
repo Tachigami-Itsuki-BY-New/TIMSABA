@@ -137,7 +137,8 @@ TIMSABA.functions.create_recipes
         order = b,
         ingredients = {{type = item, name = uranium_ore, amount = 4}},
         results = {{type = item, name = uranium_processed, amount = 4}},
-        main_product = uranium_processed
+        main_product = uranium_processed,
+        crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("U")
     },
     {
         name = uranium_pellet,

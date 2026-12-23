@@ -279,7 +279,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = calcium_hypochlorite_solution, amount = 60}
         },
         results = {{type = item, name = powdered_chlorine_bleach, amount = 4}},
-        main_product = powdered_chlorine_bleach
+        main_product = powdered_chlorine_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2O2CaCl2CaO2H2Wp", "CaO2H2", "CaCl2WpCaCl2O2Wp"})
     },
     {
         name = powdered_oxygen_bleach,
@@ -294,7 +295,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_peroxide, amount = 90}
         },
         results = {{type = item, name = powdered_oxygen_bleach, amount = 4}},
-        main_product = powdered_oxygen_bleach
+        main_product = powdered_oxygen_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2CO3H2O2", "Na2CO3", "H2O2"})
     },
     {
         name = liquid_chlorine_bleach,
@@ -310,7 +312,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = lauryl_dimethylamine_oxide_solution, amount = 60}
         },
         results = {{type = fluid, name = liquid_chlorine_bleach, amount = 60}},
-        main_product = liquid_chlorine_bleach
+        main_product = liquid_chlorine_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOClNaOHC14H31NOWp", "NaOH", "NaOClC14H31NOWp"})
     },
     {
         localised_name = {"fluid-name." .. liquid_chlorine_bleach},
@@ -327,6 +330,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_lauryl_sulfate_solution, amount = 60}
         },
         results = {{type = fluid, name = liquid_chlorine_bleach, amount = 240}},
-        main_product = liquid_chlorine_bleach
+        main_product = liquid_chlorine_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOClNaOHNaC12H25SO4Wp", "NaOH", "NaOClNaC12H25SO4Wp"})
     }
 })

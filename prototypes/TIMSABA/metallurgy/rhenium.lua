@@ -135,7 +135,8 @@ TIMSABA.functions.create_recipes
         order = b,
         ingredients = {{type = item, name = rhenium_ore, amount = 4}},
         results = {{type = item, name = rhenium_processed, amount = 4}},
-        main_product = rhenium_processed
+        main_product = rhenium_processed,
+        crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("Rh")
     },
     {
         name = rhenium_pellet,
@@ -278,16 +279,20 @@ TIMSABA.functions.create_recipes
     },
     {
         name = potassium_perrhenate,
-        categories = {angels_blast_smelting_4},
+        categories = {angels_chemical_smelting_4},
         subgroup = is_rhenium_chemistry,
-        icons = THREE_R_I(potassium_perrhenate_solution, potassium_perrhenate, steam),
+        icons = TWO_D_I(potassium_perrhenate_solution, silica_gel, potassium_perrhenate, moist_silica_gel),
         order = e,
-        energy_required = 8, -- KReO₄(aq) --> KReO₄(s) + H₂O(g)
-        ingredients = {{type = fluid, name = potassium_perrhenate_solution, amount = 240}},
+        energy_required = 8, -- KReO₄(aq) + SiO₂(s) --> KReO₄(s) + SiO₂*H₂O(s)
+        ingredients =
+        {
+            {type = fluid, name = potassium_perrhenate_solution, amount = 240},
+            {type = item, name = silica_gel, amount = 16}
+        },
         results =
         {
             {type = item, name = potassium_perrhenate, amount = 16},
-            {type = fluid, name = steam, amount = 120} -- 240
+            {type = item, name = moist_silica_gel, amount = 16}
         },
         main_product = potassium_perrhenate
     },

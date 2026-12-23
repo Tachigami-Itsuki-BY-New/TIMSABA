@@ -14,7 +14,7 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = algae_brown, amount = 16}},
         results = {{type = fluid, name = iodine_gas, amount = 60}},
         main_product = iodine_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"III"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"III", tint_brown})
     },
     {
         localised_name = {"fluid-name." .. iodine_gas},
@@ -67,7 +67,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = item, name = fertilizer_angels, amount = 2}},
         main_product = fertilizer_angels,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({nil, nil, "K2SO4Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({nil, tint_brown, "K2SO4Wp"})
     }
 })
 

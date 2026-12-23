@@ -74,8 +74,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sulfuric_acid_angels, amount = 120}, -- 240
             {type = fluid, name = oxygen_angels, amount = 60}, -- 120
             {type = fluid, name = ammonium_sulfate_solution, amount = 120}, -- 240
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = iron_cathode
     },
@@ -417,8 +417,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = silicon_fluoride_IV_gas, amount = 240}, -- 360
             {type = fluid, name = water_purified_angels, amount = 120}, -- 240
             {type = fluid, name = hexafluorosilicic_acid, amount = 120}, -- 240
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = tin_cathode
     }
@@ -775,7 +775,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = moist_silica_gel, amount = 4},
             {type = fluid, name = steam, amount = 30} -- 60
         },
-        main_product = moist_silica_gel
+        main_product = moist_silica_gel,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2Wp", "H4SiO4", nil, "StStSt"})
     },
     {
         name = silica_gel,
@@ -790,7 +791,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = silica_gel, amount = 4, independent_probability = 0.5},
             {type = fluid, name = steam, amount = 30} -- 60
         },
-        main_product = silica_gel
+        main_product = silica_gel,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2", "SiO2Wp", nil, "StStSt"})
     }
 })
 
@@ -1703,8 +1705,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 240}, -- 480
             {type = fluid, name = oxygen_angels, amount = 240}, -- 360
             {type = fluid, name = sulfuric_acid_angels, amount = 120}, -- 240
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = chromium_cathode
     }

@@ -483,14 +483,41 @@ function TIMSABA.functions.get_recipe_tints(layers, opacity)
 
     return result
 end
+function TIMSABA.functions.get_element_recipe_tint(element_symbol)
+    local element = table_of_chemical_elements[element_symbol]
+    if not element or not element[1] then return nil end
+
+    local primary_rgb = element[1]
+    local secondary_rgb = element[2]
+    local alpha = 185 / 255
+
+    return
+    {
+        primary =
+        {
+            r = (primary_rgb[1] or 0) / 255,
+            g = (primary_rgb[2] or 0) / 255,
+            b = (primary_rgb[3] or 0) / 255,
+            a = alpha
+        },
+            secondary =
+            {
+            r = (secondary_rgb[1] or 0) / 255,
+            g = (secondary_rgb[2] or 0) / 255,
+            b = (secondary_rgb[3] or 0) / 255,
+            a = alpha
+        }
+    }
+end
 --[[
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Electrolyser
+crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("element_symbol") for Ore Processing
+crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint("fluid_molten") for Ore Processing, Induction Smelting, Strand Casting
+
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Electrolyser, Gas Refining, Separation
 crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1"}) for Air Filtering
 crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_2", "ingredient_1", "result_2"}) for Liquifying
 crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"}) for Chemistry
 crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient", "result_2", "result_3"}) for Advanced Chemistry
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Gas Refining
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Separation
 crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_2", "ingredient_2", "result_1", "ingredient_1"}) for Steam Cracking
 ]]
 -- CREATE PROTOTYPES

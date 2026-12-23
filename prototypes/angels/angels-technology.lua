@@ -385,7 +385,8 @@ data:extend
         {
             {type = unlock_recipe, recipe = salination_plant_3},
             {type = unlock_recipe, recipe = electric_boiler_4},
-            {type = unlock_recipe, recipe = potassium_chloride_from_water_thermal}
+            {type = unlock_recipe, recipe = potassium_chloride_from_water_thermal},
+            {type = unlock_recipe, recipe = potassium_chloride_solution_2}
         },
         unit =
         {
@@ -570,7 +571,7 @@ data:extend
             {type = unlock_recipe, recipe = lauryl_dimethylamine_oxide_solution},
             {type = unlock_recipe, recipe = liquid_chlorine_bleach},
             {type = unlock_recipe, recipe = sodium_peroxide},
-            --{type = unlock_recipe, recipe = hydrogen_peroxide_2}
+            {type = unlock_recipe, recipe = hydrogen_peroxide_2}
         },
         unit =
         {
