@@ -1000,7 +1000,7 @@ data_recipe[cut_ruby_bob].ingredients[3].amount = 15
 data_recipe[cut_ruby_bob].results =
 {
     {type = item, name = cut_ruby_bob, amount = 1},
-    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.99},
+    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.875},
     {type = fluid, name = water, amount = 15}
 }
 data_recipe[cut_ruby_bob].main_product = cut_ruby_bob
@@ -1014,7 +1014,7 @@ data_recipe[cut_sapphire_bob].ingredients[3].amount = 15
 data_recipe[cut_sapphire_bob].results =
 {
     {type = item, name = cut_sapphire_bob, amount = 1},
-    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.99},
+    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.875},
     {type = fluid, name = water, amount = 15}
 }
 data_recipe[cut_sapphire_bob].main_product = cut_sapphire_bob
@@ -1028,7 +1028,7 @@ data_recipe[cut_emerald_bob].ingredients[3].amount = 15
 data_recipe[cut_emerald_bob].results =
 {
     {type = item, name = cut_emerald_bob, amount = 1},
-    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.99},
+    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.875},
     {type = fluid, name = water, amount = 15}
 }
 data_recipe[cut_emerald_bob].main_product = cut_emerald_bob
@@ -1042,7 +1042,7 @@ data_recipe[cut_amethyst_bob].ingredients[3].amount = 15
 data_recipe[cut_amethyst_bob].results =
 {
     {type = item, name = cut_amethyst_bob, amount = 1},
-    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.99},
+    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.875},
     {type = fluid, name = water, amount = 15}
 }
 data_recipe[cut_amethyst_bob].main_product = cut_amethyst_bob
@@ -1056,7 +1056,7 @@ data_recipe[cut_topaz_bob].ingredients[3].amount = 15
 data_recipe[cut_topaz_bob].results =
 {
     {type = item, name = cut_topaz_bob, amount = 1},
-    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.99},
+    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.875},
     {type = fluid, name = water, amount = 15}
 }
 data_recipe[cut_topaz_bob].main_product = cut_topaz_bob
@@ -1070,13 +1070,16 @@ data_recipe[cut_diamond_bob].ingredients[3].amount = 15
 data_recipe[cut_diamond_bob].results =
 {
     {type = item, name = cut_diamond_bob, amount = 1},
-    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.99},
+    {type = item, name = wheel_grinding_bob, amount = 1, independent_probability = 0.875},
     {type = fluid, name = water, amount = 15}
 }
 data_recipe[cut_diamond_bob].main_product = cut_diamond_bob
 
 data_recipe[wheel_grinding_bob].icons = THREE_I(silicon_carbide_bob, steel_plate, wheel_grinding_bob)
+data_recipe[wheel_grinding_bob].energy_required = 4
+data_recipe[wheel_grinding_bob].ingredients[1].amount = 4
 data_recipe[wheel_grinding_bob].ingredients[2].amount = 4
+data_recipe[wheel_grinding_bob].results[1].amount = 4
 
 local is_gems_polished = "bob-gems-polished"
 data_item_subgroup[is_gems_polished].group = intermediate_products
@@ -1088,7 +1091,7 @@ data_recipe[polished_ruby_bob].energy_required = 8
 data_recipe[polished_ruby_bob].results =
 {
     {type = item, name = polished_ruby_bob, amount = 1},
-    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.99}
+    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.875}
 }
 data_recipe[polished_ruby_bob].main_product = polished_ruby_bob
 
@@ -1098,7 +1101,7 @@ data_recipe[polished_sapphire_bob].energy_required = 8
 data_recipe[polished_sapphire_bob].results =
 {
     {type = item, name = polished_sapphire_bob, amount = 1},
-    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.99}
+    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.875}
 }
 data_recipe[polished_sapphire_bob].main_product = polished_sapphire_bob
 
@@ -1108,7 +1111,7 @@ data_recipe[polished_emerald_bob].energy_required = 8
 data_recipe[polished_emerald_bob].results =
 {
     {type = item, name = polished_emerald_bob, amount = 1},
-    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.99}
+    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.875}
 }
 data_recipe[polished_emerald_bob].main_product = polished_emerald_bob
 
@@ -1118,7 +1121,7 @@ data_recipe[polished_amethyst_bob].energy_required = 8
 data_recipe[polished_amethyst_bob].results =
 {
     {type = item, name = polished_amethyst_bob, amount = 1},
-    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.99}
+    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.875}
 }
 data_recipe[polished_amethyst_bob].main_product = polished_amethyst_bob
 
@@ -1128,7 +1131,7 @@ data_recipe[polished_topaz_bob].energy_required = 8
 data_recipe[polished_topaz_bob].results =
 {
     {type = item, name = polished_topaz_bob, amount = 1},
-    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.99}
+    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.875}
 }
 data_recipe[polished_topaz_bob].main_product = polished_topaz_bob
 
@@ -1138,14 +1141,21 @@ data_recipe[polished_diamond_bob].energy_required = 8
 data_recipe[polished_diamond_bob].results =
 {
     {type = item, name = polished_diamond_bob, amount = 1},
-    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.99}
+    {type = item, name = wheel_polishig_bob, amount = 1, independent_probability = 0.875}
 }
 data_recipe[polished_diamond_bob].main_product = polished_diamond_bob
 
 data_recipe[wheel_polishig_bob].icons = THREE_I(plastic, steel_plate, wheel_polishig_bob)
+data_recipe[wheel_polishig_bob].energy_required = 4
+data_recipe[wheel_polishig_bob].ingredients[1].amount = 4
 data_recipe[wheel_polishig_bob].ingredients[2].amount = 4
+data_recipe[wheel_polishig_bob].results[1].amount = 4
 
 data_recipe[compound_polishing_bob].icons = THREE_I(aluminium_oxide, mineral_oil_angels, compound_polishing_bob)
+data_recipe[compound_polishing_bob].energy_required = 4
+data_recipe[compound_polishing_bob].ingredients[1].amount = 4
+data_recipe[compound_polishing_bob].ingredients[2].amount = 60
+data_recipe[compound_polishing_bob].results[1].amount = 4
 
 local materials =
 {

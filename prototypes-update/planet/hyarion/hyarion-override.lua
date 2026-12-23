@@ -250,6 +250,12 @@ if mods[hyarion_mods] then
     data_recipe[nanoscale_lens].subgroup = is_hyarion_recipe_other
     data_recipe[nanoscale_lens].order = b
     data_recipe[nanoscale_lens].energy_required = 4
+    data_recipe[nanoscale_lens].ingredients =
+    {
+        {type = item, name = polished_diamond_bob, amount = 1},
+        {type = item, name = glass_bob, amount = 1},
+        {type = fluid, name = polishing_compound_hyarion, amount = 15}
+    }
 
     local ruby_laser = "planetaris-ruby-laser"
     data_item[ruby_laser].subgroup = is_hyarion_recipe_other
