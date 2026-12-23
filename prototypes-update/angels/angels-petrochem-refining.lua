@@ -455,6 +455,7 @@ data_recipe[nitric_acid_angels].results =
     {type = fluid, name = nitric_acid_angels, amount = 60},
     {type = fluid, name = nitrous_acid, amount = 60}
 }
+data_recipe[nitric_acid_angels].main_product = nitric_acid_angels
 
 data_fluid[melamine_solution_angels].localised_name = {"fluid-name.melamine-solution"}
 data_fluid[melamine_solution_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]6[/font]N[font=default-tiny-bold]6(aq)[/font]"} or nil
@@ -664,30 +665,10 @@ data_recipe[sodium_angels].results =
     {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
 }
 
-data_recipe[sodium_sulfate_solution_electrolysis].localised_name = {"recipe-name.sodium-sulfate-solution-electrolysis"}
-data_recipe[sodium_sulfate_solution_electrolysis].categories = {angels_electrolysis}
-data_recipe[sodium_sulfate_solution_electrolysis].icons = FOUR_R_I(sodium_sulfate_solution, hydrogen_angels, sodium_angels, oxygen_angels)
-data_recipe[sodium_sulfate_solution_electrolysis].order = a_a
-data_recipe[sodium_sulfate_solution_electrolysis].energy_required = 8 -- Na₂SO₄(aq) -electrode/electrolys-> 2Na(s) + H₂(g) + O₂(g) + SO₃(g)
-data_recipe[sodium_sulfate_solution_electrolysis].ingredients =
-{
-    {type = fluid, name = sodium_sulfate_solution, amount = 240},
-    {type = item, name = electrode, amount = 1}
-}
-data_recipe[sodium_sulfate_solution_electrolysis].results =
-{
-    {type = item, name = sodium_angels, amount = 32},
-    {type = fluid, name = hydrogen_angels, amount = 240},
-    {type = fluid, name = oxygen_angels, amount = 240},
-    {type = fluid, name = sulfur_trioxide_gas, amount = 240},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
-}
-
 data_recipe[sodium_chloride_solution_electrolysis].localised_name = {"recipe-name.sodium-chloride-solution-electrolysis"}
 data_recipe[sodium_chloride_solution_electrolysis].categories = {angels_electrolysis}
 data_recipe[sodium_chloride_solution_electrolysis].icons = FOUR_R_I(sodium_chloride_solution, hydrogen_angels, sodium_angels, oxygen_angels)
-data_recipe[sodium_chloride_solution_electrolysis].order = a_b
+data_recipe[sodium_chloride_solution_electrolysis].order = a_a
 data_recipe[sodium_chloride_solution_electrolysis].energy_required = 8 -- 2NaCl(aq) -electrode/electrolys-> 2Na(s) + H₂(g) + O₂(g) + 2HCl(g)
 data_recipe[sodium_chloride_solution_electrolysis].ingredients =
 {
@@ -700,6 +681,26 @@ data_recipe[sodium_chloride_solution_electrolysis].results =
     {type = fluid, name = hydrogen_angels, amount = 120},
     {type = fluid, name = oxygen_angels, amount = 120},
     {type = fluid, name = hydrogen_chloride_angels, amount = 240},
+    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
+    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+}
+
+data_recipe[sodium_sulfate_solution_electrolysis].localised_name = {"recipe-name.sodium-sulfate-solution-electrolysis"}
+data_recipe[sodium_sulfate_solution_electrolysis].categories = {angels_electrolysis}
+data_recipe[sodium_sulfate_solution_electrolysis].icons = FOUR_R_I(sodium_sulfate_solution, hydrogen_angels, sodium_angels, oxygen_angels)
+data_recipe[sodium_sulfate_solution_electrolysis].order = a_b
+data_recipe[sodium_sulfate_solution_electrolysis].energy_required = 8 -- Na₂SO₄(aq) -electrode/electrolys-> 2Na(s) + H₂(g) + O₂(g) + SO₃(g)
+data_recipe[sodium_sulfate_solution_electrolysis].ingredients =
+{
+    {type = fluid, name = sodium_sulfate_solution, amount = 240},
+    {type = item, name = electrode, amount = 1}
+}
+data_recipe[sodium_sulfate_solution_electrolysis].results =
+{
+    {type = item, name = sodium_angels, amount = 32},
+    {type = fluid, name = hydrogen_angels, amount = 240},
+    {type = fluid, name = oxygen_angels, amount = 240},
+    {type = fluid, name = sulfur_trioxide_gas, amount = 240},
     {type = item, name = electrode, amount = 1, independent_probability = 0.875},
     {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
 }
@@ -857,7 +858,7 @@ data_recipe[sodium_hypochlorite_angels].ingredients =
 data_recipe[sodium_hypochlorite_angels].results =
 {
     {type = item, name = sodium_hypochlorite_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 2} -- 4
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[sodium_hypochlorite_angels].main_product = sodium_hypochlorite_angels
 
@@ -875,7 +876,7 @@ data_recipe[sodium_chlorate_angels].ingredients =
 data_recipe[sodium_chlorate_angels].results =
 {
     {type = item, name = sodium_chlorate_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 2} -- 4
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[sodium_chlorate_angels].main_product = sodium_chlorate_angels
 
@@ -893,7 +894,7 @@ data_recipe[sodium_perchlorate_angels].ingredients =
 data_recipe[sodium_perchlorate_angels].results =
 {
     {type = item, name = sodium_perchlorate_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 2} -- 4
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[sodium_perchlorate_angels].main_product = sodium_perchlorate_angels
 
@@ -1172,7 +1173,7 @@ data_recipe[calcium_chloride_angels].ingredients =
 data_recipe[calcium_chloride_angels].results =
 {
     {type = item, name = calcium_chloride_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 2} -- 4
+    {type = item, name = moist_silica_gel, amount = 4}
 }
 data_recipe[calcium_chloride_angels].main_product = calcium_chloride_angels
 

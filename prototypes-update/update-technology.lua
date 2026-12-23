@@ -1698,9 +1698,7 @@ data_technology[tech_silver_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_dicyanoargentate_I_solution},
     {type = unlock_recipe, recipe = silver_cathode},
     {type = unlock_recipe, recipe = silver_ingot_3},
-    {type = unlock_recipe, recipe = sodium_cyanide_2},
-    {type = unlock_recipe, recipe = hydrocyanic_acid_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_3}
+    {type = unlock_recipe, recipe = sodium_cyanide_2}
 }
 
 -- TITANIUM
@@ -1745,9 +1743,7 @@ data_technology[tech_gold_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_dicyanoaurate_I},
     {type = unlock_recipe, recipe = sodium_dicyanoaurate_I_solution},
     {type = unlock_recipe, recipe = gold_cathode_2},
-    {type = unlock_recipe, recipe = sodium_cyanide_2},
-    {type = unlock_recipe, recipe = hydrocyanic_acid_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_3}
+    {type = unlock_recipe, recipe = sodium_cyanide_2}
 }
 
 -- COBALT
@@ -2196,11 +2192,17 @@ data_technology[tech_coolant_2].effects =
 }
 
 -- ANGELS PETROCHEM REFINING
+data_technology[tech_coal_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
+
+data_technology[tech_coal_processing_2].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
 data_technology[tech_coal_processing_2].effects = {{type = unlock_recipe, recipe = carbon_monoxide_angels}}
 
+data_technology[tech_coal_processing_3].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
 data_technology[tech_coal_processing_3].prerequisites = {tech_coal_processing_2, chemical_science_pack}
 data_technology[tech_coal_processing_3].effects = {{type = unlock_recipe, recipe = advanced_decomposition_of_coal_crushed}}
 table.insert(data_technology[tech_coal_processing_3].unit.ingredients, {chemical_science_pack, 1})
+
+data_technology[tech_coal_cracking].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
 
 data_technology[tech_nitrogen_processing_2].effects =
 {
@@ -2241,7 +2243,7 @@ data_technology[tech_nitrogen_processing_4].effects =
     {type = unlock_recipe, recipe = ammonium_chloride_solution_angels},
     {type = unlock_recipe, recipe = dicyandiamide_solution},
     {type = unlock_recipe, recipe = melamine_solution_2},
-    {type = unlock_recipe, recipe = hydrocyanic_acid},
+    {type = unlock_recipe, recipe = hydrogen_cyanide_gas},
     {type = unlock_recipe, recipe = sodium_cyanide_solution_2},
     {type = unlock_recipe, recipe = acrylonitrile}
 }
@@ -2288,7 +2290,8 @@ data_technology[tech_sulfur_processing_3].effects =
     {type = unlock_recipe, recipe = hydrogen_sulfide_angels},
     {type = unlock_recipe, recipe = filter_lime_used_cleaning},
     {type = unlock_recipe, recipe = peroxydisulfuric_acid},
-    {type = unlock_recipe, recipe = hydrogen_peroxide}
+    {type = unlock_recipe, recipe = hydrogen_peroxide},
+    {type = unlock_recipe, recipe = sodium_hydroxide_3}
 }
 
 data_technology[tech_chlorine_processing_1].effects =

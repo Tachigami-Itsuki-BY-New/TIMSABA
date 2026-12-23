@@ -787,7 +787,7 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = moist_silica_gel, amount = 4}},
         results =
         {
-            {type = item, name = silica_gel, amount = 4},
+            {type = item, name = silica_gel, amount = 4, independent_probability = 0.5},
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = silica_gel

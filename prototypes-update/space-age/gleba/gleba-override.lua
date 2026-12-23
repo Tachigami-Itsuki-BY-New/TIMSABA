@@ -325,7 +325,7 @@ data_recipe[coal_synthesis].ingredients[1].amount = 4
 data_recipe[coal_synthesis].ingredients[3].amount = 15
 
 factorian_fish_breeding = "fish-breeding"
-data_recipe[factorian_fish_breeding].categories  = {"angels-bio-refugium-fish"}
+data_recipe[factorian_fish_breeding].categories  = {angels_bio_refugium_fish}
 data_recipe[factorian_fish_breeding].localised_name = {"recipe-name.breeding-factorian-fish"}
 data_recipe[factorian_fish_breeding].subgroup = is_gleba_recipe
 data_recipe[factorian_fish_breeding].icons = STONKS_I(stonks_png, factorian_fish)

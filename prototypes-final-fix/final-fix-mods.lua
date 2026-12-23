@@ -143,7 +143,9 @@ data_recipe[solder_molten_angels].hidden_in_factoriopedia = false
 
 data_item[nuclear_fuel].fuel_categories = {transport_fuel}
 
+data_recipe[sodium_oxide].categories = {smelting_filtering}
 data_recipe[magnesium_boride].categories = {smelting_filtering}
+data_recipe[sulfur_2].categories = {smelting_filtering}
 
 data_assembling[sintering_oven_1].crafting_categories = {angels_sintering_1}
 data_assembling[sintering_oven_2].crafting_categories = {angels_sintering_1, angels_sintering_2}

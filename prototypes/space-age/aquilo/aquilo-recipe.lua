@@ -323,13 +323,13 @@ TIMSABA.functions.create_recipes
         name = lactic_acid,
         categories = {angels_advanced_chemistry},
         subgroup = is_aquilo_recipe,
-        icons = THREE_D_I(acetaldehyde, hydrocyanic_acid, water_purified_angels, lactic_acid, nil, ammonia_angels),
+        icons = THREE_D_I(acetaldehyde, hydrogen_cyanide_gas, water_purified_angels, lactic_acid, nil, ammonia_angels),
         order = k,
-        -- C₂H₄O(l) + HCN(l) + H₂O(l) --> C₃H₆O₃(l) + NH₃(g)
+        -- C₂H₄O(l) + HCN(g) + H₂O(l) --> C₃H₆O₃(l) + NH₃(g)
         ingredients =
         {
             {type = fluid, name = acetaldehyde, amount = 120},
-            {type = fluid, name = hydrocyanic_acid, amount = 120},
+            {type = fluid, name = hydrogen_cyanide_gas, amount = 120},
             {type = fluid, name = water_purified_angels, amount = 240}
         },
         results =
@@ -345,7 +345,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_recipe,
         icons = TWO_D_I(lactic_acid, ethanol_angels, ethyl_lactate_liquid, water_purified_angels),
         order = l,
-        -- C₃H₆O₃(l) + C₂H₅OH(l) --> C₅H₁₀O₃(l) + H₂O(l)
+        -- C₃H₆O₃(l) + C₂H₆O(l) --> C₅H₁₀O₃(l) + H₂O(l)
         ingredients =
         {
             {type = fluid, name = lactic_acid, amount = 60},

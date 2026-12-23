@@ -147,12 +147,12 @@ local table_of_chemical_elements =
     --Ts = {{, , }, {, , }, {, , }}, -- Tennessine
     --Og = {{, , }, {, , }, {, , }}, -- Oganesson
     -- OTHERS
-    Cc = {{069, 069, 069}, {054, 054, 054}, {036, 036, 036}}, -- Crude Oil
     Sa = {{255, 220, 189}, {199, 163, 133}, {170, 142, 119}}, -- Sand Fluid
     Sl = {{105, 046, 007}, {086, 037, 004}, {063, 026, 002}}, -- Slurry Slag
     Sd = {{230, 100, 000}, {210, 080, 000}, {190, 060, 000}}, -- Sludge Mineral
     -- SOLUTIONS
     Wp = {{090, 106, 164}, {090, 106, 164}, {090, 106, 164}}, -- Water purified
+    St = {{129, 129, 129}, {093, 093, 093}, {069, 069, 069}}, -- Steam
     De = {{187, 174, 174}, {187, 174, 174}, {187, 174, 174}}, -- Diethyl ether
     Ec = {{170, 114, 114}, {170, 114, 114}, {170, 114, 114}}, -- Ethylene carbonate
     To = {{150, 150, 150}, {150, 150, 150}, {150, 150, 150}}, -- Toluene
@@ -393,6 +393,106 @@ function TIMSABA.functions.create_fluid_tech_icon(tints)
     }
 end
 
+local DEFAULT_ALPHA = 185 / 255
+local LAYER_KEYS = { "primary", "secondary", "tertiary", "quaternary" }
+
+local function get_molecule_average_tint(formula)
+    if type(formula) ~= "string" or formula == "" then return nil end
+    if not formula:match("^[A-Z]") then return nil end
+
+    local total_r, total_g, total_b = 0, 0, 0
+    local total_weight = 0
+    local pos = 1
+    local len = #formula
+    local token_index = 0
+
+    while pos <= len do
+        local sym, count_str, next_pos = formula:match("^([A-Z][a-z]*)(%d*)()", pos)
+        if not sym then
+            return nil
+        end
+
+        token_index = token_index + 1
+        local shade = math.min(token_index, 3)
+
+        local elem_table = table_of_chemical_elements[sym]
+        if not elem_table or not elem_table[shade] then
+            return nil
+        end
+
+        local weight = tonumber(count_str) or 1
+        local col = unify_tint(elem_table[shade])
+
+        if col and col.r and col.g and col.b then
+            total_r = total_r + col.r * weight
+            total_g = total_g + col.g * weight
+            total_b = total_b + col.b * weight
+            total_weight = total_weight + weight
+        end
+
+        pos = next_pos
+    end
+
+    if total_weight == 0 then return nil end
+
+    return
+    {
+        r = total_r / total_weight,
+        g = total_g / total_weight,
+        b = total_b / total_weight,
+    }
+end
+
+function TIMSABA.functions.get_recipe_tints(layers, opacity)
+    if not layers then return {} end
+
+    local result = {}
+    local default_alpha = 185 / 255
+    local forced_alpha = opacity and (opacity > 1 and opacity / 255 or opacity) or nil
+
+    for i = 1, 4 do
+        local entry = layers[i]
+        local resolved = nil
+
+        if type(entry) == "table" then
+            resolved = unify_tint(entry)
+        elseif type(entry) == "string" then
+            if entry:match("^#?%x%x%x%x%x%x$") then
+                resolved = hex_to_rgb(entry)
+            else
+                resolved = get_molecule_average_tint(entry)
+            end
+            if not resolved then
+                local fluid = data_fluid[entry]
+                if fluid and fluid.base_color then
+                    resolved = unify_tint(fluid.base_color)
+                end
+            end
+        end
+
+        if resolved then
+        result[LAYER_KEYS[i]] =
+        {
+            r = resolved.r or 0,
+            g = resolved.g or 0,
+            b = resolved.b or 0,
+            a = forced_alpha or resolved.a or default_alpha,
+        }
+        end
+    end
+
+    return result
+end
+--[[
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Electrolyser
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1"}) for Air Filtering
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_2", "ingredient_1", "result_2"}) for Liquifying
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"}) for Chemistry
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient", "result_2", "result_3"}) for Advanced Chemistry
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Gas Refining
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Separation
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_2", "ingredient_2", "result_1", "ingredient_1"}) for Steam Cracking
+]]
 -- CREATE PROTOTYPES
 function TIMSABA.functions.create_subgroups(group_var, list)
     for _, subgroup in ipairs(list) do
@@ -494,7 +594,8 @@ function TIMSABA.functions.create_recipes(list)
                 results = recipes.results,
                 main_product = recipes.main_product,
                 surface_conditions = recipes.surface_conditions,
-                hide_from_signal_gui = recipes.hide_from_signal_gui
+                hide_from_signal_gui = recipes.hide_from_signal_gui,
+                crafting_machine_tint = recipes.crafting_machine_tint
             }
         })
     end

@@ -347,6 +347,7 @@ TIMSABA.functions.create_subgroups("angels-bio-processing-vegetables",
 
 -- ANGELS BIOPROCESSING ANIMALIS
 local bio_processing_alien = "angels-bio-processing-alien"
+is_bio_fish = "angels-bio-fish"
 is_bio_fish_petting = "is-bio-fish-petting"
 is_bio_puffer_breeding = "is-bio-puffer-breeding"
 is_puffer_puffing = "is-puffer-puffing"

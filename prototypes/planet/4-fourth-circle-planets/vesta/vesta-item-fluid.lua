@@ -8,6 +8,7 @@ if mods [vesta_mods] then
     iridium_powder = "iridium-powder"
     iridium_chloride_III = "iridium-chloride-III"
     ammonium_hexachloroiridate_IV = "ammonium-hexachloroiridate-IV"
+    iridium_oxide_IV = "iridium-oxide-IV"
     sodium_iridate_IV = "sodium-iridate-IV"
     iridium_fluoride_VI = "iridium-fluoride-VI"
     iridium_hydroxide_IV = "iridium-hydroxide-IV"
@@ -63,18 +64,25 @@ if mods [vesta_mods] then
             order = c
         },
         {
+            localised_description = show_formula and {chemical_formula, "IrO[font=default-tiny-bold]2[/font]"} or nil,
+            name = iridium_oxide_IV,
+            subgroup = is_iridium_chemistry,
+            icon = graphics_iridium .. iridium_oxide_IV .. ".png",
+            order = d
+        },
+        {
             localised_description = show_formula and {chemical_formula, "Na[font=default-tiny-bold]2[/font]IrO[font=default-tiny-bold]3[/font]"} or nil,
             name = sodium_iridate_IV,
             subgroup = is_iridium_chemistry,
             icon = graphics_iridium .. sodium_iridate_IV .. ".png",
-            order = d
+            order = e
         },
         {
             localised_description = show_formula and {chemical_formula, "IrF[font=default-tiny-bold]6[/font]"} or nil,
             name = iridium_fluoride_VI,
             subgroup = is_iridium_chemistry,
             icon = graphics_iridium .. iridium_fluoride_VI .. ".png",
-            order = e
+            order = f
         },
         {
             localised_description = show_formula and {chemical_formula, "Ir(OH)[font=default-tiny-bold]4[/font]"} or nil,

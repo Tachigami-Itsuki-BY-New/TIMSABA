@@ -434,7 +434,7 @@ for _, RECIPE in ipairs(recipe_breeding_fish) do
         {
             localised_name = {"recipe-name.breeding", {"item-name." .. RECIPE.name}},
             name = "breeding-" .. RECIPE.name,
-            categories = {"angels-bio-refugium-fish"},
+            categories = {angels_bio_refugium_fish},
             subgroup = is_gleba_recipe,
             icons = STONKS_I(stonks_png, RECIPE.name),
             order = RECIPE.order,

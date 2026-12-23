@@ -14,8 +14,8 @@ data_fluid[steam].heat_capacity = (200 / 0.9375) .. "J"
 
 data_fluid[crude_oil].icons = nil
 data_fluid[crude_oil].icon = "__TIMSABA__/graphics/icons/base/crude-oil.png"
-data_fluid[crude_oil].base_color = TIMSABA.functions.fluid_color("CcCcCc")
-data_fluid[crude_oil].flow_color = TIMSABA.functions.flow_color("CcCcCc")
+data_fluid[crude_oil].base_color = TIMSABA.functions.fluid_color("CCC")
+data_fluid[crude_oil].flow_color = TIMSABA.functions.flow_color("CCC")
 
 data_fluid[lubricant].icons = nil
 data_fluid[lubricant].icon = "__TIMSABA__/graphics/icons/base/lubricant.png"

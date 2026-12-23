@@ -390,7 +390,7 @@ if mods[vesta_mods] then
             categories = {angels_chemical_smelting_4},
             subgroup = is_iridium_chemistry,
             icons = THREE_D_I(sodium_hexachloroiridate_IV_solution, ammonium_chloride_solution_angels, water_purified_angels, ammonium_hexachloroiridate_IV, nil, sodium_chloride_solution),
-            order = b,
+            order = c,
             energy_required = 8, -- Na₂IrCl₆(aq) + 2NH₄Cl(s) + H₂O(l) --> (NH₄)₂IrCl₆(s) + 2NaCl(aq)
             ingredients =
             {
@@ -406,21 +406,36 @@ if mods[vesta_mods] then
             main_product = ammonium_hexachloroiridate_IV
         },
         {
-            name = sodium_iridate_IV,
+            name = iridium_oxide_IV,
             categories = {angels_blast_smelting_4},
             subgroup = is_iridium_chemistry,
-            icons = TWO_D_I(iridium_processed, sodium_peroxide, sodium_iridate_IV, sodium_oxide),
-            order = c,
-            energy_required = 8, -- Ir(s) + 2Na₂O₂(s) --> Na₂IrO₃(s) + Na₂O(s)
+            icons = THREE_I(iridium_processed, oxygen_angels, iridium_oxide_IV),
+            order = d,
+            energy_required = 8, -- Ir(s) + O₂(g) --> IrO₂(s)
             ingredients =
             {
                 {type = item, name = iridium_processed, amount = 16},
-                {type = item, name = sodium_peroxide, amount = 32}
+                {type = fluid, name = oxygen_angels, amount = 240}
+            },
+            results = {{type = item, name = iridium_oxide_IV, amount = 16}},
+            main_product = iridium_oxide_IV
+        },
+        {
+            name = sodium_iridate_IV,
+            categories = {angels_blast_smelting_4},
+            subgroup = is_iridium_chemistry,
+            icons = TWO_D_I(iridium_oxide_IV, sodium_carbonate_angels, sodium_iridate_IV, carbon_dioxide_angels),
+            order = e,
+            energy_required = 8, -- IrO₂(s) + Na₂CO₃(s) --> Na₂IrO₃(s) + CO₂(g)
+            ingredients =
+            {
+                {type = item, name = iridium_oxide_IV, amount = 16},
+                {type = item, name = sodium_carbonate_angels, amount = 16}
             },
             results =
             {
                 {type = item, name = sodium_iridate_IV, amount = 16},
-                {type = item, name = sodium_oxide, amount = 16} -- 32
+                {type = fluid, name = carbon_dioxide_angels, amount = 120} -- 240
             },
             main_product = sodium_iridate_IV
         },
@@ -429,7 +444,7 @@ if mods[vesta_mods] then
             categories = {angels_chemical_smelting_4},
             subgroup = is_iridium_chemistry,
             icons = THREE_I(iridium_pellet, fluorine, iridium_fluoride_VI),
-            order = d,
+            order = f,
             energy_required = 8, -- Ir(s) + 3F₂(g) --> IrF₆(s)
             ingredients =
             {
@@ -444,7 +459,7 @@ if mods[vesta_mods] then
             categories = {angels_chemical_smelting_4},
             subgroup = is_iridium_chemistry,
             icons = THREE_D_I(iridium_fluoride_VI, nil, water_purified_angels, iridium_hydroxide_IV, hydrogen_fluoride_angels, oxygen_angels),
-            order = e,
+            order = g,
             energy_required = 8, -- 2IrF₆(s) + 10H₂O(l) --> 2Ir(OH)₄(s) + 12HF(g) + O₂(g)
             ingredients =
             {
@@ -464,7 +479,7 @@ if mods[vesta_mods] then
             categories = {angels_advanced_chemistry},
             subgroup = is_iridium_chemistry,
             icons = THREE_D_I(iridium_hydroxide_IV, nil, hydrochloric_acid_angels, hexachloroiridic_acid_solution, hydrogen_angels, water_purified_angels),
-            order = f,
+            order = h,
             energy_required = 8, -- Ir(OH)₄(s) + 6HCl(aq) --> H₂IrCl₆(aq) + 2H₂(g) + 9H₂O(l)
             ingredients =
             {

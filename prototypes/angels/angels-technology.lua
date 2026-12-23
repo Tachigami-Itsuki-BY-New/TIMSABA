@@ -568,7 +568,9 @@ data:extend
             {type = unlock_recipe, recipe = dodecanol},
             {type = unlock_recipe, recipe = lauryl_dimethylamine_solution},
             {type = unlock_recipe, recipe = lauryl_dimethylamine_oxide_solution},
-            {type = unlock_recipe, recipe = liquid_chlorine_bleach}
+            {type = unlock_recipe, recipe = liquid_chlorine_bleach},
+            {type = unlock_recipe, recipe = sodium_peroxide},
+            --{type = unlock_recipe, recipe = hydrogen_peroxide_2}
         },
         unit =
         {
@@ -626,7 +628,7 @@ data:extend
         localised_description = {"technology-description.angels-coal-processing"},
         type = technology,
         name = tech_coal_processing_4,
-        icons = TIMSABA.functions.create_gas_tech_icon("CcCcCc"),
+        icons = TIMSABA.functions.create_gas_tech_icon("CCC"),
         prerequisites = {tech_coal_processing_3, tech_advanced_chemistry_4},
         effects =
         {
@@ -655,7 +657,7 @@ data:extend
         localised_description = {"technology-description.angels-coal-processing"},
         type = technology,
         name = tech_coal_processing_5,
-        icons = TIMSABA.functions.create_gas_tech_icon("CcCcCc"),
+        icons = TIMSABA.functions.create_gas_tech_icon("CCC"),
         prerequisites = {tech_potassium_processing, tech_coal_processing_4, tech_nitrogen_processing_4},
         effects =
         {

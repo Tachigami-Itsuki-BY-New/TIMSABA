@@ -37,6 +37,7 @@ if mods[vesta_mods] then
             effects =
             {
                 {type = unlock_recipe, recipe = iridium_processed},
+                {type = unlock_recipe, recipe = iridium_oxide_IV},
                 {type = unlock_recipe, recipe = sodium_iridate_IV},
                 {type = unlock_recipe, recipe = sodium_hexachloroiridate_IV_solution_2},
                 {type = unlock_recipe, recipe = sodium_hexachloroiridate_IV_solution_3}

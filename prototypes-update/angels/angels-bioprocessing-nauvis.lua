@@ -143,8 +143,6 @@ data_recipe[lithium_chloride_cellulose_fiber_red].energy_required = 4
 data_recipe[lithium_chloride_cellulose_fiber_red].ingredients = {{type = item, name = cellulose_fiber_red, amount = 16}}
 data_recipe[lithium_chloride_cellulose_fiber_red].results[1].amount = 4
 
-data_recipe[sulfur_2].categories = {smelting_filtering}
-
 -- BLUE
 data_item[algae_blue].spoil_ticks = 12 * hour
 data_item[algae_blue].spoil_result = spoilage

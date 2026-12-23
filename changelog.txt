@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.21
+Date: ??.12.2026
+  Balancing:
+    - [All] Migrated recipe outputs from "independent_probability" to "shared_probability". Multi-output recipes now guarantee strictly one result from the list ("either/or"), eliminating empty cycles and double drops.
+    - [All] Logistics impact: Closed production loops no longer lose or generate excess materials. The exact amount of resources you initially load will keep circulating in the system - buffers and automatic top-up/voiding setups are no longer required.
+    - [All] Balanced from the branch "Angel's Bioprocessing".
+
+  Graphics:
+    - [All] Added and updated recipe-based visual tint effects (crafting_machine_tint) for chemical and fluid processing buildings.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.20
 Date: 18.12.2026
   Bugfixes:
