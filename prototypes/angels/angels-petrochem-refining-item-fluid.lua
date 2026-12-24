@@ -936,6 +936,18 @@ TIMSABA.barreling.add_dangerous_fluid(ionic_liquid)
 
 local graphics_petrochem_carbons = "__TIMSABA__/graphics/icons/angels/petrochem/carbons/"
 -- CARBON FLUIDS 2
+polyvinyl_acetate = "polyvinyl-acetate"
+TIMSABA.functions.create_items
+({
+    {
+        localised_description = show_formula and {chemical_formula, "(C[font=default-tiny-bold]4[/font]H[font=default-tiny-bold]6[/font]O[font=default-tiny-bold]2)n[/font]"} or nil,
+        name = polyvinyl_acetate,
+        subgroup = is_carbon_fluids_2,
+        icon = graphics_petrochem_carbons .. polyvinyl_acetate .. ".png",
+        order = c
+    }
+})
+
 acetylene_gas = "acetylene-gas"
 vinyl_acetate_liquid = "vinyl-acetate-liquid"
 diethyl_ether = "diethyl-ether-liquid"
@@ -954,20 +966,20 @@ TIMSABA.functions.create_fluids
         flow_color = TIMSABA.functions.flow_color("C2H2")
     },
     {
-        localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]2[/font]"} or nil,
+        localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]4[/font]H[font=default-tiny-bold]6[/font]O[font=default-tiny-bold]2[/font]"} or nil,
         name = vinyl_acetate_liquid,
         subgroup = is_carbon_fluids_2,
         icon = graphics_petrochem_carbons .. vinyl_acetate_liquid .. ".png",
         order = b,
-        base_color = TIMSABA.functions.fluid_color("C2H4O2"),
-        flow_color = TIMSABA.functions.flow_color("C2H4O2")
+        base_color = TIMSABA.functions.fluid_color("C4H6O2"),
+        flow_color = TIMSABA.functions.flow_color("C4H6O2")
     },
     {
         localised_description = show_formula and {chemical_formula, "(C[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]5[/font])[font=default-tiny-bold]2[/font]O"} or nil,
         name = diethyl_ether,
         subgroup = is_carbon_fluids_2,
         icon = graphics_petrochem_carbons .. diethyl_ether .. ".png",
-        order = c,
+        order = d,
         base_color = TIMSABA.functions.fluid_color("C4H10O"),
         flow_color = TIMSABA.functions.flow_color("C4H10O")
     },
@@ -976,7 +988,7 @@ TIMSABA.functions.create_fluids
         name = methyl_methacrylate,
         subgroup = is_carbon_fluids_2,
         icon = graphics_petrochem_carbons .. methyl_methacrylate .. ".png",
-        order = d,
+        order = e,
         base_color = TIMSABA.functions.fluid_color("C5H8O2"),
         flow_color = TIMSABA.functions.flow_color("C5H8O2")
     },
@@ -985,7 +997,7 @@ TIMSABA.functions.create_fluids
         name = acetaldehyde,
         subgroup = is_carbon_fluids_2,
         icon = graphics_petrochem_carbons .. acetaldehyde .. ".png",
-        order = e,
+        order = f,
         base_color = TIMSABA.functions.fluid_color("C2H4O"),
         flow_color = TIMSABA.functions.flow_color("C2H4O")
     },
@@ -994,7 +1006,7 @@ TIMSABA.functions.create_fluids
         name = formic_acid,
         subgroup = is_carbon_fluids_2,
         icon = graphics_petrochem_carbons .. formic_acid .. ".png",
-        order = f,
+        order = g,
         base_color = TIMSABA.functions.fluid_color("CH2O2"),
         flow_color = TIMSABA.functions.flow_color("CH2O2")
     }

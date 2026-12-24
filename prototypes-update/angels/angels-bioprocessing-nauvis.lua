@@ -868,7 +868,7 @@ data_recipe[paper].results =
     {type = fluid, name = steam, amount = 30}
 }
 data_recipe[paper].main_product = paper
-data_recipe[paper].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown})
+data_recipe[paper].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown, "StStSt", "StStSt"})
 
 local paper_2 = "angels-solid-paper-2"
 data_recipe[paper_2].categories = {chemistry}
@@ -877,16 +877,16 @@ data_recipe[paper_2].energy_required = 4 -- Cellulose Pulp -NaOH(aq)/Cl₂(g)-> 
 data_recipe[paper_2].ingredients =
 {
     {type = item, name = cellulose_pulp, amount = 4},
-    {type = fluid, name = sodium_sulfate_solution, amount = 60},
+    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60},
     {type = fluid, name = chlorine_angels, amount = 60}
 }
 data_recipe[paper_2].results =
 {
     {type = item, name = paper, amount = 4},
-    {type = fluid, name = sodium_sulfate_solution, amount = 30}, -- 60
+    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
     {type = fluid, name = chlorine_angels, amount = 30} -- 60
 }
-data_recipe[paper_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown})
+data_recipe[paper_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown, "NaOHWpCl2", "NaOHWpCl2"})
 
 local paper_3 = "angels-solid-paper-3"
 data_recipe[paper_3].icons = TWO_I(cellulose_pulp, paper, number_3)
@@ -894,16 +894,16 @@ data_recipe[paper_3].energy_required = 4
 data_recipe[paper_3].ingredients =
 {
     {type = item, name = cellulose_pulp, amount = 4},
-    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 60},
+    {type = fluid, name = sodium_sulfate_solution, amount = 60},
     {type = fluid, name = sulfur_dioxide_angels, amount = 60}
 }
 data_recipe[paper_3].results =
 {
     {type = item, name = paper, amount = 8},
-    {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
+    {type = fluid, name = sodium_sulfate_solution, amount = 30}, -- 60
     {type = fluid, name = sulfur_dioxide_angels, amount = 30} -- 60
 }
-data_recipe[paper_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown})
+data_recipe[paper_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown, "Na2SO4WpSO2", "Na2SO4WpSO2"})
 
 -- ALIEN ARTIFACTS
 data_item_subgroup[is_bio_processing_paste].group = ig_bio_processing_nauvis

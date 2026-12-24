@@ -70,7 +70,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = FOUR_R_I(nitrogen_trifluoride_liquefied, fluorine, nil, nitrogen_angels),
         order = d_a,
-        energy_required = 8, -- 2NF₃(l) -electrode/electrolys-> 3F₂ + N₂ 
+        energy_required = 8, -- 2NF₃(l) --> 3F₂ + N₂ 
         ingredients =
         {
             {type = fluid, name = nitrogen_trifluoride_liquefied, amount = 240},

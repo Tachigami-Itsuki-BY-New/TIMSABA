@@ -313,7 +313,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_gallium_chemistry,
         icons = FOUR_R_I(sodium_tetrahydroxogallate_III_solution, hydrogen_angels, gallium_liquid, oxygen_angels),
         order = d,
-        energy_required = 8, -- 2NaGa(OH)₄(aq) -electrode/electrolys-> 2Ga(l) + 5H₂(g) + 4O₂(g) + 2NaOH(s)
+        energy_required = 8, -- 2NaGa(OH)₄(aq) --> 2Ga(l) + 5H₂(g) + 4O₂(g) + 2NaOH(s)
         ingredients =
         {
             {type = fluid, name = sodium_tetrahydroxogallate_III_solution, amount = 240},

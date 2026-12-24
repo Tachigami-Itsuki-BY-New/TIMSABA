@@ -292,7 +292,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = potassium_perrhenate, amount = 16},
-            {type = item, name = moist_silica_gel, amount = 16}
+            {type = item, name = moist_silica_gel, amount = 8} -- 16
         },
         main_product = potassium_perrhenate
     },

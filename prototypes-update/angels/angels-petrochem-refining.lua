@@ -27,8 +27,8 @@ data_recipe[dirt_water_separation_2].results =
     {type = fluid, name = hydrogen_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 120},
     {type = item, name = slag_angels, amount = 2},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local water_separation = "angels-water-separation"
@@ -55,8 +55,8 @@ data_recipe[water_separation_2].results =
 {
     {type = fluid, name = hydrogen_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 120},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local water_synthesis = "angels-water-synthesis"
@@ -69,6 +69,7 @@ data_recipe[water_synthesis].ingredients =
     {type = fluid, name = oxygen_angels, amount = 30}
 }
 data_recipe[water_synthesis].results[1].amount = 60
+data_recipe[water_synthesis].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"WpWpWp", "HHH", "OOO"})
 
 local heavy_water_separation = "angels-heavy-water-separation"
 data_recipe[heavy_water_separation].icons = FOUR_R_I(water_heavy_angels, deuterium_angels, nil, oxygen_angels, number_1)
@@ -94,8 +95,8 @@ data_recipe[heavy_water_electrolysis_2].results =
 {
     {type = fluid, name = deuterium_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 120},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[water_saline_electrolysis].subgroup = is_basics
@@ -222,8 +223,8 @@ data_recipe[coal_cracking_1].results =
     {type = fluid, name = methane_angels, amount = 120},
     {type = fluid, name = ethane_angels, amount = 120},
     {type = fluid, name = butane_angels, amount = 120},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local coal_cracking_2 = "angels-coal-cracking-2"
@@ -242,8 +243,8 @@ data_recipe[coal_cracking_2].results =
     {type = fluid, name = mineral_oil_angels, amount = 60},
     {type = fluid, name = fuel_oil_angels, amount = 60},
     {type = fluid, name = naphtha_angels, amount = 60},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local coal_cracking_3 = "angels-coal-cracking-3"
@@ -263,8 +264,8 @@ data_recipe[coal_cracking_3].results =
     {type = fluid, name = synthesis_angels, amount = 120},
     {type = fluid, name = residual_angels, amount = 120},
     {type = fluid, name = hydrogen_sulfide_angels, amount = 120},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 -- CARBON FLUIDS ONE
@@ -282,6 +283,7 @@ data_recipe[carbon_dioxide_angels].ingredients =
     {type = fluid, name = oxygen_angels, amount = 60}
 }
 data_recipe[carbon_dioxide_angels].results[1].amount = 60
+data_recipe[carbon_dioxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO2", "CCC", "OOO"})
 
 local water_gas_shift_1 = "angels-water-gas-shift-1"
 data_recipe[water_gas_shift_1].subgroup = is_carbon_fluid_1
@@ -292,6 +294,7 @@ data_recipe[water_gas_shift_1].ingredients[1].amount = 60
 data_recipe[water_gas_shift_1].ingredients[2].amount = 60
 data_recipe[water_gas_shift_1].results[1].amount = 60
 data_recipe[water_gas_shift_1].results[2].amount = 60
+data_recipe[water_gas_shift_1].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO2", "CO", "StStSt", "HHH"})
 
 data_fluid[carbon_monoxide_angels].subgroup = is_carbon_fluid_1
 data_fluid[carbon_monoxide_angels].order = b
@@ -312,6 +315,7 @@ data_recipe[carbon_monoxide_angels].results =
     {type = fluid, name = hydrogen_angels, amount = 60}
 }
 data_recipe[carbon_monoxide_angels].main_product = carbon_monoxide_angels
+data_recipe[carbon_monoxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO", "CCC", "WpWpWp", "HHH"})
 
 local water_gas_shift_2 = "angels-water-gas-shift-2"
 data_recipe[water_gas_shift_2].subgroup = is_carbon_fluid_1
@@ -326,6 +330,7 @@ data_recipe[water_gas_shift_2].results =
     {type = fluid, name = steam, amount = 60}
 }
 data_recipe[water_gas_shift_2].main_product = carbon_monoxide_angels
+data_recipe[water_gas_shift_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO", "CO2", "HHH", "StStSt"})
 
 -- NITROGEN
 local is_nitrogen = "angels-petrochem-nitrogen"
@@ -335,19 +340,21 @@ data_item[ammonium_nitrate_angels].localised_description = show_formula and {che
 data_item[ammonium_nitrate_angels].order = a
 data_recipe[ammonium_nitrate_angels].icons = THREE_I(ammonia_angels, nitric_acid_angels, ammonium_nitrate_angels)
 data_recipe[ammonium_nitrate_angels].order = a
-data_recipe[ammonium_nitrate_angels].energy_required = 4-- NH₃ + NHO₃ --> NH₄NO₃
+data_recipe[ammonium_nitrate_angels].energy_required = 4-- NH₃(g) + NHO₃(l) --> NH₄NO₃(s)
 data_recipe[ammonium_nitrate_angels].ingredients[1].amount = 60
 data_recipe[ammonium_nitrate_angels].ingredients[2].amount = 60
 data_recipe[ammonium_nitrate_angels].results[1].amount = 4
+data_recipe[ammonium_nitrate_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
 
 data_item[ammonium_perchlorate_angels].localised_description = show_formula and {chemical_formula, "NH[font=default-tiny-bold]4[/font]ClO[font=default-tiny-bold]4[/font]"} or nil
 data_item[ammonium_perchlorate_angels].order = b
 data_recipe[ammonium_perchlorate_angels].icons = THREE_I(ammonia_angels, perchloric_acid_angels, ammonium_perchlorate_angels)
 data_recipe[ammonium_perchlorate_angels].order = b
-data_recipe[ammonium_perchlorate_angels].energy_required = 4 -- NH₃ + HClO₄ --> NH₄ClO₄
+data_recipe[ammonium_perchlorate_angels].energy_required = 4 -- NH₃(g) + HClO₄(l) --> NH₄ClO₄(s)
 data_recipe[ammonium_perchlorate_angels].ingredients[1].amount = 60
 data_recipe[ammonium_perchlorate_angels].ingredients[2].amount = 60
 data_recipe[ammonium_perchlorate_angels].results = {{type = item, name = ammonium_perchlorate_angels, amount = 4}}
+data_recipe[ammonium_perchlorate_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
 
 data_item[rocket_booster_angels].subgroup = is_nitrogen
 data_item[rocket_booster_angels].order = z
@@ -386,36 +393,41 @@ data_recipe[air_separation].energy_required = 4
 data_recipe[air_separation].ingredients[1].amount = 60
 data_recipe[air_separation].results[1].amount = 60
 data_recipe[air_separation].results[2].amount = 30
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
 
 data_fluid[ammonia_angels].order = b
 TIMSABA.barreling.add_gas(ammonia_angels)
-data_recipe[ammonia_angels].icons = THREE_I(hydrogen_angels, nitrogen_angels, ammonia_angels)
+data_recipe[ammonia_angels].icons = THREE_I(hydrogen_angels, nitrogen_angels, ammonia_angels, number_1)
 data_recipe[ammonia_angels].order = b
 data_recipe[ammonia_angels].energy_required = 4 -- 3H₂(g) + N₂(g) -cat-> 2NH₃(g)
-data_recipe[ammonia_angels].ingredients[1].amount = 90
-data_recipe[ammonia_angels].ingredients[2].amount = 30
+data_recipe[ammonia_angels].ingredients =
+{
+    {type = fluid, name = ammonia_angels, amount = 90},
+    {type = fluid, name = ammonia_angels, amount = 30},
+    --{type = item, name = catalyst_iron, amount = 1}
+}
 data_recipe[ammonia_angels].results =
 {
-    {type = fluid, name = ammonia_angels, amount = 60},
-    {type = item, name = catalyst_red, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = ammonia_angels, amount = 60}
 }
+data_recipe[ammonia_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", "HHH", "NNN"})
 
 data_fluid[nitrogen_monoxide_angels].order = c
 TIMSABA.barreling.add_gas(nitrogen_monoxide_angels)
-data_recipe[nitrogen_monoxide_angels].icons = TWO_D_I(ammonia_angels, oxygen_angels, nitrogen_monoxide_angels, steam, number_1)
+data_recipe[nitrogen_monoxide_angels].icons = TWO_D_I(ammonia_angels, oxygen_angels, nitrogen_monoxide_angels, steam)
 data_recipe[nitrogen_monoxide_angels].order = c
-data_recipe[nitrogen_monoxide_angels].energy_required = 4 -- 4NH₃(g) + 5O₂(g) -cat-> 4NO(g) + 6H₂O(g)
+data_recipe[nitrogen_monoxide_angels].energy_required = 4 -- 4NH₃(g) + 5O₂(g) -cat-> 4NO(g) + 6H₂O(g) / cat = catalyst_platinum_rhodium
 data_recipe[nitrogen_monoxide_angels].ingredients[1].amount = 60
 data_recipe[nitrogen_monoxide_angels].ingredients[2].amount = 75
 data_recipe[nitrogen_monoxide_angels].results =
 {
     {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
     {type = fluid, name = steam, amount = 60}, -- 90
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[nitrogen_monoxide_angels].main_product = nitrogen_monoxide_angels
+data_recipe[nitrogen_monoxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NO", "NH3", "OOO", "StStSt"})
 
 data_fluid[nitrogen_dioxide_angels].order = d
 TIMSABA.barreling.add_gas(nitrogen_dioxide_angels)
@@ -428,6 +440,7 @@ data_recipe[nitrogen_dioxide_angels].ingredients =
     {type = fluid, name = oxygen_angels, amount = 30}
 }
 data_recipe[nitrogen_dioxide_angels].results[1].amount = 60
+data_recipe[nitrogen_dioxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NO2", "NO", "OOO"})
 
 data_fluid[urea_solution_angels].localised_name = {"fluid-name.urea-solution"}
 data_fluid[urea_solution_angels].localised_description = show_formula and {chemical_formula, "(NH[font=default-tiny-bold]2[/font])[font=default-tiny-bold]2[/font]CO[font=default-tiny-bold](aq)[/font]"} or nil
@@ -436,9 +449,10 @@ TIMSABA.barreling.add_dangerous_fluid(urea_solution_angels)
 data_recipe[urea_solution_angels].icons = THREE_I(ammonia_angels, carbon_dioxide_angels, urea_solution_angels)
 data_recipe[urea_solution_angels].order = e
 data_recipe[urea_solution_angels].energy_required = 4 -- 2NH₃(g) + CO₂(g) --> (NH₂)₂CO(aq)
-data_recipe[urea_solution_angels].ingredients[1].amount = 120
-data_recipe[urea_solution_angels].ingredients[2].amount = 60
-data_recipe[urea_solution_angels].results = {{type = fluid, name = urea_solution_angels, amount = 60}}
+data_recipe[urea_solution_angels].ingredients[1].amount = 60
+data_recipe[urea_solution_angels].ingredients[2].amount = 30
+data_recipe[urea_solution_angels].results = {{type = fluid, name = urea_solution_angels, amount = 30}}
+data_recipe[urea_solution_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2H4COWp", "NH3", "CO2"})
 
 data_fluid[nitric_acid_angels].order = f
 TIMSABA.barreling.add_dangerous_fluid(nitric_acid_angels)
@@ -456,6 +470,7 @@ data_recipe[nitric_acid_angels].results =
     {type = fluid, name = nitrous_acid, amount = 60}
 }
 data_recipe[nitric_acid_angels].main_product = nitric_acid_angels
+data_recipe[nitric_acid_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HNO3", "NO2", "WpWpWp", "HNO2"})
 
 data_fluid[melamine_solution_angels].localised_name = {"fluid-name.melamine-solution"}
 data_fluid[melamine_solution_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]6[/font]N[font=default-tiny-bold]6(aq)[/font]"} or nil
@@ -469,15 +484,14 @@ data_recipe[melamine_solution_angels].ingredients =
 {
     {type = fluid, name = urea_solution_angels, amount = 360},
     {type = fluid, name = water_purified_angels, amount = 60},
-    {type = item, name = catalyst_blue, amount = 1, ignored_by_stats = 1}
+    {type = item, name = aluminium_oxide, amount = 16}
 }
 data_recipe[melamine_solution_angels].results =
 {
     {type = fluid, name = melamine_solution_angels, amount = 60},
     {type = fluid, name = ammonia_solution, amount = 240}, -- 360
     {type = fluid, name = carbon_dioxide_angels, amount = 120}, -- 180
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = aluminium_oxide, amount = 8} -- 16
 }
 data_recipe[melamine_solution_angels].main_product = melamine_solution_angels
 
@@ -486,7 +500,7 @@ TIMSABA.barreling.add_gas(monochloramine_angels)
 data_recipe[monochloramine_angels].categories = {chemistry}
 data_recipe[monochloramine_angels].icons = TWO_D_I(ammonia_angels, sodium_hypochlorite_solution, monochloramine_angels, sodium_hydroxide_solution_angels)
 data_recipe[monochloramine_angels].order = h
--- NaClO + NH₃ --> NH₂Cl + NaOH
+-- NaClO(aq) + NH₃(g) --> NH₂Cl(g) + NaOH(aq)
 data_recipe[monochloramine_angels].ingredients[1].type = fluid
 data_recipe[monochloramine_angels].ingredients[1].name = ammonia_angels
 data_recipe[monochloramine_angels].ingredients[1].amount = 60
@@ -499,6 +513,7 @@ data_recipe[monochloramine_angels].results =
     {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30} -- 60
 }
 data_recipe[monochloramine_angels].main_product = monochloramine_angels
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
 
 data_fluid[hydrazine_angels].localised_name = {"fluid-name.hydrazine-liquid"}
 data_fluid[hydrazine_angels].order = j
@@ -506,39 +521,40 @@ data_fluid[hydrazine_angels].fuel_value = 150 .. kJ
 TIMSABA.barreling.add_dangerous_fluid(hydrazine_angels)
 data_recipe[hydrazine_angels].icons = TWO_D_I(monochloramine_angels, ammonia_angels, hydrazine_angels, hydrogen_chloride_angels)
 data_recipe[hydrazine_angels].order = j
--- NH₂Cl(g) + NH₃(g) --> N₂H₄(l) + HCl(g)
-data_recipe[hydrazine_angels].ingredients[1].amount = 60
-data_recipe[hydrazine_angels].ingredients[2].amount = 60
+-- NH₂Cl(g) + NH₃(g) -(C₄H₆O₂)n(s)-> N₂H₄(l) + HCl(g)
+data_recipe[hydrazine_angels].ingredients =
+{
+    {type = fluid, name = hydrazine_angels, amount = 60},
+    {type = fluid, name = hydrogen_chloride_angels, amount = 60},
+    {type = item, name = polyvinyl_acetate, amount = 4}
+}
 data_recipe[hydrazine_angels].results =
 {
     {type = fluid, name = hydrazine_angels, amount = 60},
     {type = fluid, name = hydrogen_chloride_angels, amount = 30}, -- 60
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = polyvinyl_acetate, amount = 2} -- 4
 }
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2H4", "NH2Cl", "NH3", "HCl"})
 
 data_fluid[dinitrogen_tetroxide_angels].order = k
 TIMSABA.barreling.add_gas(dinitrogen_tetroxide_angels)
 data_recipe[dinitrogen_tetroxide_angels].icons = TWO_I(nitrogen_dioxide_angels, dinitrogen_tetroxide_angels)
 data_recipe[dinitrogen_tetroxide_angels].order = k
 data_recipe[dinitrogen_tetroxide_angels].energy_required = 4 -- 2NO₂(g) --> N₂O₄(g)
-data_recipe[dinitrogen_tetroxide_angels].ingredients[1].amount = 120
-data_recipe[dinitrogen_tetroxide_angels].results =
-{
-    {type = fluid, name = dinitrogen_tetroxide_angels, amount = 60},
-    {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
-}
+data_recipe[dinitrogen_tetroxide_angels].ingredients = {{type = fluid, name = nitrogen_dioxide_angels, amount = 120}}
+data_recipe[dinitrogen_tetroxide_angels].results = {{type = fluid, name = dinitrogen_tetroxide_angels, amount = 60}}
+data_recipe[dinitrogen_tetroxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2O4", "NO2"})
 
 data_fluid[methylamine_angels].order = l
 TIMSABA.barreling.add_gas(methylamine_angels)
 data_recipe[methylamine_angels].icons = TWO_D_I(ammonia_angels, methanol_angels, methylamine_angels, water_purified_angels)
 data_recipe[methylamine_angels].order = l
--- CH₄O + NH₃ --> CH₅N + H₂O
+-- CH₄O(l) + NH₃(g) --> CH₅N(g) + H₂O(l)
 data_recipe[methylamine_angels].ingredients[1].amount = 60
 data_recipe[methylamine_angels].ingredients[2].amount = 60
 data_recipe[methylamine_angels].results[1].amount = 60
 data_recipe[methylamine_angels].results[2].amount = 30 -- 60
+data_recipe[methylamine_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH5N", "CH4O", "NH3", "WpWpWp"})
 
 data_fluid[dimethylamine_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]7[/font]N"} or nil
 data_fluid[dimethylamine_angels].order = m
@@ -550,6 +566,7 @@ data_recipe[dimethylamine_angels].ingredients[1].amount = 60
 data_recipe[dimethylamine_angels].ingredients[2].amount = 60
 data_recipe[dimethylamine_angels].results[1].amount = 60
 data_recipe[dimethylamine_angels].results[2].amount = 30 -- 60
+data_recipe[dimethylamine_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H7N", "CH5N", "CH4O", "WpWpWp"})
 
 data_fluid[dimethylhydrazine_angels].localised_name = {"fluid-name.dimethylhydrazine-liquid"}
 data_fluid[dimethylhydrazine_angels].order = n
@@ -562,6 +579,7 @@ data_recipe[dimethylhydrazine_angels].ingredients[2].amount = 60
 data_recipe[dimethylhydrazine_angels].results[1].amount = 60
 data_recipe[dimethylhydrazine_angels].results[2].name = hydrogen_chloride_angels
 data_recipe[dimethylhydrazine_angels].results[2].amount = 30 -- 60
+data_recipe[dimethylhydrazine_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H8N2", "C2H7N", "NH2Cl", "HCl"})
 
 data_fluid[ammonium_chloride_solution_angels].localised_name = {"fluid-name.ammonium-chloride-solution"}
 data_fluid[ammonium_chloride_solution_angels].localised_description = show_formula and {chemical_formula, "NH[font=default-tiny-bold]4[/font]Cl[font=default-tiny-bold](aq)[/font]"} or nil
@@ -569,11 +587,12 @@ data_fluid[ammonium_chloride_solution_angels].order = o
 TIMSABA.barreling.add_dangerous_fluid(ammonium_chloride_solution_angels)
 data_recipe[ammonium_chloride_solution_angels].icons = THREE_I(ammonia_angels, hydrochloric_acid_angels, ammonium_chloride_solution_angels)
 data_recipe[ammonium_chloride_solution_angels].order = o
-data_recipe[ammonium_chloride_solution_angels].energy_required = 4 -- NH₃ + HCl(aq) --> NH₄Cl(aq)
+data_recipe[ammonium_chloride_solution_angels].energy_required = 4 -- NH₃(g) + HCl(aq) --> NH₄Cl(aq)
 data_recipe[ammonium_chloride_solution_angels].ingredients[1].amount = 60
 data_recipe[ammonium_chloride_solution_angels].ingredients[2].name = hydrochloric_acid_angels
 data_recipe[ammonium_chloride_solution_angels].ingredients[2].amount = 60
 data_recipe[ammonium_chloride_solution_angels].results[1].amount = 60
+data_recipe[ammonium_chloride_solution_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH4ClWp", "NH3", "HClWp"})
 
 -- NITROGEN 2
 data_recipe[sodium_nitrate_acid_processing].localised_name = {"fluid-name." .. gaseous_nitric_acid}
@@ -593,6 +612,7 @@ data_recipe[sodium_nitrate_acid_processing].results =
     {type = item, name = sodium_hydrosulfate, amount = 4}
 }
 data_recipe[sodium_nitrate_acid_processing].main_product = gaseous_nitric_acid
+data_recipe[sodium_nitrate_acid_processing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HNO3", "NaNO3", "H2SO4", "NaHSO4"})
 
 -- FLUORINE FLUIDS
 data_fluid[hydrogen_fluoride_angels].subgroup = is_fluorine_fluid
@@ -612,6 +632,7 @@ data_recipe[hydrogen_fluoride_angels].results =
     {type = fluid, name = hydrogen_fluoride_angels, amount = 120},
     {type = item, name = calcium_sulfate_angels, amount = 4}
 }
+data_recipe[hydrogen_fluoride_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HF", "CaF2", "H2SO4", "CaSO4"})
 
 data_fluid[hydrofluoric_acid_angels].localised_description = show_formula and {chemical_formula, "HF[font=default-tiny-bold](aq)[/font]"} or nil
 data_fluid[hydrofluoric_acid_angels].subgroup = is_fluorine_fluid
@@ -621,7 +642,7 @@ data_recipe[hydrofluoric_acid_angels].categories = {chemistry}
 data_recipe[hydrofluoric_acid_angels].subgroup = is_fluorine_fluid
 data_recipe[hydrofluoric_acid_angels].icons = THREE_I(hydrogen_fluoride_angels, water_purified_angels, hydrofluoric_acid_angels)
 data_recipe[hydrofluoric_acid_angels].order = b
-data_recipe[hydrofluoric_acid_angels].energy_required = 4 -- HF + H₂O --> HF(aq)
+data_recipe[hydrofluoric_acid_angels].energy_required = 4 -- HF(g) + H₂O(l) --> HF(aq)
 data_recipe[hydrofluoric_acid_angels].ingredients =
 {
     {type = fluid, name = hydrogen_fluoride_angels, amount = 60},
@@ -629,12 +650,13 @@ data_recipe[hydrofluoric_acid_angels].ingredients =
 }
 data_recipe[hydrofluoric_acid_angels].results = {{type = fluid, name = hydrofluoric_acid_angels, amount = 60}}
 data_recipe[hydrofluoric_acid_angels].main_product = hydrofluoric_acid_angels
+data_recipe[hydrofluoric_acid_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HFWp", "HF", "WpWpWp"})
 
 local hydrogen_fluoride_dissolving = "angels-hydrogen-fluoride-dissolving"
 data_recipe[hydrogen_fluoride_dissolving].subgroup = is_fluorine_fluid
 data_recipe[hydrogen_fluoride_dissolving].icons = THREE_R_I(hydrofluoric_acid_angels, hydrogen_fluoride_angels, steam)
 data_recipe[hydrogen_fluoride_dissolving].order = b_a
-data_recipe[hydrogen_fluoride_dissolving].energy_required = 4 -- HF(aq) --> HF + H₂O
+data_recipe[hydrogen_fluoride_dissolving].energy_required = 4 -- HF(aq) --> HF(g) + H₂O(g)
 data_recipe[hydrogen_fluoride_dissolving].ingredients = {{type = fluid, name = hydrofluoric_acid_angels, amount = 60}}
 data_recipe[hydrogen_fluoride_dissolving].results =
 {
@@ -642,6 +664,7 @@ data_recipe[hydrogen_fluoride_dissolving].results =
     {type = fluid, name = steam, amount = 30} -- 60
 }
 data_recipe[hydrogen_fluoride_dissolving].main_product = hydrogen_fluoride_angels
+data_recipe[hydrogen_fluoride_dissolving].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HF", "HFWp", nil, "StStSt"})
 
 -- SODIUM
 data_item_subgroup[is_sodium].order = e
@@ -650,7 +673,7 @@ data_item[sodium_angels].localised_description = show_formula and {chemical_form
 data_item[sodium_angels].order = a
 data_recipe[sodium_angels].icons = FOUR_R_I(sodium_hydroxide_solution_angels, hydrogen_angels, sodium_angels, oxygen_angels)
 data_recipe[sodium_angels].order = a
-data_recipe[sodium_angels].energy_required = 8 -- 2NaOH(aq) -electrode/electrolys-> 2Na(s) + 3H₂(g) + 2O₂(g)
+data_recipe[sodium_angels].energy_required = 8 -- 2NaOH(aq) --> 2Na(s) + 3H₂(g) + 2O₂(g)
 data_recipe[sodium_angels].ingredients =
 {
     {type = fluid, name = sodium_hydroxide_solution_angels, amount = 240},
@@ -661,15 +684,15 @@ data_recipe[sodium_angels].results =
     {type = item, name = sodium_angels, amount = 16},
     {type = fluid, name = hydrogen_angels, amount = 360},
     {type = fluid, name = oxygen_angels, amount = 240},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[sodium_chloride_solution_electrolysis].localised_name = {"recipe-name.sodium-chloride-solution-electrolysis"}
 data_recipe[sodium_chloride_solution_electrolysis].categories = {angels_electrolysis}
 data_recipe[sodium_chloride_solution_electrolysis].icons = FOUR_R_I(sodium_chloride_solution, hydrogen_angels, sodium_angels, oxygen_angels)
 data_recipe[sodium_chloride_solution_electrolysis].order = a_a
-data_recipe[sodium_chloride_solution_electrolysis].energy_required = 8 -- 2NaCl(aq) -electrode/electrolys-> 2Na(s) + H₂(g) + O₂(g) + 2HCl(g)
+data_recipe[sodium_chloride_solution_electrolysis].energy_required = 8 -- 2NaCl(aq) --> 2Na(s) + H₂(g) + O₂(g) + 2HCl(g)
 data_recipe[sodium_chloride_solution_electrolysis].ingredients =
 {
     {type = fluid, name = sodium_chloride_solution, amount = 240},
@@ -681,15 +704,15 @@ data_recipe[sodium_chloride_solution_electrolysis].results =
     {type = fluid, name = hydrogen_angels, amount = 120},
     {type = fluid, name = oxygen_angels, amount = 120},
     {type = fluid, name = hydrogen_chloride_angels, amount = 240},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[sodium_sulfate_solution_electrolysis].localised_name = {"recipe-name.sodium-sulfate-solution-electrolysis"}
 data_recipe[sodium_sulfate_solution_electrolysis].categories = {angels_electrolysis}
 data_recipe[sodium_sulfate_solution_electrolysis].icons = FOUR_R_I(sodium_sulfate_solution, hydrogen_angels, sodium_angels, oxygen_angels)
 data_recipe[sodium_sulfate_solution_electrolysis].order = a_b
-data_recipe[sodium_sulfate_solution_electrolysis].energy_required = 8 -- Na₂SO₄(aq) -electrode/electrolys-> 2Na(s) + H₂(g) + O₂(g) + SO₃(g)
+data_recipe[sodium_sulfate_solution_electrolysis].energy_required = 8 -- Na₂SO₄(aq) --> 2Na(s) + H₂(g) + O₂(g) + SO₃(g)
 data_recipe[sodium_sulfate_solution_electrolysis].ingredients =
 {
     {type = fluid, name = sodium_sulfate_solution, amount = 240},
@@ -701,8 +724,8 @@ data_recipe[sodium_sulfate_solution_electrolysis].results =
     {type = fluid, name = hydrogen_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 240},
     {type = fluid, name = sulfur_trioxide_gas, amount = 240},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[sodium_carbonate_solution_electrolysis].localised_name = {"recipe-name.sodium-carbonate-solution-electrolysis"}
@@ -722,8 +745,8 @@ data_recipe[sodium_carbonate_solution_electrolysis].results =
     {type = fluid, name = hydrogen_angels, amount = 240},
     {type = fluid, name = oxygen_angels, amount = 240},
     {type = fluid, name = carbon_dioxide_angels, amount = 240},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[sodium_carbonate_solution_electrolysis].main_product = sodium_angels
 
@@ -744,8 +767,8 @@ data_recipe[sodium_hydroxide_angels].results =
     {type = fluid, name = hydrogen_angels, amount = 180},
     {type = fluid, name = oxygen_angels, amount = 60},
     {type = fluid, name = chlorine_angels, amount = 60},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[sodium_hydroxide_angels].main_product = sodium_hydroxide_angels
 
@@ -764,6 +787,7 @@ data_recipe[sodium_hydroxide_2].results =
     {type = fluid, name = hydrogen_angels, amount = 30}
 }
 data_recipe[sodium_hydroxide_angels].main_product = sodium_hydroxide_angels
+data_recipe[sodium_hydroxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOH", "NaNaNa", "WpWpWp", "HHH"})
 
 data_recipe[sodium_nitrate_processing].localised_name = {"item-name." .. salt_angels}
 data_recipe[sodium_nitrate_processing].categories = {angels_advanced_chemistry}
@@ -837,8 +861,8 @@ data_recipe[sodium_cyanide_angels].results =
 {
     {type = item, name = sodium_cyanide_angels, amount = 4},
     {type = fluid, name = hydrogen_angels, amount = 60}, -- 180
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_item[sodium_nitrate_angels].localised_description = show_formula and {chemical_formula, "NaNO[font=default-tiny-bold]3[/font]"} or nil
@@ -858,7 +882,7 @@ data_recipe[sodium_hypochlorite_angels].ingredients =
 data_recipe[sodium_hypochlorite_angels].results =
 {
     {type = item, name = sodium_hypochlorite_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[sodium_hypochlorite_angels].main_product = sodium_hypochlorite_angels
 
@@ -876,7 +900,7 @@ data_recipe[sodium_chlorate_angels].ingredients =
 data_recipe[sodium_chlorate_angels].results =
 {
     {type = item, name = sodium_chlorate_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[sodium_chlorate_angels].main_product = sodium_chlorate_angels
 
@@ -894,7 +918,7 @@ data_recipe[sodium_perchlorate_angels].ingredients =
 data_recipe[sodium_perchlorate_angels].results =
 {
     {type = item, name = sodium_perchlorate_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[sodium_perchlorate_angels].main_product = sodium_perchlorate_angels
 
@@ -1025,7 +1049,7 @@ data_recipe[hydrogen_chloride_separation].categories = {angels_electrolysis}
 data_recipe[hydrogen_chloride_separation].subgroup = is_chlorine_fluids
 data_recipe[hydrogen_chloride_separation].icons = FOUR_R_I(hydrogen_chloride_angels, hydrogen_angels, nil, chlorine_angels)
 data_recipe[hydrogen_chloride_separation].order = a_a
-data_recipe[hydrogen_chloride_separation].energy_required = 8 -- 2HCl -electrode/electrolys-> H₂ + Cl₂
+data_recipe[hydrogen_chloride_separation].energy_required = 8 -- 2HCl --> H₂ + Cl₂
 data_recipe[hydrogen_chloride_separation].ingredients =
 {
     {type = fluid, name = hydrogen_chloride_angels, amount = 240},
@@ -1035,8 +1059,8 @@ data_recipe[hydrogen_chloride_separation].results =
 {
     {type = fluid, name = hydrogen_angels, amount = 120},
     {type = fluid, name = chlorine_angels, amount = 120},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_fluid[hydrochloric_acid_angels].order = b
@@ -1154,7 +1178,7 @@ data_recipe[calcium_chloride_angels].ingredients =
 data_recipe[calcium_chloride_angels].results =
 {
     {type = item, name = calcium_chloride_angels, amount = 4},
-    {type = item, name = moist_silica_gel, amount = 4}
+    {type = item, name = moist_silica_gel, amount = 2} -- 4
 }
 data_recipe[calcium_chloride_angels].main_product = calcium_chloride_angels
 
@@ -1182,7 +1206,7 @@ data_recipe[lithium_bob].categories = {angels_electrolysis}
 data_recipe[lithium_bob].subgroup = is_lithium
 data_recipe[lithium_bob].icons = FOUR_R_I(lithium_chloride_solution, hydrogen_angels, lithium_bob, oxygen_angels)
 data_recipe[lithium_bob].order = c
-data_recipe[lithium_bob].energy_required = 8 -- 2LiCl(aq) -electrode/electrolys-> 2Li(s) + H₂(g) + O₂(g) + 2HCl(g)
+data_recipe[lithium_bob].energy_required = 8 -- 2LiCl(aq) --> 2Li(s) + H₂(g) + O₂(g) + 2HCl(g)
 data_recipe[lithium_bob].ingredients =
 {
     {type = fluid, name = lithium_chloride_solution, amount = 240},
@@ -1194,8 +1218,8 @@ data_recipe[lithium_bob].results =
     {type = fluid, name = hydrogen_angels, amount = 120},
     {type = fluid, name = oxygen_angels, amount = 120},
     {type = fluid, name = hydrogen_chloride_angels, amount = 240},
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[lithium_bob].main_product = lithium_bob
 
@@ -1444,8 +1468,8 @@ data_recipe[mineral_oil_catalyst].results =
 {
     {type = fluid, name = mineral_oil_angels, amount = 60},
     {type = fluid, name = steam, amount = 480}, -- 960
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_fluid[lubricant].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]48[/font]H[font=default-tiny-bold]98[/font]"} or nil
@@ -1466,8 +1490,8 @@ data_recipe[lubricant].results =
 {
     {type = fluid, name = lubricant, amount = 30},
     {type = fluid, name = hydrogen_angels, amount = 30},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local mineral_oil_lubricant = "angels-mineral-oil-lubricant"
@@ -1487,8 +1511,8 @@ data_recipe[mineral_oil_lubricant].results =
 {
     {type = fluid, name = lubricant, amount = 120},
     {type = fluid, name = steam, amount = 480}, -- 960
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_fluid[fuel_oil_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]48[/font]H[font=default-tiny-bold]98[/font]"} or nil
@@ -1514,8 +1538,8 @@ data_recipe[liquid_fuel_bob].ingredients =
 data_recipe[liquid_fuel_bob].results =
 {
     {type = fluid, name = liquid_fuel_bob, amount = 120},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[liquid_fuel_bob].main_product = liquid_fuel_bob
 
@@ -1594,8 +1618,8 @@ data_recipe[steam_cracking_gas_residual].ingredients =
 data_recipe[steam_cracking_gas_residual].results =
 {
     {type = fluid, name = synthesis_angels, amount = 480},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local synthesis_gas_reforming = "angels-gas-synthesis-reforming"
@@ -1634,8 +1658,8 @@ data_recipe[synthesis_gas_methanation].results =
     {type = fluid, name = ethane_angels, amount = 30},
     {type = fluid, name = butane_angels, amount = 15},
     {type = fluid, name = steam, amount = 240},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local synthesis_gas_methanol = "angels-gas-synthesis-methanol"
@@ -1655,8 +1679,8 @@ data_recipe[synthesis_gas_methanol].results =
 {
     {type = fluid, name = methanol_angels, amount = 240},
     {type = fluid, name = steam, amount = 120},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local naphtha_catalyst = "angels-liquid-naphtha-catalyst"
@@ -1676,8 +1700,8 @@ data_recipe[naphtha_catalyst].results =
 {
     {type = fluid, name = naphtha_angels, amount = 30},
     {type = fluid, name = steam, amount = 360},
-    {type = item, name = catalyst_red, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_red, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 -- FUEL
@@ -1830,8 +1854,8 @@ data_recipe[methanol_angels].ingredients[2].amount = 120
 data_recipe[methanol_angels].results =
 {
     {type = fluid, name = methanol_angels, amount = 60},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[steam_cracking_methane].subgroup = is_methane
@@ -1867,8 +1891,8 @@ data_recipe[formaldehyde_angels].results =
 {
     {type = fluid, name = formaldehyde_angels, amount = 60},
     {type = fluid, name = steam, amount = 60},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 -- ETHANE
@@ -1913,8 +1937,8 @@ data_recipe[propene_angels].results =
 {
     {type = fluid, name = propene_angels, amount = 120},
     {type = fluid, name = hydrogen_angels, amount = 60},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[catalyst_steam_cracking_naphtha].subgroup = is_ethane
@@ -1932,8 +1956,8 @@ data_recipe[catalyst_steam_cracking_naphtha].results =
     {type = fluid, name = propene_angels, amount = 480},
     {type = fluid, name = ethane_angels, amount = 240},
     {type = fluid, name = steam, amount = 30}, -- 60
-    {type = item, name = catalyst_red, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_red, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 -- BUTANE
@@ -1954,8 +1978,8 @@ data_recipe[benzene_angels].results =
 {
     {type = fluid, name = benzene_angels, amount = 60},
     {type = fluid, name = ethane_angels, amount = 60},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[benzene_angels].main_product = benzene_angels
 
@@ -2012,8 +2036,8 @@ data_recipe[ethylbenzene_angels].ingredients =
 data_recipe[ethylbenzene_angels].results =
 {
     {type = fluid, name = ethylbenzene_angels, amount = 60},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[ethylbenzene_angels].main_product = ethylbenzene_angels
 
@@ -2053,8 +2077,8 @@ data_recipe[cumene_process].results =
 {
     {type = item, name = phenol, amount = 16},
     {type = fluid, name = acetone_angels, amount = 240},
-    {type = item, name = catalyst_blue, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_blue, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[cumene_process].main_product = phenol
 
@@ -2279,8 +2303,8 @@ data_recipe[toluene_angels].results =
     {type = fluid, name = toluene_angels, amount = 240},
     {type = fluid, name = methane_angels, amount = 240},
     {type = fluid, name = hydrogen_angels, amount = 480},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local toluene_from_benzene = "angels-liquid-toluene-from-benzene"
@@ -2299,8 +2323,8 @@ data_recipe[toluene_from_benzene].results =
 {
     {type = fluid, name = toluene_angels, amount = 60},
     {type = fluid, name = hydrogen_chloride_angels, amount = 30}, -- 60 
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = catalyst_green, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_capsule[cliff_explosives].subgroup = is_explosives
@@ -2357,11 +2381,11 @@ data_item_subgroup[is_buildings_chemical_plant].order = z_d
 data_item[catalyst_carrier].subgroup = is_buildings_chemical_plant
 data_item[catalyst_carrier].order = e
 data_recipe[catalyst_carrier].subgroup = is_buildings_chemical_plant
-data_recipe[catalyst_carrier].icons = TWO_I(iron_plate, catalyst_carrier)
+data_recipe[catalyst_carrier].icons = TWO_I(steel_plate, catalyst_carrier)
 data_recipe[catalyst_carrier].order = e
 data_recipe[catalyst_carrier].energy_required = 1
-data_recipe[catalyst_carrier].ingredients[1].amount = 4
-data_recipe[catalyst_carrier].results[1].amount = 8
+data_recipe[catalyst_carrier].ingredients[1].amount = 1
+data_recipe[catalyst_carrier].results[1].amount = 1
 
 data_item[catalyst_red].subgroup = is_buildings_chemical_plant
 data_item[catalyst_red].order = f

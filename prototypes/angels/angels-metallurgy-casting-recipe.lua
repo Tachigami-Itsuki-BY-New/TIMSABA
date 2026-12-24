@@ -477,7 +477,7 @@ TIMSABA.functions.create_recipes
         categories = {smelting},
         subgroup = is_bricks_casting,
         icons = TWO_I(stone_crushed_angels, stone_brick),
-        order = d_a,
+        order = c_a,
         enabled = true,
         allow_productivity = true,
         allow_quality = true,
@@ -490,7 +490,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting_fluid},
         subgroup = is_bricks_casting,
         icons = AR_FOUR_ALT_I(concrete_liquid, titanium_rod, stone_brick, reinforced_titanium_concrete_brick),
-        order = g,
+        order = f,
         allow_productivity = true,
         allow_quality = true,
         -- Titanium rod + Liquid concrete + Stone brick --> Reinforced titanium concrete brick
@@ -507,7 +507,7 @@ TIMSABA.functions.create_recipes
         name = carbon_concrete_brick,
         categories = {crafting_fluid},
         subgroup = is_bricks_casting,
-        order = h,
+        order = g,
         allow_productivity = true,
         allow_quality = true,
         -- Carbon nanotube + Epoxy liquid resin + Hexamethylenediamine + Concrete brick --> Carbon concrete brick
@@ -525,7 +525,7 @@ TIMSABA.functions.create_recipes
         name = reinforced_graphene_concrete_brick,
         categories = {metallurgy},
         subgroup = is_bricks_casting,
-        order = i,
+        order = h,
         allow_productivity = true,
         allow_quality = true,
         energy_required = 8, -- Graphene + Refined liquid concrete + Ionic liquid ([C₇H₁₃N₂]PF₆(l)) + Nb-W-Mo Powder --> Reinforced graphene concrete brick

@@ -1398,6 +1398,7 @@ data_technology[tech_slag_processing_1].effects =
     {type = unlock_recipe, recipe = filter_frame},
     {type = unlock_recipe, recipe = filter_coal},
     {type = unlock_recipe, recipe = slag_processing_dissolution},
+    {type = unlock_recipe, recipe = stone_dissolution},
     {type = unlock_recipe, recipe = stone_crushed_dissolution},
     {type = unlock_recipe, recipe = slag_processing_filtering_1},
     {type = unlock_recipe, recipe = water_purified_2}
@@ -2114,7 +2115,6 @@ data_technology[tech_powder_metallurgy_3].effects =
 }
 
 data_technology[tech_powder_metallurgy_4].localised_name = {"technology-name." .. tech_powder_metallurgy_4}
-table.insert(data_technology[tech_powder_metallurgy_4].effects, {type = unlock_recipe, recipe = stone})
 
 data_technology[tech_powder_metallurgy_5].localised_name = {"technology-name." .. tech_powder_metallurgy_5}
 
@@ -2223,11 +2223,13 @@ data_technology[tech_nitrogen_processing_2].effects =
 }
 
 table.insert(data_technology[tech_nitrogen_processing_3].prerequisites, tech_chlorine_processing_3)
+table.insert(data_technology[tech_nitrogen_processing_3].prerequisites, tech_sulfur_processing_3)
 data_technology[tech_nitrogen_processing_3].effects =
 {
     {type = unlock_recipe, recipe = air_filter_3},
     {type = unlock_recipe, recipe = melamine_solution_angels},
     {type = unlock_recipe, recipe = monochloramine_angels},
+    {type = unlock_recipe, recipe = polyvinyl_acetate},
     {type = unlock_recipe, recipe = hydrazine_angels},
     {type = unlock_recipe, recipe = solid_fuel_hydrazine},
     {type = unlock_recipe, recipe = nitrogen_oxide_III_liquid},
@@ -2284,6 +2286,7 @@ data_technology[tech_sulfur_processing_1].effects =
     {type = unlock_recipe, recipe = sulfuric_acid_angels}
 }
 
+table.insert(data_technology[tech_sulfur_processing_3].prerequisites, tech_rubber_1)
 data_technology[tech_sulfur_processing_3].effects =
 {
     {type = unlock_recipe, recipe = filter_lime},

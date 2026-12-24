@@ -135,7 +135,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_potassium,
         icons = FOUR_R_I(potassium_chloride_solution, hydrogen_angels, potassium_hydroxide, chlorine_angels),
         order = c,
-        energy_required = 8, -- 2KCl(aq) -electrode/electrolys-> 2KOH(s) + H₂(g) + Cl₂(g)
+        energy_required = 8, -- 2KCl(aq) --> 2KOH(s) + H₂(g) + Cl₂(g)
         ingredients =
         {
             {type = fluid, name = potassium_chloride_solution, amount = 240},
@@ -167,7 +167,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = potassium_chlorate, amount = 4},
-            {type = item, name = moist_silica_gel, amount = 4}
+            {type = item, name = moist_silica_gel, amount = 2} -- 4
         },
         main_product = potassium_chlorate,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO3", "KClO3Wp"})

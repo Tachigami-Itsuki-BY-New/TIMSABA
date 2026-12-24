@@ -175,13 +175,13 @@ local function oxide_asteroid_crushing(name, categories, order, type_results, re
 
     TIMSABA.functions.create_recipes({recipe})
 end
-oxide_asteroid_crushing(oxide_asteroid_crushing_2,               {chemistry}, e_b, fluid,        nitrogen_oxide_I_gas, 120)
-oxide_asteroid_crushing(oxide_asteroid_crushing_3,               {chemistry}, e_c, fluid,          chlorine_oxide_gas, 120)
-oxide_asteroid_crushing(oxide_asteroid_crushing_4,                {crushing}, e_d,  item,                sodium_oxide, 8)
-oxide_asteroid_crushing(oxide_asteroid_crushing_5,                {crushing}, e_e,  item,               lithium_oxide, 8)
-oxide_asteroid_crushing(full_oxide_asteroid_crushing_1,          {chemistry}, g_a, fluid, dinitrogen_tetroxide_angels, 120)
-oxide_asteroid_crushing(advanced_full_oxide_asteroid_crushing_1, {chemistry}, h_a, fluid,         oxygen_fluoride_gas, 120)
-oxide_asteroid_crushing(advanced_full_oxide_asteroid_crushing_2,  {crushing}, h_b,  item,             boron_oxide_III, 8)
+oxide_asteroid_crushing(oxide_asteroid_crushing_2,               {chemistry}, e_b, fluid,    nitrogen_oxide_I_gas, 120)
+oxide_asteroid_crushing(oxide_asteroid_crushing_3,               {chemistry}, e_c, fluid,      chlorine_oxide_gas, 120)
+oxide_asteroid_crushing(oxide_asteroid_crushing_4,                {crushing}, e_d,  item,            sodium_oxide, 8)
+oxide_asteroid_crushing(oxide_asteroid_crushing_5,                {crushing}, e_e,  item,           lithium_oxide, 8)
+oxide_asteroid_crushing(full_oxide_asteroid_crushing_1,          {chemistry}, g_a, fluid, nitrogen_dioxide_angels, 120)
+oxide_asteroid_crushing(advanced_full_oxide_asteroid_crushing_1, {chemistry}, h_a, fluid,     oxygen_fluoride_gas, 120)
+oxide_asteroid_crushing(advanced_full_oxide_asteroid_crushing_2,  {crushing}, h_b,  item,         boron_oxide_III, 8)
 
 -- SPACE PROCESSING
 sodium_hydroxide_space = "sodium-hydroxide-space"

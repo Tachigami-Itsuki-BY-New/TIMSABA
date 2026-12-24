@@ -1078,7 +1078,12 @@ data_recipe[crystal_splinter_blue].subgroup = is_crystals_splinter_3
 data_recipe[crystal_splinter_blue].icons = TWO_D_I(crystal_splinter_blue_cut, slurry_crystal, crystal_splinter_blue)
 data_recipe[crystal_splinter_blue].order = a
 data_recipe[crystal_splinter_blue].ingredients[3].amount = 15
-data_recipe[crystal_splinter_blue].results[2].independent_probability = 0.75
+data_recipe[crystal_splinter_blue].results =
+{
+    {type = item, name = crystal_splinter_blue, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[crystal_splinter_green].subgroup = is_crystals_splinter_3
 data_item[crystal_splinter_green].order = b
@@ -1086,7 +1091,12 @@ data_recipe[crystal_splinter_green].subgroup = is_crystals_splinter_3
 data_recipe[crystal_splinter_green].icons = TWO_D_I(crystal_splinter_green_cut, slurry_crystal, crystal_splinter_green)
 data_recipe[crystal_splinter_green].order = b
 data_recipe[crystal_splinter_green].ingredients[3].amount = 15
-data_recipe[crystal_splinter_green].results[2].independent_probability = 0.75
+data_recipe[crystal_splinter_green].results =
+{
+    {type = item, name = crystal_splinter_green, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[crystal_splinter_red].subgroup = is_crystals_splinter_3
 data_item[crystal_splinter_red].order = c
@@ -1094,7 +1104,12 @@ data_recipe[crystal_splinter_red].subgroup = is_crystals_splinter_3
 data_recipe[crystal_splinter_red].icons = TWO_D_I(crystal_splinter_red_cut, slurry_crystal, crystal_splinter_red)
 data_recipe[crystal_splinter_red].order = c
 data_recipe[crystal_splinter_red].ingredients[3].amount = 15
-data_recipe[crystal_splinter_red].results[2].independent_probability = 0.75
+data_recipe[crystal_splinter_red].results =
+{
+    {type = item, name = crystal_splinter_red, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[crystal_splinter_harmonic].subgroup = is_crystals_splinter_3
 data_item[crystal_splinter_harmonic].order = d
@@ -1154,7 +1169,12 @@ data_recipe[crystal_shard_blue].subgroup = is_crystals_shard_3
 data_recipe[crystal_shard_blue].icons = TWO_D_I(crystal_shard_blue_cut, slurry_crystal, crystal_shard_blue)
 data_recipe[crystal_shard_blue].order = a
 data_recipe[crystal_shard_blue].ingredients[3].amount = 15
-data_recipe[crystal_shard_blue].results[2].independent_probability = 0.5
+data_recipe[crystal_shard_blue].results =
+{
+    {type = item, name = crystal_shard_blue, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
+}
 
 data_item[crystal_shard_green].subgroup = is_crystals_shard_3
 data_item[crystal_shard_green].order = b
@@ -1162,7 +1182,12 @@ data_recipe[crystal_shard_green].subgroup = is_crystals_shard_3
 data_recipe[crystal_shard_green].icons = TWO_D_I(crystal_shard_green_cut, slurry_crystal, crystal_shard_green)
 data_recipe[crystal_shard_green].order = b
 data_recipe[crystal_shard_green].ingredients[3].amount = 15
-data_recipe[crystal_shard_green].results[2].independent_probability = 0.5
+data_recipe[crystal_shard_green].results =
+{
+    {type = item, name = crystal_shard_green, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
+}
 
 data_item[crystal_shard_red].subgroup = is_crystals_shard_3
 data_item[crystal_shard_red].order = c
@@ -1170,7 +1195,12 @@ data_recipe[crystal_shard_red].subgroup = is_crystals_shard_3
 data_recipe[crystal_shard_red].icons = TWO_D_I(crystal_shard_red_cut, slurry_crystal, crystal_shard_red)
 data_recipe[crystal_shard_red].order = c
 data_recipe[crystal_shard_red].ingredients[3].amount = 15
-data_recipe[crystal_shard_red].results[2].independent_probability = 0.5
+data_recipe[crystal_shard_red].results =
+{
+    {type = item, name = crystal_shard_red, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
+}
 
 data_item[crystal_shard_harmonic].subgroup = is_crystals_shard_3
 data_item[crystal_shard_harmonic].order = d
@@ -1218,7 +1248,12 @@ data_recipe[crystal_full_blue].subgroup = is_crystals_full_3
 data_recipe[crystal_full_blue].icons = TWO_D_I(crystal_full_blue_cut, slurry_crystal, crystal_full_blue)
 data_recipe[crystal_full_blue].order = a
 data_recipe[crystal_full_blue].ingredients[3].amount = 15
-data_recipe[crystal_full_blue].results[2].independent_probability = 0.25
+data_recipe[crystal_full_blue].results =
+{
+    {type = item, name = crystal_full_blue, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.125}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.125, max = 1.0}}
+}
 
 data_item[crystal_full_green].subgroup = is_crystals_full_3
 data_item[crystal_full_green].order = b
@@ -1226,7 +1261,12 @@ data_recipe[crystal_full_green].subgroup = is_crystals_full_3
 data_recipe[crystal_full_green].icons = TWO_D_I(crystal_full_green_cut, slurry_crystal, crystal_full_green)
 data_recipe[crystal_full_green].order = b
 data_recipe[crystal_full_green].ingredients[3].amount = 15
-data_recipe[crystal_full_green].results[2].independent_probability = 0.25
+data_recipe[crystal_full_green].results =
+{
+    {type = item, name = crystal_full_green, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.125}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.125, max = 1.0}}
+}
 
 data_item[crystal_full_red].subgroup = is_crystals_full_3
 data_item[crystal_full_red].order = c
@@ -1234,7 +1274,12 @@ data_recipe[crystal_full_red].subgroup = is_crystals_full_3
 data_recipe[crystal_full_red].icons = TWO_D_I(crystal_full_red_cut, slurry_crystal, crystal_full_red)
 data_recipe[crystal_full_red].order = c
 data_recipe[crystal_full_red].ingredients[3].amount = 15
-data_recipe[crystal_full_red].results[2].independent_probability = 0.25
+data_recipe[crystal_full_red].results =
+{
+    {type = item, name = crystal_full_red, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.125}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.125, max = 1.0}}
+}
 
 data_item[crystal_full_harmonic].subgroup = is_crystals_full_3
 data_item[crystal_full_harmonic].order = d

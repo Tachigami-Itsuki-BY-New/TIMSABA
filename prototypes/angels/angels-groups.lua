@@ -26,13 +26,16 @@ is_ore_sorting_advanced_4 = "is-ore-sorting-advanced-4"
 is_ore_sorting_advanced_5 = "is-ore-sorting-advanced-5"
 is_ore_sorting_advanced_6 = "is-ore-sorting-advanced-6"
 is_ore_sorting_advanced_7 = "is-ore-sorting-advanced-7"
+is_geode_processing_1 = "angels-geode-processing-1"
+is_geode_processing_2 = "angels-geode-processing-2"
+is_liquifying = "angels-liquifying"
+is_slag_processing_1 = "angels-slag-processing-1"
 is_slag_processing_2 = "is-slag-processing-2"
+is_geode_ore = "is-geode-ore"
 is_powellite = "is-powellite"
 is_molybdenite = "is-molybdenite"
 is_ore_sorting_item = "ore-sorting-item"
 is_ore_sorting_fluid = "angels-ore-sorting-fluid"
-is_geode_processing_1 = "angels-geode-processing-1"
-is_geode_processing_2 = "angels-geode-processing-2"
 is_ore_crusher = "is-ore-crusher"
 is_ore_crusher_angels = "angels-ore-crusher"
 is_ore_floatation_angels = "angels-ore-floatation"
@@ -65,6 +68,7 @@ TIMSABA.functions.create_subgroups("angels-resource-refining",
     {name = is_molybdenite,             order = f},
     {name = is_ore_sorting_item,        order = h},
     {name = is_slag_processing_2,       order = i_d},
+    {name = is_geode_ore,               order = i_f},
     {name = is_ore_crusher,             order = z},
     {name = is_filtration_unit,         order = z_i},
     {name = is_crystallizer,            order = z_j}

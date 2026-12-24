@@ -10,8 +10,8 @@ data_recipe[scrap_recycling].order = a_a
 data_recipe[scrap_recycling].energy_required = 0.25 -- Scrap --> Construction scrap + Machinery scrap
 data_recipe[scrap_recycling].results =
 {
-    {type = item, name = construction_scrap, amount = 1, independent_probability = 0.5, show_details_in_recipe_tooltip = false},
-    {type = item, name = machinery_scrap, amount = 1, independent_probability = 0.5, show_details_in_recipe_tooltip = false}
+    {type = item, name = construction_scrap, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = machinery_scrap, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
 }
 
 -- HOLMIUM SMELTING

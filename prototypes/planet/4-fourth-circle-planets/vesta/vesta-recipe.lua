@@ -305,7 +305,7 @@ if mods[vesta_mods] then
             subgroup = is_iridium,
             icons = FOUR_R_I(hexachloroiridic_acid_solution, hydrogen_angels, iridium_powder, chlorine_angels),
             order = e_a,
-            energy_required = 8, -- 2H₂IrCl₆(aq) -electrode/electrolys-> 2Ir(s) + 4H₂(g) + 6Cl₂(g) + O₂(g)
+            energy_required = 8, -- 2H₂IrCl₆(aq) --> 2Ir(s) + 4H₂(g) + 6Cl₂(g) + O₂(g)
             ingredients =
             {
                 {type = fluid, name = hexachloroiridic_acid_solution, amount = 240},

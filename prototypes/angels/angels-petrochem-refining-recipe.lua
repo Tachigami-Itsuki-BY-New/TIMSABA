@@ -420,7 +420,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = ammonium_nitrate_angels, amount = 4},
-            {type = item, name = moist_silica_gel, amount = 4}
+            {type = item, name = moist_silica_gel, amount = 2} -- 4
         },
         main_product = ammonium_nitrate_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH4NO3", "NH4NO3Wp"})
@@ -525,7 +525,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = imidazole, amount = 4},
-            {type = item, name = moist_silica_gel, amount = 4}
+            {type = item, name = moist_silica_gel, amount = 2} -- 4
         },
         main_product = imidazole,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H4N2", "C3H4N2Wp"})
@@ -2034,7 +2034,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_lithium,
         icons = FOUR_R_I(lithium_chloride_solution, hydrogen_angels, lithium_hydroxide, chlorine_angels),
         order = f,
-        energy_required = 8, -- 2LiCl(aq) -electrode/electrolys-> 2LiOH(s) + H₂(g) + Cl₂(g)
+        energy_required = 8, -- 2LiCl(aq) --> 2LiOH(s) + H₂(g) + Cl₂(g)
         ingredients =
         {
             {type = fluid, name = lithium_chloride_solution, amount = 240},
@@ -2349,11 +2349,27 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H6O2", "C2H2", "C2H4O2"})
     },
     {
+        name = polyvinyl_acetate,
+        categories = {chemistry},
+        subgroup = is_carbon_fluids_2,
+        icons = TWO_I(vinyl_acetate_liquid, polyvinyl_acetate),
+        order = c,
+        -- C₄H₆O₂(l) -H₂O₂(l)-> (C₄H₆O₂)n(s)
+        ingredients =
+        {
+            {type = fluid, name = vinyl_acetate_liquid, amount = 60},
+            {type = fluid, name = hydrogen_peroxide, amount = 0.9375}
+        },
+        results = {{type = item, name = polyvinyl_acetate, amount = 4}},
+        main_product = polyvinyl_acetate,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H6O2", "C4H6O2", "H2O2"})
+    },
+    {
         name = diethyl_ether,
         categories = {angels_advanced_chemistry},
         subgroup = is_carbon_fluids_2,
         icons = THREE_R_I(ethanol_angels, diethyl_ether, steam),
-        order = c,
+        order = d,
         energy_required = 8, -- 2C₂H₆O(l) -H₂SO₄-> (C₂H₅)₂O(l) + H₂O(g)
         ingredients =
         {
@@ -2374,7 +2390,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_advanced_chemistry},
         subgroup = is_carbon_fluids_2,
         icons = THREE_D_I(acetone_cyanohydrin, methanol_angels, sulfuric_acid_angels, methyl_methacrylate, nil, ammonium_hydrosulfate),
-        order = d,
+        order = e,
         energy_required = 8, -- C₄H₇NO(l) + CH₄O(l) + H₂SO₄(l) --> C₅H₈O₂(l) + NH₄HSO₄(s)
         ingredients =
         {
@@ -2395,7 +2411,7 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         subgroup = is_carbon_fluids_2,
         icons = THREE_R_I(ethanol_angels, acetaldehyde, hydrogen_angels),
-        order = e,
+        order = f,
         -- C₂H₆O(l) -cat(Cu/Ag)-> C₂H₄O(l) + H₂(g)
         ingredients =
         {
@@ -2417,7 +2433,7 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         subgroup = is_carbon_fluids_2,
         icons = THREE_D_I(formaldehyde_angels, nil, copper_hydroxide_II, formic_acid, copper_oxide_I, water_purified_angels),
-        order = f,
+        order = g,
         -- CH₂O(g) + Cu(OH)₂(s) --> CH₂O₂(l) + Cu₂O(s) + H₂O(l)
         ingredients =
         {
