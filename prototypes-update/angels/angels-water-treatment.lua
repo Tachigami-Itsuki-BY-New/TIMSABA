@@ -283,8 +283,8 @@ data_recipe[coolant_used_filtration_1].ingredients[1].amount = 240
 data_recipe[coolant_used_filtration_1].results =
 {
     {type = fluid, name = coolant, amount = 240},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[coolant_used_filtration_2].icons = TWO_I(coolant_used, coolant, number_2)
@@ -294,8 +294,8 @@ data_recipe[coolant_used_filtration_2].ingredients[1].amount = 240
 data_recipe[coolant_used_filtration_2].results =
 {
     {type = fluid, name = coolant, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[coolant_cool_100].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_1)

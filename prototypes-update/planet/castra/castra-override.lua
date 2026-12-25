@@ -117,8 +117,8 @@ if mods[castra_mods] then
         {type = item, name = sulfur, amount = 16},
         {type = fluid, name = hydrogen_angels, amount = 240}, -- 480
         {type = fluid, name = oxygen_angels, amount = 60}, -- 120
-        {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+        {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+        {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
     }
     data_recipe[hydrogen_sulfide_electrolysis].main_product = sulfur
 
@@ -430,7 +430,7 @@ if mods[castra_mods] then
         {electromagnetic_science_pack, 1}
     }
 
-    table.insert(data_technology[gunpowder .. _processing].prerequisites, tech_potassium_processing)
+    table.insert(data_technology[gunpowder .. _processing].prerequisites, tech_potassium_processing_2)
     data_technology[gunpowder .. _processing].effects =
     {
         {type = unlock_recipe, recipe = explosives_gunpowder},

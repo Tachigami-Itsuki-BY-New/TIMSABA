@@ -105,6 +105,8 @@ titanium_molten_2 = "angels-liquid-molten-titanium-2"
 titanium_plate_2 = "angels-plate-titanium-2"
 titanium_molten_3 = "angels-liquid-molten-titanium-3"
 titanium_roll_2 = "angels-roll-titanium-2"
+cobalt_roll_2 = "angels-roll-cobalt-2"
+cobalt_plate_2 = "angels-plate-cobalt-2"
 glass_mixture_2 = "angels-solid-glass-mixture-2"
 glass_mixture_3 = "angels-solid-glass-mixture-3"
 glass_mixture_4 = "angels-solid-glass-mixture-4"
@@ -129,6 +131,8 @@ coolant_cool_200 = "angels-coolant-cool-200"
 coolant_cool_300 = "angels-coolant-cool-300"
 
 -- ANGELS PETROCHEM REFINING
+dirt_water_separation_2 = "angels-dirt-water-separation-2"
+water_separation_2 = "angels-water-separation-2"
 water_saline_electrolysis = "angels-water-saline-separation"
 advanced_decomposition_of_coal_crushed = "angels-solid-coke-sulfur"
 hydrogen_chloride_separation = "angels-gas-hydrogen-chloride-separation"
@@ -148,6 +152,8 @@ steam_cracking_butane = "angels-steam-cracking-butane"
 cumene_process = "angels-cumene-process"
 explosives_nitroglycerin = "angels-solid-nitroglycerin"
 rocket_booster_2 = "angels-rocket-booster-2"
+condensates_refining = "angels-condensates-refining"
+mineral_oil_catalyst = "angels-liquid-mineral-oil-catalyst"
 
 -- ANGELS BIOPROCESSING NAUVIS
 algae_green_simple = "angels-algae-green-simple"
@@ -157,6 +163,8 @@ lithium_chloride_cellulose_fiber_red = "angels-algae-brown-burning"
 resin_from_wood = "angels-bio-resin-wood-reprocessing"
 
 -- ANGELS BIOPROCESSING VEGETABLES
+acetic_acid_from_catalyst = "angels-liquid-acetic-acid-catalyst"
+bio_liquid_plastic_1 = "angels-liquid-plastic-bio-1"
 
 -- ANGELS BIOPROCESSING ANIMALIS
 raw_meat_from_factorian_fish = "angels-fish-butchery-0"

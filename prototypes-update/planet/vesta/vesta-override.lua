@@ -350,11 +350,11 @@ if mods[vesta_mods] then
         }
         data_recipe[algea_clump].results =
         {
-            {type = item, name = algea_clump, amount = 16, independent_probability = 0.875},
-            {type = item, name = algea_clump_exotic, amount = 16, independent_probability = 0.125},
+            {type = item, name = algea_clump, amount = 16, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = algea_clump_exotic, amount = 16, shared_probability = {min = 0.875, max = 1.0}},
             {type = fluid, name = water_purified_angels, amount = 240},
-            {type = item, name = algea_water_filter, amount = 1, independent_probability = 0.875},
-            {type = item, name = used_algea_water_filter, amount = 1, independent_probability = 0.125}
+            {type = item, name = algea_water_filter, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = used_algea_water_filter, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         }
         data_recipe[algea_clump].main_product = algea_clump
 
@@ -424,8 +424,8 @@ if mods[vesta_mods] then
         data_recipe[algea_clump_holmium].order = o
         data_recipe[algea_clump_holmium].results =
         {
-            {type = item, name = algea_clump_holmium, amount = 1, independent_probability = 0.875},
-            {type = item, name = algea_clump_exotic, amount = 1, independent_probability = 0.125}
+            {type = item, name = algea_clump_holmium, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = algea_clump_exotic, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         }
         data_recipe[algea_clump_holmium].main_product = algea_clump_holmium
 

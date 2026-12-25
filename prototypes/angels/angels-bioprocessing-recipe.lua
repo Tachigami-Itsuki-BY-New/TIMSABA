@@ -39,6 +39,25 @@ TIMSABA.functions.create_recipes
         main_product = iodine_gas,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"III", "NaIWp", "KMnO4KOH", "K2MnO4NaOHWp"})
     },
+    {
+        name = hydrogen_iodide_gas,
+        categories = {chemistry},
+        subgroup = is_bio_processing_brown,
+        icons = THREE_I(iodine_gas, hydrogen_angels, hydrogen_iodide_gas),
+        order = f,
+        -- I₂(g) + H₂(g) --> 2HI(g)
+        ingredients =
+        {
+            {type = fluid, name = iodine_gas, amount = 60},
+            {type = fluid, name = hydrogen_angels, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = hydrogen_iodide_gas, amount = 120}
+        },
+        main_product = hydrogen_iodide_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HI", "III", "HHH"})
+    },
     -- RED
     {
         localised_name = {"item-name." .. sulfur},
@@ -72,16 +91,64 @@ TIMSABA.functions.create_recipes
 })
 
 -- ANGELS BIOPROCESSING VEGETABLES
+acetic_anhydride_2 = "acetic-anhydride-2"
+acetic_anhydride_3 = "acetic-anhydride-3"
 ethanol_liquid_2 = "ethanol-liquid-2"
 ethanol_liquid_3 = "ethanol-liquid-3"
 TIMSABA.functions.create_recipes
 ({
     {
+        localised_name = {"fluid-name." .. acetic_anhydride},
+        type = recipe,
+        name = acetic_anhydride_2,
+        categories = {chemistry},
+        subgroup = is_bio_processor_fermentation,
+        icons = TWO_D_I(sodium_acetate, acetyl_chloride_liquid, acetic_anhydride, salt_angels),
+        order = c_a,
+        -- NaC₂H₃O₂(s) + C₂H₃ClO(l) --> C₄H₆O₃(l) + NaCl(s)
+        ingredients =
+        {
+            {type = item, name = sodium_acetate, amount = 4},
+            {type = fluid, name = acetyl_chloride_liquid, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = acetic_anhydride, amount = 60},
+            {type = item, name = salt_angels, amount = 2} -- 4
+        },
+        main_product = acetic_anhydride,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H6O3", "C2H3O2Na", "C2H3ClO", "NaCl"})
+    },
+    {
+        localised_name = {"fluid-name." .. acetic_anhydride},
+        type = recipe,
+        name = acetic_anhydride_3,
+        categories = {chemistry},
+        subgroup = is_bio_processor_fermentation,
+        icons = THREE_D_I(acetic_acid, nil, phosgene_gas, acetic_anhydride, hydrogen_chloride_angels, carbon_dioxide_angels),
+        order = c_b,
+        -- 2C₂H₄O₂(l) + COCl₂(g) -AlCl₃(s)-> C₄H₆O₃(l) + 2HCl(g) + CO₂(g)
+        ingredients =
+        {
+            {type = fluid, name = acetic_acid, amount = 480},
+            {type = fluid, name = phosgene_gas, amount = 240},
+            {type = item, name = aluminium_chloride, amount = 16}
+        },
+        results =
+        {
+            {type = fluid, name = acetic_anhydride, amount = 240},
+            {type = fluid, name = hydrogen_chloride_angels, amount = 240}, -- 480
+            {type = fluid, name = carbon_dioxide_angels, amount = 120}, -- 240
+            {type = item, name = aluminium_chloride, amount = 8} -- 16
+        },
+        main_product = acetic_anhydride
+    },
+    {
         localised_name = {"fluid-name." .. ethanol_angels},
         type = recipe,
         name = ethanol_liquid_2,
         categories = {chemistry},
-        subgroup = "angels-bio-processor-fermentation",
+        subgroup = is_bio_processor_fermentation,
         icons = FOUR_THREE_R_I(lithium_tetraethoxy_aluminate_solution_ether, nil, water_purified_angels, ethanol_angels, lithium_hydroxide, aluminium_hydroxide, diethyl_ether),
         order = d_a,
         -- LiAl(C₂H₅O)₄(ether) + 4H₂O(l) --> 4C₂H₆O(l) + LiOH(s) + Al(OH)₃(s) + (C₂H₅)₂O(l)
@@ -105,7 +172,7 @@ TIMSABA.functions.create_recipes
         type = recipe,
         name = ethanol_liquid_3,
         categories = {chemistry},
-        subgroup = "angels-bio-processor-fermentation",
+        subgroup = is_bio_processor_fermentation,
         icons = TWO_D_I(chloroethane_gas, sodium_hydroxide_solution_angels, ethanol_angels, sodium_chloride_solution),
         order = d_b,
         -- C₂H₅Cl(g) + NaOH(aq) --> C₂H₆O(l) + NaCl(aq)
@@ -121,6 +188,28 @@ TIMSABA.functions.create_recipes
         },
         main_product = ethanol_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6O", "C2H5Cl", "NaOHWp", "NaClWp"})
+    },
+    {
+        type = recipe,
+        name = acetyl_chloride_liquid,
+        categories = {chemistry},
+        subgroup = is_bio_processor_fermentation,
+        icons = THREE_D_I(sodium_acetate, nil, thionyl_chloride_liquid, acetyl_chloride_liquid, salt_angels, sulfur_dioxide_angels),
+        order = f,
+        -- NaC₂H₃O₂(s) + SOCl₂(l) --> C₂H₃ClO(l) + NaCl(s) + SO₂(g)
+        ingredients =
+        {
+            {type = item, name = sodium_acetate, amount = 4},
+            {type = fluid, name = thionyl_chloride_liquid, amount = 60}
+        },
+        results =
+        {
+            {type = fluid, name = acetyl_chloride_liquid, amount = 60},
+            {type = item, name = salt_angels, amount = 2}, -- 4
+            {type = fluid, name = sulfur_dioxide_angels, amount = 30} -- 60
+        },
+        main_product = acetyl_chloride_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H3ClO", "C2H3O2Na", "SOCl2", "NaClSO2"})
     },
     {
         name = cellulose_triacetate,

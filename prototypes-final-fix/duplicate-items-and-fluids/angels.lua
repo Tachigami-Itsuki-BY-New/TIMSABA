@@ -1,7 +1,14 @@
-
+local catalyst_red = "angels-catalyst-metal-red"
+local catalyst_green = "angels-catalyst-metal-green"
+local catalyst_blue = "angels-catalyst-metal-blue"
+local catalyst_yellow = "angels-catalyst-metal-yellow"
 local replace_prototypes =
 {
-	[tree_seed] = tree_seed_angels
+	[tree_seed] = tree_seed_angels,
+    [catalyst_red] = catalyst_iron,
+    [catalyst_green] = catalyst_iron,
+    [catalyst_blue] = catalyst_iron,
+    [catalyst_yellow] = catalyst_iron
 }
 TIMSABA.functions.replace_duplicate_prototypes(replace_prototypes)
 
@@ -86,9 +93,18 @@ local delete_prototypes =
     "angels-plate-glass-2",
     "angels-plate-glass-3",
     "angels-liquid-molten-solder-4",
+    "angels-sintering-oven",
+    "angels-sintering-oven-2",
+    "angels-sintering-oven-3",
+    tech_powder_metallurgy_1,
 
     -- ANGELS PETROCHEM REFINING
+    "angels-pellet-coke",
     "angels-sulfur-air-scrubbing",
+    catalyst_red,
+    catalyst_green,
+    catalyst_blue,
+    catalyst_yellow,
 
     -- ANGELS WATER TREATMENT
     "angels-solid-salt-dissolving",
@@ -103,96 +119,16 @@ local delete_prototypes =
 }
 TIMSABA.functions.delete_prototypes(delete_prototypes)
 
+-- REPLACEMENT RECIPE (FLUID --> ITEM)
 local delete_prototypes =
 {
-    "angels-sintering-oven",
-    "angels-sintering-oven-2",
-    "angels-sintering-oven-3",
-    tech_powder_metallurgy_1
+    "angels-liquid-polyethylene",
+	"angels-liquid-phenol",
+	"angels-liquid-bisphenol-a",
+	"angels-liquid-cellulose-acetate-mixture",
+	"angels-liquid-cellulose-acetate"
 }
 TIMSABA.functions.delete_prototypes(delete_prototypes)
-
--- REPLACEMENT RECIPE (FLUID --> ITEM)
-local polyethylene_angels = "angels-liquid-polyethylene"
-local phenol_angels = "angels-liquid-phenol"
-local bisphenol_a_angels = "angels-liquid-bisphenol-a"
-local cellulose_acetate_mixture = "angels-liquid-cellulose-acetate-mixture"
-local cellulose_acetate = "angels-liquid-cellulose-acetate"
-local replacements_fluid_item =
-{
-	[polyethylene_angels] = polyethylene,
-	[phenol_angels] = phenol,
-	[bisphenol_a_angels] = bisphenol_a,
-	[cellulose_acetate_mixture] = cellulose_triacetate,
-	[cellulose_acetate] = cellulose_diacetate
-}
-local function replace_fluid_in_table(item_table)
-    if not item_table then return end
-
-    for i = 1, #item_table do
-        local item = item_table[i]
-
-        if type(item) == "table" then
-            local current_name = nil
-            local old_amount = 1
-            local is_dictionary = false
-
-            if item.name then
-                current_name = item.name
-                old_amount = item.amount or 1
-                is_dictionary = true
-            elseif type(item[1]) == "string" then
-                current_name = item[1]
-                old_amount = item[2] or 1
-                is_dictionary = false
-            end
-
-            if current_name and replacements_fluid_item[current_name] then
-                local target_replacement = replacements_fluid_item[current_name]
-                local new_amount = math.ceil(old_amount / 10)
-
-                if is_dictionary then
-                    item.name = target_replacement
-                    item.type = "item"
-                    item.amount = new_amount
-                    item.temperature = nil
-                else
-                    item_table[i] = {target_replacement, new_amount}
-                end
-            end
-        end
-    end
-end
-
-for _, recipe in pairs(data_recipe or {}) do
-    replace_fluid_in_table(recipe.ingredients)
-    replace_fluid_in_table(recipe.results)
-end
-
-for _, technology in pairs(data_technology or {}) do
-    for _, effect in pairs(technology.effects or {}) do
-        if effect.type == unlock_recipe then
-            local replace = replacements_fluid_item[effect.recipe]
-            if replace then
-                effect.recipe = replace
-            end
-        end
-    end
-end
-
-for old_name, _ in pairs(replacements_fluid_item) do
-    data_recipe[old_name] = nil
-end
-
-local delete_proto =
-{
-    polyethylene_angels,
-	phenol_angels,
-	bisphenol_a_angels,
-	cellulose_acetate_mixture,
-	cellulose_acetate
-}
-TIMSABA.functions.delete_duplicated_fluids(delete_proto)
 
 -- REPLACEMENT RECIPE (RECIPE = ITEM)
 local platinum_ore_processing = "angels-platinum-ore-processing"

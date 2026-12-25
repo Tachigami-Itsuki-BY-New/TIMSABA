@@ -237,7 +237,8 @@ data:extend
             {type = unlock_recipe, recipe = epoxy_resin_liquid},
             {type = unlock_recipe, recipe = adiponitrile_liquid},
             {type = unlock_recipe, recipe = hexamethylenediamine},
-            {type = unlock_recipe, recipe = carbon_concrete_brick}
+            {type = unlock_recipe, recipe = carbon_concrete_brick},
+            {type = unlock_recipe, recipe = s_steel_catalyst_Co_Ni}
         },
         unit =
         {
@@ -380,13 +381,13 @@ data:extend
         name = tech_water_treatment_5,
         icon = "__angelsrefininggraphics__/graphics/technology/water-treatment.png",
         icon_size = 256,
-        prerequisites = {electric_boiler_3, tech_water_treatment_4, tech_stone_smelting_4, tech_potassium_processing},
+        prerequisites = {electric_boiler_3, tech_water_treatment_4, tech_stone_smelting_4, tech_potassium_processing_2},
         effects =
         {
             {type = unlock_recipe, recipe = salination_plant_3},
             {type = unlock_recipe, recipe = electric_boiler_4},
             {type = unlock_recipe, recipe = potassium_chloride_from_water_thermal},
-            {type = unlock_recipe, recipe = potassium_chloride_solution_2}
+            {type = unlock_recipe, recipe = potassium_chloride_solution}
         },
         unit =
         {
@@ -442,6 +443,8 @@ data:extend
         {
             {type = unlock_recipe, recipe = acetone_cyanohydrin},
             {type = unlock_recipe, recipe = methyl_methacrylate},
+            {type = unlock_recipe, recipe = hydrazobisisobutyronitrile},
+            {type = unlock_recipe, recipe = azobisisobutyronitrile},
             {type = unlock_recipe, recipe = liquid_plastic_4},
             {type = unlock_recipe, recipe = ammonium_sulfate_solution_2},
             {type = unlock_recipe, recipe = ammonium_hydrosulfate_reprocess}
@@ -563,7 +566,7 @@ data:extend
         {
             {type = unlock_recipe, recipe = advanced_gas_refinery_4},
             {type = unlock_recipe, recipe = sodium_hydride},
-            {type = unlock_recipe, recipe = triethylaluminium_liquid},
+            {type = unlock_recipe, recipe = triethylaluminium_liquid_2},
             {type = unlock_recipe, recipe = tridodecylaluminium},
             {type = unlock_recipe, recipe = tridodecylaluminium_oxide},
             {type = unlock_recipe, recipe = dodecanol},
@@ -598,7 +601,6 @@ data:extend
         prerequisites = {},
         effects =
         {
-            {type = unlock_recipe, recipe = triethylaluminium_liquid_2},
             {type = unlock_recipe, recipe = chlorosulfonic_acid},
             {type = unlock_recipe, recipe = lauryl_sulfate},
             {type = unlock_recipe, recipe = sodium_lauryl_sulfate_solution},
@@ -659,7 +661,7 @@ data:extend
         type = technology,
         name = tech_coal_processing_5,
         icons = TIMSABA.functions.create_gas_tech_icon("CCC"),
-        prerequisites = {tech_potassium_processing, tech_coal_processing_4, tech_nitrogen_processing_4},
+        prerequisites = {tech_potassium_processing_2, tech_coal_processing_4, tech_nitrogen_processing_4},
         effects =
         {
             {type = unlock_recipe, recipe = graphite_plate},

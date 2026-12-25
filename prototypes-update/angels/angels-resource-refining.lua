@@ -279,11 +279,6 @@ purified_processing(purified_crotinnium, copper_ore,     iron_ore, aluminium_ore
 purified_processing(purified_rubyte,       lead_ore_bob,  tin_ore_bob, sodium_angels,      zinc_ore_bob,   cobalt_ore_bob, tungsten_ore_bob)
 purified_processing(purified_bobmonium,     tin_ore_bob, lead_ore_bob, sodium_angels,    silver_ore_bob,  uranium_ore,      thorium_ore_bob)
 
-if mods[moshine_mods] then
-    table.insert(data_recipe[crushed_stone_sorting_4].results, {type = item, name = potassium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}})
-    table.insert(data_recipe[sand_sorting_4].results, {type = item, name = potassium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}})
-end
-
 -- IRON ITEM
 data_item[crushed_ferrium].localised_description = {"item-description.ferrium-crushed"}
 data_item[crushed_ferrium].subgroup = is_iron_item
@@ -307,7 +302,12 @@ data_recipe[powder_ferrium].order = b
 data_recipe[powder_ferrium].icons = TWO_I(crushed_ferrium, powder_ferrium)
 data_recipe[powder_ferrium].energy_required = 4
 data_recipe[powder_ferrium].ingredients[1].amount = 4
-data_recipe[powder_ferrium].results[1].amount = 4
+data_recipe[powder_ferrium].results =
+{
+    {type = item, name = powder_ferrium, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[dust_ferrium].localised_description = {"item-description.ferrium-dust"}
 data_item[dust_ferrium].subgroup = is_iron_item
@@ -482,7 +482,12 @@ data_recipe[powder_cuprium].order = b
 data_recipe[powder_cuprium].icons = TWO_I(crushed_cuprium, powder_cuprium)
 data_recipe[powder_cuprium].energy_required = 4
 data_recipe[powder_cuprium].ingredients[1].amount = 4
-data_recipe[powder_cuprium].results[1].amount = 4
+data_recipe[powder_cuprium].results =
+{
+    {type = item, name = powder_cuprium, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[dust_cuprium].localised_description = {"item-description.cuprium-dust"}
 data_item[dust_cuprium].subgroup = is_copper_item
@@ -826,7 +831,7 @@ data_recipe[landfill].ingredients =
     {type = item, name = stone_crushed_angels, amount = 32}
 }
 
-data_recipe[landfill_from_mud].subgroup = is_liquifying
+data_recipe[landfill_from_mud].subgroup = is_geode_processing_1
 data_recipe[landfill_from_mud].icons = THREE_I(mud_angels, sand_angels, landfill)
 data_recipe[landfill_from_mud].order = l_a
 data_recipe[landfill_from_mud].energy_required = 1

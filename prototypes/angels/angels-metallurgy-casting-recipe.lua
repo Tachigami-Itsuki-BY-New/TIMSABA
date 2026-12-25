@@ -300,6 +300,25 @@ TIMSABA.functions.create_recipes
     }
 })
 
+-- COBALT
+cobalt_plate_2_TIMSABA = "cobalt-plate-2"
+TIMSABA.functions.create_recipes
+({
+    {
+        localised_name = {"item-name." .. cobalt_plate},
+        name = cobalt_plate_2_TIMSABA,
+        categories = {angels_casting_3},
+        subgroup = is_cobalt_casting,
+        icons = TWO_I(cobalt_molten_angels, cobalt_plate),
+        order = c_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = fluid, name = cobalt_molten_angels, amount = 60}},
+        results = {{type = item, name = cobalt_plate, amount = 4}},
+        main_product = cobalt_plate
+    }
+})
+
 -- TUNGSTEN and COPPER TUNGSTEN
 tungsten_gear_wheel_casting = "tungsten-gear-wheel-casting"
 copper_tungsten_gear_wheel_casting = "copper-tungsten-gear-wheel-casting"
@@ -317,12 +336,12 @@ bearing_sintering_recipe(tungsten_bearing_casting, angels_sintering_2, is_tungst
 bearing_sintering_recipe(copper_tungsten_bearing_casting, angels_sintering_3, is_tungsten_casting, h, copper_tungsten_powder, copper_tungsten_bearing_ball, copper_tungsten_bearing)
 
 -- PLATINUM
-platinum_plate_2 = "platinum-plate-2"
+platinum_plate_2_TIMSABA = "platinum-plate-2"
 TIMSABA.functions.create_recipes
 ({
     {
         localised_name = {"item-name." .. platinum_plate},
-        name = platinum_plate_2,
+        name = platinum_plate_2_TIMSABA,
         categories = {angels_casting_4},
         subgroup = is_platinum_casting,
         icons = TWO_I(platinum_molten_angels, platinum_plate),

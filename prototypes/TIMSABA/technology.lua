@@ -319,6 +319,26 @@ data:extend
     }
 })
 
+-- COBALT
+local copy_tech_cobalt_casting_2 = table.deepcopy(data_technology["angels-cobalt-casting-2"])
+copy_tech_cobalt_casting_2.name = tech_cobalt_casting_2
+copy_tech_cobalt_casting_2.icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt-steel.png"
+copy_tech_cobalt_casting_2.icon_size = 256
+copy_tech_cobalt_casting_2.icons = nil
+copy_tech_cobalt_casting_2.prerequisites = {tech_strand_casting_3, tech_cobalt_smelting_2}
+
+data:extend({copy_tech_cobalt_casting_2})
+
+local copy_tech_cobalt_casting_3 = table.deepcopy(data_technology["angels-cobalt-casting-3"])
+copy_tech_cobalt_casting_3.name = tech_cobalt_casting_3
+copy_tech_cobalt_casting_3.icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt-steel.png"
+copy_tech_cobalt_casting_3.icon_size = 256
+copy_tech_cobalt_casting_3.icons = nil
+copy_tech_cobalt_casting_3.prerequisites = {tech_strand_casting_4, tech_cobalt_smelting_3, tech_cobalt_casting_2}
+
+data:extend({copy_tech_cobalt_casting_3})
+
+-- URANIUM
 local graphics_uranium_smelting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/technology/smelting-uranium-tech.png"
 tech_uranium_smelting_1 = "uranium-smelting-1"
 tech_uranium_smelting_2 = "uranium-smelting-2"
@@ -754,45 +774,16 @@ data:extend
 })
 
 -- ANGELS PETROCHEM REFINING
-tech_potassium_processing = "potassium-processing"
-tech_boron_processing = "boron-processing"
+tech_boron_processing_1 = "boron-processing-1"
+tech_potassium_processing_1 = "potassium-processing-1"
+tech_potassium_processing_2 = "potassium-processing-2"
 tech_phosphorus_processing_1 = "phosphorus-processing-1"
 data:extend
 ({
-    -- POTASSIUM
-    {
-        type = technology,
-        name = tech_potassium_processing,
-        icons = TIMSABA.functions.create_gas_tech_icon("KKK"),
-        prerequisites = {tech_water_treatment_4, tech_coal_processing_4},
-        effects =
-        {
-            {type = unlock_recipe, recipe = carnallite_reprocessing},
-            {type = unlock_recipe, recipe = potassium_chloride_solution},
-            {type = unlock_recipe, recipe = potassium_hydroxide},
-            {type = unlock_recipe, recipe = potassium_hydroxide_solution},
-            {type = unlock_recipe, recipe = potassium_hypochlorite_solution},
-            {type = unlock_recipe, recipe = potassium_chlorate},
-            {type = unlock_recipe, recipe = potassium_chlorate_solution},
-            {type = unlock_recipe, recipe = potassium_permanganate}
-        },
-        unit =
-        {
-            count = 100,
-            ingredients =
-            {
-                {automation_science_pack, 1},
-                {logistic_science_pack, 1},
-                {chemical_science_pack, 1},
-                {production_science_pack, 1}
-            },
-            time = 30
-        }
-    },
     -- BORON
     {
         type = technology,
-        name = tech_boron_processing,
+        name = tech_boron_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("BBB"),
         prerequisites = {tech_advanced_chemistry_4},
         effects =
@@ -813,8 +804,63 @@ data:extend
             time = 30
         }
     },
+    -- POTASSIUM
+    {
+        type = technology,
+        name = tech_potassium_processing_1,
+        icons = TIMSABA.functions.create_gas_tech_icon("KKK"),
+        prerequisites = {tech_water_treatment_3, tech_bio_processing_green},
+        effects =
+        {
+            {type = unlock_recipe, recipe = carnallite_reprocessing},
+            {type = unlock_recipe, recipe = potassium},
+            {type = unlock_recipe, recipe = potassium_peroxide},
+            {type = unlock_recipe, recipe = potassium_oxide},
+            {type = unlock_recipe, recipe = potassium_iodide}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    {
+        type = technology,
+        name = tech_potassium_processing_2,
+        icons = TIMSABA.functions.create_gas_tech_icon("KKK"),
+        prerequisites = {tech_potassium_processing_1, tech_water_treatment_4, tech_coal_processing_4},
+        effects =
+        {
+            {type = unlock_recipe, recipe = potassium_hydroxide},
+            {type = unlock_recipe, recipe = potassium_hydroxide_solution},
+            {type = unlock_recipe, recipe = potassium_hypochlorite_solution},
+            {type = unlock_recipe, recipe = potassium_chlorate},
+            {type = unlock_recipe, recipe = potassium_chlorate_solution},
+            {type = unlock_recipe, recipe = potassium_permanganate}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1}
+            },
+            time = 30
+        }
+    },
     -- PHOSPHORUS
     {
+        localised_name = {"technology-name." .. tech_phosphorus_processing_1},
+        localised_description = {"technology-description.phosphorus-processing"},
         type = technology,
         name = tech_phosphorus_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),

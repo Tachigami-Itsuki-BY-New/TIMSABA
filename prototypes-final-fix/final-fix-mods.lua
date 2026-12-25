@@ -12,6 +12,7 @@ if mods[bobwarfare] then
     }
 end
 
+data_recipe[lubricant].localised_name = {"fluid-name." .. lubricant}
 data_recipe[lubricant].hidden = false
 data_recipe[lubricant].hidden_in_factoriopedia = false
 
@@ -49,6 +50,8 @@ end
 if data_recipe[blue_alloy] then
     data_recipe[blue_alloy].categories = {smelting_filtering}
 end
+
+
 
 -- ANGELS FIX
 local oil_refinery_1 = "oil-refinery"
@@ -135,6 +138,22 @@ data_recipe[gold_cable].hidden = false
 data_recipe[gold_cable].hidden_in_factoriopedia = false
 data_fluid[cobalt_molten_angels].hidden = false
 data_fluid[cobalt_molten_angels].hidden_in_factoriopedia = false
+data_recipe[cobalt_molten_angels].hidden = false
+data_recipe[cobalt_molten_angels].hidden_in_factoriopedia = false
+data_item[cobalt_roll].hidden = false
+data_item[cobalt_roll].hidden_in_factoriopedia = false
+data_recipe[cobalt_roll].localised_name = {"item-name." .. cobalt_roll}
+data_recipe[cobalt_roll].hidden = false
+data_recipe[cobalt_roll].hidden_in_factoriopedia = false
+data_recipe[cobalt_roll_2].localised_name = {"item-name." .. cobalt_roll}
+data_recipe[cobalt_roll_2].hidden = false
+data_recipe[cobalt_roll_2].hidden_in_factoriopedia = false
+data_item[cobalt_plate].hidden = false
+data_item[cobalt_plate].hidden_in_factoriopedia = false
+--data_recipe[cobalt_plate].hidden = false
+--data_recipe[cobalt_plate].hidden_in_factoriopedia = false
+data_recipe[cobalt_plate_2].hidden = false
+data_recipe[cobalt_plate_2].hidden_in_factoriopedia = false
 if mods[corrundum_mods] then data_recipe[platinum_plate].categories = {smelting} end
 data_recipe[glass_bob].hidden = false
 data_recipe[glass_bob].hidden_in_factoriopedia = false
@@ -145,6 +164,7 @@ data_item[nuclear_fuel].fuel_categories = {transport_fuel}
 
 data_recipe[sodium_oxide].categories = {smelting_filtering}
 data_recipe[magnesium_boride].categories = {smelting_filtering}
+data_recipe[potassium_oxide].categories = {smelting_filtering}
 data_recipe[sulfur_2].categories = {smelting_filtering}
 
 data_assembling[sintering_oven_1].crafting_categories = {angels_sintering_1}
@@ -155,6 +175,51 @@ data_assembling[sintering_oven_4].crafting_categories = {angels_sintering_1, ang
 data_technology[tech_cobalt_steel_smelting_1].icons = nil
 data_technology[tech_cobalt_steel_smelting_1].icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt.png"
 data_technology[tech_cobalt_steel_smelting_1].icon_size = 256
+
+data_technology[tech_cobalt_casting_2].effects =
+{
+    {type = unlock_recipe, recipe = cobalt_roll},
+    {type = unlock_recipe, recipe = cobalt_plate_2}
+}
+
+data_technology[tech_cobalt_casting_3].effects = {{type = unlock_recipe, recipe = cobalt_roll_2}}
+
+data_technology[tech_advanced_chemistry_4].effects =
+{
+    {type = unlock_recipe, recipe = electrolyser_4},
+    {type = unlock_recipe, recipe = air_filter_4},
+    {type = unlock_recipe, recipe = liquifier_4},
+    {type = unlock_recipe, recipe = chemical_plant_4},
+    {type = unlock_recipe, recipe = advanced_chemical_plant_3},
+    {type = unlock_recipe, recipe = gas_refinery_3},
+    {type = unlock_recipe, recipe = advanced_gas_refinery_2},
+    {type = unlock_recipe, recipe = oil_refinery_3},
+    {type = unlock_recipe, recipe = separator_3},
+    {type = unlock_recipe, recipe = steam_cracker_3},
+    {type = unlock_recipe, recipe = nitrous_acid},
+    {type = unlock_recipe, recipe = nitric_acid_3},
+    {type = unlock_recipe, recipe = ammonia_gas_2},
+    {type = unlock_recipe, recipe = nitrogen_monoxide_2},
+    {type = unlock_recipe, recipe = lubricant},
+    {type = unlock_recipe, recipe = lubricant_2},
+    {type = unlock_recipe, recipe = liquid_fuel_2},
+    {type = unlock_recipe, recipe = cumene_process},
+    {type = unlock_recipe, recipe = bisphenol_a},
+    --{type = unlock_recipe, recipe = s_steel_catalyst_carrier},
+    --{type = unlock_recipe, recipe = s_steel_catalyst_iron},
+    --{type = unlock_recipe, recipe = s_steel_catalyst_nickel},
+    --{type = unlock_recipe, recipe = s_steel_catalyst_silver},
+    --{type = unlock_recipe, recipe = s_steel_catalyst_platinum},
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = },
+    --{type = unlock_recipe, recipe = }
+}
 
 -- SPACE AGE
 data_recipe[lithium_plate].categories = {chemistry}

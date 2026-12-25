@@ -604,11 +604,11 @@ data_recipe[oxide_asteroid_crushing_1].icons = TWO_I(oxide_asteroid_chunk, ice)
 data_recipe[oxide_asteroid_crushing_1].energy_required = 4
 data_recipe[oxide_asteroid_crushing_1].results = {{type = item, name = ice, amount = 8}}
 
-data_recipe[advanced_oxide_asteroid_crushing_1].localised_name = {"recipe-name.oxide-asteroid-crushing", {"fluid-name." .. gaseous_nitric_acid}}
+data_recipe[advanced_oxide_asteroid_crushing_1].localised_name = {"recipe-name.oxide-asteroid-crushing", {"fluid-name." .. nitrogen_monoxide_angels}}
 data_recipe[advanced_oxide_asteroid_crushing_1].categories = {chemistry}
-data_recipe[advanced_oxide_asteroid_crushing_1].icons = TWO_I(oxide_asteroid_chunk, gaseous_nitric_acid)
+data_recipe[advanced_oxide_asteroid_crushing_1].icons = TWO_I(oxide_asteroid_chunk, nitrogen_monoxide_angels)
 data_recipe[advanced_oxide_asteroid_crushing_1].energy_required = 4
-data_recipe[advanced_oxide_asteroid_crushing_1].results = {{type = fluid, name = gaseous_nitric_acid, amount = 120}}
+data_recipe[advanced_oxide_asteroid_crushing_1].results = {{type = fluid, name = nitrogen_monoxide_angels, amount = 120}}
 
 local promethium_asteroids =
 {

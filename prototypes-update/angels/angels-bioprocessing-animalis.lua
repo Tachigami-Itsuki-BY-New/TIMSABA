@@ -401,7 +401,12 @@ data_recipe[puffer_egg_shell_powder].subgroup = is_puffer_1
 data_recipe[puffer_egg_shell_powder].icons = TWO_I(puffer_egg_shell, puffer_egg_shell_powder)
 data_recipe[puffer_egg_shell_powder].order = z
 data_recipe[puffer_egg_shell_powder].ingredients[1].amount = 4
-data_recipe[puffer_egg_shell_powder].results[1].amount = 4
+data_recipe[puffer_egg_shell_powder].results =
+{
+    {type = item, name = puffer_egg_shell_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- PUFFER PUFFING
 local gaseous_puffer_puffing = "angels-puffer-puffing-1"
@@ -1122,21 +1127,36 @@ data_recipe[crystal_splinter_blue_powder].subgroup = is_crystals_splinter_powder
 data_recipe[crystal_splinter_blue_powder].icons = TWO_I(crystal_splinter_blue_cut, crystal_powder)
 data_recipe[crystal_splinter_blue_powder].order = a
 data_recipe[crystal_splinter_blue_powder].ingredients[1].amount = 4
-data_recipe[crystal_splinter_blue_powder].results[1].amount = 4
+data_recipe[crystal_splinter_blue_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_splinter_green_powder = "angels-crystal-powder-splinter-green"
 data_recipe[crystal_splinter_green_powder].subgroup = is_crystals_splinter_powder
 data_recipe[crystal_splinter_green_powder].icons = TWO_I(crystal_splinter_green_cut, crystal_powder)
 data_recipe[crystal_splinter_green_powder].order = b
 data_recipe[crystal_splinter_green_powder].ingredients[1].amount = 4
-data_recipe[crystal_splinter_green_powder].results[1].amount = 4
+data_recipe[crystal_splinter_green_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_splinter_red_powder = "angels-crystal-powder-splinter-red"
 data_recipe[crystal_splinter_red_powder].subgroup = is_crystals_splinter_powder
 data_recipe[crystal_splinter_red_powder].icons = TWO_I(crystal_splinter_red_cut, crystal_powder)
 data_recipe[crystal_splinter_red_powder].order = c
 data_recipe[crystal_splinter_red_powder].ingredients[1].amount = 4
-data_recipe[crystal_splinter_red_powder].results[1].amount = 4
+data_recipe[crystal_splinter_red_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- CRYSTAL SHARD
 data_item[crystal_shard].subgroup = is_crystals_shard_1
@@ -1213,21 +1233,36 @@ data_recipe[crystal_shard_blue_powder].subgroup = is_crystals_shard_powder
 data_recipe[crystal_shard_blue_powder].icons = TWO_I(crystal_shard_blue_cut, crystal_powder)
 data_recipe[crystal_shard_blue_powder].order = a
 data_recipe[crystal_shard_blue_powder].ingredients[1].amount = 4
-data_recipe[crystal_shard_blue_powder].results[1].amount = 8
+data_recipe[crystal_shard_blue_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 8},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_shard_green_powder = "angels-crystal-powder-shard-green"
 data_recipe[crystal_shard_green_powder].subgroup = is_crystals_shard_powder
 data_recipe[crystal_shard_green_powder].icons = TWO_I(crystal_shard_green_cut, crystal_powder)
 data_recipe[crystal_shard_green_powder].order = b
 data_recipe[crystal_shard_green_powder].ingredients[1].amount = 4
-data_recipe[crystal_shard_green_powder].results[1].amount = 8
+data_recipe[crystal_shard_green_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 8},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_shard_red_powder = "angels-crystal-powder-shard-red"
 data_recipe[crystal_shard_red_powder].subgroup = is_crystals_shard_powder
 data_recipe[crystal_shard_red_powder].icons = TWO_I(crystal_shard_red_cut, crystal_powder)
 data_recipe[crystal_shard_red_powder].order = c
 data_recipe[crystal_shard_red_powder].ingredients[1].amount = 4
-data_recipe[crystal_shard_red_powder].results[1].amount = 8
+data_recipe[crystal_shard_red_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 8},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- CRYSTAL FULL
 data_item[crystal_full].subgroup = is_crystals_full_1
@@ -1291,19 +1326,34 @@ data_recipe[crystal_full_blue_powder].subgroup = is_crystals_full_powder
 data_recipe[crystal_full_blue_powder].icons = TWO_I(crystal_full_blue_cut, crystal_powder)
 data_recipe[crystal_full_blue_powder].order = a
 data_recipe[crystal_full_blue_powder].ingredients[1].amount = 4
-data_recipe[crystal_full_blue_powder].results[1].amount = 16
+data_recipe[crystal_full_blue_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_recipe[crystal_full_green_powder].subgroup = is_crystals_full_powder
 data_recipe[crystal_full_green_powder].icons = TWO_I(crystal_full_green_cut, crystal_powder)
 data_recipe[crystal_full_green_powder].order = b
 data_recipe[crystal_full_green_powder].ingredients[1].amount = 4
-data_recipe[crystal_full_green_powder].results[1].amount = 16
+data_recipe[crystal_full_green_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_recipe[crystal_full_red_powder].subgroup = is_crystals_full_powder
 data_recipe[crystal_full_red_powder].icons = TWO_I(crystal_full_red_cut, crystal_powder)
 data_recipe[crystal_full_red_powder].order = c
 data_recipe[crystal_full_red_powder].ingredients[1].amount = 4
-data_recipe[crystal_full_red_powder].results[1].amount = 16
+data_recipe[crystal_full_red_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- CRYSTALS POWDERS
 data_item[crystal_powder].subgroup = is_crystals_powders
@@ -1314,7 +1364,12 @@ data_recipe[crystal_powder_from_dust].subgroup = is_crystals_powders
 data_recipe[crystal_powder_from_dust].icons = TWO_I(crystal_dust, crystal_powder)
 data_recipe[crystal_powder_from_dust].order = a_a
 data_recipe[crystal_powder_from_dust].ingredients[1].amount = 8
-data_recipe[crystal_powder_from_dust].results[1].amount = 16
+data_recipe[crystal_powder_from_dust].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local slurry_crystal_from_powder = "angels-crystal-powder-slurry"
 data_recipe[slurry_crystal_from_powder].subgroup = is_crystals_powders

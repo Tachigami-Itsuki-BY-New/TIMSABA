@@ -317,8 +317,8 @@ if mods[vesta_mods] then
                 {type = fluid, name = hydrogen_angels, amount = 240}, -- 480
                 {type = fluid, name = chlorine_angels, amount = 480}, -- 720
                 {type = fluid, name = oxygen_angels, amount = 60}, -- 120
-                {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-                {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+                {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+                {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
             },
             main_product = iridium_powder
         },

@@ -404,7 +404,7 @@ if mods[moshine_mods] then
             localised_name = {"fluid-name." .. orthophosphoric_acid},
             name = orthophosphoric_acid_3,
             categories = {chemistry},
-            subgroup = is_phosphorus,
+            subgroup = is_phosphorus_fluid,
             icons = THREE_I(phosphorus_oxide_V, water_purified_angels, orthophosphoric_acid),
             order = f_b,
             -- P₄O₁₀(s) + 10H₂O(g) --> 4H₃PO₄(aq)
@@ -479,10 +479,10 @@ if mods[moshine_mods] then
             energy_required = 4, -- K₂O(s) + H₂O(l) --> 2KOH(s)
             ingredients =
             {
-                {type = item, name = potassium_oxide, amount = 2},
-                {type = fluid, name = water_purified_angels, amount = 30}
+                {type = item, name = potassium_oxide, amount = 4},
+                {type = fluid, name = water_purified_angels, amount = 60}
             },
-            results = {{type = item, name = potassium_hydroxide, amount = 4}},
+            results = {{type = item, name = potassium_hydroxide, amount = 8}},
             main_product = potassium_hydroxide
         }
     })

@@ -16,7 +16,8 @@ if mods[tellus_mods] then
             results =
             {
                 {type = item, name = magnesium_dust, amount = 4},
-                {type = item, name = milling_drum, amount = 1}
+                {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+                {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
             },
             main_product = magnesium_dust
         }

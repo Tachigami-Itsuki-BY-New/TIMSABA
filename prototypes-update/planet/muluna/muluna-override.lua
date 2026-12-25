@@ -1658,7 +1658,6 @@ if mods[muluna_mods] then
         {type = unlock_recipe, recipe = sodium_hydroxide_space},
         {type = unlock_recipe, recipe = sodium_carbonate},
         {type = unlock_recipe, recipe = hydrocyanic_acid},
-        {type = unlock_recipe, recipe = sodium_cyanide_solution_3},
         {type = unlock_recipe, recipe = lithium_space},
         {type = unlock_recipe, recipe = hydrogen_liquid_2},
         {type = unlock_recipe, recipe = oxygen_liquid_2}

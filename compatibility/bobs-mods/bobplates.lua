@@ -54,8 +54,8 @@ TIMSABA.functions.create_recipes
         {
             {type = item, name = lithium_bob, amount = 16},
             {type = fluid, name = chlorine_angels, amount = 240},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = lithium_bob
     }

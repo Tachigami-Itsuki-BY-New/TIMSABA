@@ -325,8 +325,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_angels, amount = 360}, -- 600
             {type = fluid, name = oxygen_angels, amount = 240}, -- 480
             {type = item, name = sodium_hydroxide_angels, amount = 8}, -- 16
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = gallium_liquid
     },

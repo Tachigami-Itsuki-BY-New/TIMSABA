@@ -350,7 +350,7 @@ if mods[moshine_mods] then
             type = technology,
             name = tech_boron_processing_2,
             icons = TIMSABA.functions.create_gas_tech_icon("BBB"),
-            prerequisites = {tech_boron_processing, planet_discovery_moshine},
+            prerequisites = {tech_boron_processing_1, planet_discovery_moshine},
             effects =
             {
                 {type = unlock_recipe, recipe = boron_oxide_III},

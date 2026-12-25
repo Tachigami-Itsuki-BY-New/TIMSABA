@@ -1,4 +1,5 @@
 -- IRON and STEEL
+iron_chloride_III_2 = iron_chloride_III .. "-2"
 steel_ingot_2 = "ingot-steel-2"
 steel_ingot_3 = "ingot-steel-3"
 TIMSABA.functions.create_recipes
@@ -95,6 +96,22 @@ TIMSABA.functions.create_recipes
         main_product = iron_chloride_III
     },
     {
+        localised_name = {"item-name." .. iron_chloride_III},
+        name = iron_chloride_III_2,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_iron_chemistry,
+        icons = THREE_I(iron_chloride_II, chlorine_angels, iron_chloride_III),
+        order = e_a,
+        energy_required = 8, -- 2FeCl₂(s) + Cl₂(g) --> 2FeCl₃(s)
+        ingredients =
+        {
+            {type = item, name = iron_chloride_II, amount = 16},
+            {type = fluid, name = chlorine_angels, amount = 120}
+        },
+        results = {{type = item, name = iron_chloride_III, amount = 16}},
+        main_product = iron_chloride_III
+    },
+    {
         name = iron_hydroxide_III,
         categories = {angels_chemical_smelting_2},
         subgroup = is_iron_chemistry,
@@ -127,6 +144,25 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 240} -- 360
         },
         main_product = iron_oxide_III
+    },
+    {
+        name = iron_chloride_II,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_iron_chemistry,
+        icons = TWO_D_I(iron_sulfide_II, chlorine_angels, iron_chloride_II, hydrogen_sulfide_angels),
+        order = k,
+        energy_required = 8, -- FeS(s) + 2HCl(g) --> FeCl₂(s) + H₂S(g)
+        ingredients =
+        {
+            {type = item, name = iron_sulfide_II, amount = 16},
+            {type = fluid, name = chlorine_angels, amount = 480}
+        },
+        results =
+        {
+            {type = item, name = iron_chloride_II, amount = 16},
+            {type = fluid, name = hydrogen_sulfide_angels, amount = 240}
+        },
+        main_product = iron_chloride_II
     },
     -- STEEL
     {
@@ -765,7 +801,7 @@ TIMSABA.functions.create_recipes
     {
         name = moist_silica_gel,
         categories = {chemistry},
-        subgroup = is_buildings_advanced_chemical_plant,
+        subgroup = is_buildings_petrochem_others,
         icons = THREE_R_I(orthosilicic_acid, moist_silica_gel, steam),
         order = e,
         energy_required = 4, -- H₄SiO₄(s) --> SiO₂*H₂O(s) + H₂O(g)
@@ -781,7 +817,7 @@ TIMSABA.functions.create_recipes
     {
         name = silica_gel,
         categories = {chemistry},
-        subgroup = is_buildings_advanced_chemical_plant,
+        subgroup = is_buildings_petrochem_others,
         icons = THREE_R_I(moist_silica_gel, silica_gel, steam),
         order = f,
         energy_required = 4, -- SiO₂*H₂O(s) --> SiO₂(s) + H₂O(g)

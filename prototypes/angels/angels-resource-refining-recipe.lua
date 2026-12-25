@@ -21,9 +21,10 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T1,
         icons = RECYCLING_I(recycling_png, slag_angels, number_1),
         order = i,
+        allow_productivity = true,
         energy_required = 8, -- Slag --> (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂(s)
         ingredients = {{type = item, name = slag_angels, amount = 32}},
-        results = {{type = item, name = stone, amount = 32, shared_probability = {min = 0.0, max = 0.5}}},
+        results = {{type = item, name = stone, amount = 32, independent_probability = 0.5}},
         hide_from_signal_gui = false
     },
     {
@@ -32,12 +33,13 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T2,
         icons = RECYCLING_I(recycling_png, slag_angels, number_2),
         order = i,
+        allow_productivity = true,
         energy_required = 8, -- Slag --> (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂(s) + CaSiO₃(s)
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = calcium_silicate, amount = 32, shared_probability = {min = 0.0, max = 0.25}}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25}
         },
         hide_from_signal_gui = false
     },
@@ -47,13 +49,14 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T3,
         icons = RECYCLING_I(recycling_png, slag_angels, number_3),
         order = i,
+        allow_productivity = true,
         energy_required = 8, -- Slag --> (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂(s) + CaSiO₃(s) + Ca[Al₂Si₂O₈](s)
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = calcium_silicate, amount = 32, shared_probability = {min = 0.0, max = 0.25}},
-            {type = item, name = calcium_aluminosilicate, amount = 32, shared_probability = {min = 0.0, max = 0.125}}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25},
+            {type = item, name = calcium_aluminosilicate, amount = 32, independent_probability = 0.125}
         },
         hide_from_signal_gui = false
     },
@@ -63,14 +66,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T4,
         icons = RECYCLING_I(recycling_png, slag_angels, number_4),
         order = i,
+        allow_productivity = true,
         energy_required = 8, -- Slag --> (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂(s) + CaSiO₃(s) + Ca[Al₂Si₂O₈](s) + Mg₂Si(s)
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = calcium_silicate, amount = 32, shared_probability = {min = 0.0, max = 0.25}},
-            {type = item, name = calcium_aluminosilicate, amount = 32, shared_probability = {min = 0.0, max = 0.125}},
-            {type = item, name = magnesium_silicide, amount = 32, shared_probability = {min = 0.0, max = 0.125}}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25},
+            {type = item, name = calcium_aluminosilicate, amount = 32, independent_probability = 0.125},
+            {type = item, name = magnesium_silicide, amount = 32, independent_probability = 0.125}
         },
         hide_from_signal_gui = false
     },
@@ -81,12 +85,13 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T1,
         icons = RECYCLING_I(recycling_png, stone_crushed_angels, number_1),
         order = j,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 50%SiO₂(s) + 6.25%MgO
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.5},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.0625}
         },
         hide_from_signal_gui = false
     },
@@ -96,14 +101,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T2,
         icons = RECYCLING_I(recycling_png, stone_crushed_angels, number_2),
         order = j,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 50%SiO₂(s) + 6.25%MgO + 12.5%Al₂O₃(s) + 6.25%CaO(s)
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}},
-            {type = item, name = aluminium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.125}},
-            {type = item, name = calcium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.5},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.0625},
+            {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.125},
+            {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.0625}
         },
         hide_from_signal_gui = false
     },
@@ -113,15 +119,16 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T3,
         icons = RECYCLING_I(recycling_png, stone_crushed_angels, number_3),
         order = j,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄] --> 50%SiO₂(s) + 6.25%MgO + 12.5%Fe₂O₃(s) + 12.5%Al₂O₃(s) + 6.25%CaO(s)
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}},
-            {type = item, name = iron_oxide_III, amount = 32, shared_probability = {min = 0.0, max = 0.125}},
-            {type = item, name = aluminium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.125}},
-            {type = item, name = calcium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.5},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.0625},
+            {type = item, name = iron_oxide_III, amount = 32, independent_probability = 0.125},
+            {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.125},
+            {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.0625}
         },
         hide_from_signal_gui = false
     },
@@ -131,16 +138,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T4,
         icons = RECYCLING_I(recycling_png, stone_crushed_angels, number_4),
         order = j,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂Ca)(Fe₂,Mg,Al₂)[SiO₄] --> 50%SiO₂(s) + 6.25%MgO + 12.5%Fe₂O₃(s) + 12.5%Al₂O₃(s) + 6.25%CaO(s) + 6.25%Na₂O(s) + 6.25%K₂O(s)
         ingredients = {{type = item, name = stone_crushed_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.5}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}},
-            {type = item, name = iron_oxide_III, amount = 32, shared_probability = {min = 0.0, max = 0.125}},
-            {type = item, name = aluminium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.125}},
-            {type = item, name = calcium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}},
-            {type = item, name = sodium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.0625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.5},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.0625},
+            {type = item, name = iron_oxide_III, amount = 32, independent_probability = 0.125},
+            {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.125},
+            {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.0625},
+            {type = item, name = sodium_oxide, amount = 32, independent_probability = 0.0625},
+            {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.0625}
         },
         hide_from_signal_gui = false
     },
@@ -151,12 +160,13 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T1,
         icons = RECYCLING_I(recycling_png, sand_angels, number_1),
         order = k,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 87.5%SiO₂(s) + 1.5625%MgO
         ingredients = {{type = item, name = sand_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.875}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.875},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.015625}
         },
         hide_from_signal_gui = false
     },
@@ -166,14 +176,15 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T2,
         icons = RECYCLING_I(recycling_png, sand_angels, number_2),
         order = k,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂ --> 87.5%SiO₂(s) + 1.5625%MgO + 3.125%Al₂O₃(s) + 1.5625%CaO(s)
         ingredients = {{type = item, name = sand_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.875}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}},
-            {type = item, name = aluminium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.03125}},
-            {type = item, name = calcium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.875},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.015625},
+            {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.03125},
+            {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.015625}
         },
         hide_from_signal_gui = false
     },
@@ -183,15 +194,16 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T3,
         icons = RECYCLING_I(recycling_png, sand_angels, number_3),
         order = k,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄] --> 87.5%SiO₂(s) + 1.5625%MgO + 3.125%Fe₂O₃(s) + 3.125%Al₂O₃(s) + 1.5625%CaO(s)
         ingredients = {{type = item, name = sand_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.875}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}},
-            {type = item, name = iron_oxide_III, amount = 32, shared_probability = {min = 0.0, max = 0.03125}},
-            {type = item, name = aluminium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.03125}},
-            {type = item, name = calcium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.875},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.015625},
+            {type = item, name = iron_oxide_III, amount = 32, independent_probability = 0.03125},
+            {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.03125},
+            {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.015625}
         },
         hide_from_signal_gui = false
     },
@@ -201,16 +213,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_ore_sorting_T4,
         icons = RECYCLING_I(recycling_png, sand_angels, number_4),
         order = k,
+        allow_productivity = true,
         energy_required = 8, -- (Na₂,K₂Ca)(Fe₂,Mg,Al₂)[SiO₄] --> 87.5%SiO₂(s) + 1.5625%MgO + 3.125%Fe₂O₃(s) + 3.125%Al₂O₃(s) + 1.5625%CaO(s) + 1.5625%Na₂O(s) + 1.5625%K₂O(s)
         ingredients = {{type = item, name = sand_angels, amount = 32}},
         results =
         {
-            {type = item, name = silicon_oxide_IV, amount = 32, shared_probability = {min = 0.0, max = 0.875}},
-            {type = item, name = magnesium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}},
-            {type = item, name = iron_oxide_III, amount = 32, shared_probability = {min = 0.0, max = 0.03125}},
-            {type = item, name = aluminium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.03125}},
-            {type = item, name = calcium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}},
-            {type = item, name = sodium_oxide, amount = 32, shared_probability = {min = 0.0, max = 0.015625}}
+            {type = item, name = silicon_oxide_IV, amount = 32, independent_probability = 0.875},
+            {type = item, name = magnesium_oxide, amount = 32, independent_probability = 0.015625},
+            {type = item, name = iron_oxide_III, amount = 32, independent_probability = 0.03125},
+            {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.03125},
+            {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.015625},
+            {type = item, name = sodium_oxide, amount = 32, independent_probability = 0.015625},
+            {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.015625}
         },
         hide_from_signal_gui = false
     },

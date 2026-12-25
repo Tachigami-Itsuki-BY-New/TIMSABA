@@ -155,7 +155,6 @@ local table_of_chemical_elements =
     St = {{129, 129, 129}, {093, 093, 093}, {069, 069, 069}}, -- Steam
     De = {{187, 174, 174}, {187, 174, 174}, {187, 174, 174}}, -- Diethyl ether
     Ec = {{170, 114, 114}, {170, 114, 114}, {170, 114, 114}}, -- Ethylene carbonate
-    To = {{150, 150, 150}, {150, 150, 150}, {150, 150, 150}}, -- Toluene
     Dk = {{065, 065, 065}, {065, 065, 065}, {065, 065, 065}}, -- Dark
 }
 local function get_molecule_codes(molec_formula)

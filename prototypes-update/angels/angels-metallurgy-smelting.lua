@@ -1538,15 +1538,32 @@ data_recipe[cobalt_hydroxide_II].results =
 }
 data_recipe[cobalt_hydroxide_II].main_product = cobalt_hydroxide_II
 
+data_item[lithium_cobaltate_III_bob].localised_name = {"item-name.lithium-cobaltate-III"}
+data_item[lithium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "LiCoO[font=default-tiny-bold]2[/font]"} or nil
+data_item[lithium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_item[lithium_cobaltate_III_bob].order = d
+data_recipe[lithium_cobaltate_III_bob].categories = {angels_blast_smelting_3}
+data_recipe[lithium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_recipe[lithium_cobaltate_III_bob].icons = THREE_D_I(lithium_bob, cobalt_oxide_II_III, oxygen_angels, lithium_cobaltate_III_bob)
+data_recipe[lithium_cobaltate_III_bob].order = d
+data_recipe[lithium_cobaltate_III_bob].energy_required = 12 -- Co₃O₄(s) + 3Li(s) + O₂(g) --> 3LiCoO₂(s)
+data_recipe[lithium_cobaltate_III_bob].ingredients =
+{
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = item, name = lithium_bob, amount = 24},
+    {type = fluid, name = oxygen_angels, amount = 120}
+}
+data_recipe[lithium_cobaltate_III_bob].results[1].amount = 24
+
 data_item[sodium_cobaltate_III_bob].localised_name = {"item-name.sodium-cobaltate-III"}
 data_item[sodium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "NaCoO[font=default-tiny-bold]2[/font]"} or nil
 data_item[sodium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
-data_item[sodium_cobaltate_III_bob].order = d
+data_item[sodium_cobaltate_III_bob].order = e
 data_item[sodium_cobaltate_III_bob].stack_size = 200
-data_recipe[sodium_cobaltate_III_bob].categories = {angels_chemical_smelting_3}
+data_recipe[sodium_cobaltate_III_bob].categories = {angels_blast_smelting_4}
 data_recipe[sodium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
 data_recipe[sodium_cobaltate_III_bob].icons = THREE_D_I(sodium_carbonate_angels, cobalt_oxide_II_III, oxygen_angels, sodium_cobaltate_III_bob, nil, carbon_dioxide_angels)
-data_recipe[sodium_cobaltate_III_bob].order = d
+data_recipe[sodium_cobaltate_III_bob].order = e
 data_recipe[sodium_cobaltate_III_bob].energy_required = 12 -- 4Co₃O₄(s) + 6Na₂CO₃(s) + O₂(g) --> 12NaCoO₂(s) + 6CO₂(g)
 data_recipe[sodium_cobaltate_III_bob].ingredients =
 {

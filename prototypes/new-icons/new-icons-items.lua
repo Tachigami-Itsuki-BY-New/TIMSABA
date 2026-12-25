@@ -1,7 +1,24 @@
+-- ANGELS RESOURCE REFINING
+data_item[ore_rubyte].icon = "__angelsrefininggraphics__/graphics/icons/" .. ore_rubyte .. "/" .. ore_rubyte .. ".png"
+data_item[ore_rubyte].icon_size = 32
+
+local graphics_resource = "__TIMSABA__/graphics/icons/angels/resource/"
+
+data_item[crushed_ferrium].icon = graphics_resource .. crushed_ferrium .. ".png"
+data_item[powder_ferrium].icon = graphics_resource .. powder_ferrium .. ".png"
+data_item[dust_ferrium].icon = graphics_resource .. dust_ferrium .. ".png"
+data_item[crystal_ferrium].icon = graphics_resource .. crystal_ferrium .. ".png"
+
+data_item[crushed_cuprium].icon = graphics_resource .. crushed_cuprium .. ".png"
+data_item[powder_cuprium].icon = graphics_resource .. powder_cuprium .. ".png"
+data_item[dust_cuprium].icon = graphics_resource .. dust_cuprium .. ".png"
+data_item[crystal_cuprium].icon = graphics_resource .. crystal_cuprium .. ".png"
+
 data_item[slag_angels].icons = nil
 data_item[slag_angels].icon = "__reskins-angels__/graphics/icons/refining/intermediates/slag.png"
 data_item[slag_angels].icon_size = 64
 
+-- ANGELS SMELTING and CASTING
 data_item[tin_ore_bob].icons = nil
 data_item[tin_ore_bob].icon = "__reskins-angels__/graphics/icons/smelting/ores/bob-tin-ore/bob-tin-ore.png"
 
@@ -55,6 +72,9 @@ data_item[titanium_plate_bob].icon = "__reskins-angels__/graphics/icons/smelting
 
 data_item[gold_cable].icon = "__reskins-library__/graphics/icons/shared/items/gilded-copper-cable.png"
 data_item[gold_cable].icon_size = 64
+
+data_item[cobalt_plate].icon = "__reskins-assets-angels__/graphics/icons/plates/cobalt-plate.png"
+data_item[cobalt_plate].icon_size = 64
 
 data_item[platinum_plate].icons = nil
 data_item[platinum_plate].icon = "__reskins-angels__/graphics/icons/smelting/plates/angels-plate-platinum.png"
@@ -129,25 +149,11 @@ data_item[limestone_angels].icon_size = 64
 data_item[lime_angels].icon = "__reskins-angels__/graphics/icons/smelting/intermediates/solid-lime.png"
 data_item[lime_angels].icon_size = 64
 
--- ANGELS RESOURCE REFINING
-data_item[ore_rubyte].icon = "__angelsrefininggraphics__/graphics/icons/" .. ore_rubyte .. "/" .. ore_rubyte .. ".png"
-data_item[ore_rubyte].icon_size = 32
-
-local graphics_resource = "__TIMSABA__/graphics/icons/angels/resource/"
-
-data_item[crushed_ferrium].icon = graphics_resource .. crushed_ferrium .. ".png"
-data_item[powder_ferrium].icon = graphics_resource .. powder_ferrium .. ".png"
-data_item[dust_ferrium].icon = graphics_resource .. dust_ferrium .. ".png"
-data_item[crystal_ferrium].icon = graphics_resource .. crystal_ferrium .. ".png"
-
-data_item[crushed_cuprium].icon = graphics_resource .. crushed_cuprium .. ".png"
-data_item[powder_cuprium].icon = graphics_resource .. powder_cuprium .. ".png"
-data_item[dust_cuprium].icon = graphics_resource .. dust_cuprium .. ".png"
-data_item[crystal_cuprium].icon = graphics_resource .. crystal_cuprium .. ".png"
-
 -- ANGELS PETROCHEM REFINING
 data_item[sodium_angels].icon = "__TIMSABA__/graphics/icons/angels/petrochem/sodium/" .. sodium_angels .. ".png"
 data_item[sodium_angels].icon_size = 64
+
+data_item[catalyst_carrier].icon = "__TIMSABA__/graphics/icons/angels/petrochem/catalyst/" .. catalyst_carrier .. ".png"
 
 -- ANGELS BIOPROCESSING
 local graphics_bioprocessing = "__TIMSABA__/graphics/icons/angels/bioprocessing/"

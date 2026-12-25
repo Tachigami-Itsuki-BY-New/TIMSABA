@@ -823,12 +823,24 @@ data_item_subgroup["angels-cobalt-casting"].order = n
 
 data_fluid[cobalt_molten_angels].localised_description = show_formula and {chemical_formula, "Co"} or nil
 data_fluid[cobalt_molten_angels].order = a
-data_recipe[cobalt_molten_angels].localised_name = data_fluid[cobalt_molten_angels].localised_name
+data_recipe[cobalt_molten_angels].localised_name = {"fluid-name." .. cobalt_molten_angels}
 data_recipe[cobalt_molten_angels].icons = TWO_I(cobalt_ingot, cobalt_molten_angels)
 data_recipe[cobalt_molten_angels].order = a
 data_recipe[cobalt_molten_angels].energy_required = 8
 data_recipe[cobalt_molten_angels].ingredients[1].amount = 16
 data_recipe[cobalt_molten_angels].results[1].amount = 240
+
+water_rolls_recipe(cobalt_roll, b, cobalt_molten_angels, cobalt_roll, "Co")
+coolant_rolls_recipe(cobalt_roll .. "-2", b_a, cobalt_molten_angels, cobalt_roll)
+
+data_item[cobalt_plate].localised_description = show_formula and {chemical_formula, "Co"} or nil
+data_item[cobalt_plate].order = c
+data_item[cobalt_plate].weight = 5000
+
+data_recipe[cobalt_plate_2].localised_name = {"item-name." .. cobalt_plate}
+data_recipe[cobalt_plate_2].icons = TWO_I(cobalt_roll, cobalt_plate)
+data_recipe[cobalt_plate_2].order = c_b
+data_recipe[cobalt_plate_2].energy_required = 4
 
 -- URANIUM
 

@@ -324,7 +324,6 @@ data_recipe[wood_bricks].icons = TWO_I(wood_pellets, wood_bricks)
 data_recipe[wood_bricks].order = d
 data_recipe[wood_bricks].energy_required = 4
 
-local wood_charcoal = "angels-wood-charcoal"
 data_item[wood_charcoal].localised_description = show_formula and {chemical_formula, "C"} or nil
 data_item[wood_charcoal].order = e
 data_item[wood_charcoal].fuel_value = 3840 .. kJ
