@@ -5,6 +5,7 @@ Date: 26.12.2026
     - [All] Added new items, fluids, recipes and technologies.
 
   Bugfixes:
+    - [All] Fixed errors described in the issue #458.
     - [All] Fixed errors described in the issue #459.
 
   Balancing:
