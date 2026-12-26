@@ -370,7 +370,7 @@ TIMSABA.functions.create_recipes
         name = heptafluoroniobic_acid,
         categories = {angels_advanced_chemistry},
         subgroup = is_niobium_chemistry,
-        icons = THREE_D_I(niobium_pellet, nitric_acid_angels, hydrofluoric_acid_angels, heptafluoroniobic_acid, nitrogen_monoxide_angels, water_purified_angels),
+        icons = THREE_D_I(niobium_pellet, nitric_acid_angels, hydrofluoric_acid_angels, heptafluoroniobic_acid, nitrogen_oxide_II_angels, water_purified_angels),
         order = c,
         energy_required = 8, -- Nb(pellet) + 2HNO₃(l) + 7HF(aq) --> HNbF₇(aq) + 2NO(g) + 4H₂O(l) + 6H₂O(l)
         ingredients =
@@ -382,7 +382,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = heptafluoroniobic_acid, amount = 240},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 240}, -- 480
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 240}, -- 480
             {type = fluid, name = water_purified_angels, amount = 960} -- 1440
         },
         main_product = heptafluoroniobic_acid

@@ -6,16 +6,16 @@ data_fluid[water].default_temperature = 15
 data_fluid[water].max_temperature = 100
 
 data_fluid[steam].icon = "__TIMSABA__/graphics/icons/base/steam.png"
-data_fluid[steam].base_color = {r = 097 / 255, g = 097 / 255, b = 097 / 255}
-data_fluid[steam].flow_color = {r = 128 / 255, g = 128 / 255, b = 128 / 255}
+data_fluid[steam].base_color = TIMSABA.functions.fluid_color("StStSt")
+data_fluid[steam].flow_color = TIMSABA.functions.flow_color("StStSt")
 data_fluid[steam].default_temperature = 15
 data_fluid[steam].max_temperature = 5000
 data_fluid[steam].heat_capacity = (200 / 0.9375) .. "J"
 
 data_fluid[crude_oil].icons = nil
 data_fluid[crude_oil].icon = "__TIMSABA__/graphics/icons/base/crude-oil.png"
-data_fluid[crude_oil].base_color = TIMSABA.functions.fluid_color("CcCcCc")
-data_fluid[crude_oil].flow_color = TIMSABA.functions.flow_color("CcCcCc")
+data_fluid[crude_oil].base_color = TIMSABA.functions.fluid_color("CCC")
+data_fluid[crude_oil].flow_color = TIMSABA.functions.flow_color("CCC")
 
 data_fluid[lubricant].icons = nil
 data_fluid[lubricant].icon = "__TIMSABA__/graphics/icons/base/lubricant.png"
@@ -128,11 +128,13 @@ data_fluid[hexachloroplatinic_acid].flow_color = TIMSABA.functions.flow_color("H
 
 -- BOB
 if mods[bobwarfare] then
+    data_fluid[nitroglycerin_bob].icons = nil
     data_fluid[nitroglycerin_bob].icon = "__TIMSABA__/graphics/icons/bobs/bob-nitroglycerin.png"
     data_fluid[nitroglycerin_bob].base_color = TIMSABA.functions.fluid_color("C3H5N3O9")
     data_fluid[nitroglycerin_bob].flow_color = TIMSABA.functions.flow_color("C3H5N3O9")
 end
 
+data_fluid[liquid_fuel_bob].icons = nil
 data_fluid[liquid_fuel_bob].icon = "__TIMSABA__/graphics/icons/bobs/bob-liquid-fuel.png"
 data_fluid[liquid_fuel_bob].base_color = {r = 255 / 255, g = 220 / 255, b = 078 / 255}
 data_fluid[liquid_fuel_bob].flow_color = {r = 255 / 255, g = 222 / 255, b = 087 / 255}
@@ -248,8 +250,8 @@ local nitrogen_fluids =
 {
     [nitrogen_angels] = "NNN",
     [ammonia_angels] = "NH3",
-    [nitrogen_monoxide_angels] = "NO",
-    [nitrogen_dioxide_angels] = "NO2",
+    [nitrogen_oxide_II_angels] = "NO",
+    [nitrogen_oxide_IV_angels] = "NO2",
     [dinitrogen_tetroxide_angels] = "N2O4",
     [ammonium_chloride_solution_angels] = "NH4ClWp",
     [urea_solution_angels] = "N2H4COWp",

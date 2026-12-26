@@ -21,14 +21,14 @@ if mods[arig_mods] then
             order = b,
             ingredients =
             {
-                {type = fluid, name = sand_arig, amount = 30},
+                {type = fluid, name = sand_arig, amount = 60},
                 {type = item, name = filter_coal, amount = 1}
             },
             results =
             {
-                {type = fluid, name = pure_sand_arig, amount = 30},
-                {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-                {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+                {type = fluid, name = pure_sand_arig, amount = 60},
+                {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+                {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
             },
             main_product = pure_sand_arig,
             surface_conditions = {{property = pressure, min = 600, max = 600}}

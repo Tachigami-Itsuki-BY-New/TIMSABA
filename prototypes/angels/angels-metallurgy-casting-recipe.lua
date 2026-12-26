@@ -1,4 +1,4 @@
-local function rod_recipe(name, categories, subgroup, order, molten, rod)
+local function rod_molten_recipe(name, categories, subgroup, order, molten, rod)
     TIMSABA.functions.create_recipes
     ({
         {
@@ -13,7 +13,8 @@ local function rod_recipe(name, categories, subgroup, order, molten, rod)
             energy_required = 4,
             ingredients = {{type = fluid, name = molten, amount = 60}},
             results = {{type = item, name = rod, amount = 16}},
-            main_product = rod
+            main_product = rod,
+            crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(molten)
         }
     })
 end
@@ -33,7 +34,8 @@ local function gear_wheel_molten_recipe(name, categories, subgroup, order, molte
             energy_required = 4,
             ingredients = {{type = fluid, name = molten, amount = 60}},
             results = {{type = item, name = gear_wheel, amount = 8}},
-            main_product = gear_wheel
+            main_product = gear_wheel,
+            crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(molten)
         }
     })
 end
@@ -73,7 +75,8 @@ local function bearing_ball_molten_recipe(name, categories, subgroup, order, mol
             energy_required = 4,
             ingredients = {{type = fluid, name = molten, amount = 60}},
             results = {{type = item, name = bearing_ball, amount = 32}},
-            main_product = bearing_ball
+            main_product = bearing_ball,
+            crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(molten)
         }
     })
 end
@@ -117,7 +120,8 @@ local function bearing_molten_recipe(name, categories, subgroup, order, molten, 
                 {type = fluid, name = molten, amount = 60}
             },
             results = {{type = item, name = bearing, amount = 8}},
-            main_product = bearing
+            main_product = bearing,
+            crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(molten)
         }
     })
     if fluid_lubricant then
@@ -153,8 +157,8 @@ end
 -- IRON and STEEL
 iron_rod_casting = "iron-rod-casting"
 steel_rod_casting = "steel-rod-casting"
-rod_recipe(iron_rod_casting, angels_casting_3, is_iron_casting, d_a, iron_molten_angels, iron_rod)
-rod_recipe(steel_rod_casting, angels_casting_3, is_steel_casting, d_a, steel_molten_angels, steel_rod)
+rod_molten_recipe(iron_rod_casting, angels_casting_3, is_iron_casting, d_a, iron_molten_angels, iron_rod)
+rod_molten_recipe(steel_rod_casting, angels_casting_3, is_steel_casting, d_a, steel_molten_angels, steel_rod)
 
 iron_gear_wheel_casting = "iron-gear-wheel-casting"
 steel_gear_wheel_casting = "steel-gear-wheel-casting"
@@ -239,13 +243,14 @@ TIMSABA.functions.create_recipes
             {type = item, name = chromium_ingot, amount = 4}
         },
         results = {{type = fluid, name = aluminium_molten_angels, amount = 480}},
-        main_product = aluminium_molten_angels
+        main_product = aluminium_molten_angels,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(aluminium_molten_angels)
     }
 })
 
 -- TITANIUM
 titanium_rod_casting = "titanium-rod-casting"
-rod_recipe(titanium_rod_casting, angels_casting_4, is_titanium_casting, d_a, titanium_molten_angels, titanium_rod)
+rod_molten_recipe(titanium_rod_casting, angels_casting_4, is_titanium_casting, d_a, titanium_molten_angels, titanium_rod)
 
 titanium_gear_wheel_casting = "titanium-gear-wheel-casting"
 gear_wheel_molten_recipe(titanium_gear_wheel_casting, angels_casting_4, is_titanium_casting, e, titanium_molten_angels, titanium_gear_wheel)
@@ -295,6 +300,25 @@ TIMSABA.functions.create_recipes
     }
 })
 
+-- COBALT
+cobalt_plate_2_TIMSABA = "cobalt-plate-2"
+TIMSABA.functions.create_recipes
+({
+    {
+        localised_name = {"item-name." .. cobalt_plate},
+        name = cobalt_plate_2_TIMSABA,
+        categories = {angels_casting_3},
+        subgroup = is_cobalt_casting,
+        icons = TWO_I(cobalt_molten_angels, cobalt_plate),
+        order = c_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = fluid, name = cobalt_molten_angels, amount = 60}},
+        results = {{type = item, name = cobalt_plate, amount = 4}},
+        main_product = cobalt_plate
+    }
+})
+
 -- TUNGSTEN and COPPER TUNGSTEN
 tungsten_gear_wheel_casting = "tungsten-gear-wheel-casting"
 copper_tungsten_gear_wheel_casting = "copper-tungsten-gear-wheel-casting"
@@ -312,12 +336,12 @@ bearing_sintering_recipe(tungsten_bearing_casting, angels_sintering_2, is_tungst
 bearing_sintering_recipe(copper_tungsten_bearing_casting, angels_sintering_3, is_tungsten_casting, h, copper_tungsten_powder, copper_tungsten_bearing_ball, copper_tungsten_bearing)
 
 -- PLATINUM
-platinum_plate_2 = "platinum-plate-2"
+platinum_plate_2_TIMSABA = "platinum-plate-2"
 TIMSABA.functions.create_recipes
 ({
     {
         localised_name = {"item-name." .. platinum_plate},
-        name = platinum_plate_2,
+        name = platinum_plate_2_TIMSABA,
         categories = {angels_casting_4},
         subgroup = is_platinum_casting,
         icons = TWO_I(platinum_molten_angels, platinum_plate),
@@ -369,13 +393,47 @@ bearing_molten_recipe(brass_bearing_casting, angels_casting_3, is_alloys_casting
 bearing_molten_recipe(cobalt_steel_bearing_casting, angels_casting_4, is_alloys_casting_5, e, cobalt_steel_molten_angels, cobalt_steel_bearing_ball, cobalt_steel_bearing, lubricant)
 bearing_molten_recipe(nitinol_bearing_casting, angels_casting_4, is_alloys_casting_6, e, nitinol_molten_angels, nitinol_bearing_ball, nitinol_bearing, lubricant)
 
-aluminium_lithium_plate_2 = "aluminium-lithium-plate-2"
+stainless_steel_plate_2 = stainless_steel_plate .. "-2"
+aluminium_lithium_plate_2 = aluminium_lithium_plate .. "-2"
 TIMSABA.functions.create_recipes
 ({
+    -- STAINLESS STEEL
+    {
+        name = stainless_steel_molten,
+        categories = {angels_induction_smelting_4},
+        subgroup = is_alloys_casting_7,
+        icons = B_F_L(iron_ingot, nickel_ingot, chromium_ingot, stainless_steel_molten),
+        order = a,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = item, name = iron_ingot, amount = 16},
+            {type = item, name = nickel_ingot, amount = 16},
+            {type = item, name = chromium_ingot, amount = 16}
+        },
+        results = {{type = fluid, name = stainless_steel_molten, amount = 240}},
+        main_product = stainless_steel_molten,
+        hide_from_signal_gui = true,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(stainless_steel_molten)
+    },
+    {
+        localised_name = {"item-name." .. stainless_steel_plate},
+        name = stainless_steel_plate_2,
+        categories = {angels_casting_4},
+        subgroup = is_alloys_casting_7,
+        icons = TWO_I(stainless_steel_molten, stainless_steel_plate),
+        order = b_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = fluid, name = stainless_steel_molten, amount = 60}},
+        results = {{type = item, name = stainless_steel_plate, amount = 4}},
+        main_product = stainless_steel_plate
+    },
+    -- ALUMINIUM LITHIUM
     {
         name = aluminium_lithium_molten,
         categories = {angels_induction_smelting_4},
-        subgroup = is_alloys_casting_7,
+        subgroup = is_alloys_casting_8,
         icons = THREE_I(aluminium_ingot, lithium_bob, aluminium_lithium_molten),
         order = a,
         energy_required = 8,
@@ -386,13 +444,14 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = aluminium_lithium_molten, amount = 240}},
         main_product = aluminium_lithium_molten,
-        hide_from_signal_gui = true
+        hide_from_signal_gui = true,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(aluminium_lithium_molten)
     },
     {
         localised_name = {"item-name." .. aluminium_lithium_plate},
         name = aluminium_lithium_plate_2,
         categories = {angels_casting_4},
-        subgroup = is_alloys_casting_7,
+        subgroup = is_alloys_casting_8,
         icons = TWO_I(aluminium_lithium_molten, aluminium_lithium_plate),
         order = b_a,
         allow_productivity = true,
@@ -457,7 +516,8 @@ TIMSABA.functions.create_recipes
         energy_required = 32, -- Liquid Concrete --> Refined liquid concrete
         ingredients = {{type = fluid, name = concrete_liquid, amount = 960}},
         results = {{type = fluid, name = refined_concrete_liquid, amount = 480}},
-        main_product = refined_concrete_liquid
+        main_product = refined_concrete_liquid,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(refined_concrete_liquid)
     }
 })
 
@@ -470,7 +530,7 @@ TIMSABA.functions.create_recipes
         categories = {smelting},
         subgroup = is_bricks_casting,
         icons = TWO_I(stone_crushed_angels, stone_brick),
-        order = d_a,
+        order = c_a,
         enabled = true,
         allow_productivity = true,
         allow_quality = true,
@@ -483,7 +543,7 @@ TIMSABA.functions.create_recipes
         categories = {crafting_fluid},
         subgroup = is_bricks_casting,
         icons = AR_FOUR_ALT_I(concrete_liquid, titanium_rod, stone_brick, reinforced_titanium_concrete_brick),
-        order = g,
+        order = f,
         allow_productivity = true,
         allow_quality = true,
         -- Titanium rod + Liquid concrete + Stone brick --> Reinforced titanium concrete brick
@@ -500,7 +560,7 @@ TIMSABA.functions.create_recipes
         name = carbon_concrete_brick,
         categories = {crafting_fluid},
         subgroup = is_bricks_casting,
-        order = h,
+        order = g,
         allow_productivity = true,
         allow_quality = true,
         -- Carbon nanotube + Epoxy liquid resin + Hexamethylenediamine + Concrete brick --> Carbon concrete brick
@@ -518,18 +578,18 @@ TIMSABA.functions.create_recipes
         name = reinforced_graphene_concrete_brick,
         categories = {metallurgy},
         subgroup = is_bricks_casting,
-        order = i,
+        order = h,
         allow_productivity = true,
         allow_quality = true,
-        -- Graphene + Refined liquid concrete + Ionic liquid ([C₇H₁₃N₂]PF₆(l)) + Nb-W-Mo Powder --> Reinforced graphene concrete brick
+        energy_required = 8, -- Graphene + Refined liquid concrete + Ionic liquid ([C₇H₁₃N₂]PF₆(l)) + Nb-W-Mo Powder --> Reinforced graphene concrete brick
         ingredients =
         {
-            {type = item, name = graphene, amount = 4},
-            {type = item, name = niobium_tungsten_molybdenum_powder_mixture, amount = 4},
-            {type = fluid, name = refined_concrete_liquid, amount = 60},
-            {type = fluid, name = ionic_liquid, amount = 60}
+            {type = item, name = graphene, amount = 16},
+            {type = item, name = niobium_tungsten_molybdenum_powder_mixture, amount = 16},
+            {type = fluid, name = refined_concrete_liquid, amount = 240},
+            {type = fluid, name = ionic_liquid, amount = 240}
         },
-        results = {{type = item, name = reinforced_graphene_concrete_brick, amount = 4}},
+        results = {{type = item, name = reinforced_graphene_concrete_brick, amount = 16}},
         main_product = reinforced_graphene_concrete_brick
     }
 })

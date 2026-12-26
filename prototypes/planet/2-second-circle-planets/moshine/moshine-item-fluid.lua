@@ -226,7 +226,6 @@ if mods[moshine_mods] then
 
     -- CHEMISTRY ITEM
     boron = "boron"
-    potassium_oxide = "potassium-oxide"
     red_phosphorus = "red-phosphorus"
     phosphorus_oxide_V = "phosphorus-oxide-V"
     TIMSABA.functions.create_items
@@ -238,14 +237,6 @@ if mods[moshine_mods] then
             subgroup = is_boron,
             icon = graphics_moshine .. boron .. ".png",
             order = c
-        },
-        -- POTASSIUM
-        {
-            localised_description = show_formula and {chemical_formula, "K[font=default-tiny-bold]2[/font]O"} or nil,
-            name = potassium_oxide,
-            subgroup = is_potassium,
-            icon = graphics_moshine .. potassium_oxide .. ".png",
-            order = j
         },
         -- PHOSPHORUS
         {

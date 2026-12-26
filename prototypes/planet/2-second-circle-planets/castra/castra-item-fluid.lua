@@ -62,9 +62,9 @@ if mods[castra_mods] then
             name = toluene_sulfur_solution,
             subgroup = is_sulfur_fluids,
             icon = graphics_castra .. toluene_sulfur_solution .. ".png",
-            order = h,
-            base_color = TIMSABA.functions.fluid_color("SSSTo"),
-            flow_color = TIMSABA.functions.flow_color("SSSTo")
+            order = z,
+            base_color = TIMSABA.functions.fluid_color("S3C7H8"),
+            flow_color = TIMSABA.functions.flow_color("S3C7H8")
         }
     })
     TIMSABA.barreling.add_dangerous_fluid(potassium_nitrate_solution)

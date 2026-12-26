@@ -1,11 +1,13 @@
 local graphics_iron = "__TIMSABA__/graphics/icons/angels/metallurgy/iron/"
 -- IRON and STEEL ITEM
 iron_sulfate_II = "iron-sulfate-II"
+iron_sulfate_II_solution = "iron-sulfate-II-solution"
 iron_cathode = "iron-cathode"
 iron_chloride_III = "iron-chloride-III"
 iron_hydroxide_III = "iron-hydroxide-III"
 iron_oxide_III = "iron-oxide-III"
-iron_sulfate_II_solution = "iron-sulfate-II-solution"
+iron_sulfide_II = "iron-sulfide-II"
+iron_chloride_II = "iron-chloride-II"
 TIMSABA.functions.create_items
 ({
     {
@@ -43,6 +45,20 @@ TIMSABA.functions.create_items
         subgroup = is_iron_chemistry,
         icon = graphics_iron .. iron_oxide_III .. ".png",
         order = g
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "FeS"} or nil,
+        name = iron_sulfide_II,
+        subgroup = is_iron_chemistry,
+        icon = graphics_iron .. iron_sulfide_II .. ".png",
+        order = j
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "FeCl[font=default-tiny-bold]2[/font]"} or nil,
+        name = iron_chloride_II,
+        subgroup = is_iron_chemistry,
+        icon = graphics_iron .. iron_chloride_II .. ".png",
+        order = k
     }
 })
 
@@ -322,14 +338,14 @@ TIMSABA.functions.create_items
     {
         localised_description = show_formula and {chemical_formula, "SiO[font=default-tiny-bold]2[/font]*H[font=default-tiny-bold]2[/font]O"} or nil,
         name = moist_silica_gel,
-        subgroup = is_buildings_advanced_chemical_plant,
+        subgroup = is_buildings_petrochem_others,
         icon = graphics_silicon .. moist_silica_gel .. ".png",
         order = e
     },
     {
         localised_description = show_formula and {chemical_formula, "SiO[font=default-tiny-bold]2[/font]"} or nil,
         name = silica_gel,
-        subgroup = is_buildings_advanced_chemical_plant,
+        subgroup = is_buildings_petrochem_others,
         icon = graphics_silicon .. silica_gel .. ".png",
         order = f
     }
@@ -696,6 +712,20 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_gas(titanium_iodide_IV_gas)
 
+local graphics_gold = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/"
+-- GOLD ITEM
+gold_chloride_dimer_III = "gold-chloride-dimer-III"
+TIMSABA.functions.create_items
+({
+    {
+        localised_description = show_formula and {chemical_formula, "Au[font=default-tiny-bold]2[/font]Cl[font=default-tiny-bold]6[/font]"} or nil,
+        name = gold_chloride_dimer_III,
+        subgroup = is_gold_chemistry,
+        icon = graphics_gold .. gold_chloride_dimer_III .. ".png",
+        order = e
+    }
+})
+
 -- GOLD FLUID
 sodium_dicyanoaurate_I_solution = "sodium-dicyanoaurate-I-solution"
 TIMSABA.functions.create_fluids
@@ -704,7 +734,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "NaAu(CN)[font=default-tiny-bold]2(aq)[/font]"} or nil,
         name = sodium_dicyanoaurate_I_solution,
         subgroup = is_gold_chemistry,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/sodium-dicyanoaurate-I-solution.png",
+        icon = graphics_gold .. sodium_dicyanoaurate_I_solution .. ".png",
         order = c,
         base_color = TIMSABA.functions.fluid_color("NaAuC2N2Wp"),
         flow_color = TIMSABA.functions.flow_color("NaAuC2N2Wp")

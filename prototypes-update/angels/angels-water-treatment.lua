@@ -256,13 +256,13 @@ data_fluid[coolant].order = a
 TIMSABA.barreling.add_dangerous_fluid(coolant)
 data_recipe[coolant].categories = {angels_advanced_chemistry}
 data_recipe[coolant].subgroup = is_coolant
-data_recipe[coolant].icons = THREE_I(water_purified_angels, ethylene_oxide, coolant)
+data_recipe[coolant].icons = THREE_I(water_purified_angels, ethylene_oxide_gas, coolant)
 data_recipe[coolant].order = a
 data_recipe[coolant].energy_required = 8 -- С₂H₄O + H₂O -H₂SO₄-> C₂H₆O₂
 data_recipe[coolant].ingredients =
 {
     {type = fluid, name = water_purified_angels, amount = 240},
-    {type = fluid, name = ethylene_oxide, amount = 240},
+    {type = fluid, name = ethylene_oxide_gas, amount = 240},
     {type = fluid, name = sulfuric_acid_angels, amount = 240}
 }
 data_recipe[coolant].results =
@@ -283,8 +283,8 @@ data_recipe[coolant_used_filtration_1].ingredients[1].amount = 240
 data_recipe[coolant_used_filtration_1].results =
 {
     {type = fluid, name = coolant, amount = 240},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[coolant_used_filtration_2].icons = TWO_I(coolant_used, coolant, number_2)
@@ -294,8 +294,8 @@ data_recipe[coolant_used_filtration_2].ingredients[1].amount = 240
 data_recipe[coolant_used_filtration_2].results =
 {
     {type = fluid, name = coolant, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[coolant_cool_100].icons = CORNER_I(C2H4_O2H2_png, nil, water_purified_angels, cooling_png, steam, number_1)

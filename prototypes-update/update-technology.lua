@@ -691,15 +691,16 @@ data_technology[battery_lead_acid].effects =
 }
 
 data_technology[battery_lithium_ion].localised_description = {"technology-description.battery"}
-data_technology[battery_lithium_ion].prerequisites = {tech_lithium_processing, tech_cobalt_smelting_1, battery_lead_acid}
+data_technology[battery_lithium_ion].prerequisites = {tech_lithium_processing, tech_potassium_processing_1, tech_cobalt_smelting_1, battery_lead_acid}
 data_technology[battery_lithium_ion].effects =
 {
     {type = unlock_recipe, recipe = phosgene_gas},
     {type = unlock_recipe, recipe = dimethyl_carbonate},
-    {type = unlock_recipe, recipe = ethylene_oxide},
+    {type = unlock_recipe, recipe = ethylene_oxide_gas},
     {type = unlock_recipe, recipe = ethylene_carbonate},
     {type = unlock_recipe, recipe = lithium_cobaltate_III_bob},
-    {type = unlock_recipe, recipe = battery_lithium_ion}
+    {type = unlock_recipe, recipe = battery_lithium_ion},
+    {type = unlock_recipe, recipe = acetic_anhydride_3}
 }
 
 data_technology[battery_silver_zinc].localised_description = {"technology-description.battery"}
@@ -1398,6 +1399,7 @@ data_technology[tech_slag_processing_1].effects =
     {type = unlock_recipe, recipe = filter_frame},
     {type = unlock_recipe, recipe = filter_coal},
     {type = unlock_recipe, recipe = slag_processing_dissolution},
+    {type = unlock_recipe, recipe = stone_dissolution},
     {type = unlock_recipe, recipe = stone_crushed_dissolution},
     {type = unlock_recipe, recipe = slag_processing_filtering_1},
     {type = unlock_recipe, recipe = water_purified_2}
@@ -1463,7 +1465,8 @@ data_technology[tech_copper_smelting_3].effects =
     {type = unlock_recipe, recipe = copper_sulfate_II},
     {type = unlock_recipe, recipe = copper_sulfate_II_solution},
     {type = unlock_recipe, recipe = copper_cathode},
-    {type = unlock_recipe, recipe = copper_ingot_3}
+    {type = unlock_recipe, recipe = copper_ingot_3},
+    {type = unlock_recipe, recipe = sodium_nitrate_processing}
 }
 
 -- LEAD
@@ -1601,7 +1604,7 @@ data_technology[tech_nickel_smelting_2].effects =
     {type = unlock_recipe, recipe = nickel_powder}
 }
 
-data_technology[tech_nickel_smelting_3].prerequisites = {tech_ore_processing_3, tech_nickel_smelting_2, tech_boron_processing, tech_sulfur_processing_3}
+data_technology[tech_nickel_smelting_3].prerequisites = {tech_ore_processing_3, tech_nickel_smelting_2, tech_boron_processing_1, tech_sulfur_processing_3}
 data_technology[tech_nickel_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = nickel_pellet},
@@ -1612,7 +1615,7 @@ data_technology[tech_nickel_smelting_3].effects =
 }
 
 -- ALUMINIUM
-data_technology[tech_aluminium_smelting_1].prerequisites = {tech_metallurgy_2, tech_ore_floatation, tech_bio_processing_green, tech_advanced_chemistry_1}
+data_technology[tech_aluminium_smelting_1].prerequisites = {tech_metallurgy_2, tech_ore_floatation, tech_bio_processing_green}
 data_technology[tech_aluminium_smelting_1].effects =
 {
     {type = unlock_recipe, recipe = calcium_aluminate},
@@ -1633,6 +1636,7 @@ data_technology[tech_aluminium_smelting_2].effects =
     {type = unlock_recipe, recipe = aluminium_hydroxide_2},
     {type = unlock_recipe, recipe = aluminium_powder},
     {type = unlock_recipe, recipe = aluminium_chloride},
+    {type = unlock_recipe, recipe = triethylaluminium_liquid},
     {type = unlock_recipe, recipe = aluminium_fluoride},
     {type = unlock_recipe, recipe = aluminium_sulfate_2},
     {type = unlock_recipe, recipe = aluminium_chloride_solution_3},
@@ -1698,9 +1702,7 @@ data_technology[tech_silver_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_dicyanoargentate_I_solution},
     {type = unlock_recipe, recipe = silver_cathode},
     {type = unlock_recipe, recipe = silver_ingot_3},
-    {type = unlock_recipe, recipe = sodium_cyanide_2},
-    {type = unlock_recipe, recipe = hydrocyanic_acid_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_3}
+    {type = unlock_recipe, recipe = sodium_cyanide_2}
 }
 
 -- TITANIUM
@@ -1723,7 +1725,7 @@ data_technology[tech_titanium_smelting_2].effects =
     {type = unlock_recipe, recipe = titanium_powder}
 }
 
-data_technology[tech_titanium_smelting_3].prerequisites = {tech_ore_processing_4, tech_titanium_smelting_2, tech_bio_processing_blue, tech_potassium_processing, tech_sulfur_processing_3}
+data_technology[tech_titanium_smelting_3].prerequisites = {tech_ore_processing_4, tech_titanium_smelting_2, tech_bio_processing_green, tech_potassium_processing_2, tech_sulfur_processing_3}
 data_technology[tech_titanium_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = titanium_pellet},
@@ -1746,8 +1748,7 @@ data_technology[tech_gold_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_dicyanoaurate_I_solution},
     {type = unlock_recipe, recipe = gold_cathode_2},
     {type = unlock_recipe, recipe = sodium_cyanide_2},
-    {type = unlock_recipe, recipe = hydrocyanic_acid_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_3}
+    {type = unlock_recipe, recipe = gold_chloride_dimer_III}
 }
 
 -- COBALT
@@ -1756,7 +1757,8 @@ data_technology[tech_cobalt_smelting_1].effects =
 {
     {type = unlock_recipe, recipe = cobalt_ingot},
     {type = unlock_recipe, recipe = cobalt_oxide_II_III},
-    {type = unlock_recipe, recipe = cobalt_molten_angels}
+    {type = unlock_recipe, recipe = cobalt_molten_angels},
+    {type = unlock_recipe, recipe = cobalt_plate_2_TIMSABA}
 }
 
 data_technology[tech_cobalt_smelting_3].prerequisites = {tech_ore_processing_4, tech_cobalt_smelting_2, tech_chlorine_processing_1}
@@ -1776,7 +1778,7 @@ data_technology[tech_chromium_smelting_1].effects =
     {type = unlock_recipe, recipe = chromium_ingot}
 }
 
-data_technology[tech_chromium_smelting_2].prerequisites = {tech_ore_processing_4, tech_chromium_smelting_1, tech_potassium_processing, tech_lithium_processing, tech_silicon_smelting_3}
+data_technology[tech_chromium_smelting_2].prerequisites = {tech_ore_processing_4, tech_chromium_smelting_1, tech_potassium_processing_2, tech_lithium_processing, tech_silicon_smelting_3}
 data_technology[tech_chromium_smelting_2].effects =
 {
     {type = unlock_recipe, recipe = chromium_processed},
@@ -1793,7 +1795,7 @@ data_technology[tech_chromium_smelting_2].effects =
     {type = unlock_recipe, recipe = fertilizer_2}
 }
 
-data_technology[tech_chromium_smelting_3].prerequisites = {tech_ore_processing_5, tech_chromium_smelting_2, tech_sulfur_processing_3}
+data_technology[tech_chromium_smelting_3].prerequisites = {tech_ore_processing_5, tech_chromium_smelting_2, tech_sulfur_processing_3, tech_advanced_chemistry_5}
 data_technology[tech_chromium_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = chromium_pellet},
@@ -1849,7 +1851,7 @@ data_technology[tech_platinum_smelting_1].effects =
     {type = unlock_recipe, recipe = platinum_fluoride_IV},
     {type = unlock_recipe, recipe = platinum_ingot},
     {type = unlock_recipe, recipe = platinum_molten_angels},
-    {type = unlock_recipe, recipe = platinum_plate_2},
+    {type = unlock_recipe, recipe = platinum_plate_2_TIMSABA},
     {type = unlock_recipe, recipe = platinum_cable}
 }
 
@@ -2085,19 +2087,14 @@ data_technology[tech_cobalt_steel_smelting_1].prerequisites = {tech_steel_smelti
 -- NITINOL
 data_technology[tech_nitinol_smelting_1].prerequisites = {tech_titanium_smelting_1, tech_nickel_smelting_2, tech_metallurgy_4}
 
-data_technology[tech_ore_processing_1].effects =
-{
-    {type = unlock_recipe, recipe = ore_processing_machine_1},
-    {type = unlock_recipe, recipe = coke_processed}
-}
-
 data_technology[tech_ore_processing_2].prerequisites = {tech_ore_processing_1, tech_metallurgy_3}
 data_technology[tech_ore_processing_2].effects =
 {
     {type = unlock_recipe, recipe = ore_processing_machine_2},
-    {type = unlock_recipe, recipe = pellet_press_1},
-    {type = unlock_recipe, recipe = coke_pellet_angels}
+    {type = unlock_recipe, recipe = pellet_press_1}
 }
+
+data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
 
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_molybdenum_processing)
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_stone_smelting_5)
@@ -2118,7 +2115,6 @@ data_technology[tech_powder_metallurgy_3].effects =
 }
 
 data_technology[tech_powder_metallurgy_4].localised_name = {"technology-name." .. tech_powder_metallurgy_4}
-table.insert(data_technology[tech_powder_metallurgy_4].effects, {type = unlock_recipe, recipe = stone})
 
 data_technology[tech_powder_metallurgy_5].localised_name = {"technology-name." .. tech_powder_metallurgy_5}
 
@@ -2196,20 +2192,29 @@ data_technology[tech_coolant_2].effects =
 }
 
 -- ANGELS PETROCHEM REFINING
+data_technology[tech_coal_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
+
+data_technology[tech_coal_processing_2].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
 data_technology[tech_coal_processing_2].effects = {{type = unlock_recipe, recipe = carbon_monoxide_angels}}
 
+data_technology[tech_coal_processing_3].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
 data_technology[tech_coal_processing_3].prerequisites = {tech_coal_processing_2, chemical_science_pack}
 data_technology[tech_coal_processing_3].effects = {{type = unlock_recipe, recipe = advanced_decomposition_of_coal_crushed}}
 table.insert(data_technology[tech_coal_processing_3].unit.ingredients, {chemical_science_pack, 1})
+
+table.insert(data_technology[tech_coal_cracking].prerequisites, tech_iron_smelting_3)
+data_technology[tech_coal_cracking].icons = TIMSABA.functions.create_gas_tech_icon("CCC")
+table.insert(data_technology[tech_coal_cracking].effects, {type = unlock_recipe, recipe = iron_chloride_II})
+table.insert(data_technology[tech_coal_cracking].effects, {type = unlock_recipe, recipe = iron_chloride_III_2})
 
 data_technology[tech_nitrogen_processing_2].effects =
 {
     {type = unlock_recipe, recipe = air_filter_2},
     {type = unlock_recipe, recipe = ammonia_angels},
-    {type = unlock_recipe, recipe = nitrogen_monoxide_angels},
-    {type = unlock_recipe, recipe = nitrogen_dioxide_angels},
-    {type = unlock_recipe, recipe = sodium_nitrate_processing},
+    {type = unlock_recipe, recipe = nitrogen_oxide_II_angels},
+    {type = unlock_recipe, recipe = nitrogen_oxide_IV_angels},
     {type = unlock_recipe, recipe = sodium_nitrate_solution},
+    {type = unlock_recipe, recipe = sodium_nitrate_solution_electrolysis},
     {type = unlock_recipe, recipe = urea_solution_angels},
     {type = unlock_recipe, recipe = nitric_acid_angels},
     {type = unlock_recipe, recipe = nitrous_acid_decomposition},
@@ -2220,11 +2225,13 @@ data_technology[tech_nitrogen_processing_2].effects =
 }
 
 table.insert(data_technology[tech_nitrogen_processing_3].prerequisites, tech_chlorine_processing_3)
+table.insert(data_technology[tech_nitrogen_processing_3].prerequisites, tech_sulfur_processing_3)
 data_technology[tech_nitrogen_processing_3].effects =
 {
     {type = unlock_recipe, recipe = air_filter_3},
     {type = unlock_recipe, recipe = melamine_solution_angels},
     {type = unlock_recipe, recipe = monochloramine_angels},
+    {type = unlock_recipe, recipe = polyvinyl_acetate},
     {type = unlock_recipe, recipe = hydrazine_angels},
     {type = unlock_recipe, recipe = solid_fuel_hydrazine},
     {type = unlock_recipe, recipe = nitrogen_oxide_III_liquid},
@@ -2241,7 +2248,7 @@ data_technology[tech_nitrogen_processing_4].effects =
     {type = unlock_recipe, recipe = ammonium_chloride_solution_angels},
     {type = unlock_recipe, recipe = dicyandiamide_solution},
     {type = unlock_recipe, recipe = melamine_solution_2},
-    {type = unlock_recipe, recipe = hydrocyanic_acid},
+    {type = unlock_recipe, recipe = hydrogen_cyanide_gas},
     {type = unlock_recipe, recipe = sodium_cyanide_solution_2},
     {type = unlock_recipe, recipe = acrylonitrile}
 }
@@ -2281,6 +2288,7 @@ data_technology[tech_sulfur_processing_1].effects =
     {type = unlock_recipe, recipe = sulfuric_acid_angels}
 }
 
+table.insert(data_technology[tech_sulfur_processing_3].prerequisites, tech_rubber_1)
 data_technology[tech_sulfur_processing_3].effects =
 {
     {type = unlock_recipe, recipe = filter_lime},
@@ -2288,7 +2296,8 @@ data_technology[tech_sulfur_processing_3].effects =
     {type = unlock_recipe, recipe = hydrogen_sulfide_angels},
     {type = unlock_recipe, recipe = filter_lime_used_cleaning},
     {type = unlock_recipe, recipe = peroxydisulfuric_acid},
-    {type = unlock_recipe, recipe = hydrogen_peroxide}
+    {type = unlock_recipe, recipe = hydrogen_peroxide},
+    {type = unlock_recipe, recipe = sodium_hydroxide_3}
 }
 
 data_technology[tech_chlorine_processing_1].effects =
@@ -2334,6 +2343,14 @@ table.insert(data_technology[tech_chlorine_processing_4].unit.ingredients, {prod
 data_technology[rocket_booster_2].prerequisites = {"angels-rocket-booster-1", tech_chlorine_processing_4}
 table.insert(data_technology[rocket_booster_2].unit.ingredients, {production_science_pack, 1})
 
+data_technology[tech_basic_chemistry_3].effects =
+{
+    {type = unlock_recipe, recipe = electrode},
+    {type = unlock_recipe, recipe = electrode_used},
+    {type = unlock_recipe, recipe = dirt_water_separation_2},
+    {type = unlock_recipe, recipe = water_separation_2}
+}
+
 data_technology[tech_steam_cracking_1].effects =
 {
     {type = unlock_recipe, recipe = steam_cracker_1},
@@ -2347,6 +2364,11 @@ data_technology[tech_steam_cracking_1].effects =
     {type = unlock_recipe, recipe = residual_angels}
 }
 
+table.insert(data_technology[tech_advanced_chemistry_1].prerequisites, tech_silicon_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_1].prerequisites, tech_nickel_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_1].prerequisites, tech_aluminium_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_1].prerequisites, tech_zinc_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_1].prerequisites, tech_silver_smelting_1)
 data_technology[tech_advanced_chemistry_1].effects =
 {
     {type = unlock_recipe, recipe = electrolyser_2},
@@ -2355,7 +2377,16 @@ data_technology[tech_advanced_chemistry_1].effects =
     {type = unlock_recipe, recipe = advanced_chemical_plant_1},
     {type = unlock_recipe, recipe = methanol_angels},
     {type = unlock_recipe, recipe = formaldehyde_angels},
-    {type = unlock_recipe, recipe = catalyst_green}
+    {type = unlock_recipe, recipe = zeolite},
+    {type = unlock_recipe, recipe = active_acidic_zeolite},
+    {type = unlock_recipe, recipe = catalyst_carrier},
+    {type = unlock_recipe, recipe = catalyst_iron},
+    {type = unlock_recipe, recipe = catalyst_nickel},
+    {type = unlock_recipe, recipe = catalyst_silver},
+    {type = unlock_recipe, recipe = catalyst_zeolite},
+    {type = unlock_recipe, recipe = catalyst_Cu_Zn_Al},
+    {type = unlock_recipe, recipe = catalyst_Sn_zeolite},
+    {type = unlock_recipe, recipe = catalyst_Ni_zeolite}
 }
 
 data_technology[tech_advanced_chemistry_2].effects =
@@ -2368,36 +2399,37 @@ data_technology[tech_advanced_chemistry_2].effects =
     {type = unlock_recipe, recipe = oil_refinery_2},
     {type = unlock_recipe, recipe = separator_2},
     {type = unlock_recipe, recipe = styrene_angels},
-    {type = unlock_recipe, recipe = benzene_angels},
     {type = unlock_recipe, recipe = ethylbenzene_angels},
-    {type = unlock_recipe, recipe = butene_gas_from_butane_gas}
+    {type = unlock_recipe, recipe = butene_gas_from_butane_gas},
+    {type = unlock_recipe, recipe = catalyst_Zn_zeolite}
 }
 
-table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = lubricant})
-table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = lubricant_from_naphtha})
-table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = methane_from_ethane})
-table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = methane_and_propene_from_butane})
-table.insert(data_technology[tech_advanced_chemistry_3].effects, {type = unlock_recipe, recipe = ethane_and_ethylene_from_butane})
-
-data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3, tech_sulfur_processing_3}
-data_technology[tech_advanced_chemistry_4].effects =
+table.insert(data_technology[tech_advanced_chemistry_3].prerequisites, tech_aluminium_smelting_2)
+table.insert(data_technology[tech_advanced_chemistry_3].prerequisites, tech_cobalt_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_3].prerequisites, tech_titanium_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_3].prerequisites, tech_potassium_processing_1)
+data_technology[tech_advanced_chemistry_3].effects =
 {
-    {type = unlock_recipe, recipe = electrolyser_4},
-    {type = unlock_recipe, recipe = air_filter_4},
-    {type = unlock_recipe, recipe = liquifier_4},
-    {type = unlock_recipe, recipe = chemical_plant_4},
-    {type = unlock_recipe, recipe = advanced_chemical_plant_3},
-    {type = unlock_recipe, recipe = gas_refinery_3},
-    {type = unlock_recipe, recipe = advanced_gas_refinery_2},
-    {type = unlock_recipe, recipe = oil_refinery_3},
-    {type = unlock_recipe, recipe = separator_3},
-    {type = unlock_recipe, recipe = steam_cracker_3},
-    {type = unlock_recipe, recipe = nitrous_acid},
-    {type = unlock_recipe, recipe = nitric_acid_3}
+    {type = unlock_recipe, recipe = condensates_refining},
+    {type = unlock_recipe, recipe = mineral_oil_catalyst},
+    {type = unlock_recipe, recipe = lubricant_from_naphtha},
+    {type = unlock_recipe, recipe = methane_from_ethane},
+    {type = unlock_recipe, recipe = methane_and_propene_from_butane},
+    {type = unlock_recipe, recipe = ethane_and_ethylene_from_butane},
+    {type = unlock_recipe, recipe = polyethylene},
+    {type = unlock_recipe, recipe = catalyst_Fe_K_Cu},
+    {type = unlock_recipe, recipe = catalyst_K_Al},
+    {type = unlock_recipe, recipe = titanium_catalyst_carrier},
+    {type = unlock_recipe, recipe = titanium_catalyst_cobalt}
 }
 
+data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3, tech_sulfur_processing_3, tech_platinum_smelting_1, tech_stainless_steel_smelting}
+
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_potassium_processing_2)
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_gold_smelting_3)
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_molybdenum_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_rhenium_smelting_1)
 table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_stone_smelting_4)
-table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_potassium_processing)
 data_technology[tech_advanced_chemistry_5].effects =
 {
     {type = unlock_recipe, recipe = advanced_chemical_plant_4},
@@ -2406,20 +2438,24 @@ data_technology[tech_advanced_chemistry_5].effects =
     {type = unlock_recipe, recipe = oil_refinery_4},
     {type = unlock_recipe, recipe = separator_4},
     {type = unlock_recipe, recipe = steam_cracker_4},
-    {type = unlock_recipe, recipe = catalyst_yellow},
+    {type = unlock_recipe, recipe = benzene_angels},
+    {type = unlock_recipe, recipe = nitrogen_oxide_I_gas},
     {type = unlock_recipe, recipe = phenol},
     {type = unlock_recipe, recipe = acetone_angels},
-    {type = unlock_recipe, recipe = cumene_process},
-    {type = unlock_recipe, recipe = bisphenol_a},
     {type = unlock_recipe, recipe = calcium_sulfate_angels},
     {type = unlock_recipe, recipe = calcium_oxide_from_calcium_hydroxide},
     {type = unlock_recipe, recipe = calcium_cyanamide},
     {type = unlock_recipe, recipe = calcium_hydroxide_from_calcium_cyanamide},
     {type = unlock_recipe, recipe = calcium_carbonate_from_calcium_cyanamide},
     {type = unlock_recipe, recipe = calcium_carbonate_from_calcium_hydroxide_solution},
+    {type = unlock_recipe, recipe = calcium_acetate},
     {type = unlock_recipe, recipe = methane_from_acetylene_gas},
     {type = unlock_recipe, recipe = ethane_from_acetylene_gas},
-    {type = unlock_recipe, recipe = chloroethane_from_acetylene_gas}
+    {type = unlock_recipe, recipe = chloroethane_from_acetylene_gas},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Al},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Au_C},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Mo_Re_zeolite}
 }
 
 table.insert(data_technology[tech_advanced_chemistry_6].prerequisites, tech_molybdenum_rhenium_processing)
@@ -2429,7 +2465,7 @@ table.insert(data_technology[tech_advanced_chemistry_7].prerequisites, tech_adva
 data_technology[tech_explosives_2].prerequisites = {explosives, tech_bio_processing_green, military_science_pack}
 data_technology[tech_explosives_2].effects =
 {
-    {type = unlock_recipe, recipe = chlorine_oxide_gas},
+    {type = unlock_recipe, recipe = chlorine_oxide_I_gas},
     {type = unlock_recipe, recipe = hypochlorous_acid},
     {type = unlock_recipe, recipe = glycerol_dichlorohydrin},
     {type = unlock_recipe, recipe = glycerol_angels},
@@ -2457,6 +2493,14 @@ data_technology[plutonium_fuel_angels].prerequisites = {tech_deuterium_power, ro
 data_technology[tech_plastic_1].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
 data_technology[tech_plastic_2].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
 data_technology[tech_plastic_3].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
+data_technology[tech_plastic_3].prerequisites = {tech_plastic_2, tech_advanced_chemistry_4}
+data_technology[tech_plastic_3].unit.ingredients =
+{
+    {automation_science_pack, 1},
+    {logistic_science_pack, 1},
+    {chemical_science_pack, 1},
+    {production_science_pack, 1}
+}
 
 data_technology[tech_resin_1].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 225, 155}, {230, 205, 140}, {200, 180, 120}})
 data_technology[tech_resin_2].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 225, 155}, {230, 205, 140}, {200, 180, 120}})
@@ -2500,7 +2544,9 @@ data_technology[tech_bio_processing_green].effects =
     {type = unlock_recipe, recipe = calcium_carbonate_angels},
     {type = unlock_recipe, recipe = calcium_oxide},
     {type = unlock_recipe, recipe = sodium_carbonate_algae_brown},
-    {type = unlock_recipe, recipe = sodium_carbonate_solution}
+    {type = unlock_recipe, recipe = sodium_carbonate_solution},
+    {type = unlock_recipe, recipe = iodine_gas},
+    {type = unlock_recipe, recipe = hydrogen_iodide_gas}
 }
 table.insert(data_technology[tech_bio_processing_green].unit.ingredients, {logistic_science_pack, 1})
 
@@ -2517,8 +2563,9 @@ data_technology[tech_bio_processing_red].effects =
 table.insert(data_technology[tech_bio_processing_red].unit.ingredients, {chemical_science_pack, 1})
 
 data_technology[tech_bio_processing_blue].prerequisites = {tech_bio_processing_red, tech_titanium_processing, tech_stone_smelting_3}
-table.insert(data_technology[tech_bio_processing_blue].effects, {type = unlock_recipe, recipe = iodine_gas})
 table.insert(data_technology[tech_bio_processing_blue].unit.ingredients, {production_science_pack, 1})
+
+table.insert(data_technology["angels-bio-wood-processing-2"].effects, {type = unlock_recipe, recipe = activated_carbon_2})
 
 data_technology["angels-bio-processing-alien-1"].prerequisites = {"angels-bio-refugium-fish-1", tech_bio_processing_green, tech_chlorine_processing_1}
 
@@ -2558,6 +2605,18 @@ table.insert(data_technology[tech_bio_pressing_2].effects, {type = unlock_recipe
 table.insert(data_technology[tech_bio_temperate_farming_5].prerequisites, tech_molybdenum_rhenium_processing)
 table.insert(data_technology[tech_bio_swamp_farming_5].prerequisites, tech_molybdenum_rhenium_processing)
 table.insert(data_technology[tech_bio_desert_farming_5].prerequisites, tech_molybdenum_rhenium_processing)
+
+data_technology["angels-bio-plastic-1"].effects =
+{
+    {type = unlock_recipe, recipe = sulfur_dichloride_liquid},
+    {type = unlock_recipe, recipe = thionyl_chloride_liquid},
+    {type = unlock_recipe, recipe = sodium_acetate},
+    {type = unlock_recipe, recipe = acetyl_chloride_liquid},
+    {type = unlock_recipe, recipe = acetic_anhydride_2},
+    {type = unlock_recipe, recipe = cellulose_diacetate},
+    {type = unlock_recipe, recipe = cellulose_triacetate},
+    {type = unlock_recipe, recipe = bio_liquid_plastic_1}
+}
 
 -- ANGELS BIOPROCESSING ANIMALIS
 data_technology[tech_bio_refugium_fish_2].effects =

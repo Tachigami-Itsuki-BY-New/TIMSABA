@@ -78,10 +78,17 @@ TIMSABA.functions.create_items
     -- CASTING
     {
         localised_description = show_formula and {chemical_formula, "U-238"} or nil,
+        name = uranium_238_roll,
+        subgroup = is_uranium_casting,
+        icon = graphics_uranium .. uranium_238_roll .. ".png",
+        order = b
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "U-238"} or nil,
         name = uranium_238_plate,
         subgroup = is_uranium_casting,
         icon = graphics_uranium .. uranium_238_plate .. ".png",
-        order = b
+        order = c
     }
 })
 
@@ -124,8 +131,10 @@ TIMSABA.barreling.add_gas(uranium_fluoride_VI_gas)
 TIMSABA.barreling.add_dangerous_fluid(uranyl_sulfate_solution)
 
 -- RECIPE
-uranium_fluoride_VI_gas_2 = "uranium-fluoride-VI-gas-2"
-uranium_fluoride_VI_gas_3 = "uranium-fluoride-VI-gas-3"
+uranium_fluoride_VI_gas_2 = uranium_fluoride_VI_gas .. "-2"
+uranium_fluoride_VI_gas_3 = uranium_fluoride_VI_gas .. "-3"
+uranium_238_roll_2 = uranium_238_roll .. "-2"
+uranium_238_plate_2 = uranium_238_plate .. "-2"
 TIMSABA.functions.create_recipes
 ({
     -- SMELTING
@@ -137,7 +146,8 @@ TIMSABA.functions.create_recipes
         order = b,
         ingredients = {{type = item, name = uranium_ore, amount = 4}},
         results = {{type = item, name = uranium_processed, amount = 4}},
-        main_product = uranium_processed
+        main_product = uranium_processed,
+        crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("U")
     },
     {
         name = uranium_pellet,
@@ -304,15 +314,66 @@ TIMSABA.functions.create_recipes
         main_product = uranium_238_molten
     },
     {
+        name = uranium_238_roll,
+        categories = {angels_strand_casting_3},
+        subgroup = is_uranium_casting,
+        icons = TWO_I(uranium_238_molten, uranium_238_roll, number_1),
+        order = b,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = fluid, name = uranium_238_molten, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = uranium_238_roll, amount = 8},
+            {type = fluid, name = steam, amount = 120} -- 240
+        },
+        main_product = uranium_238_roll
+    },
+    {
+        localised_name = {"item-name." .. uranium_238_roll},
+        name = uranium_238_roll_2,
+        categories = {angels_strand_casting_4},
+        subgroup = is_uranium_casting,
+        icons = TWO_I(uranium_238_molten, uranium_238_roll, number_2),
+        order = b_a,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = fluid, name = uranium_238_molten, amount = 240},
+            {type = fluid, name = coolant, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = uranium_238_roll, amount = 16},
+            {type = fluid, name = coolant_used, amount = 120} -- 240
+        },
+        main_product = uranium_238_roll
+    },
+    {
         name = uranium_238_plate,
         categories = {angels_casting_3},
         subgroup = is_uranium_casting,
         icons = TWO_I(uranium_238_molten, uranium_238_plate),
-        order = b,
+        order = c,
         allow_productivity = true,
         allow_quality = true,
-        -- U-238(molten) --> U-238(plate)
         ingredients = {{type = fluid, name = uranium_238_molten, amount = 60}},
+        results = {{type = item, name = uranium_238_plate, amount = 4}},
+        main_product = uranium_238_plate
+    },
+    {
+        localised_name = {"item-name." .. uranium_238_plate},
+        name = uranium_238_plate_2,
+        categories = {advanced_crafting},
+        subgroup = is_uranium_casting,
+        icons = TWO_I(uranium_238_roll, uranium_238_plate),
+        order = c_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = item, name = uranium_238_roll, amount = 1}},
         results = {{type = item, name = uranium_238_plate, amount = 4}},
         main_product = uranium_238_plate
     }
@@ -320,14 +381,14 @@ TIMSABA.functions.create_recipes
 
 -- URANIUM 235
 local uranium_fluoride_VI_235_gas_ = "uranium-fluoride-VI-235-gas-"
-uranium_fluoride_VI_235_gas_20pc = "uranium-fluoride-VI-235-gas-20pc"
-uranium_fluoride_VI_235_gas_35pc = "uranium-fluoride-VI-235-gas-35pc"
-uranium_fluoride_VI_235_gas_45pc = "uranium-fluoride-VI-235-gas-45pc"
-uranium_fluoride_VI_235_gas_55pc = "uranium-fluoride-VI-235-gas-55pc"
-uranium_fluoride_VI_235_gas_65pc = "uranium-fluoride-VI-235-gas-65pc"
-uranium_fluoride_VI_235_gas_70pc = "uranium-fluoride-VI-235-gas-70pc"
-uranium_fluoride_VI_235_gas_75pc = "uranium-fluoride-VI-235-gas-75pc"
-uranium_fluoride_VI_235_gas_80pc = "uranium-fluoride-VI-235-gas-80pc"
+uranium_fluoride_VI_235_gas_20pc = uranium_fluoride_VI_235_gas_ .. "20pc"
+uranium_fluoride_VI_235_gas_35pc = uranium_fluoride_VI_235_gas_ .. "35pc"
+uranium_fluoride_VI_235_gas_45pc = uranium_fluoride_VI_235_gas_ .. "45pc"
+uranium_fluoride_VI_235_gas_55pc = uranium_fluoride_VI_235_gas_ .. "55pc"
+uranium_fluoride_VI_235_gas_65pc = uranium_fluoride_VI_235_gas_ .. "65pc"
+uranium_fluoride_VI_235_gas_70pc = uranium_fluoride_VI_235_gas_ .. "70pc"
+uranium_fluoride_VI_235_gas_75pc = uranium_fluoride_VI_235_gas_ .. "75pc"
+uranium_fluoride_VI_235_gas_80pc = uranium_fluoride_VI_235_gas_ .. "80pc"
 local function create_fluid_uranium_fluoride_VI_235_gas(percent, order)
     TIMSABA.functions.create_fluids
     ({
@@ -358,10 +419,14 @@ TIMSABA.functions.create_recipes
         categories = {angels_centrifuging_3},
         subgroup = is_uranium_235,
         order = a,
-        allow_productivity = true,
-        energy_required = 16, -- UF₆(g)(234/235/238) --> UF₆-235(g)(20%)
+        energy_required = 32, -- UF₆(g)(234/235/238) --> UF₆-235(g)(20%) + UF₄-238(s) + F₂(g)
         ingredients = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 960}},
-        results = {{type = fluid, name = uranium_fluoride_VI_235_gas_20pc, amount = 120, independent_probability = 0.448}},
+        results =
+        {
+            {type = fluid, name = uranium_fluoride_VI_235_gas_20pc, amount = 240, shared_probability = {min = 0.000, max = 0.448}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.448, max = 1.000}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.448, max = 1.000}}
+        },
         main_product = uranium_fluoride_VI_235_gas_20pc
     },
     {
@@ -370,12 +435,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = b,
         energy_required = 32, -- 8UF₆-235(g)(20%) --> 4-5UF₆-235(g)(35%) + 3-4UF₄-238(s) + 3-4F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_20pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_20pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_35pc, amount_min = 60, amount_max = 75},
-            {type = item, name = uranium_fluoride_IV_238, amount_min = 3, amount_max = 4},
-            {type = fluid, name = fluorine, amount_min = 45, amount_max = 60}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_35pc, amount = 240, shared_probability = {min = 0.000, max = 0.571428571}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.571428571, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.571428571, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_35pc
     },
@@ -385,12 +450,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = c,
         energy_required = 32, -- 8UF₆-235(g)(35%) --> 6UF₆-235(g)(45%) + 2UF₄-238(s) + 2F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_35pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_35pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_45pc, amount = 90},
-            {type = item, name = uranium_fluoride_IV_238, amount = 2},
-            {type = fluid, name = fluorine, amount = 30}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_45pc, amount = 240, shared_probability = {min = 0.000, max = 0.777777778}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.777777778, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.777777778, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_45pc
     },
@@ -400,12 +465,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = d,
         energy_required = 32, -- 8UF₆-235(g)(45%) --> 6-7UF₆-235(g)(55%) + 1-2UF₄-238(s) + 1-2F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_45pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_45pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_55pc, amount_min = 90, amount_max = 105},
-            {type = item, name = uranium_fluoride_IV_238, amount_min = 1, amount_max = 2},
-            {type = fluid, name = fluorine, amount_min = 15, amount_max = 30}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_55pc, amount = 240, shared_probability = {min = 0.000, max = 0.818181818}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.818181818, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.818181818, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_55pc
     },
@@ -415,12 +480,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = e,
         energy_required = 32, -- 8UF₆-235(g)(55%) --> 6-7UF₆-235(g)(65%) + 1-2UF₄-238(s) + 1-2F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_55pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_55pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_65pc, amount_min = 90, amount_max = 105},
-            {type = item, name = uranium_fluoride_IV_238, amount_min = 1, amount_max = 2},
-            {type = fluid, name = fluorine, amount_min = 15, amount_max = 30}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_65pc, amount = 240, shared_probability = {min = 0.000, max = 0.846153846}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.846153846, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.846153846, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_65pc
     },
@@ -430,12 +495,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = f,
         energy_required = 32, -- 8UF₆-235(g)(65%) --> 7-8UF₆-235(g)(70%) + 0-1UF₄-238(s) + 0-1F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_65pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_65pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_70pc, amount_min = 105, amount_max = 120},
-            {type = item, name = uranium_fluoride_IV_238, amount_min = 0, amount_max = 1},
-            {type = fluid, name = fluorine, amount_min = 0, amount_max = 15}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_70pc, amount = 240, shared_probability = {min = 0.000, max = 0.928571429}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.928571429, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.928571429, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_70pc
     },
@@ -445,12 +510,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = g,
         energy_required = 32, -- 8UF₆-235(g)(70%) --> 7-8UF₆-235(g)(75%) + 0-1UF₄-238(s) + 0-1F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_70pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_70pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_75pc, amount_min = 105, amount_max = 120},
-            {type = item, name = uranium_fluoride_IV_238, amount_min = 0, amount_max = 1},
-            {type = fluid, name = fluorine, amount_min = 0, amount_max = 15}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_75pc, amount = 240, shared_probability = {min = 0.000, max = 0.933333333}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.933333333, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.933333333, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_75pc
     },
@@ -460,12 +525,12 @@ TIMSABA.functions.create_recipes
         subgroup = is_uranium_235,
         order = h,
         energy_required = 32, -- 8UF₆-235(g)(75%) --> 7-8UF₆-235(g)(80%) + 0-1UF₄-238(s) + 0-1F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_75pc, amount = 120}},
+        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_75pc, amount = 240}},
         results =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_80pc, amount_min = 105, amount_max = 120},
-            {type = item, name = uranium_fluoride_IV_238, amount_min = 0, amount_max = 1},
-            {type = fluid, name = fluorine, amount_min = 0, amount_max = 15}
+            {type = fluid, name = uranium_fluoride_VI_235_gas_80pc, amount = 240, shared_probability = {min = 0.000, max = 0.937500000}},
+            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.937500000, max = 1.0}},
+            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.937500000, max = 1.0}}
         },
         main_product = uranium_fluoride_VI_235_gas_80pc
     },

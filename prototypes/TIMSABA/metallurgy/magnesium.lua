@@ -165,7 +165,8 @@ TIMSABA.functions.create_recipes
         order = b,
         ingredients = {{type = item, name = magnesium_ore, amount = 4}},
         results = {{type = item, name = magnesium_processed, amount = 4}},
-        main_product = magnesium_processed
+        main_product = magnesium_processed,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(magnesium_molten)
     },
     {
         name = magnesium_pellet,

@@ -70,7 +70,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = FOUR_R_I(nitrogen_trifluoride_liquefied, fluorine, nil, nitrogen_angels),
         order = d_a,
-        energy_required = 8, -- 2NF₃(l) -electrode/electrolys-> 3F₂ + N₂ 
+        energy_required = 8, -- 2NF₃(l) --> 3F₂(g) + N₂(g)
         ingredients =
         {
             {type = fluid, name = nitrogen_trifluoride_liquefied, amount = 240},
@@ -80,8 +80,8 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = fluorine, amount = 360},
             {type = fluid, name = nitrogen_angels, amount = 120},
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = fluorine
     }
@@ -132,7 +132,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = TWO_D_I(chloroform_liquid, hydrogen_fluoride_angels, difluorochloromethane_gas, hydrogen_chloride_angels),
         order = d,
-        -- CHCl₃ + 2HF -SbCl₅-> CHClF₂ + 2HCl
+        -- CHCl₃(l) + 2HF(g) -SbCl₅(l)-> CHClF₂(g) + 2HCl(g)
         ingredients =
         {
             {type = fluid, name = chloroform_liquid, amount = 60},
@@ -153,7 +153,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = THREE_R_I(difluorochloromethane_gas, tetrafluoroethylene_gas, hydrogen_chloride_angels),
         order = e,
-        -- 2CHClF₂ --> C₂F₄ + 2HCl
+        -- 2CHClF₂(g) --> C₂F₄(g) + 2HCl(g)
         ingredients = {{type = fluid, name = difluorochloromethane_gas, amount = 60}},
         results =
         {
@@ -168,7 +168,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = TWO_I(tetrafluoroethylene_gas, hexafluoropropylene_gas),
         order = f,
-        -- 3C₂F₄ --> 2C₃F₆
+        -- 3C₂F₄(g) --> 2C₃F₆(g)
         ingredients = {{type = fluid, name = tetrafluoroethylene_gas, amount = 90}},
         results = {{type = fluid, name = hexafluoropropylene_gas, amount = 60}},
         main_product = hexafluoropropylene_gas
@@ -179,18 +179,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = THREE_I(hexafluoropropylene_gas, oxygen_angels, hexafluoropropylene_oxide_gas),
         order = g,
-        -- 2C₃F₆ + O₂ -cat-> 2C₃F₆O
+        -- 2C₃F₆(g) + O₂(g) -cat-> 2C₃F₆O(g)
         ingredients =
         {
             {type = fluid, name = hexafluoropropylene_gas, amount = 120},
             {type = fluid, name = oxygen_angels, amount = 60},
-            {type = item, name = catalyst_green, amount = 1}
+            {type = item, name = s_steel_catalyst_silver, amount = 1}
         },
         results =
         {
             {type = fluid, name = hexafluoropropylene_oxide_gas, amount = 120},
-            {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = s_steel_catalyst_silver, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = hexafluoropropylene_oxide_gas
     },
@@ -200,7 +200,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = THREE_I(hexafluoropropylene_oxide_gas, hexafluoropropylene_gas, fluoroketone_hot),
         order = h,
-        energy_required = 8, -- C₃F₆O + C₃F₆ --> C₆F₁₂O
+        energy_required = 8, -- C₃F₆O(g) + C₃F₆(g) --> C₆F₁₂O(l)
         ingredients =
         {
             {type = fluid, name = hexafluoropropylene_oxide_gas, amount = 60},
@@ -261,19 +261,19 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_recipe,
         icons = TWO_D_I(nitrobenzene_liquid, hydrogen_angels, aniline_liquid, water_purified_angels),
         order = h,
-        -- C₆H₅NO₂(l) + 3H₂(g) -cat(Ni/Pd)-> C₆H₇N(l) + 2H₂O(l)
+        -- C₆H₅NO₂(l) + 3H₂(g) -cat-> C₆H₇N(l) + 2H₂O(l)
         ingredients =
         {
             {type = fluid, name = nitrobenzene_liquid, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 180},
-            {type = item, name = catalyst_yellow, amount = 1}
+            {type = item, name = s_steel_catalyst_platinum, amount = 1}
         },
         results =
         {
             {type = fluid, name = aniline_liquid, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 60}, -- 120
-            {type = item, name = catalyst_yellow, amount = 1, independent_probability = 0.875},
-            {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+            {type = item, name = s_steel_catalyst_platinum, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = aniline_liquid
     },
@@ -281,14 +281,14 @@ TIMSABA.functions.create_recipes
         name = sodium_nitrite,
         categories = {angels_advanced_chemistry},
         subgroup = is_aquilo_recipe,
-        icons = THREE_D_I(sodium_carbonate_solution, nitrogen_monoxide_angels, nitrogen_dioxide_angels, sodium_nitrite, carbon_dioxide_angels, water_purified_angels),
+        icons = THREE_D_I(sodium_carbonate_solution, nitrogen_oxide_II_angels, nitrogen_oxide_IV_angels, sodium_nitrite, carbon_dioxide_angels, water_purified_angels),
         order = i,
         energy_required = 8, -- Na₂CO₃(aq) + NO(g) + NO₂(g) --> 2NaNO₂(s) + CO₂(g) + H₂O(l)
         ingredients =
         {
             {type = fluid, name = sodium_carbonate_solution, amount = 240},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 240}
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 240},
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 240}
         },
         results =
         {
@@ -323,13 +323,13 @@ TIMSABA.functions.create_recipes
         name = lactic_acid,
         categories = {angels_advanced_chemistry},
         subgroup = is_aquilo_recipe,
-        icons = THREE_D_I(acetaldehyde, hydrocyanic_acid, water_purified_angels, lactic_acid, nil, ammonia_angels),
+        icons = THREE_D_I(acetaldehyde, hydrogen_cyanide_gas, water_purified_angels, lactic_acid, nil, ammonia_angels),
         order = k,
-        -- C₂H₄O(l) + HCN(l) + H₂O(l) --> C₃H₆O₃(l) + NH₃(g)
+        -- C₂H₄O(l) + HCN(g) + H₂O(l) --> C₃H₆O₃(l) + NH₃(g)
         ingredients =
         {
             {type = fluid, name = acetaldehyde, amount = 120},
-            {type = fluid, name = hydrocyanic_acid, amount = 120},
+            {type = fluid, name = hydrogen_cyanide_gas, amount = 120},
             {type = fluid, name = water_purified_angels, amount = 240}
         },
         results =
@@ -345,7 +345,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_recipe,
         icons = TWO_D_I(lactic_acid, ethanol_angels, ethyl_lactate_liquid, water_purified_angels),
         order = l,
-        -- C₃H₆O₃(l) + C₂H₅OH(l) --> C₅H₁₀O₃(l) + H₂O(l)
+        -- C₃H₆O₃(l) + C₂H₆O(l) --> C₅H₁₀O₃(l) + H₂O(l)
         ingredients =
         {
             {type = fluid, name = lactic_acid, amount = 60},

@@ -250,6 +250,12 @@ if mods[hyarion_mods] then
     data_recipe[nanoscale_lens].subgroup = is_hyarion_recipe_other
     data_recipe[nanoscale_lens].order = b
     data_recipe[nanoscale_lens].energy_required = 4
+    data_recipe[nanoscale_lens].ingredients =
+    {
+        {type = item, name = polished_diamond_bob, amount = 1},
+        {type = item, name = glass_bob, amount = 1},
+        {type = fluid, name = polishing_compound_hyarion, amount = 15}
+    }
 
     local ruby_laser = "planetaris-ruby-laser"
     data_item[ruby_laser].subgroup = is_hyarion_recipe_other
@@ -381,20 +387,20 @@ if mods[hyarion_mods] then
     data_recipe[carbon_nanotube_hyarion].subgroup = is_hyarion_recipe_other
     data_recipe[carbon_nanotube_hyarion].icons = THREE_R_I(methane_angels, carbon_nanotube, hydrogen_angels)
     data_recipe[carbon_nanotube_hyarion].order = k
-    data_recipe[carbon_nanotube_hyarion].energy_required = 4 -- CH₄ -N₂/cat-> C + 2H₂
+    data_recipe[carbon_nanotube_hyarion].energy_required = 4 -- CH₄(g) -N₂(g)/cat-> C(s) + 2H₂(g)
     data_recipe[carbon_nanotube_hyarion].ingredients =
     {
         {type = fluid, name = methane_angels, amount = 30},
         {type = fluid, name = nitrogen_angels, amount = 30},
-        {type = item, name = catalyst_red, amount = 1}
+        {type = item, name = s_steel_catalyst_iron, amount = 1}
     }
     data_recipe[carbon_nanotube_hyarion].results =
     {
         {type = item, name = carbon_nanotube, amount = 2},
         {type = fluid, name = hydrogen_angels, amount = 60},
-        {type = fluid, name = nitrogen_angels, amount = 15}, -- 30
-        {type = item, name = catalyst_red, amount = 1, independent_probability = 0.875},
-        {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+        {type = fluid, name = nitrogen_angels, amount = 30},
+        {type = item, name = s_steel_catalyst_iron, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+        {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
     }
     data_recipe[carbon_nanotube_hyarion].main_product = carbon_nanotube
     data_recipe[carbon_nanotube_hyarion].surface_conditions = {{property = pressure, min = 8000, max = 8000}}

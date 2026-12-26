@@ -22,7 +22,10 @@ if mods[vesta_mods] then
                 {type = unlock_recipe, recipe = ammonium_hexachloroiridate_IV},
                 {type = unlock_recipe, recipe = iridium_powder},
                 {type = unlock_recipe, recipe = iridium_plate_mods},
-                {type = unlock_recipe, recipe = electrolyser_vesta}
+                {type = unlock_recipe, recipe = electrolyser_vesta},
+                {type = unlock_recipe, recipe = s_steel_catalyst_iridium},
+                {type = unlock_recipe, recipe = acetic_acid_from_catalyst},
+                {type = unlock_recipe, recipe = acetic_anhydride}
             },
             research_trigger = {type = craft_item, item = iridium_ore}
         },
@@ -37,6 +40,7 @@ if mods[vesta_mods] then
             effects =
             {
                 {type = unlock_recipe, recipe = iridium_processed},
+                {type = unlock_recipe, recipe = iridium_oxide_IV},
                 {type = unlock_recipe, recipe = sodium_iridate_IV},
                 {type = unlock_recipe, recipe = sodium_hexachloroiridate_IV_solution_2},
                 {type = unlock_recipe, recipe = sodium_hexachloroiridate_IV_solution_3}

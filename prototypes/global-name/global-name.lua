@@ -331,6 +331,7 @@ angels_bio_butchery = "angels-bio-butchery"
 angels_seed_extractor = "angels-seed-extractor"
 angels_bio_processor = "angels-bio-processor"
 angels_arboretum = "angels-arboretum"
+angels_bio_refugium_fish = "angels-bio-refugium-fish"
 moshine_data_processing = "data-processing"
 arig_water_production = "water-production"
 hyarion_polishing = "polishing"
@@ -360,7 +361,7 @@ q = "q" q_a = "q-a" q_b = "q-b" q_c = "q-c" q_d = "q-d" q_e = "q-e" q_f = "q-f" 
 r = "r" r_a = "r-a" r_b = "r-b" r_c = "r-c" r_d = "r-d" r_e = "r-e" r_f = "r-f" r_g = "r-g"
 s = "s" s_a = "s-a" s_b = "s-b" s_c = "s-c" s_d = "s-d" s_e = "s-e" s_f = "s-f" s_g = "s-g"
 t = "t" t_a = "t-a" t_b = "t-b" t_c = "t-c" t_d = "t-d" t_e = "t-e" t_f = "t-f" t_g = "t-g"
-u = "u" u_a = "u-a" u_b = "u-b" u_c = "u-c" u_d = "u-d" u_e = "u-e" u_f = "u-f" u_g = "u-g"
+u = "u" u_a = "u-a" u_b = "u-b" u_c = "u-c" u_d = "u-d" u_e = "u-e" u_f = "u-f" u_g = "u-g" u_h = "u-h"
 v = "v" v_a = "v-a" v_b = "v-b" v_c = "v-c" v_d = "v-d" v_e = "v-e" v_f = "v-f" v_g = "v-g"
 w = "w" w_a = "w-a" w_b = "w-b" w_c = "w-c" w_d = "w-d" w_e = "w-e" w_f = "w-f" w_g = "w-g"
 x = "x" x_a = "x-a" x_b = "x-b" x_c = "x-c" x_d = "x-d" x_e = "x-e" x_f = "x-f" x_g = "x-g" x_h = "x-h" x_i = "x-i" x_j = "x-j" x_k = "x-k" x_l = "x-l" x_m = "x-m"
@@ -464,3 +465,19 @@ pollution_create = "pollution-create"
 quality = "quality"
 agricultural = "angels-bio-yield"
 ai_speed = "ai-speed" -- Moshine
+
+-- TINTS
+tint_green = {r = 000 / 255, g = 255 / 255, b = 000 / 255, a = 1}
+tint_orange = {r = 232 / 255, g = 139 / 255, b = 000 / 255, a = 1}
+tint_red = {r = 244 / 255, g = 008 / 255, b = 000 / 255, a = 1}
+tint_blue = {r = 000 / 255, g = 067 / 255, b = 237 / 255, a = 1}
+tint_purple = {r = 163 / 255, g = 032 / 255, b = 235 / 255, a = 1}
+tint_brown = {r = 139 / 255, g = 069 / 255, b = 019 / 255, a = 1}
+tint_white = {r = 255 / 255, g = 255 / 255, b = 255 / 255, a = 1}
+tint_black = {r = 000 / 255, g = 000 / 255, b = 000 / 255, a = 1}
+tint_turquoise = {r = 000 / 255, g = 255 / 255, b = 128 / 255, a = 1}
+tint_yellow = {r = 255 / 255, g = 240 / 255, b = 000 / 255, a = 1}
+
+tint_compost = {r = 071 / 255, g = 052 / 255, b = 040 / 255, a = 1}
+tint_fertilizer = {r = 028 / 255, g = 060 / 255, b = 067 / 255, a = 1}
+tint_fertilizer_alien = {r = 099 / 255, g = 010 / 255, b = 072 / 255, a = 1}

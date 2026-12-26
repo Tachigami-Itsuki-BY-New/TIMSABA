@@ -5,7 +5,7 @@ if mods[aegis_bellicos_mods] then
     local replace_prototypes =
     {
         [beryllium_plate_hyarion] = beryllium_plate,
-        [beryllium_oxide_mods] = beryllium_oxide,
+        [beryllium_oxide_mods] = beryllium_chloride_gas,
         [beryllium_gear] = beryllium_bronze_gear_wheel,
         [copper_beryllium_plate] = beryllium_bronze_plate
     }

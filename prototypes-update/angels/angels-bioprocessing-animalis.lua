@@ -8,6 +8,7 @@ TIMSABA.barreling.add_simple_fluid(water_for_fish)
 data_recipe[water_for_fish].subgroup = is_bio_fish_breeding
 data_recipe[water_for_fish].icons = THREE_I(water, water_saline_angels, water_for_fish)
 data_recipe[water_for_fish].order = a
+data_recipe[water_for_fish].energy_required = 4
 data_recipe[water_for_fish].ingredients[1].amount = 60
 data_recipe[water_for_fish].ingredients[2].amount = 60
 data_recipe[water_for_fish].results[1].amount = 120
@@ -37,7 +38,6 @@ data_fluid[fish_oil].order = f
 TIMSABA.barreling.add_simple_fluid(fish_oil)
 
 -- FISH
-local is_bio_fish = "angels-bio-fish"
 data_item_subgroup[is_bio_fish].order = b
 
 data_capsule[factorian_fish].subgroup = is_bio_fish
@@ -45,10 +45,6 @@ data_capsule[factorian_fish].order = a
 data_capsule[factorian_fish].stack_size = 200
 data_capsule[factorian_fish].spoil_ticks = 3 * hour
 TIMSABA.void.freezing_organics(factorian_fish)
-data_recipe[factorian_fish].subgroup = is_bio_fish
-data_recipe[factorian_fish].order = a
-data_recipe[factorian_fish].energy_required = 64
-data_recipe[factorian_fish].results[1].reset_freshness_on_craft = true
 
 data_capsule[levac_fish].subgroup = is_bio_fish
 data_capsule[levac_fish].order = b
@@ -59,12 +55,18 @@ TIMSABA.void.freezing_organics(levac_fish)
 data_recipe[levac_fish].subgroup = is_bio_fish
 data_recipe[levac_fish].order = b
 data_recipe[levac_fish].energy_required = 64
-data_recipe[levac_fish].ingredients[3].amount = 30
-data_recipe[levac_fish].ingredients[4].amount = 120
-data_recipe[levac_fish].results[1].amount_min = 4
-data_recipe[levac_fish].results[1].amount_max = 8
-data_recipe[levac_fish].results[1].reset_freshness_on_craft = true
-data_recipe[levac_fish].results[2].amount = 120
+data_recipe[levac_fish].ingredients =
+{
+    {type = item, name = algae_brown, amount = 2},
+    {type = item, name = levac_fish, amount = 2},
+    {type = fluid, name = nutrient_pulp, amount = 30},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
+data_recipe[levac_fish].results =
+{
+    {type = item, name = levac_fish, amount = 4, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240, ignored_by_productivity = 240}
+}
 
 data_capsule[dorflurp_jellyfish].subgroup = is_bio_fish
 data_capsule[dorflurp_jellyfish].order = c
@@ -75,12 +77,18 @@ TIMSABA.void.freezing_organics(dorflurp_jellyfish)
 data_recipe[dorflurp_jellyfish].subgroup = is_bio_fish
 data_recipe[dorflurp_jellyfish].order = c
 data_recipe[dorflurp_jellyfish].energy_required = 64
-data_recipe[dorflurp_jellyfish].ingredients[3].amount = 30
-data_recipe[dorflurp_jellyfish].ingredients[4].amount = 120
-data_recipe[dorflurp_jellyfish].results[1].amount_min = 4
-data_recipe[dorflurp_jellyfish].results[1].amount_max = 8
-data_recipe[dorflurp_jellyfish].results[1].reset_freshness_on_craft = true
-data_recipe[dorflurp_jellyfish].results[2].amount = 120
+data_recipe[dorflurp_jellyfish].ingredients =
+{
+    {type = item, name = algae_green, amount = 2},
+    {type = item, name = dorflurp_jellyfish, amount = 2},
+    {type = fluid, name = nutrient_pulp, amount = 30},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
+data_recipe[dorflurp_jellyfish].results =
+{
+    {type = item, name = dorflurp_jellyfish, amount = 4, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240, ignored_by_productivity = 240}
+}
 
 data_capsule[santa_ray].subgroup = is_bio_fish
 data_capsule[santa_ray].order = d
@@ -91,12 +99,18 @@ TIMSABA.void.freezing_organics(santa_ray)
 data_recipe[santa_ray].subgroup = is_bio_fish
 data_recipe[santa_ray].order = d
 data_recipe[santa_ray].energy_required = 64
-data_recipe[santa_ray].ingredients[3].amount = 30
-data_recipe[santa_ray].ingredients[4].amount = 120
-data_recipe[santa_ray].results[1].amount_min = 4
-data_recipe[santa_ray].results[1].amount_max = 8
-data_recipe[santa_ray].results[1].reset_freshness_on_craft = true
-data_recipe[santa_ray].results[2].amount = 120
+data_recipe[santa_ray].ingredients =
+{
+    {type = item, name = raw_meat, amount = 2},
+    {type = item, name = santa_ray, amount = 2},
+    {type = fluid, name = nutrient_pulp, amount = 30},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
+data_recipe[santa_ray].results =
+{
+    {type = item, name = santa_ray, amount = 4, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240, ignored_by_productivity = 240}
+}
 
 -- FISH KEEPING
 local factorian_fish_keeping = "angels-fish-keeping-0"
@@ -104,13 +118,16 @@ data_recipe[factorian_fish_keeping].subgroup = is_bio_fish_petting
 data_recipe[factorian_fish_keeping].icons = TWO_I(factorian_fish, polluted_water_for_fish)
 data_recipe[factorian_fish_keeping].order = a
 data_recipe[factorian_fish_keeping].energy_required = 32
-data_recipe[factorian_fish_keeping].ingredients[2].amount = 30
-data_recipe[factorian_fish_keeping].ingredients[3].amount = 120
+data_recipe[factorian_fish_keeping].allow_productivity = false
+data_recipe[factorian_fish_keeping].ingredients =
+{
+    {type = item, name = factorian_fish, amount = 4},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
 data_recipe[factorian_fish_keeping].results =
 {
-    {type = item, name = factorian_fish, amount = 2, ignored_by_productivity = 2, ignored_by_stats = 2, reset_freshness_on_craft = true},
-    {type = item, name = factorian_fish, amount = 1, independent_probability = 0.5, ignored_by_productivity = 1, ignored_by_stats = 1, show_details_in_recipe_tooltip = false, reset_freshness_on_craft = true},
-    {type = fluid, name = polluted_water_for_fish, amount = 120}
+    {type = item, name = factorian_fish, amount = 2, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240}
 }
 
 local levac_fish_keeping = "angels-fish-keeping-1"
@@ -118,13 +135,16 @@ data_recipe[levac_fish_keeping].subgroup = is_bio_fish_petting
 data_recipe[levac_fish_keeping].icons = TWO_I(levac_fish, polluted_water_for_fish)
 data_recipe[levac_fish_keeping].order = b
 data_recipe[levac_fish_keeping].energy_required = 32
-data_recipe[levac_fish_keeping].ingredients[2].amount = 30
-data_recipe[levac_fish_keeping].ingredients[3].amount = 120
+data_recipe[levac_fish_keeping].allow_productivity = false
+data_recipe[levac_fish_keeping].ingredients =
+{
+    {type = item, name = levac_fish, amount = 4},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
 data_recipe[levac_fish_keeping].results =
 {
-    {type = item, name = levac_fish, amount = 3, ignored_by_productivity = 3, ignored_by_stats = 3, reset_freshness_on_craft = true},
-    {type = item, name = levac_fish, amount = 1, independent_probability = 0.75, ignored_by_productivity = 1, ignored_by_stats = 1, show_details_in_recipe_tooltip = false, reset_freshness_on_craft = true},
-    {type = fluid, name = polluted_water_for_fish, amount = 120}
+    {type = item, name = levac_fish, amount = 2, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240}
 }
 
 local dorflurp_jelly_fish_keeping = "angels-fish-keeping-2"
@@ -132,13 +152,16 @@ data_recipe[dorflurp_jelly_fish_keeping].subgroup = is_bio_fish_petting
 data_recipe[dorflurp_jelly_fish_keeping].icons = TWO_I(dorflurp_jellyfish, polluted_water_for_fish)
 data_recipe[dorflurp_jelly_fish_keeping].order = c
 data_recipe[dorflurp_jelly_fish_keeping].energy_required = 32
-data_recipe[dorflurp_jelly_fish_keeping].ingredients[2].amount = 30
-data_recipe[dorflurp_jelly_fish_keeping].ingredients[3].amount = 120
+data_recipe[dorflurp_jelly_fish_keeping].allow_productivity = false
+data_recipe[dorflurp_jelly_fish_keeping].ingredients =
+{
+    {type = item, name = dorflurp_jellyfish, amount = 4},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
 data_recipe[dorflurp_jelly_fish_keeping].results =
 {
-    {type = item, name = dorflurp_jellyfish, amount = 3, ignored_by_productivity = 3, ignored_by_stats = 3, reset_freshness_on_craft = true},
-    {type = item, name = dorflurp_jellyfish, amount = 1, independent_probability = 0.75, ignored_by_productivity = 1, ignored_by_stats = 1, show_details_in_recipe_tooltip = false, reset_freshness_on_craft = true},
-    {type = fluid, name = polluted_water_for_fish, amount = 120}
+    {type = item, name = dorflurp_jellyfish, amount = 2, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240}
 }
 
 local santa_ray_fish_keeping = "angels-fish-keeping-3"
@@ -146,31 +169,35 @@ data_recipe[santa_ray_fish_keeping].subgroup = is_bio_fish_petting
 data_recipe[santa_ray_fish_keeping].icons = TWO_I(santa_ray, polluted_water_for_fish)
 data_recipe[santa_ray_fish_keeping].order = d
 data_recipe[santa_ray_fish_keeping].energy_required = 32
-data_recipe[santa_ray_fish_keeping].ingredients[2].amount = 30
-data_recipe[santa_ray_fish_keeping].ingredients[3].amount = 120
+data_recipe[santa_ray_fish_keeping].allow_productivity = false
+data_recipe[santa_ray_fish_keeping].ingredients =
+{
+    {type = item, name = santa_ray, amount = 4},
+    {type = fluid, name = water_for_fish, amount = 240}
+}
 data_recipe[santa_ray_fish_keeping].results =
 {
-    {type = item, name = santa_ray, amount = 1, ignored_by_productivity = 1, ignored_by_stats = 1, reset_freshness_on_craft = true},
-    {type = fluid, name = polluted_water_for_fish, amount = 120}
+    {type = item, name = santa_ray, amount = 2, reset_freshness_on_craft = true},
+    {type = fluid, name = polluted_water_for_fish, amount = 240}
 }
 
 -- RAW MEAT from FISH
 data_item_subgroup["angels-bio-fish-butchery"].order = b_b
 
 data_recipe[raw_meat_from_factorian_fish].icons = TWO_I(factorian_fish, raw_meat)
-data_recipe[raw_meat_from_factorian_fish].energy_required = 8
+data_recipe[raw_meat_from_factorian_fish].energy_required = 4
 data_recipe[raw_meat_from_factorian_fish].results[1].reset_freshness_on_craft = true
 
 data_recipe[raw_meat_from_levac_fish].icons = TWO_I(levac_fish, raw_meat)
-data_recipe[raw_meat_from_levac_fish].energy_required = 8
+data_recipe[raw_meat_from_levac_fish].energy_required = 4
 data_recipe[raw_meat_from_levac_fish].results[1].reset_freshness_on_craft = true
 
 data_recipe[raw_meat_from_dorflurp_jelly_fish].icons = TWO_I(dorflurp_jellyfish, raw_meat)
-data_recipe[raw_meat_from_dorflurp_jelly_fish].energy_required = 8
+data_recipe[raw_meat_from_dorflurp_jelly_fish].energy_required = 4
 data_recipe[raw_meat_from_dorflurp_jelly_fish].results[1].reset_freshness_on_craft = true
 
 data_recipe[raw_meat_from_santa_ray_fish].icons = TWO_I(santa_ray, raw_meat)
-data_recipe[raw_meat_from_santa_ray_fish].energy_required = 8
+data_recipe[raw_meat_from_santa_ray_fish].energy_required = 4
 data_recipe[raw_meat_from_santa_ray_fish].results[1].reset_freshness_on_craft = true
 
 -- RAW FISH OIL
@@ -178,19 +205,20 @@ data_item_subgroup["angels-bio-processor-press-fish"].order = b_c
 
 local raw_fish_oil_from_factorian_fish = "angels-fish-pressing-0"
 data_recipe[raw_fish_oil_from_factorian_fish].icons = THREE_R_I(factorian_fish, fish_pulp, raw_fish_oil)
-data_recipe[raw_fish_oil_from_factorian_fish].energy_required = 16
+data_recipe[raw_fish_oil_from_factorian_fish].energy_required = 4
 data_recipe[raw_fish_oil_from_factorian_fish].results[1].amount = 240
 data_recipe[raw_fish_oil_from_factorian_fish].results[2].amount = 4
 data_recipe[raw_fish_oil_from_factorian_fish].results[2].reset_freshness_on_craft = true
 
 local raw_fish_oil_from_levac_fish = "angels-fish-pressing-1"
 data_recipe[raw_fish_oil_from_levac_fish].icons = THREE_R_I(levac_fish, fish_pulp, raw_fish_oil)
-data_recipe[raw_fish_oil_from_levac_fish].energy_required = 8
+data_recipe[raw_fish_oil_from_levac_fish].energy_required = 4
 data_recipe[raw_fish_oil_from_levac_fish].results[1].amount = 240
 data_recipe[raw_fish_oil_from_levac_fish].results[2].reset_freshness_on_craft = true
 
 local raw_fish_oil_from_dorflurp_jelly_fish = "angels-fish-pressing-2"
 data_recipe[raw_fish_oil_from_dorflurp_jelly_fish].icons = THREE_R_I(dorflurp_jellyfish, fish_pulp, raw_fish_oil)
+data_recipe[raw_fish_oil_from_dorflurp_jelly_fish].energy_required = 4
 data_recipe[raw_fish_oil_from_dorflurp_jelly_fish].results[1].amount = 120
 data_recipe[raw_fish_oil_from_dorflurp_jelly_fish].results[2].reset_freshness_on_craft = true
 
@@ -202,48 +230,49 @@ data_recipe[raw_fish_oil_from_santa_ray_fish].results[2].reset_freshness_on_craf
 
 local fish_oil_filtration_1 = "angels-liquid-raw-fish-oil-filtering-1"
 data_recipe[fish_oil_filtration_1].icons = TWO_D_I(raw_fish_oil, water_thermal_angels, fish_oil, mineral_oil_angels, number_1)
-data_recipe[fish_oil_filtration_1].energy_required = 4
-data_recipe[fish_oil_filtration_1].ingredients[1].amount = 120
-data_recipe[fish_oil_filtration_1].ingredients[2].amount = 60
+data_recipe[fish_oil_filtration_1].energy_required = 8
+data_recipe[fish_oil_filtration_1].ingredients[1].amount = 240
+data_recipe[fish_oil_filtration_1].ingredients[2].amount = 240
 data_recipe[fish_oil_filtration_1].results =
 {
-    {type = fluid, name = fish_oil, amount = 120},
-    {type = fluid, name = mineral_oil_angels, amount = 60},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = fish_oil, amount = 240},
+    {type = fluid, name = mineral_oil_angels, amount = 240},
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local fish_oil_filtration_2 = "angels-liquid-raw-fish-oil-filtering-2"
 data_recipe[fish_oil_filtration_2].icons = TWO_D_I(raw_fish_oil, water_thermal_angels, fish_oil, mineral_oil_angels, number_2)
-data_recipe[fish_oil_filtration_2].energy_required = 2
-data_recipe[fish_oil_filtration_2].ingredients[1].amount = 60
-data_recipe[fish_oil_filtration_2].ingredients[2].amount = 30
+data_recipe[fish_oil_filtration_2].energy_required = 8
+data_recipe[fish_oil_filtration_2].ingredients[1].amount = 240
+data_recipe[fish_oil_filtration_2].ingredients[2].amount = 240
 data_recipe[fish_oil_filtration_2].results =
 {
-    {type = fluid, name = fish_oil, amount = 60},
-    {type = fluid, name = mineral_oil_angels, amount = 30},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = fish_oil, amount = 240},
+    {type = fluid, name = mineral_oil_angels, amount = 240},
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local fish_oil_refining = "angels-liquid-fish-oil-refining"
 data_recipe[fish_oil_refining].categories = {chemistry}
 data_recipe[fish_oil_refining].icons = FOUR_R_I(fish_oil, fermentation_fluid, nil, lubricant)
-data_recipe[fish_oil_refining].ingredients[1].amount = 120
+data_recipe[fish_oil_refining].ingredients[1].amount = 60
 data_recipe[fish_oil_refining].results[1].amount = 30
 data_recipe[fish_oil_refining].results[2].amount = 60
 
 local advanced_fish_oil_refining = "angels-advanced-liquid-fish-oil-refining"
 data_recipe[advanced_fish_oil_refining].categories = {chemistry}
 data_recipe[advanced_fish_oil_refining].icons = FOUR_R_I(fish_oil, fermentation_fluid, nil, mineral_oil_angels)
-data_recipe[advanced_fish_oil_refining].ingredients[1].amount = 120
+data_recipe[advanced_fish_oil_refining].ingredients[1].amount = 60
 data_recipe[advanced_fish_oil_refining].results[1].amount = 60
 data_recipe[advanced_fish_oil_refining].results[2].amount = 30
 
 local fish_pulp_to_nutrient_pulp = "angels-fish-pulp-nutrients"
 data_recipe[fish_pulp_to_nutrient_pulp].icons = TWO_I(fish_pulp, nutrient_pulp)
-data_recipe[fish_pulp_to_nutrient_pulp].ingredients[1].amount = 4
-data_recipe[fish_pulp_to_nutrient_pulp].results[1].amount = 15
+data_recipe[fish_pulp_to_nutrient_pulp].energy_required = 4
+data_recipe[fish_pulp_to_nutrient_pulp].ingredients[1].amount = 16
+data_recipe[fish_pulp_to_nutrient_pulp].results[1].amount = 60
 
 -- PUFFER FLUID
 data_fluid[puffer_atmosphere].subgroup = is_bio_puffer_breeding
@@ -372,7 +401,12 @@ data_recipe[puffer_egg_shell_powder].subgroup = is_puffer_1
 data_recipe[puffer_egg_shell_powder].icons = TWO_I(puffer_egg_shell, puffer_egg_shell_powder)
 data_recipe[puffer_egg_shell_powder].order = z
 data_recipe[puffer_egg_shell_powder].ingredients[1].amount = 4
-data_recipe[puffer_egg_shell_powder].results[1].amount = 4
+data_recipe[puffer_egg_shell_powder].results =
+{
+    {type = item, name = puffer_egg_shell_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- PUFFER PUFFING
 local gaseous_puffer_puffing = "angels-puffer-puffing-1"
@@ -1049,7 +1083,12 @@ data_recipe[crystal_splinter_blue].subgroup = is_crystals_splinter_3
 data_recipe[crystal_splinter_blue].icons = TWO_D_I(crystal_splinter_blue_cut, slurry_crystal, crystal_splinter_blue)
 data_recipe[crystal_splinter_blue].order = a
 data_recipe[crystal_splinter_blue].ingredients[3].amount = 15
-data_recipe[crystal_splinter_blue].results[2].independent_probability = 0.75
+data_recipe[crystal_splinter_blue].results =
+{
+    {type = item, name = crystal_splinter_blue, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[crystal_splinter_green].subgroup = is_crystals_splinter_3
 data_item[crystal_splinter_green].order = b
@@ -1057,7 +1096,12 @@ data_recipe[crystal_splinter_green].subgroup = is_crystals_splinter_3
 data_recipe[crystal_splinter_green].icons = TWO_D_I(crystal_splinter_green_cut, slurry_crystal, crystal_splinter_green)
 data_recipe[crystal_splinter_green].order = b
 data_recipe[crystal_splinter_green].ingredients[3].amount = 15
-data_recipe[crystal_splinter_green].results[2].independent_probability = 0.75
+data_recipe[crystal_splinter_green].results =
+{
+    {type = item, name = crystal_splinter_green, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[crystal_splinter_red].subgroup = is_crystals_splinter_3
 data_item[crystal_splinter_red].order = c
@@ -1065,7 +1109,12 @@ data_recipe[crystal_splinter_red].subgroup = is_crystals_splinter_3
 data_recipe[crystal_splinter_red].icons = TWO_D_I(crystal_splinter_red_cut, slurry_crystal, crystal_splinter_red)
 data_recipe[crystal_splinter_red].order = c
 data_recipe[crystal_splinter_red].ingredients[3].amount = 15
-data_recipe[crystal_splinter_red].results[2].independent_probability = 0.75
+data_recipe[crystal_splinter_red].results =
+{
+    {type = item, name = crystal_splinter_red, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[crystal_splinter_harmonic].subgroup = is_crystals_splinter_3
 data_item[crystal_splinter_harmonic].order = d
@@ -1078,21 +1127,36 @@ data_recipe[crystal_splinter_blue_powder].subgroup = is_crystals_splinter_powder
 data_recipe[crystal_splinter_blue_powder].icons = TWO_I(crystal_splinter_blue_cut, crystal_powder)
 data_recipe[crystal_splinter_blue_powder].order = a
 data_recipe[crystal_splinter_blue_powder].ingredients[1].amount = 4
-data_recipe[crystal_splinter_blue_powder].results[1].amount = 4
+data_recipe[crystal_splinter_blue_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_splinter_green_powder = "angels-crystal-powder-splinter-green"
 data_recipe[crystal_splinter_green_powder].subgroup = is_crystals_splinter_powder
 data_recipe[crystal_splinter_green_powder].icons = TWO_I(crystal_splinter_green_cut, crystal_powder)
 data_recipe[crystal_splinter_green_powder].order = b
 data_recipe[crystal_splinter_green_powder].ingredients[1].amount = 4
-data_recipe[crystal_splinter_green_powder].results[1].amount = 4
+data_recipe[crystal_splinter_green_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_splinter_red_powder = "angels-crystal-powder-splinter-red"
 data_recipe[crystal_splinter_red_powder].subgroup = is_crystals_splinter_powder
 data_recipe[crystal_splinter_red_powder].icons = TWO_I(crystal_splinter_red_cut, crystal_powder)
 data_recipe[crystal_splinter_red_powder].order = c
 data_recipe[crystal_splinter_red_powder].ingredients[1].amount = 4
-data_recipe[crystal_splinter_red_powder].results[1].amount = 4
+data_recipe[crystal_splinter_red_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- CRYSTAL SHARD
 data_item[crystal_shard].subgroup = is_crystals_shard_1
@@ -1125,7 +1189,12 @@ data_recipe[crystal_shard_blue].subgroup = is_crystals_shard_3
 data_recipe[crystal_shard_blue].icons = TWO_D_I(crystal_shard_blue_cut, slurry_crystal, crystal_shard_blue)
 data_recipe[crystal_shard_blue].order = a
 data_recipe[crystal_shard_blue].ingredients[3].amount = 15
-data_recipe[crystal_shard_blue].results[2].independent_probability = 0.5
+data_recipe[crystal_shard_blue].results =
+{
+    {type = item, name = crystal_shard_blue, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
+}
 
 data_item[crystal_shard_green].subgroup = is_crystals_shard_3
 data_item[crystal_shard_green].order = b
@@ -1133,7 +1202,12 @@ data_recipe[crystal_shard_green].subgroup = is_crystals_shard_3
 data_recipe[crystal_shard_green].icons = TWO_D_I(crystal_shard_green_cut, slurry_crystal, crystal_shard_green)
 data_recipe[crystal_shard_green].order = b
 data_recipe[crystal_shard_green].ingredients[3].amount = 15
-data_recipe[crystal_shard_green].results[2].independent_probability = 0.5
+data_recipe[crystal_shard_green].results =
+{
+    {type = item, name = crystal_shard_green, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
+}
 
 data_item[crystal_shard_red].subgroup = is_crystals_shard_3
 data_item[crystal_shard_red].order = c
@@ -1141,7 +1215,12 @@ data_recipe[crystal_shard_red].subgroup = is_crystals_shard_3
 data_recipe[crystal_shard_red].icons = TWO_D_I(crystal_shard_red_cut, slurry_crystal, crystal_shard_red)
 data_recipe[crystal_shard_red].order = c
 data_recipe[crystal_shard_red].ingredients[3].amount = 15
-data_recipe[crystal_shard_red].results[2].independent_probability = 0.5
+data_recipe[crystal_shard_red].results =
+{
+    {type = item, name = crystal_shard_red, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.5}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.5, max = 1.0}}
+}
 
 data_item[crystal_shard_harmonic].subgroup = is_crystals_shard_3
 data_item[crystal_shard_harmonic].order = d
@@ -1154,21 +1233,36 @@ data_recipe[crystal_shard_blue_powder].subgroup = is_crystals_shard_powder
 data_recipe[crystal_shard_blue_powder].icons = TWO_I(crystal_shard_blue_cut, crystal_powder)
 data_recipe[crystal_shard_blue_powder].order = a
 data_recipe[crystal_shard_blue_powder].ingredients[1].amount = 4
-data_recipe[crystal_shard_blue_powder].results[1].amount = 8
+data_recipe[crystal_shard_blue_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 8},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_shard_green_powder = "angels-crystal-powder-shard-green"
 data_recipe[crystal_shard_green_powder].subgroup = is_crystals_shard_powder
 data_recipe[crystal_shard_green_powder].icons = TWO_I(crystal_shard_green_cut, crystal_powder)
 data_recipe[crystal_shard_green_powder].order = b
 data_recipe[crystal_shard_green_powder].ingredients[1].amount = 4
-data_recipe[crystal_shard_green_powder].results[1].amount = 8
+data_recipe[crystal_shard_green_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 8},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local crystal_shard_red_powder = "angels-crystal-powder-shard-red"
 data_recipe[crystal_shard_red_powder].subgroup = is_crystals_shard_powder
 data_recipe[crystal_shard_red_powder].icons = TWO_I(crystal_shard_red_cut, crystal_powder)
 data_recipe[crystal_shard_red_powder].order = c
 data_recipe[crystal_shard_red_powder].ingredients[1].amount = 4
-data_recipe[crystal_shard_red_powder].results[1].amount = 8
+data_recipe[crystal_shard_red_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 8},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- CRYSTAL FULL
 data_item[crystal_full].subgroup = is_crystals_full_1
@@ -1189,7 +1283,12 @@ data_recipe[crystal_full_blue].subgroup = is_crystals_full_3
 data_recipe[crystal_full_blue].icons = TWO_D_I(crystal_full_blue_cut, slurry_crystal, crystal_full_blue)
 data_recipe[crystal_full_blue].order = a
 data_recipe[crystal_full_blue].ingredients[3].amount = 15
-data_recipe[crystal_full_blue].results[2].independent_probability = 0.25
+data_recipe[crystal_full_blue].results =
+{
+    {type = item, name = crystal_full_blue, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.125}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.125, max = 1.0}}
+}
 
 data_item[crystal_full_green].subgroup = is_crystals_full_3
 data_item[crystal_full_green].order = b
@@ -1197,7 +1296,12 @@ data_recipe[crystal_full_green].subgroup = is_crystals_full_3
 data_recipe[crystal_full_green].icons = TWO_D_I(crystal_full_green_cut, slurry_crystal, crystal_full_green)
 data_recipe[crystal_full_green].order = b
 data_recipe[crystal_full_green].ingredients[3].amount = 15
-data_recipe[crystal_full_green].results[2].independent_probability = 0.25
+data_recipe[crystal_full_green].results =
+{
+    {type = item, name = crystal_full_green, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.125}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.125, max = 1.0}}
+}
 
 data_item[crystal_full_red].subgroup = is_crystals_full_3
 data_item[crystal_full_red].order = c
@@ -1205,7 +1309,12 @@ data_recipe[crystal_full_red].subgroup = is_crystals_full_3
 data_recipe[crystal_full_red].icons = TWO_D_I(crystal_full_red_cut, slurry_crystal, crystal_full_red)
 data_recipe[crystal_full_red].order = c
 data_recipe[crystal_full_red].ingredients[3].amount = 15
-data_recipe[crystal_full_red].results[2].independent_probability = 0.25
+data_recipe[crystal_full_red].results =
+{
+    {type = item, name = crystal_full_red, amount = 1},
+    {type = item, name = crystal_grindstone, amount = 1, shared_probability = {min = 0.0, max = 0.125}},
+    {type = item, name = wheel_grinding_bob, amount = 1, shared_probability = {min = 0.125, max = 1.0}}
+}
 
 data_item[crystal_full_harmonic].subgroup = is_crystals_full_3
 data_item[crystal_full_harmonic].order = d
@@ -1217,19 +1326,34 @@ data_recipe[crystal_full_blue_powder].subgroup = is_crystals_full_powder
 data_recipe[crystal_full_blue_powder].icons = TWO_I(crystal_full_blue_cut, crystal_powder)
 data_recipe[crystal_full_blue_powder].order = a
 data_recipe[crystal_full_blue_powder].ingredients[1].amount = 4
-data_recipe[crystal_full_blue_powder].results[1].amount = 16
+data_recipe[crystal_full_blue_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_recipe[crystal_full_green_powder].subgroup = is_crystals_full_powder
 data_recipe[crystal_full_green_powder].icons = TWO_I(crystal_full_green_cut, crystal_powder)
 data_recipe[crystal_full_green_powder].order = b
 data_recipe[crystal_full_green_powder].ingredients[1].amount = 4
-data_recipe[crystal_full_green_powder].results[1].amount = 16
+data_recipe[crystal_full_green_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_recipe[crystal_full_red_powder].subgroup = is_crystals_full_powder
 data_recipe[crystal_full_red_powder].icons = TWO_I(crystal_full_red_cut, crystal_powder)
 data_recipe[crystal_full_red_powder].order = c
 data_recipe[crystal_full_red_powder].ingredients[1].amount = 4
-data_recipe[crystal_full_red_powder].results[1].amount = 16
+data_recipe[crystal_full_red_powder].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 -- CRYSTALS POWDERS
 data_item[crystal_powder].subgroup = is_crystals_powders
@@ -1240,7 +1364,12 @@ data_recipe[crystal_powder_from_dust].subgroup = is_crystals_powders
 data_recipe[crystal_powder_from_dust].icons = TWO_I(crystal_dust, crystal_powder)
 data_recipe[crystal_powder_from_dust].order = a_a
 data_recipe[crystal_powder_from_dust].ingredients[1].amount = 8
-data_recipe[crystal_powder_from_dust].results[1].amount = 16
+data_recipe[crystal_powder_from_dust].results =
+{
+    {type = item, name = crystal_powder, amount = 16},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 local slurry_crystal_from_powder = "angels-crystal-powder-slurry"
 data_recipe[slurry_crystal_from_powder].subgroup = is_crystals_powders

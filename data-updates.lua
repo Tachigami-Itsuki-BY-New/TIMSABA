@@ -100,3 +100,41 @@ require("prototypes-update.mods.jatz-distribution")
 
 require("prototypes-update.update-settings")
 require("prototypes-update.update-horogon-balance")
+
+local function check_array_for_nils(arr, label)
+    if type(arr) ~= "table" then return end
+
+    local max_idx = 0
+    local count = 0
+    for k, _ in pairs(arr) do
+        if type(k) == "number" then
+            count = count + 1
+            if k > max_idx then max_idx = k end
+        end
+    end
+
+    if max_idx > count then
+        for i = 1, max_idx do
+            if arr[i] == nil then
+                log("[TIMSABA DEBUG] Найден nil в " .. label .. " на позиции [" .. i .. "]")
+            end
+        end
+    end
+end
+
+local function check_all_prototypes_for_nils()
+    for name, recipe in pairs(data_recipe) do
+        check_array_for_nils(recipe.ingredients, "recipe['" .. name .. "'].ingredients")
+        check_array_for_nils(recipe.results,     "recipe['" .. name .. "'].results")
+    end
+
+    for name, tech in pairs(data_technology) do
+        check_array_for_nils(tech.prerequisites, "technology['" .. name .. "'].prerequisites")
+        check_array_for_nils(tech.effects,       "technology['" .. name .. "'].effects")
+        if tech.unit then
+            check_array_for_nils(tech.unit.ingredients, "technology['" .. name .. "'].unit.ingredients")
+        end
+    end
+end
+
+check_all_prototypes_for_nils()

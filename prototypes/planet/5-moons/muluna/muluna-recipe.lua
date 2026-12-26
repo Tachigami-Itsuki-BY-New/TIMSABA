@@ -328,13 +328,13 @@ if mods[muluna_mods] then
             name = anorthite_crushing_3,
             categories = {crushing},
             subgroup = is_space_environment_7,
-            icons = TWO_I(anorthite_asteroid_chunk, silicon_ore_bob),
+            icons = TWO_I(anorthite_asteroid_chunk, silicon_oxide_IV),
             order = e_c,
             allow_productivity = true,
             allow_quality = true,
             ingredients = {{type = item, name = anorthite_asteroid_chunk, amount = 1}},
-            results = {{type = item, name = silicon_ore_bob, amount = 8}},
-            main_product = silicon_ore_bob
+            results = {{type = item, name = silicon_oxide_IV, amount = 8}},
+            main_product = silicon_oxide_IV
         }
     })
 end

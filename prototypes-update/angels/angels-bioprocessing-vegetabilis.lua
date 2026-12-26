@@ -692,21 +692,31 @@ data_recipe[acetic_acid].ingredients[1].amount = 60
 data_recipe[acetic_acid].results[1].amount = 60
 TIMSABA.barreling.add_dangerous_fluid(acetic_acid)
 
-local acetic_acid_from_catalyst = "angels-liquid-acetic-acid-catalyst"
 data_recipe[acetic_acid_from_catalyst].subgroup = is_bio_processor_fermentation
 data_recipe[acetic_acid_from_catalyst].icons = THREE_I(methanol_angels, carbon_monoxide_angels, acetic_acid)
 data_recipe[acetic_acid_from_catalyst].order = b_a
--- CH₄O(l) + CO(g) -cat/H₂O-> C₂H₄O₂(l)
-data_recipe[acetic_acid_from_catalyst].ingredients[1].amount = 120
-data_recipe[acetic_acid_from_catalyst].ingredients[2].amount = 120
-data_recipe[acetic_acid_from_catalyst].ingredients[3].amount = 60
+data_recipe[acetic_acid_from_catalyst].energy_required = 8 -- CH₄O(l) + CO(g) -cat/H₂O(l)-> C₂H₄O₂(l)
+data_recipe[acetic_acid_from_catalyst].ingredients =
+{
+    {type = fluid, name = methanol_angels, amount = 240},
+    {type = fluid, name = carbon_monoxide_angels, amount = 240},
+    {type = fluid, name = water_purified_angels, amount = 240},
+    {type = item, name = s_steel_catalyst_carrier, amount = 1}
+}
 data_recipe[acetic_acid_from_catalyst].results =
 {
-    {type = fluid, name = acetic_acid, amount = 120},
-    {type = fluid, name = water_purified_angels, amount = 30},
-    {type = item, name = catalyst_red, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = fluid, name = acetic_acid, amount = 240},
+    {type = fluid, name = water_purified_angels, amount = 120},
+    {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
+if not mods[vesta_mods] then
+    data_recipe[acetic_acid_from_catalyst].hidden = true
+    data_recipe[acetic_acid_from_catalyst].hidden_in_factoriopedia = true
+else
+    data_recipe[acetic_acid_from_catalyst].ingredients[4].name = s_steel_catalyst_iridium
+    data_recipe[acetic_acid_from_catalyst].results[3].name = s_steel_catalyst_iridium
+end
 
 data_fluid[acetic_anhydride].order = c
 TIMSABA.barreling.add_dangerous_fluid(acetic_anhydride)
@@ -718,16 +728,23 @@ data_recipe[acetic_anhydride].ingredients =
     {type = fluid, name = acetic_acid, amount = 60},
     {type = fluid, name = methanol_angels, amount = 60},
     {type = fluid, name = carbon_monoxide_angels, amount = 60},
-    {type = item, name = catalyst_green, amount = 1}
+    {type = item, name = s_steel_catalyst_carrier, amount = 1}
 }
 data_recipe[acetic_anhydride].results =
 {
     {type = fluid, name = acetic_anhydride, amount = 60},
     {type = fluid, name = water_purified_angels, amount = 30}, -- 60
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
+    {type = item, name = s_steel_catalyst_carrier, amount = 1, independent_probability = 0.875},
+    {type = item, name = s_steel_catalyst_carrier, amount = 1, independent_probability = 0.125}
 }
 data_recipe[acetic_anhydride].main_product = acetic_anhydride
+if not mods[vesta_mods] then
+    data_recipe[acetic_anhydride].hidden = true
+    data_recipe[acetic_anhydride].hidden_in_factoriopedia = true
+else
+    data_recipe[acetic_anhydride].ingredients[4].name = s_steel_catalyst_iridium
+    data_recipe[acetic_anhydride].results[3].name = s_steel_catalyst_iridium
+end
 
 data_fluid[ethanol_angels].localised_name = {"fluid-name.ethanol-liquid"}
 data_fluid[ethanol_angels].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]5[/font]OH"} or nil
@@ -756,24 +773,18 @@ data_item_subgroup["angels-bio-plastic"].order = e_d
 
 data_fluid[propionic_acid].order = c
 TIMSABA.barreling.add_dangerous_fluid(propionic_acid)
-data_recipe[propionic_acid].icons = FOUR_I(ethylene_angels, carbon_monoxide_angels, water_purified_angels, propionic_acid)
+data_recipe[propionic_acid].icons = THREE_D_I(ethylene_angels, carbon_monoxide_angels, water_purified_angels, propionic_acid, nil, nil, number_1)
 data_recipe[propionic_acid].order = c
--- C₂H₄(g) + CO(g) + H₂O(l) -cat-> C₃H₆O₂(l)
+data_recipe[propionic_acid].energy_required = 8 -- C₂H₄(g) + CO(g) + H₂O(l) -cat-> C₃H₆O₂(l)
 data_recipe[propionic_acid].ingredients =
 {
-    {type = fluid, name = ethylene_angels, amount = 120},
-    {type = fluid, name = carbon_monoxide_angels, amount = 120},
-    {type = fluid, name = water_purified_angels, amount = 120},
-    {type = item, name = catalyst_green, amount = 1}
+    {type = fluid, name = ethylene_angels, amount = 240},
+    {type = fluid, name = carbon_monoxide_angels, amount = 240},
+    {type = fluid, name = water_purified_angels, amount = 240},
+    {type = item, name = catalyst_nickel, amount = 1}
 }
-data_recipe[propionic_acid].results =
-{
-    {type = fluid, name = propionic_acid, amount = 60},
-    {type = item, name = catalyst_green, amount = 1, independent_probability = 0.875},
-    {type = item, name = catalyst_carrier, amount = 1, independent_probability = 0.125}
-}
+data_recipe[propionic_acid].results = {{type = fluid, name = propionic_acid, amount = 240}}
 
-local bio_liquid_plastic_1 = "angels-liquid-plastic-bio-1"
 data_recipe[bio_liquid_plastic_1].icons = THREE_I(cellulose_diacetate, acetone_angels, liquid_plastic_angels)
 data_recipe[bio_liquid_plastic_1].order = d_a
 data_recipe[bio_liquid_plastic_1].ingredients[1].type = item

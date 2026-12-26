@@ -47,7 +47,7 @@ local function water_wire_coils_recipe(name, order, molten, wire_coil, element)
     }
     data_recipe[name].results =
     {
-        {type = item, name = wire_coil, amount = 8},
+        {type = item, name = wire_coil, amount = 16},
         {type = fluid, name = steam, amount = 120} -- 240
     }
     data_recipe[name].main_product = wire_coil
@@ -64,7 +64,7 @@ local function coolant_wire_coils_recipe(name, order, molten, wire_coil)
     }
     data_recipe[name].results =
     {
-        {type = item, name = wire_coil, amount = 16},
+        {type = item, name = wire_coil, amount = 32},
         {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
     }
     data_recipe[name].main_product = wire_coil
@@ -823,12 +823,24 @@ data_item_subgroup["angels-cobalt-casting"].order = n
 
 data_fluid[cobalt_molten_angels].localised_description = show_formula and {chemical_formula, "Co"} or nil
 data_fluid[cobalt_molten_angels].order = a
-data_recipe[cobalt_molten_angels].localised_name = data_fluid[cobalt_molten_angels].localised_name
+data_recipe[cobalt_molten_angels].localised_name = {"fluid-name." .. cobalt_molten_angels}
 data_recipe[cobalt_molten_angels].icons = TWO_I(cobalt_ingot, cobalt_molten_angels)
 data_recipe[cobalt_molten_angels].order = a
 data_recipe[cobalt_molten_angels].energy_required = 8
 data_recipe[cobalt_molten_angels].ingredients[1].amount = 16
 data_recipe[cobalt_molten_angels].results[1].amount = 240
+
+water_rolls_recipe(cobalt_roll, b, cobalt_molten_angels, cobalt_roll, "Co")
+coolant_rolls_recipe(cobalt_roll .. "-2", b_a, cobalt_molten_angels, cobalt_roll)
+
+data_item[cobalt_plate].localised_description = show_formula and {chemical_formula, "Co"} or nil
+data_item[cobalt_plate].order = c
+data_item[cobalt_plate].weight = 5000
+
+data_recipe[cobalt_plate_2].localised_name = {"item-name." .. cobalt_plate}
+data_recipe[cobalt_plate_2].icons = TWO_I(cobalt_roll, cobalt_plate)
+data_recipe[cobalt_plate_2].order = c_b
+data_recipe[cobalt_plate_2].energy_required = 4
 
 -- URANIUM
 
@@ -926,7 +938,7 @@ data_item[platinum_cable].order = e
 data_recipe[platinum_cable].icons = TWO_I(platinum_plate, platinum_cable)
 data_recipe[platinum_cable].order = e
 data_recipe[platinum_cable].energy_required = 2
-data_recipe[platinum_cable].ingredients = {{type = item, name = gold_plate_bob, amount = 4}}
+data_recipe[platinum_cable].ingredients = {{type = item, name = platinum_plate, amount = 4}}
 data_recipe[platinum_cable].results[1].amount = 2
 
 local platinum_cable_2 = "angels-wire-platinum-2"
@@ -1183,50 +1195,38 @@ data_recipe[glass_angels].ingredients[1].amount = 60
 data_recipe[glass_angels].results[1].amount = 4
 
 -- BRICK
-data_item[lime_angels].localised_description = show_formula and {chemical_formula, "CaO"} or nil
-data_item[lime_angels].subgroup = is_bricks_casting
-data_item[lime_angels].order = a
-data_recipe[lime_angels].categories = {chemistry}
-data_recipe[lime_angels].subgroup = is_bricks_casting
-data_recipe[lime_angels].icons = THREE_R_I(limestone_angels, lime_angels, carbon_dioxide_angels)
-data_recipe[lime_angels].order = a
-data_recipe[lime_angels].energy_required = 4 -- CaCO₃(s) --> CaO(s) + CO₂(g)
-data_recipe[lime_angels].ingredients[1].amount = 4
-data_recipe[lime_angels].results[1].amount = 4
-data_recipe[lime_angels].results[2].amount = 60
-
 local clay_brick_raw = "angels-clay-brick-raw"
 data_item[clay_brick_raw].subgroup = is_bricks_casting
-data_item[clay_brick_raw].order = b
+data_item[clay_brick_raw].order = a
 data_recipe[clay_brick_raw].subgroup = is_bricks_casting
 data_recipe[clay_brick_raw].icons = THREE_D_I(clay_angels, lime_angels, sand_angels, clay_brick_raw)
-data_recipe[clay_brick_raw].order = b
+data_recipe[clay_brick_raw].order = a
 
 data_item[clay_brick].subgroup = is_bricks_casting
-data_item[clay_brick].order = c
+data_item[clay_brick].order = b
 data_recipe[clay_brick].subgroup = is_bricks_casting
 data_recipe[clay_brick].icons = TWO_I(clay_brick_raw, clay_brick)
-data_recipe[clay_brick].order = c
+data_recipe[clay_brick].order = b
 
 data_item[stone_brick].subgroup = is_bricks_casting
-data_item[stone_brick].order = d
+data_item[stone_brick].order = c
 data_recipe[stone_brick].subgroup = is_bricks_casting
 data_recipe[stone_brick].icons = TWO_I(stone, stone_brick)
-data_recipe[stone_brick].order = d
+data_recipe[stone_brick].order = c
 data_recipe[stone_brick].energy_required = 4
 
 data_item[concrete_brick].subgroup = is_bricks_casting
-data_item[concrete_brick].order = e
+data_item[concrete_brick].order = d
 data_recipe[concrete_brick].subgroup = is_bricks_casting
 data_recipe[concrete_brick].icons = AR_FOUR_ALT_I(concrete_liquid, nil, stone_brick, concrete_brick)
-data_recipe[concrete_brick].order = e
+data_recipe[concrete_brick].order = d
 data_recipe[concrete_brick].ingredients[1].amount = 60
 
 data_item[reinforced_concrete_brick].subgroup = is_bricks_casting
-data_item[reinforced_concrete_brick].order = f
+data_item[reinforced_concrete_brick].order = e
 data_recipe[reinforced_concrete_brick].subgroup = is_bricks_casting
 data_recipe[reinforced_concrete_brick].icons = AR_FOUR_ALT_I(concrete_liquid, iron_rod, stone_brick, reinforced_concrete_brick)
-data_recipe[reinforced_concrete_brick].order = f
+data_recipe[reinforced_concrete_brick].order = e
 data_recipe[reinforced_concrete_brick].ingredients[1].amount = 60
 data_recipe[reinforced_concrete_brick].ingredients[3].name = iron_rod
 

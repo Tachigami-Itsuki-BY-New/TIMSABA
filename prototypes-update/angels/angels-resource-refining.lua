@@ -1,39 +1,16 @@
 data_item_subgroup[is_processing_crafting].order = a
 
 data_recipe[crushed_saphirite .. "-hand"].icons = THREE_R_I(ore_saphirite, crushed_saphirite, stone_crushed_angels)
+data_recipe[crushed_saphirite .. "-hand"].order = a
 if mods[lignumis_mods] then
     data_recipe[crushed_saphirite .. "-hand"].enabled = false
 end
 
 data_recipe[crushed_stiratite .. "-hand"].icons = THREE_R_I(ore_stiratite, crushed_stiratite, stone_crushed_angels)
+data_recipe[crushed_stiratite .. "-hand"].order = b
 if mods[lignumis_mods] then
     data_recipe[crushed_stiratite .. "-hand"].enabled = false
 end
-
-data_item[stone].subgroup = is_processing_crafting
-data_item[stone].order = d
-
-data_item[landfill].subgroup = is_processing_crafting
-data_item[landfill].order = z
-data_recipe[landfill].subgroup = is_processing_crafting
-data_recipe[landfill].icons = THREE_I(stone, stone_crushed_angels, landfill)
-data_recipe[landfill].order = z
-data_recipe[landfill].energy_required = 1
-data_recipe[landfill].ingredients =
-{
-    {type = item, name = stone, amount = 16},
-    {type = item, name = stone_crushed_angels, amount = 32}
-}
-
-data_recipe[landfill_from_mud].subgroup = is_processing_crafting
-data_recipe[landfill_from_mud].icons = THREE_I(mud_angels, stone_crushed_angels, landfill)
-data_recipe[landfill_from_mud].order = z_a
-data_recipe[landfill_from_mud].energy_required = 1
-data_recipe[landfill_from_mud].ingredients =
-{
-    {type = item, name = mud_angels, amount = 32},
-    {type = item, name = stone_crushed_angels, amount = 32}
-}
 
 data_item[ore_saphirite].localised_description = {"item-description.saphirite-ore"}
 data_item[ore_saphirite].order = a
@@ -325,7 +302,12 @@ data_recipe[powder_ferrium].order = b
 data_recipe[powder_ferrium].icons = TWO_I(crushed_ferrium, powder_ferrium)
 data_recipe[powder_ferrium].energy_required = 4
 data_recipe[powder_ferrium].ingredients[1].amount = 4
-data_recipe[powder_ferrium].results[1].amount = 4
+data_recipe[powder_ferrium].results =
+{
+    {type = item, name = powder_ferrium, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[dust_ferrium].localised_description = {"item-description.ferrium-dust"}
 data_item[dust_ferrium].subgroup = is_iron_item
@@ -454,8 +436,8 @@ data_recipe[concentrate_ferrium].results =
 {
     {type = fluid, name = concentrate_ferrium, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_fluid[concentrate_anodized_ferrium].subgroup = is_iron_fluid
@@ -500,7 +482,12 @@ data_recipe[powder_cuprium].order = b
 data_recipe[powder_cuprium].icons = TWO_I(crushed_cuprium, powder_cuprium)
 data_recipe[powder_cuprium].energy_required = 4
 data_recipe[powder_cuprium].ingredients[1].amount = 4
-data_recipe[powder_cuprium].results[1].amount = 4
+data_recipe[powder_cuprium].results =
+{
+    {type = item, name = powder_cuprium, amount = 4},
+    {type = item, name = milling_drum_lubricated, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = milling_drum, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+}
 
 data_item[dust_cuprium].localised_description = {"item-description.cuprium-dust"}
 data_item[dust_cuprium].subgroup = is_copper_item
@@ -629,8 +616,8 @@ data_recipe[concentrate_cuprium].results =
 {
     {type = fluid, name = concentrate_cuprium, amount = 240},
     {type = fluid, name = water_greenyellow_waste, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_fluid[concentrate_anodized_cuprium].subgroup = is_copper_fluid
@@ -746,9 +733,10 @@ data_recipe[filter_ceramic].order = c
 data_recipe[filter_ceramic].energy_required = 4
 data_recipe[filter_ceramic].ingredients =
 {
-    {type = item, name = filter_frame, amount = 1},
-    {type = item, name = silicon_nitride_bob, amount = 1}
+    {type = item, name = filter_frame, amount = 4},
+    {type = item, name = silicon_nitride_bob, amount = 4}
 }
+data_recipe[filter_ceramic].results[1].amount = 4
 
 local filter_ceramic_refurbish = "angels-filter-ceramic-refurbish"
 data_recipe[filter_ceramic_refurbish].subgroup = is_catalysts_filters
@@ -772,6 +760,12 @@ data_recipe[filter_lime].subgroup = is_catalysts_filters
 data_recipe[filter_lime].icons = BUILDING_R_I(filter_lime, lime_angels)
 data_recipe[filter_lime].order = e
 data_recipe[filter_lime].energy_required = 4
+data_recipe[filter_lime].ingredients =
+{
+    {type = item, name = filter_frame, amount = 4},
+    {type = item, name = lime_angels, amount = 4}
+}
+data_recipe[filter_lime].results[1].amount = 4
 
 data_recipe[filter_lime_used_cleaning].localised_name = {"item-name." .. filter_lime}
 data_recipe[filter_lime_used_cleaning].categories = {crafting_fluid}
@@ -809,18 +803,43 @@ data_item_subgroup[is_geode_processing_1].order = i
 data_item[slag_angels].subgroup = is_geode_processing_1
 data_item[slag_angels].order = h
 
+data_item[stone].subgroup = is_geode_processing_1
+data_item[stone].order = i
+
 data_item[stone_crushed_angels].subgroup = is_geode_processing_1
-data_item[stone_crushed_angels].order = i
+data_item[stone_crushed_angels].order = j
 data_recipe[stone_crushed_angels].categories = {angels_ore_refining_T1, hand_crafting}
 data_recipe[stone_crushed_angels].subgroup = is_geode_processing_1
 data_recipe[stone_crushed_angels].icons = TWO_I(stone, stone_crushed_angels)
-data_recipe[stone_crushed_angels].order = i
+data_recipe[stone_crushed_angels].order = j
 if not mods[lignumis_mods] then
     data_recipe[stone_crushed_angels].enabled = true
 end
 data_recipe[stone_crushed_angels].energy_required = 4
 data_recipe[stone_crushed_angels].ingredients = {{type = item, name = stone, amount = 2}}
 data_recipe[stone_crushed_angels].results = {{type = item, name = stone_crushed_angels, amount = 4}}
+
+data_item[landfill].subgroup = is_geode_processing_1
+data_item[landfill].order = l
+data_recipe[landfill].subgroup = is_geode_processing_1
+data_recipe[landfill].icons = THREE_I(stone, stone_crushed_angels, landfill)
+data_recipe[landfill].order = l
+data_recipe[landfill].energy_required = 1
+data_recipe[landfill].ingredients =
+{
+    {type = item, name = stone, amount = 16},
+    {type = item, name = stone_crushed_angels, amount = 32}
+}
+
+data_recipe[landfill_from_mud].subgroup = is_geode_processing_1
+data_recipe[landfill_from_mud].icons = THREE_I(mud_angels, sand_angels, landfill)
+data_recipe[landfill_from_mud].order = l_a
+data_recipe[landfill_from_mud].energy_required = 1
+data_recipe[landfill_from_mud].ingredients =
+{
+    {type = item, name = mud_angels, amount = 32},
+    {type = item, name = sand_angels, amount = 32}
+}
 
 data_item_subgroup[is_geode_processing_2].order = i_a
 
@@ -884,7 +903,7 @@ data_recipe[geode_red_processing].results =
     {type = item, name = stone_crushed_angels, amount = 4}
 }
 
-data_item_subgroup["angels-liquifying"].order = i_b
+data_item_subgroup[is_liquifying].order = i_b
 
 local geode_blue_liquify = "angels-geode-blue-liquify"
 data_recipe[geode_blue_liquify].icons = THREE_I(geode_blue, sulfuric_acid_angels, slurry_crystal)
@@ -896,25 +915,25 @@ local geode_purple_liquify = "angels-geode-purple-liquify"
 data_recipe[geode_purple_liquify].icons = THREE_I(geode_purple, sulfuric_acid_angels, slurry_crystal)
 data_recipe[geode_purple_liquify].energy_required = 4
 data_recipe[geode_purple_liquify].ingredients[1].amount = 4
-data_recipe[geode_purple_liquify].results[1].amount = 30
+data_recipe[geode_purple_liquify].results[1].amount = 60
 
 local geode_yellow_liquify = "angels-geode-yellow-liquify"
 data_recipe[geode_yellow_liquify].icons = THREE_I(geode_yellow, sulfuric_acid_angels, slurry_crystal)
 data_recipe[geode_yellow_liquify].energy_required = 4
 data_recipe[geode_yellow_liquify].ingredients[1].amount = 4
-data_recipe[geode_yellow_liquify].results[1].amount = 60
+data_recipe[geode_yellow_liquify].results[1].amount = 37.5
 
 local geode_lightgreen_liquify = "angels-geode-lightgreen-liquify"
 data_recipe[geode_lightgreen_liquify].icons = THREE_I(geode_lightgreen, sulfuric_acid_angels, slurry_crystal)
 data_recipe[geode_lightgreen_liquify].energy_required = 4
 data_recipe[geode_lightgreen_liquify].ingredients[1].amount = 4
-data_recipe[geode_lightgreen_liquify].results[1].amount = 60
+data_recipe[geode_lightgreen_liquify].results[1].amount = 75
 
 local geode_cyan_liquify = "angels-geode-cyan-liquify"
 data_recipe[geode_cyan_liquify].icons = THREE_I(geode_cyan, sulfuric_acid_angels, slurry_crystal)
 data_recipe[geode_cyan_liquify].energy_required = 4
 data_recipe[geode_cyan_liquify].ingredients[1].amount = 4
-data_recipe[geode_cyan_liquify].results[1].amount = 60
+data_recipe[geode_cyan_liquify].results[1].amount = 75
 
 local geode_red_liquify = "angels-geode-red-liquify"
 data_recipe[geode_red_liquify].icons = THREE_I(geode_red, sulfuric_acid_angels, slurry_crystal)
@@ -930,16 +949,17 @@ data_recipe[crystal_dust_liquify].ingredients[1].amount = 8
 data_recipe[crystal_dust_liquify].results[1].amount = 60
 
 data_recipe[slag_processing_dissolution].icons = THREE_I(slag_angels, sulfuric_acid_angels, slurry_slag)
+data_recipe[slag_processing_dissolution].order = h
 data_recipe[slag_processing_dissolution].energy_required = 4
 data_recipe[slag_processing_dissolution].ingredients[1].amount = 4
 data_recipe[slag_processing_dissolution].results[1].amount = 60
 
 data_recipe[stone_crushed_dissolution].icons = THREE_I(stone_crushed_angels, sulfuric_acid_angels, slurry_slag)
+data_recipe[stone_crushed_dissolution].order = j
 data_recipe[stone_crushed_dissolution].energy_required = 4
 data_recipe[stone_crushed_dissolution].ingredients[1].amount = 16
 data_recipe[stone_crushed_dissolution].results[1].amount = 60
 
-local is_slag_processing_1 = "angels-slag-processing-1"
 data_item_subgroup[is_slag_processing_1].order = i_c
 
 data_recipe[slag_processing_filtering_1].subgroup = is_slag_processing_1
@@ -956,8 +976,8 @@ data_recipe[slag_processing_filtering_1].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local slag_processing_filtering_2 = "angels-slag-processing-filtering-2"
@@ -975,8 +995,8 @@ data_recipe[slag_processing_filtering_2].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local crystal_slurry_filtering_conversion_1 = "angels-crystal-slurry-filtering-conversion-1"
@@ -994,8 +1014,8 @@ data_recipe[crystal_slurry_filtering_conversion_1].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local crystal_slurry_filtering_conversion_2 = "angels-crystal-slurry-filtering-conversion-2"
@@ -1013,8 +1033,8 @@ data_recipe[crystal_slurry_filtering_conversion_2].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[thermal_water_filtering_1].subgroup = is_slag_processing_1
@@ -1029,8 +1049,8 @@ data_recipe[thermal_water_filtering_1].ingredients =
 data_recipe[thermal_water_filtering_1].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[thermal_water_filtering_2].subgroup = is_slag_processing_1
@@ -1045,11 +1065,12 @@ data_recipe[thermal_water_filtering_2].ingredients =
 data_recipe[thermal_water_filtering_2].results =
 {
     {type = fluid, name = sludge_mineral, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 data_recipe[slag_processing_1].localised_name = {"recipe-name.angels-slag_processing_2", {"item-name." .. ore_saphirite}, {"item-name." .. ore_jivolite}}
+data_recipe[slag_processing_1].subgroup = is_slag_processing_2
 data_recipe[slag_processing_1].icons = THREE_R_I(sludge_mineral, ore_saphirite, ore_jivolite)
 data_recipe[slag_processing_1].order = b_a
 data_recipe[slag_processing_1].ingredients[1].amount = 240
@@ -1060,6 +1081,7 @@ data_recipe[slag_processing_1].results =
 }
 
 data_recipe[slag_processing_2].localised_name = {"recipe-name.angels-slag_processing_2", {"item-name." .. ore_stiratite}, {"item-name." .. ore_crotinnium}}
+data_recipe[slag_processing_2].subgroup = is_slag_processing_2
 data_recipe[slag_processing_2].icons = THREE_R_I(sludge_mineral, ore_stiratite, ore_crotinnium)
 data_recipe[slag_processing_2].order = b_b
 data_recipe[slag_processing_2].ingredients[1].amount = 240
@@ -1070,6 +1092,7 @@ data_recipe[slag_processing_2].results =
 }
 
 data_recipe[slag_processing_3].localised_name = {"recipe-name.angels-slag_processing_2", {"item-name." .. ore_rubyte}, {"item-name." .. ore_senaite}}
+data_recipe[slag_processing_3].subgroup = is_slag_processing_2
 data_recipe[slag_processing_3].icons = THREE_R_I(sludge_mineral, ore_rubyte, ore_senaite)
 data_recipe[slag_processing_3].order = b_c
 data_recipe[slag_processing_3].ingredients[1].amount = 240
@@ -1097,8 +1120,8 @@ data_recipe[crystal_slurry_filtering_1].results =
 {
     {type = fluid, name = seedling_crystal, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local crystal_slurry_filtering_2 = "angels-crystal-slurry-filtering-2"
@@ -1116,36 +1139,42 @@ data_recipe[crystal_slurry_filtering_2].results =
 {
     {type = fluid, name = seedling_crystal, amount = 240},
     {type = fluid, name = water_yellow_waste, amount = 240},
-    {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-    {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 local ruby_crystallization = "angels-ore7-crystallization-3"
+data_recipe[ruby_crystallization].subgroup = is_geode_ore
 data_recipe[ruby_crystallization].icons = TWO_I(seedling_crystal, ruby_bob)
 data_recipe[ruby_crystallization].order = c
 data_recipe[ruby_crystallization].ingredients[1].amount = 60
 
 local sapphire_crystallization = "angels-ore7-crystallization-1"
+data_recipe[sapphire_crystallization].subgroup = is_geode_ore
 data_recipe[sapphire_crystallization].icons = TWO_I(seedling_crystal, sapphire_bob)
 data_recipe[sapphire_crystallization].order = d
 data_recipe[sapphire_crystallization].ingredients[1].amount = 60
 
 local emerald_crystallization = "angels-ore7-crystallization-4"
+data_recipe[emerald_crystallization].subgroup = is_geode_ore
 data_recipe[emerald_crystallization].icons = TWO_I(seedling_crystal, emerald_bob)
 data_recipe[emerald_crystallization].order = e
 data_recipe[emerald_crystallization].ingredients[1].amount = 60
 
 local amethyst_crystallization = "angels-ore7-crystallization-5"
+data_recipe[amethyst_crystallization].subgroup = is_geode_ore
 data_recipe[amethyst_crystallization].icons = TWO_I(seedling_crystal, amethyst_bob)
 data_recipe[amethyst_crystallization].order = f
 data_recipe[amethyst_crystallization].ingredients[1].amount = 60
 
 local topaz_crystallization = "angels-ore7-crystallization-2"
+data_recipe[topaz_crystallization].subgroup = is_geode_ore
 data_recipe[topaz_crystallization].icons = TWO_I(seedling_crystal, topaz_bob)
 data_recipe[topaz_crystallization].order = g
 data_recipe[topaz_crystallization].ingredients[1].amount = 60
 
 local diamond_crystallization = "angels-ore7-crystallization-6"
+data_recipe[diamond_crystallization].subgroup = is_geode_ore
 data_recipe[diamond_crystallization].icons = TWO_I(seedling_crystal, diamond_bob)
 data_recipe[diamond_crystallization].order = h
 data_recipe[diamond_crystallization].ingredients[1].amount = 60
@@ -1154,6 +1183,9 @@ data_recipe[diamond_crystallization].ingredients[1].amount = 60
 data_recipe[milling_drum].icons = TWO_I(steel_plate, milling_drum)
 
 data_recipe[milling_drum_lubricated].icons = BUILDING_R_I(milling_drum, lubricant)
-data_recipe[milling_drum_lubricated].ingredients[2].amount = 15
+data_recipe[milling_drum_lubricated].energy_required = 4
+data_recipe[milling_drum_lubricated].ingredients[1].amount = 4
+data_recipe[milling_drum_lubricated].ingredients[2].amount = 60
+data_recipe[milling_drum_lubricated].results[1].amount = 4
 
 bobmods.lib.recipe.update_recycling_recipe({filter_coal, filter_ceramic})

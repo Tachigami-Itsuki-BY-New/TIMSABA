@@ -204,8 +204,8 @@ data_recipe[copper_cathode].results =
     {type = item, name = copper_cathode, amount = 16},
     {type = fluid, name = sulfuric_acid_angels, amount = 240}, -- 240 + 240
     {type = fluid, name = oxygen_angels, amount = 60}, -- 120
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[copper_cathode].main_product = copper_cathode
 
@@ -339,8 +339,8 @@ data_recipe[lead_cathode].results =
     {type = fluid, name = silicon_fluoride_IV_gas, amount = 240}, -- 360
     {type = fluid, name = water_purified_angels, amount = 120}, -- 240
     {type = fluid, name = hexafluorosilicic_acid, amount = 120}, -- 240
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[lead_cathode].main_product = lead_cathode
 
@@ -498,8 +498,8 @@ data_recipe[manganese_cathode].results =
     {type = item, name = manganese_cathode, amount = 8},
     {type = item, name = manganese_oxide_IV, amount = 8},
     {type = fluid, name = sulfuric_acid_angels, amount = 240}, -- 240 + 240
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[manganese_cathode].main_product = manganese_cathode
 
@@ -520,8 +520,8 @@ data_recipe[manganese_cathode_2].results =
     {type = fluid, name = sulfuric_acid_angels, amount = 120}, -- 240
     {type = fluid, name = oxygen_angels, amount = 60}, -- 120
     {type = fluid, name = ammonium_sulfate_solution, amount = 120}, -- 240
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
 -- SILICON
@@ -784,8 +784,8 @@ data_recipe[nickel_cathode].results =
     {type = fluid, name = sulfuric_acid_angels, amount = 120}, -- 240
     {type = fluid, name = oxygen_angels, amount = 60}, -- 120
     {type = fluid, name = boric_acid_solution, amount = 120}, -- 240
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[nickel_cathode].main_product = nickel_cathode
 
@@ -1028,8 +1028,8 @@ data_recipe[zinc_cathode].results =
     {type = item, name = zinc_cathode, amount = 16},
     {type = fluid, name = sulfuric_acid_angels, amount = 240}, -- 240 + 240
     {type = fluid, name = oxygen_angels, amount = 60}, -- 120
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[zinc_cathode].main_product = zinc_cathode
 
@@ -1067,14 +1067,14 @@ data_recipe[silver_ingot].results[1].amount = 16
 
 local silver_ingot_2 = "angels-ingot-silver-2"
 data_recipe[silver_ingot_2].categories = {angels_chemical_smelting_2}
-data_recipe[silver_ingot_2].icons = THREE_D_I(silver_nitrate_I, nil, nil, silver_ingot, nitrogen_monoxide_angels, oxygen_angels)
+data_recipe[silver_ingot_2].icons = THREE_D_I(silver_nitrate_I, nil, nil, silver_ingot, nitrogen_oxide_II_angels, oxygen_angels)
 data_recipe[silver_ingot_2].order = d_a
 data_recipe[silver_ingot_2].energy_required = 8 -- AgNO₃ --> Ag + NO + O₂
 data_recipe[silver_ingot_2].ingredients[1].amount = 16
 data_recipe[silver_ingot_2].results =
 {
     {type = item, name = silver_ingot, amount = 16},
-    {type = fluid, name = nitrogen_monoxide_angels, amount = 120}, -- 240
+    {type = fluid, name = nitrogen_oxide_II_angels, amount = 120}, -- 240
     {type = fluid, name = oxygen_angels, amount = 120} -- 240
 }
 
@@ -1103,7 +1103,7 @@ data_item[silver_nitrate_I].order = a
 data_recipe[silver_nitrate_I].localised_name = {"item-name.silver-nitrate-I"}
 data_recipe[silver_nitrate_I].categories = {angels_chemical_smelting_2}
 data_recipe[silver_nitrate_I].subgroup = is_silver_chemistry
-data_recipe[silver_nitrate_I].icons = THREE_D_I(silver_processed, nil, nitric_acid_angels, silver_nitrate_I, nitrogen_dioxide_angels, water_purified_angels)
+data_recipe[silver_nitrate_I].icons = THREE_D_I(silver_processed, nil, nitric_acid_angels, silver_nitrate_I, nitrogen_oxide_IV_angels, water_purified_angels)
 data_recipe[silver_nitrate_I].order = a
 data_recipe[silver_nitrate_I].energy_required = 8 -- Ag + 2HNO₃ --> AgNO₃ + NO₂ + H₂O
 data_recipe[silver_nitrate_I].ingredients[1].amount = 16
@@ -1111,7 +1111,7 @@ data_recipe[silver_nitrate_I].ingredients[2].amount = 480
 data_recipe[silver_nitrate_I].results =
 {
     {type = item, name = silver_nitrate_I, amount = 16},
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+    {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
     {type = fluid, name = water_purified_angels, amount = 120} -- 240
 }
 data_recipe[silver_nitrate_I].main_product = silver_nitrate_I
@@ -1159,8 +1159,8 @@ data_recipe[silver_cathode].results =
     {type = fluid, name = hydrogen_peroxide, amount = 60}, -- 120
     {type = fluid, name = hydrogen_cyanide_gas, amount = 120}, -- 240
     {type = fluid, name = sodium_cyanide_solution, amount = 120}, -- 240
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[silver_cathode].main_product = silver_cathode
 
@@ -1331,7 +1331,7 @@ data_fluid[chlorauric_acid].order = a
 TIMSABA.barreling.add_dangerous_fluid(chlorauric_acid)
 data_recipe[chlorauric_acid].categories = {angels_advanced_chemistry}
 data_recipe[chlorauric_acid].subgroup = is_gold_chemistry
-data_recipe[chlorauric_acid].icons = THREE_D_I(gold_processed, nitric_acid_angels, hydrochloric_acid_angels, chlorauric_acid, nitrogen_dioxide_angels, water_purified_angels)
+data_recipe[chlorauric_acid].icons = THREE_D_I(gold_processed, nitric_acid_angels, hydrochloric_acid_angels, chlorauric_acid, nitrogen_oxide_IV_angels, water_purified_angels)
 data_recipe[chlorauric_acid].order = a
 data_recipe[chlorauric_acid].energy_required = 8 -- Au(s) + HNO₃(l) + 4HCl(aq) --> HAuCl₄(aq) + NO₂(g) + 5H₂O(l)
 data_recipe[chlorauric_acid].ingredients =
@@ -1343,7 +1343,7 @@ data_recipe[chlorauric_acid].ingredients =
 data_recipe[chlorauric_acid].results =
 {
     {type = fluid, name = chlorauric_acid, amount = 240},
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+    {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
     {type = fluid, name = water_purified_angels, amount = 720} -- 1200
 }
 data_recipe[chlorauric_acid].main_product = chlorauric_acid
@@ -1389,8 +1389,8 @@ data_recipe[gold_cathode].results =
     {type = item, name = gold_cathode, amount = 16},
     {type = fluid, name = hydrochloric_acid_angels, amount = 240}, -- 240 + 240
     {type = fluid, name = chlorine_angels, amount = 240}, -- 360
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[gold_cathode].main_product = gold_cathode
 
@@ -1412,8 +1412,8 @@ data_recipe[gold_cathode_2].results =
     {type = fluid, name = hydrogen_peroxide, amount = 60}, -- 120
     {type = fluid, name = hydrogen_cyanide_gas, amount = 120}, -- 240
     {type = fluid, name = sodium_cyanide_solution, amount = 120}, -- 240
-    {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-    {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+    {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+    {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 data_recipe[gold_cathode_2].main_product = gold_cathode
 
@@ -1449,16 +1449,16 @@ data_recipe[cobalt_ingot].results[1].amount = 16
 local cobalt_ingot_2 = "angels-ingot-cobalt-2"
 data_recipe[cobalt_ingot_2].icons = TWO_D_I(cobalt_oxide_II_III, carbon_monoxide_angels, cobalt_ingot, carbon_dioxide_angels)
 data_recipe[cobalt_ingot_2].order = d_a
-data_recipe[cobalt_ingot_2].energy_required = 24 -- Co₃O₄(s) + 4CO(g) --> 3Co(s) + 4CO₂(g)
+data_recipe[cobalt_ingot_2].energy_required = 12 -- Co₃O₄(s) + 4CO(g) --> 3Co(s) + 4CO₂(g)
 data_recipe[cobalt_ingot_2].ingredients =
 {
-    {type = item, name = cobalt_oxide_II_III, amount = 16},
-    {type = fluid, name = carbon_monoxide_angels, amount = 960}
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = fluid, name = carbon_monoxide_angels, amount = 480}
 }
 data_recipe[cobalt_ingot_2].results =
 {
-    {type = item, name = cobalt_ingot, amount = 48},
-    {type = fluid, name = carbon_dioxide_angels, amount = 480} -- 960
+    {type = item, name = cobalt_ingot, amount = 24},
+    {type = fluid, name = carbon_dioxide_angels, amount = 240} -- 480
 }
 
 data_item[cobalt_powder].localised_description = show_formula and {chemical_formula, "Co"} or nil
@@ -1476,13 +1476,13 @@ data_recipe[cobalt_oxide_II_III].categories = {angels_blast_smelting_3}
 data_recipe[cobalt_oxide_II_III].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_oxide_II_III].icons = THREE_I(cobalt_ore_bob, oxygen_angels, cobalt_oxide_II_III)
 data_recipe[cobalt_oxide_II_III].order = a
-data_recipe[cobalt_oxide_II_III].energy_required = 24 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
+data_recipe[cobalt_oxide_II_III].energy_required = 12 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
 data_recipe[cobalt_oxide_II_III].ingredients =
 {
-    {type = item, name = cobalt_ore_bob, amount = 96},
-    {type = fluid, name = oxygen_angels, amount = 480}
+    {type = item, name = cobalt_ore_bob, amount = 48},
+    {type = fluid, name = oxygen_angels, amount = 240}
 }
-data_recipe[cobalt_oxide_II_III].results = {{type = item, name = cobalt_oxide_II_III, amount = 16}}
+data_recipe[cobalt_oxide_II_III].results = {{type = item, name = cobalt_oxide_II_III, amount = 8}}
 data_recipe[cobalt_oxide_II_III].main_product = cobalt_oxide_II_III
 
 local cobalt_oxide_II_III_2 = "angels-solid-cobalt-oxide-2"
@@ -1491,29 +1491,29 @@ data_recipe[cobalt_oxide_II_III_2].categories = {angels_blast_smelting_4}
 data_recipe[cobalt_oxide_II_III_2].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_oxide_II_III_2].icons = THREE_I(cobalt_processed, oxygen_angels, cobalt_oxide_II_III)
 data_recipe[cobalt_oxide_II_III_2].order = a_a
-data_recipe[cobalt_oxide_II_III_2].energy_required = 24 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
+data_recipe[cobalt_oxide_II_III_2].energy_required = 12 -- 3Co(s) + 2O₂(g) --> Co₃O₄(s)
 data_recipe[cobalt_oxide_II_III_2].ingredients =
 {
-    {type = item, name = cobalt_processed, amount = 48},
-    {type = fluid, name = oxygen_angels, amount = 480}
+    {type = item, name = cobalt_processed, amount = 24},
+    {type = fluid, name = oxygen_angels, amount = 240}
 }
-data_recipe[cobalt_oxide_II_III_2].results = {{type = item, name = cobalt_oxide_II_III, amount = 16}}
+data_recipe[cobalt_oxide_II_III_2].results = {{type = item, name = cobalt_oxide_II_III, amount = 8}}
 
 data_recipe[cobalt_oxide_II_III_3].localised_name = {"item-name.cobalt-oxide-II-III"}
 data_recipe[cobalt_oxide_II_III_3].categories = {angels_blast_smelting_4}
 data_recipe[cobalt_oxide_II_III_3].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_oxide_II_III_3].icons = TWO_D_I(cobalt_hydroxide_II, oxygen_angels, cobalt_oxide_II_III, steam)
 data_recipe[cobalt_oxide_II_III_3].order = a_b
-data_recipe[cobalt_oxide_II_III_3].energy_required = 24 -- 6Co(OH)₂(s) + O₂(g) --> 2Co₃O₄(s) + 6H₂O(g)
+data_recipe[cobalt_oxide_II_III_3].energy_required = 12 -- 6Co(OH)₂(s) + O₂(g) --> 2Co₃O₄(s) + 6H₂O(g)
 data_recipe[cobalt_oxide_II_III_3].ingredients =
 {
-    {type = item, name = cobalt_hydroxide_II, amount = 48},
-    {type = fluid, name = oxygen_angels, amount = 120}
+    {type = item, name = cobalt_hydroxide_II, amount = 24},
+    {type = fluid, name = oxygen_angels, amount = 60}
 }
 data_recipe[cobalt_oxide_II_III_3].results =
 {
-    {type = item, name = cobalt_oxide_II_III, amount = 16},
-    {type = fluid, name = steam, amount = 480} -- 720
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = fluid, name = steam, amount = 240} -- 360
 }
 
 data_item[cobalt_hydroxide_II].localised_name = {"item-name.cobalt-hydroxide-II"}
@@ -1524,7 +1524,7 @@ data_recipe[cobalt_hydroxide_II].categories = {angels_chemical_smelting_4}
 data_recipe[cobalt_hydroxide_II].subgroup = is_cobalt_chemistry
 data_recipe[cobalt_hydroxide_II].icons = THREE_D_I(cobalt_chloride_II_solution, nil, sodium_hydroxide_solution_angels, cobalt_hydroxide_II, sodium_chloride_solution, water_purified_angels)
 data_recipe[cobalt_hydroxide_II].order = c
-data_recipe[cobalt_hydroxide_II].energy_required = 8 -- CoCl₂(aq) + 2NaOH(aq) --> Co(OH)₂ + 2NaCl(aq) + H₂O
+data_recipe[cobalt_hydroxide_II].energy_required = 8 -- CoCl₂(aq) + 2NaOH(aq) --> Co(OH)₂(s) + 2NaCl(aq) + H₂O(l)
 data_recipe[cobalt_hydroxide_II].ingredients =
 {
     {type = fluid, name = cobalt_chloride_II_solution, amount = 240},
@@ -1537,6 +1537,45 @@ data_recipe[cobalt_hydroxide_II].results =
     {type = fluid, name = water_purified_angels, amount = 120} -- 240
 }
 data_recipe[cobalt_hydroxide_II].main_product = cobalt_hydroxide_II
+
+data_item[lithium_cobaltate_III_bob].localised_name = {"item-name.lithium-cobaltate-III"}
+data_item[lithium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "LiCoO[font=default-tiny-bold]2[/font]"} or nil
+data_item[lithium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_item[lithium_cobaltate_III_bob].order = d
+data_recipe[lithium_cobaltate_III_bob].categories = {angels_blast_smelting_3}
+data_recipe[lithium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_recipe[lithium_cobaltate_III_bob].icons = THREE_D_I(lithium_bob, cobalt_oxide_II_III, oxygen_angels, lithium_cobaltate_III_bob)
+data_recipe[lithium_cobaltate_III_bob].order = d
+data_recipe[lithium_cobaltate_III_bob].energy_required = 12 -- Co₃O₄(s) + 3Li(s) + O₂(g) --> 3LiCoO₂(s)
+data_recipe[lithium_cobaltate_III_bob].ingredients =
+{
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = item, name = lithium_bob, amount = 24},
+    {type = fluid, name = oxygen_angels, amount = 120}
+}
+data_recipe[lithium_cobaltate_III_bob].results[1].amount = 24
+
+data_item[sodium_cobaltate_III_bob].localised_name = {"item-name.sodium-cobaltate-III"}
+data_item[sodium_cobaltate_III_bob].localised_description = show_formula and {chemical_formula, "NaCoO[font=default-tiny-bold]2[/font]"} or nil
+data_item[sodium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_item[sodium_cobaltate_III_bob].order = e
+data_item[sodium_cobaltate_III_bob].stack_size = 200
+data_recipe[sodium_cobaltate_III_bob].categories = {angels_blast_smelting_4}
+data_recipe[sodium_cobaltate_III_bob].subgroup = is_cobalt_chemistry
+data_recipe[sodium_cobaltate_III_bob].icons = THREE_D_I(sodium_carbonate_angels, cobalt_oxide_II_III, oxygen_angels, sodium_cobaltate_III_bob, nil, carbon_dioxide_angels)
+data_recipe[sodium_cobaltate_III_bob].order = e
+data_recipe[sodium_cobaltate_III_bob].energy_required = 12 -- 4Co₃O₄(s) + 6Na₂CO₃(s) + O₂(g) --> 12NaCoO₂(s) + 6CO₂(g)
+data_recipe[sodium_cobaltate_III_bob].ingredients =
+{
+    {type = item, name = cobalt_oxide_II_III, amount = 8},
+    {type = item, name = sodium_carbonate_angels, amount = 12},
+    {type = fluid, name = oxygen_angels, amount = 30}
+}
+data_recipe[sodium_cobaltate_III_bob].results =
+{
+    {type = item, name = sodium_cobaltate_III_bob, amount = 24},
+    {type = fluid, name = carbon_dioxide_angels, amount = 180}
+}
 
 -- URANIUM
 data_item[uranium_ore].localised_description = show_formula and {chemical_formula, "U"} or nil
@@ -1559,13 +1598,14 @@ data_recipe[uranium_processing].subgroup = is_uranium
 data_recipe[uranium_processing].icons = FOUR_R_I(uranium_fluoride_VI_gas, uranium_234, uranium_235, uranium_238)
 data_recipe[uranium_processing].order = g
 data_recipe[uranium_processing].energy_required = 4 -- UF₆(g)(234/235/238) --> U-234 + U-235 + U-238 + 3F₂(g)
+data_recipe[uranium_processing].allow_productivity = false
 data_recipe[uranium_processing].ingredients = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 60}}
 data_recipe[uranium_processing].results =
 {
-    {type = item, name = uranium_234, amount = 4, independent_probability = 0.0055},
-    {type = item, name = uranium_235, amount = 4, independent_probability = 0.0070},
-    {type = item, name = uranium_238, amount = 4, independent_probability = 0.9875},
-    {type = fluid, name = fluorine, amount = 120, ignored_by_productivity = 120} -- 180
+    {type = item, name = uranium_234, amount = 4, shared_probability = {min = 0.0, max = 0.0055}},
+    {type = item, name = uranium_235, amount = 4, shared_probability = {min = 0.0055, max = 0.0125}},
+    {type = item, name = uranium_238, amount = 4, shared_probability = {min = 0.0125, max = 0.9875}},
+    {type = fluid, name = fluorine, amount = 180}
 }
 
 -- THORIUM
@@ -1942,11 +1982,23 @@ data_recipe[glass_mixture_4].ingredients =
 data_recipe[glass_mixture_4].results[1].amount = 16
 
 -- STONE
-data_item_subgroup["angels-stone"].order = x
+local is_stone_smelting = "angels-stone"
+data_item_subgroup[is_stone_smelting].order = x
 
-data_item[cement].order = a
+data_item[lime_angels].localised_description = show_formula and {chemical_formula, "CaO"} or nil
+data_item[lime_angels].subgroup = is_stone_smelting
+data_item[lime_angels].order = a
+data_recipe[lime_angels].subgroup = is_stone_smelting
+data_recipe[lime_angels].icons = THREE_R_I(limestone_angels, lime_angels, carbon_dioxide_angels)
+data_recipe[lime_angels].order = a
+data_recipe[lime_angels].energy_required = 8 -- CaCO₃(s) --> CaO(s) + CO₂(g)
+data_recipe[lime_angels].ingredients[1].amount = 16
+data_recipe[lime_angels].results[1].amount = 16
+data_recipe[lime_angels].results[2].amount = 240
+
+data_item[cement].order = b
 data_recipe[cement].icons = THREE_D_I(lime_angels, silicon_oxide_IV, slag_angels, cement, nil, nil, number_1)
-data_recipe[cement].order = a
+data_recipe[cement].order = b
 data_recipe[cement].energy_required = 4
 data_recipe[cement].ingredients =
 {
@@ -1957,7 +2009,7 @@ data_recipe[cement].ingredients =
 data_recipe[cement].results[1].amount = 4
 
 data_recipe[cement_2].icons = TWO_FIVE_I(lime_angels, silicon_oxide_IV, nil, aluminium_oxide, titanium_oxide_IV, iron_oxide_III, cement, number_2)
-data_recipe[cement_2].order = a_a -- 67,5CaO + 20%SiO₂ + 5%Al₂O₃ + 5%TiO₂ + 2,5%Fe₂O₃
+data_recipe[cement_2].order = b_a -- 67.5% CaO + 20% SiO₂ + 5% Al₂O₃ + 5% TiO₂ + 2.5% Fe₂O₃
 data_recipe[cement_2].energy_required = 32
 data_recipe[cement_2].ingredients =
 {

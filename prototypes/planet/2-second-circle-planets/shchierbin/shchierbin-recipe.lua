@@ -60,14 +60,14 @@ if mods[shchierbin_mods] then
             name = vanadium_oxide_V_2,
             categories = {angels_chemical_smelting_4},
             subgroup = is_shchierbin_vanadium_chemistry,
-            icons = THREE_D_I(dioxovanadium_nitrate_V, nil, nil, vanadium_oxide_V, nitrogen_dioxide_angels, oxygen_angels),
+            icons = THREE_D_I(dioxovanadium_nitrate_V, nil, nil, vanadium_oxide_V, nitrogen_oxide_IV_angels, oxygen_angels),
             order = a_a,
             energy_required = 8, -- 4VO₂NO₃(s) --> 2V₂O₅(s) + 4NO₂(g) + O₂(g)
             ingredients = {{type = item, name = dioxovanadium_nitrate_V, amount = 16}},
             results =
             {
                 {type = item, name = vanadium_oxide_V, amount = 8},
-                {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+                {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
                 {type = fluid, name = oxygen_angels, amount = 30} -- 60
             },
             main_product = vanadium_oxide_V
@@ -97,7 +97,7 @@ if mods[shchierbin_mods] then
             name = dioxovanadium_nitrate_V,
             categories = {angels_chemical_smelting_4},
             subgroup = is_shchierbin_vanadium_chemistry,
-            icons = THREE_D_I(vanadium_processed, nil, nitric_acid_angels, dioxovanadium_nitrate_V, nitrogen_dioxide_angels, oxygen_angels),
+            icons = THREE_D_I(vanadium_processed, nil, nitric_acid_angels, dioxovanadium_nitrate_V, nitrogen_oxide_IV_angels, oxygen_angels),
             order = b,
             energy_required = 8, -- V(processed) + 6HNO₃(l) --> VO₂NO₃(s) + 5NO₂(g) + O₂(g)
             ingredients =
@@ -108,7 +108,7 @@ if mods[shchierbin_mods] then
             results =
             {
                 {type = item, name = dioxovanadium_nitrate_V, amount = 16},
-                {type = fluid, name = nitrogen_dioxide_angels, amount = 720}, -- 1200
+                {type = fluid, name = nitrogen_oxide_IV_angels, amount = 720}, -- 1200
                 {type = fluid, name = steam, amount = 120} -- 240
             },
             main_product = dioxovanadium_nitrate_V

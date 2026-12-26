@@ -424,7 +424,7 @@ if mods[apia_carnova_mods] then
     data_recipe[rocket_fuel_from_phosphoric_acid].energy_required = 8
     data_recipe[rocket_fuel_from_phosphoric_acid].ingredients =
     {
-        {type = item, name = rocket_fuel, amount = 8},
+        {type = item, name = solid_fuel, amount = 8},
         {type = fluid, name = orthophosphoric_acid, amount = 30}
     }
     data_recipe[rocket_fuel_from_phosphoric_acid].surface_conditions = {{property = pressure, min = 2525, max = 2525}}

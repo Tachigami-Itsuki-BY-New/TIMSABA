@@ -1,4 +1,5 @@
 -- IRON and STEEL
+iron_chloride_III_2 = iron_chloride_III .. "-2"
 steel_ingot_2 = "ingot-steel-2"
 steel_ingot_3 = "ingot-steel-3"
 TIMSABA.functions.create_recipes
@@ -74,8 +75,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sulfuric_acid_angels, amount = 120}, -- 240
             {type = fluid, name = oxygen_angels, amount = 60}, -- 120
             {type = fluid, name = ammonium_sulfate_solution, amount = 120}, -- 240
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = iron_cathode
     },
@@ -90,6 +91,22 @@ TIMSABA.functions.create_recipes
         {
             {type = item, name = iron_pellet, amount = 8},
             {type = fluid, name = chlorine_angels, amount = 360}
+        },
+        results = {{type = item, name = iron_chloride_III, amount = 16}},
+        main_product = iron_chloride_III
+    },
+    {
+        localised_name = {"item-name." .. iron_chloride_III},
+        name = iron_chloride_III_2,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_iron_chemistry,
+        icons = THREE_I(iron_chloride_II, chlorine_angels, iron_chloride_III),
+        order = e_a,
+        energy_required = 8, -- 2FeCl₂(s) + Cl₂(g) --> 2FeCl₃(s)
+        ingredients =
+        {
+            {type = item, name = iron_chloride_II, amount = 16},
+            {type = fluid, name = chlorine_angels, amount = 120}
         },
         results = {{type = item, name = iron_chloride_III, amount = 16}},
         main_product = iron_chloride_III
@@ -127,6 +144,25 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 240} -- 360
         },
         main_product = iron_oxide_III
+    },
+    {
+        name = iron_chloride_II,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_iron_chemistry,
+        icons = TWO_D_I(iron_sulfide_II, chlorine_angels, iron_chloride_II, hydrogen_sulfide_angels),
+        order = k,
+        energy_required = 8, -- FeS(s) + 2HCl(g) --> FeCl₂(s) + H₂S(g)
+        ingredients =
+        {
+            {type = item, name = iron_sulfide_II, amount = 16},
+            {type = fluid, name = chlorine_angels, amount = 480}
+        },
+        results =
+        {
+            {type = item, name = iron_chloride_II, amount = 16},
+            {type = fluid, name = hydrogen_sulfide_angels, amount = 240}
+        },
+        main_product = iron_chloride_II
     },
     -- STEEL
     {
@@ -288,7 +324,7 @@ TIMSABA.functions.create_recipes
         name = copper_nitrate_II_solution,
         categories = {angels_advanced_chemistry},
         subgroup = is_copper_chemistry,
-        icons = THREE_D_I(copper_oxide_I, nil, nitric_acid_angels, copper_nitrate_II_solution, nitrogen_dioxide_angels, water_purified_angels),
+        icons = THREE_D_I(copper_oxide_I, nil, nitric_acid_angels, copper_nitrate_II_solution, nitrogen_oxide_IV_angels, water_purified_angels),
         order = i,
         energy_required = 8, -- Cu₂O(s) + 6HNO₃(l) --> 2Cu(NO₃)₂(aq) + 2NO₂(g) + H₂O(l)
         ingredients =
@@ -299,7 +335,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = copper_nitrate_II_solution, amount = 240},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
         main_product = copper_nitrate_II_solution
@@ -417,8 +453,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = silicon_fluoride_IV_gas, amount = 240}, -- 360
             {type = fluid, name = water_purified_angels, amount = 120}, -- 240
             {type = fluid, name = hexafluorosilicic_acid, amount = 120}, -- 240
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = tin_cathode
     }
@@ -765,7 +801,7 @@ TIMSABA.functions.create_recipes
     {
         name = moist_silica_gel,
         categories = {chemistry},
-        subgroup = is_buildings_advanced_chemical_plant,
+        subgroup = is_buildings_petrochem_others,
         icons = THREE_R_I(orthosilicic_acid, moist_silica_gel, steam),
         order = e,
         energy_required = 4, -- H₄SiO₄(s) --> SiO₂*H₂O(s) + H₂O(g)
@@ -775,12 +811,13 @@ TIMSABA.functions.create_recipes
             {type = item, name = moist_silica_gel, amount = 4},
             {type = fluid, name = steam, amount = 30} -- 60
         },
-        main_product = moist_silica_gel
+        main_product = moist_silica_gel,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2Wp", "H4SiO4", nil, "StStSt"})
     },
     {
         name = silica_gel,
         categories = {chemistry},
-        subgroup = is_buildings_advanced_chemical_plant,
+        subgroup = is_buildings_petrochem_others,
         icons = THREE_R_I(moist_silica_gel, silica_gel, steam),
         order = f,
         energy_required = 4, -- SiO₂*H₂O(s) --> SiO₂(s) + H₂O(g)
@@ -790,7 +827,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = silica_gel, amount = 4},
             {type = fluid, name = steam, amount = 30} -- 60
         },
-        main_product = silica_gel
+        main_product = silica_gel,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2", "SiO2Wp", nil, "StStSt"})
     }
 })
 
@@ -1562,6 +1600,21 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = sodium_dicyanoaurate_I_solution, amount = 240}},
         main_product = sodium_dicyanoaurate_I_solution
+    },
+    {
+        name = gold_chloride_dimer_III,
+        categories = {angels_chemical_smelting_3},
+        subgroup = is_gold_chemistry,
+        icons = THREE_I(gold_powder, chlorine_angels, gold_chloride_dimer_III),
+        order = e,
+        energy_required = 8, -- 2Au(s) + 3Cl₂(g) --> Au₂Cl₆(s)
+        ingredients =
+        {
+            {type = item, name = gold_powder, amount = 16},
+            {type = fluid, name = chlorine_angels, amount = 360}
+        },
+        results = {{type = item, name = gold_chloride_dimer_III, amount = 8}},
+        main_product = gold_chloride_dimer_III
     }
 })
 
@@ -1703,8 +1756,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 240}, -- 480
             {type = fluid, name = oxygen_angels, amount = 240}, -- 360
             {type = fluid, name = sulfuric_acid_angels, amount = 120}, -- 240
-            {type = item, name = electrode, amount = 1, independent_probability = 0.875},
-            {type = item, name = electrode_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = chromium_cathode
     }

@@ -48,42 +48,39 @@ TIMSABA.functions.create_recipes
         results =
         {
             -- Plate
-            {type = item, name = iron_plate,                         amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = steel_plate,                        amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = copper_plate,                       amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = lead_plate_bob,                     amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = tin_plate_bob,                      amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = nickel_plate_bob,                   amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = aluminium_plate_bob,                amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = zinc_plate_bob,                     amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = silver_plate_bob,                   amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = titanium_plate_bob,                 amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = gold_plate_bob,                     amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = tungsten_plate_bob,                 amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = tungsten_carbide_bob,         amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = copper_tungsten_plate_bob,          amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = platinum_plate,                     amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = bronze_plate_bob,                   amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = brass_plate_bob,                    amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = gunmetal_plate_bob,                 amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = invar_plate_bob,                    amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = cobalt_steel_plate_bob,             amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = nitinol_plate_bob,                  amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
+            {type = item, name = iron_plate,                         amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = steel_plate,                        amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = copper_plate,                       amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = lead_plate_bob,                     amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = tin_plate_bob,                      amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = nickel_plate_bob,                   amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = aluminium_plate_bob,                amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = zinc_plate_bob,                     amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = silver_plate_bob,                   amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = titanium_plate_bob,                 amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = gold_plate_bob,                     amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = uranium_238_plate,                  amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = tungsten_plate_bob,                 amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = copper_tungsten_plate_bob,          amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = platinum_plate,                     amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = bronze_plate_bob,                   amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = brass_plate_bob,                    amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = gunmetal_plate_bob,                 amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = invar_plate_bob,                    amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = cobalt_steel_plate_bob,             amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = nitinol_plate_bob,                  amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
             -- Material
-            {type = item, name = ice,                                amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = wood,                               amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = stone,                              amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = clay_brick,                         amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = concrete_brick,                     amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = reinforced_concrete_brick,          amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = reinforced_titanium_concrete_brick, amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
-            {type = item, name = concrete,                           amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = reinforced_concrete,                amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = glass_bob,                          amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = silicon_nitride_bob,                amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
+            {type = item, name = stone_brick,                        amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = clay_brick,                         amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = concrete_brick,                     amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = reinforced_concrete_brick,          amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = reinforced_titanium_concrete_brick, amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false}, -- T5
+            {type = item, name = concrete,                           amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = reinforced_concrete,                amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = glass_bob,                          amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
             -- Ore
-            {type = item, name = brannerite_ore,                     amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = rheniite_ore,                       amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}
+            {type = item, name = brannerite_ore,                     amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
+            {type = item, name = rheniite_ore,                       amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}
         }
     },
     {
@@ -98,42 +95,41 @@ TIMSABA.functions.create_recipes
         results =
         {
             -- Geaw Wheel
-            {type = item, name = iron_gear_wheel,            amount = 1, independent_probability = 0.500000, show_details_in_recipe_tooltip = false},
-            {type = item, name = steel_gear_wheel,           amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false},
-            {type = item, name = brass_gear_wheel,           amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false},
-            --{type = item, name = ,         amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = cobalt_steel_gear_wheel,    amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = titanium_gear_wheel,        amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = tungsten_gear_wheel,        amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = nitinol_gear_wheel,         amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = copper_tungsten_gear_wheel, amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
+            {type = item, name = iron_gear_wheel,            amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = steel_gear_wheel,           amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = brass_gear_wheel,           amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = cobalt_steel_gear_wheel,    amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = titanium_gear_wheel,        amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = tungsten_gear_wheel,        amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = nitinol_gear_wheel,         amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = copper_tungsten_gear_wheel, amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
             -- Bearing
-            {type = item, name = iron_bearing,               amount = 1, independent_probability = 0.500000, show_details_in_recipe_tooltip = false},
-            {type = item, name = steel_bearing,              amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false},
-            {type = item, name = brass_bearing,              amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false},
-            --{type = item, name = ,            amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = cobalt_steel_bearing,       amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = titanium_bearing,           amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = tungsten_bearing,           amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = nitinol_bearing,            amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = copper_tungsten_bearing,    amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
+            {type = item, name = iron_bearing,               amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = steel_bearing,              amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = brass_bearing,              amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = cobalt_steel_bearing,       amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = titanium_bearing,           amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = tungsten_bearing,           amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = nitinol_bearing,            amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
+            {type = item, name = copper_tungsten_bearing,    amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
             -- Wire
-            {type = item, name = copper_cable,               amount = 1, independent_probability = 0.500000, show_details_in_recipe_tooltip = false},
-            {type = item, name = tin_cable,                  amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false},
-            {type = item, name = silver_cable,               amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = gold_cable,                 amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = platinum_cable,             amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
+            {type = item, name = copper_cable,               amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = tin_cable,                  amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            --{type = item, name = aluminium_cable,            amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = silver_cable,               amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = gold_cable,                 amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = platinum_cable,             amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
             -- Circuit
-            {type = item, name = basic_circuit_board,        amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false},
-            {type = item, name = electronic_circuit,         amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = advanced_circuit,           amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = processing_unit,            amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = advanced_processing_unit,   amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false},
+            {type = item, name = basic_circuit_board,        amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = electronic_circuit,         amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = advanced_circuit,           amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = processing_unit,            amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = advanced_processing_unit,   amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false}, -- T4
             -- Battery
-            {type = item, name = battery_lead_acid,          amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false},
-            {type = item, name = battery_lithium_ion,        amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false},
-            {type = item, name = battery_silver_zinc,        amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false},
-            {type = item, name = battery_graphene,           amount = 1, independent_probability = 0.015625, show_details_in_recipe_tooltip = false}
+            {type = item, name = battery_lead_acid,          amount = 1, independent_probability = 0.250000, show_details_in_recipe_tooltip = false}, -- T1
+            {type = item, name = battery_lithium_ion,        amount = 1, independent_probability = 0.125000, show_details_in_recipe_tooltip = false}, -- T2
+            {type = item, name = battery_silver_zinc,        amount = 1, independent_probability = 0.062500, show_details_in_recipe_tooltip = false}, -- T3
+            {type = item, name = battery_graphene,           amount = 1, independent_probability = 0.031250, show_details_in_recipe_tooltip = false} -- T4
         }
     }
 })

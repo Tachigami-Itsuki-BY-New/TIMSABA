@@ -26,13 +26,16 @@ is_ore_sorting_advanced_4 = "is-ore-sorting-advanced-4"
 is_ore_sorting_advanced_5 = "is-ore-sorting-advanced-5"
 is_ore_sorting_advanced_6 = "is-ore-sorting-advanced-6"
 is_ore_sorting_advanced_7 = "is-ore-sorting-advanced-7"
+is_geode_processing_1 = "angels-geode-processing-1"
+is_geode_processing_2 = "angels-geode-processing-2"
+is_liquifying = "angels-liquifying"
+is_slag_processing_1 = "angels-slag-processing-1"
 is_slag_processing_2 = "is-slag-processing-2"
+is_geode_ore = "is-geode-ore"
 is_powellite = "is-powellite"
 is_molybdenite = "is-molybdenite"
 is_ore_sorting_item = "ore-sorting-item"
 is_ore_sorting_fluid = "angels-ore-sorting-fluid"
-is_geode_processing_1 = "angels-geode-processing-1"
-is_geode_processing_2 = "angels-geode-processing-2"
 is_ore_crusher = "is-ore-crusher"
 is_ore_crusher_angels = "angels-ore-crusher"
 is_ore_floatation_angels = "angels-ore-floatation"
@@ -65,6 +68,7 @@ TIMSABA.functions.create_subgroups("angels-resource-refining",
     {name = is_molybdenite,             order = f},
     {name = is_ore_sorting_item,        order = h},
     {name = is_slag_processing_2,       order = i_d},
+    {name = is_geode_ore,               order = i_f},
     {name = is_ore_crusher,             order = z},
     {name = is_filtration_unit,         order = z_i},
     {name = is_crystallizer,            order = z_j}
@@ -130,6 +134,7 @@ is_aluminium_casting = "angels-aluminium-casting"
 is_silver_casting = "angels-silver-casting"
 is_titanium_casting = "angels-titanium-casting"
 is_gold_casting = "angels-gold-casting"
+is_cobalt_casting = "angels-cobalt-casting"
 is_platinum_casting = "angels-platinum-casting"
 is_tungsten_casting = "angels-tungsten-casting"
 is_alloys_casting_2 = "is-alloys-casting-2"
@@ -138,6 +143,7 @@ is_alloys_casting_4 = "is-alloys-casting-4"
 is_alloys_casting_5 = "is-alloys-casting-5"
 is_alloys_casting_6 = "is-alloys-casting-6"
 is_alloys_casting_7 = "is-alloys-casting-7"
+is_alloys_casting_8 = "is-alloys-casting-8"
 is_stone_casting = "angels-stone-casting"
 is_bricks_casting = "is-bricks-casting"
 is_sintering_oven = "angels-sintering-oven"
@@ -149,6 +155,7 @@ TIMSABA.functions.create_subgroups(ig_casting,
     {name = is_alloys_casting_5, order = u_e},
     {name = is_alloys_casting_6, order = u_f},
     {name = is_alloys_casting_7, order = u_g},
+    {name = is_alloys_casting_8, order = u_h},
     {name = is_bricks_casting,   order = x_a},
 })
 
@@ -318,6 +325,7 @@ is_temperate_vegetables_processing = "is-temperate-vegetables-processing"
 is_swamp_vegetables_processing = "is-swamp-vegetables-processing"
 is_desert_vegetables_processing = "is-desert-vegetables-processing"
 is_vegetables_results = "is-vegetables-results"
+is_bio_processor_fermentation = "angels-bio-processor-fermentation"
 is_bio_plastic = "angels-bio-plastic"
 is_basic_farm = "is-basic-farm"
 is_temperate_farm = "is-temperate-farm"
@@ -347,6 +355,7 @@ TIMSABA.functions.create_subgroups("angels-bio-processing-vegetables",
 
 -- ANGELS BIOPROCESSING ANIMALIS
 local bio_processing_alien = "angels-bio-processing-alien"
+is_bio_fish = "angels-bio-fish"
 is_bio_fish_petting = "is-bio-fish-petting"
 is_bio_puffer_breeding = "is-bio-puffer-breeding"
 is_puffer_puffing = "is-puffer-puffing"

@@ -1,4 +1,31 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.21
+Date: 26.12.2026
+  Features:
+    - [All] Added new items, fluids, recipes and technologies.
+
+  Bugfixes:
+    - [All] Fixed errors described in the issue #458.
+    - [All] Fixed errors described in the issue #459.
+
+  Balancing:
+    - [Nauvis] Migrated recipe outputs from "independent_probability" to "shared_probability". Multi-output recipes now guarantee strictly one result from the list ("either/or"), eliminating empty cycles and double drops.
+    - [Nauvis] Logistics impact: Closed production loops no longer lose or generate excess materials. The exact amount of resources you initially load will keep circulating in the system - buffers and automatic top-up/voiding setups are no longer required.
+    - [All] Balanced from the branch "Angel's Bioprocessing".
+    - [All] Balanced the some recipes.
+    - [All] Reworked the all Catalysts.
+    - [All] Deleted Processed Coke and Coke Pellet.
+    - [Space Age] Reworked the branches "Thruster Fuel/Oxidizer".
+
+  Graphics:
+    - [Nauvis] Added and updated recipe-based visual tint effects (crafting_machine_tint) for chemical and fluid processing buildings.
+    - [All] Updated the some icons.
+---------------------------------------------------------------------------------------------------
+Version: 2.0.20
+Date: 18.12.2026
+  Bugfixes:
+    - [All] Fixed errors described in the issue #456.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.19
 Date: 17.12.2026
   Features:

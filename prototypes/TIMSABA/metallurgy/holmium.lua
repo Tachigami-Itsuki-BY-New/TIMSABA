@@ -1,4 +1,5 @@
 local graphics_holmium = "__TIMSABA__/graphics/icons/space-age/fulgora/holmium/"
+local graphics_smelting = "__angelssmeltinggraphics__/graphics/icons/"
 
 -- GROUPS
 local is_holmium = "is-holmium"
@@ -25,39 +26,39 @@ TIMSABA.functions.create_items
         localised_description = show_formula and {chemical_formula, "Ho"} or nil,
         name = holmium_processed,
         subgroup = is_holmium,
-        icon = graphics_holmium .. holmium_processed .. ".png",
+        icon = graphics_smelting .. "processed-holmium.png",
         order = b
     },
     {
         localised_description = show_formula and {chemical_formula, "Ho"} or nil,
         name = holmium_pellet,
         subgroup = is_holmium,
-        icon = graphics_holmium .. holmium_pellet .. ".png",
+        icon = graphics_smelting .. "pellet-holmium.png",
         order = c
     },
     {
         localised_description = show_formula and {chemical_formula, "Ho"} or nil,
         name = holmium_ingot,
         subgroup = is_holmium,
-        icon = graphics_holmium .. holmium_ingot .. ".png",
-        pictures =
+        icon = graphics_smelting .. "ingot-holmium.png",
+        --[[pictures =
         {
-            {filename = graphics_holmium .. holmium_ingot .. "-1.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-2.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-3.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-4.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-5.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-6.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-7.png", width = 64, height = 64, scale = 0.5},
-            {filename = graphics_holmium .. holmium_ingot .. "-8.png", width = 64, height = 64, scale = 0.5}
-        },
+            {filename = ? .. "ingot-holmium-1.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-2.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-3.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-4.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-5.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-6.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-7.png", width = 64, height = 64, scale = 0.5},
+            {filename = ? .. "ingot-holmium-8.png", width = 64, height = 64, scale = 0.5}
+        },]]
         order = d
     },
     {
         localised_description = show_formula and {chemical_formula, "Ho"} or nil,
         name = holmium_powder,
         subgroup = is_holmium,
-        icon = graphics_holmium .. holmium_powder .. ".png",
+        icon = graphics_smelting .. "powder-holmium.png",
         order = e
     },
     -- CHEMISTRY
@@ -65,14 +66,16 @@ TIMSABA.functions.create_items
         localised_description = show_formula and {chemical_formula, "HoF[font=default-tiny-bold]3[/font]"} or nil,
         name = holmium_fluoride_III,
         subgroup = is_holmium_chemistry,
-        icon = graphics_holmium .. holmium_fluoride_III .. ".png",
+        icon = graphics_smelting .. "solid-holmium-fluoride.png",
+        icon_size = 32,
         order = b
     },
     {
         localised_description = show_formula and {chemical_formula, "Ho[font=default-tiny-bold]2[/font]O[font=default-tiny-bold]3[/font]"} or nil,
         name = holmium_oxide_III,
         subgroup = is_holmium_chemistry,
-        icon = graphics_holmium .. holmium_oxide_III .. ".png",
+        icon = graphics_smelting .. "solid-holmium-oxide.png",
+        icon_size = 32,
         order = d
     }
 })
@@ -108,7 +111,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "Ho"} or nil,
         name = holmium_molten,
         subgroup = is_holmium_casting,
-        icon = graphics_holmium .. holmium_molten .. ".png",
+        icon =  graphics_smelting .. "molten-holmium.png",
         order = a,
         base_color = TIMSABA.functions.fluid_color("HoHoHo"),
         flow_color = TIMSABA.functions.flow_color("HoHoHo")
@@ -251,7 +254,7 @@ TIMSABA.functions.create_recipes
         name = holmium_nitrate_III_solution,
         categories = {angels_chemical_smelting_4},
         subgroup = is_holmium_chemistry,
-        icons = THREE_D_I(holmium_processed, dinitrogen_tetroxide_angels, water_purified_angels, holmium_nitrate_III_solution, nil, nitrogen_monoxide_angels),
+        icons = THREE_D_I(holmium_processed, dinitrogen_tetroxide_angels, water_purified_angels, holmium_nitrate_III_solution, nil, nitrogen_oxide_II_angels),
         order = c,
         energy_required = 8, -- Ho(s) + 3N₂O₄(g) + H₂O(l) --> Ho(NO₃)₃(aq) + 3NO(g)
         ingredients =
@@ -263,7 +266,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = holmium_nitrate_III_solution, amount = 240},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 480} -- 720
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 480} -- 720
         },
         main_product = holmium_nitrate_III_solution
     },
@@ -271,14 +274,14 @@ TIMSABA.functions.create_recipes
         name = holmium_oxide_III,
         categories = {angels_advanced_chemistry},
         subgroup = is_holmium_chemistry,
-        icons = FOUR_D_I(holmium_nitrate_III_solution, nil, nil, nil, holmium_oxide_III, nitrogen_dioxide_angels, oxygen_angels, steam),
+        icons = FOUR_D_I(holmium_nitrate_III_solution, nil, nil, nil, holmium_oxide_III, nitrogen_oxide_IV_angels, oxygen_angels, steam),
         order = d,
         energy_required = 8, -- 4Ho(NO₃)₃(aq) --> 2Ho₂O₃(s) + 12NO₂(g) + 3O₂(g) + 4H₂O(g)
         ingredients = {{type = fluid, name = holmium_nitrate_III_solution, amount = 240}},
         results =
         {
             {type = item, name = holmium_oxide_III, amount = 8},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 480}, -- 720
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 480}, -- 720
             {type = fluid, name = oxygen_angels, amount = 120}, -- 180
             {type = fluid, name = steam, amount = 120} -- 240
         },

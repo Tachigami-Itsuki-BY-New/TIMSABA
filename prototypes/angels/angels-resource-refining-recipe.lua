@@ -1,20 +1,3 @@
--- STONE
-TIMSABA.functions.create_recipes
-({
-    {
-        name = stone,
-        categories = {angels_sintering_1},
-        subgroup = is_processing_crafting,
-        icons = TWO_I(stone_crushed_angels, stone),
-        order = d,
-        energy_required = 8,
-        ingredients = {{type = item, name = stone_crushed_angels, amount = 16}},
-        results = {{type = item, name = stone, amount = 8}},
-        main_product = stone
-    }
-})
-
-sand_from_crushed_stone = "sand-from-crushed-stone"
 slag_sorting_1 = "slag-sorting-1"
 slag_sorting_2 = "slag-sorting-2"
 slag_sorting_3 = "slag-sorting-3"
@@ -27,21 +10,10 @@ sand_sorting_1 = "sand-sorting-1"
 sand_sorting_2 = "sand-sorting-2"
 sand_sorting_3 = "sand-sorting-3"
 sand_sorting_4 = "sand-sorting-4"
+sand_from_crushed_stone = "sand-from-crushed-stone"
+stone_dissolution = "stone-dissolution"
 TIMSABA.functions.create_recipes
 ({
-    -- OTHERS
-    {
-        localised_name = {"item-name." .. sand_angels},
-        name = sand_from_crushed_stone,
-        categories = {angels_ore_refining_T1, hand_crafting},
-        subgroup = is_processing_crafting,
-        icons = TWO_I(stone_crushed_angels, sand_angels),
-        order = f,
-        energy_required = 4,
-        ingredients = {{type = item, name = stone_crushed_angels, amount = 4}},
-        results = {{type = item, name = sand_angels, amount = 4}},
-        main_product = sand_angels
-    },
     -- SLAG SORTING
     {
         name = slag_sorting_1,
@@ -52,7 +24,7 @@ TIMSABA.functions.create_recipes
         allow_productivity = true,
         energy_required = 8, -- Slag --> (Na₂,K₂,Ca)(Fe₂,Mg,Al₂)[SiO₄]₂(s)
         ingredients = {{type = item, name = slag_angels, amount = 32}},
-        results = {{type = item, name = stone, amount = 32}},
+        results = {{type = item, name = stone, amount = 32, independent_probability = 0.5}},
         hide_from_signal_gui = false
     },
     {
@@ -66,8 +38,8 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32},
-            {type = item, name = calcium_silicate, amount = 32}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25}
         },
         hide_from_signal_gui = false
     },
@@ -82,9 +54,9 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32},
-            {type = item, name = calcium_silicate, amount = 32},
-            {type = item, name = calcium_aluminosilicate, amount = 32}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25},
+            {type = item, name = calcium_aluminosilicate, amount = 32, independent_probability = 0.125}
         },
         hide_from_signal_gui = false
     },
@@ -99,10 +71,10 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = slag_angels, amount = 32}},
         results =
         {
-            {type = item, name = stone, amount = 32},
-            {type = item, name = calcium_silicate, amount = 32},
-            {type = item, name = calcium_aluminosilicate, amount = 32},
-            {type = item, name = magnesium_silicide, amount = 32}
+            {type = item, name = stone, amount = 32, independent_probability = 0.5},
+            {type = item, name = calcium_silicate, amount = 32, independent_probability = 0.25},
+            {type = item, name = calcium_aluminosilicate, amount = 32, independent_probability = 0.125},
+            {type = item, name = magnesium_silicide, amount = 32, independent_probability = 0.125}
         },
         hide_from_signal_gui = false
     },
@@ -176,7 +148,8 @@ TIMSABA.functions.create_recipes
             {type = item, name = iron_oxide_III, amount = 32, independent_probability = 0.125},
             {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.125},
             {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.0625},
-            {type = item, name = sodium_oxide, amount = 32, independent_probability = 0.0625}
+            {type = item, name = sodium_oxide, amount = 32, independent_probability = 0.0625},
+            {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.0625}
         },
         hide_from_signal_gui = false
     },
@@ -250,9 +223,38 @@ TIMSABA.functions.create_recipes
             {type = item, name = iron_oxide_III, amount = 32, independent_probability = 0.03125},
             {type = item, name = aluminium_oxide, amount = 32, independent_probability = 0.03125},
             {type = item, name = calcium_oxide, amount = 32, independent_probability = 0.015625},
-            {type = item, name = sodium_oxide, amount = 32, independent_probability = 0.015625}
+            {type = item, name = sodium_oxide, amount = 32, independent_probability = 0.015625},
+            {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.015625}
         },
         hide_from_signal_gui = false
+    },
+    -- OTHERS
+    {
+        localised_name = {"item-name." .. sand_angels},
+        name = sand_from_crushed_stone,
+        categories = {angels_ore_refining_T1, hand_crafting},
+        subgroup = is_geode_processing_1,
+        icons = TWO_I(stone_crushed_angels, sand_angels),
+        order = k,
+        energy_required = 4,
+        ingredients = {{type = item, name = stone_crushed_angels, amount = 4}},
+        results = {{type = item, name = sand_angels, amount = 4}},
+        main_product = sand_angels
+    },
+    {
+        name = stone_dissolution,
+        categories = {angels_liquifying},
+        subgroup = is_liquifying,
+        icons = THREE_I(stone, sulfuric_acid_angels, slurry_slag),
+        order = i,
+        energy_required = 4,
+        ingredients =
+        {
+            {type = item, name = stone, amount = 8},
+            {type = fluid, name = sulfuric_acid_angels, amount = 15}
+        },
+        results = {{type = fluid, name = slurry_slag, amount = 60}},
+        main_product = slurry_slag
     }
 })
 
@@ -260,11 +262,6 @@ if mods[lignumis_mods] then
     data_recipe[slag_sorting_1].enabled = true
 else
     data_recipe[sand_from_crushed_stone].enabled = true
-end
-
-if mods[moshine_mods] then
-    table.insert(data_recipe[crushed_stone_sorting_4].ingredients, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.0625})
-    table.insert(data_recipe[sand_sorting_4].ingredients, {type = item, name = potassium_oxide, amount = 32, independent_probability = 0.015625})
 end
 
 liquid_chlorine_bleach_2 = liquid_chlorine_bleach .. "-2"
@@ -284,7 +281,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = calcium_hypochlorite_solution, amount = 60}
         },
         results = {{type = item, name = powdered_chlorine_bleach, amount = 4}},
-        main_product = powdered_chlorine_bleach
+        main_product = powdered_chlorine_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2O2CaCl2CaO2H2Wp", "CaO2H2", "CaCl2WpCaCl2O2Wp"})
     },
     {
         name = powdered_oxygen_bleach,
@@ -299,7 +297,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_peroxide, amount = 90}
         },
         results = {{type = item, name = powdered_oxygen_bleach, amount = 4}},
-        main_product = powdered_oxygen_bleach
+        main_product = powdered_oxygen_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2CO3H2O2", "Na2CO3", "H2O2"})
     },
     {
         name = liquid_chlorine_bleach,
@@ -315,7 +314,8 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = lauryl_dimethylamine_oxide_solution, amount = 60}
         },
         results = {{type = fluid, name = liquid_chlorine_bleach, amount = 60}},
-        main_product = liquid_chlorine_bleach
+        main_product = liquid_chlorine_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOClNaOHC14H31NOWp", "NaOH", "NaOClC14H31NOWp"})
     },
     {
         localised_name = {"fluid-name." .. liquid_chlorine_bleach},
@@ -332,6 +332,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_lauryl_sulfate_solution, amount = 60}
         },
         results = {{type = fluid, name = liquid_chlorine_bleach, amount = 240}},
-        main_product = liquid_chlorine_bleach
+        main_product = liquid_chlorine_bleach,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOClNaOHNaC12H25SO4Wp", "NaOH", "NaOClNaC12H25SO4Wp"})
     }
 })

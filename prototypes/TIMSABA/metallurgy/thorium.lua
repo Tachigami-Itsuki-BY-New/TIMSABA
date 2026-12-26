@@ -87,7 +87,8 @@ TIMSABA.functions.create_recipes
         order = b,
         ingredients = {{type = item, name = thorium_ore_bob, amount = 4}},
         results = {{type = item, name = thorium_processed, amount = 4}},
-        main_product = thorium_processed
+        main_product = thorium_processed,
+        crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("Th")
     },
     {
         name = thorium_pellet,

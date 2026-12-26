@@ -22,8 +22,8 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = water_purified_angels, amount = 480},
-            {type = item, name = filter_coal, amount = 1, independent_probability = 0.875},
-            {type = item, name = filter_frame, amount = 1, independent_probability = 0.125}
+            {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = water_purified_angels
     },
@@ -43,8 +43,8 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = water_purified_angels, amount = 480},
-            {type = item, name = filter_ceramic, amount = 1, independent_probability = 0.875},
-            {type = item, name = filter_ceramic_used, amount = 1, independent_probability = 0.125}
+            {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = water_purified_angels
     },

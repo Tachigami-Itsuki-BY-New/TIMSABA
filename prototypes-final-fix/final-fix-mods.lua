@@ -12,6 +12,7 @@ if mods[bobwarfare] then
     }
 end
 
+data_recipe[lubricant].localised_name = {"fluid-name." .. lubricant}
 data_recipe[lubricant].hidden = false
 data_recipe[lubricant].hidden_in_factoriopedia = false
 
@@ -49,6 +50,8 @@ end
 if data_recipe[blue_alloy] then
     data_recipe[blue_alloy].categories = {smelting_filtering}
 end
+
+
 
 -- ANGELS FIX
 local oil_refinery_1 = "oil-refinery"
@@ -135,6 +138,22 @@ data_recipe[gold_cable].hidden = false
 data_recipe[gold_cable].hidden_in_factoriopedia = false
 data_fluid[cobalt_molten_angels].hidden = false
 data_fluid[cobalt_molten_angels].hidden_in_factoriopedia = false
+data_recipe[cobalt_molten_angels].hidden = false
+data_recipe[cobalt_molten_angels].hidden_in_factoriopedia = false
+data_item[cobalt_roll].hidden = false
+data_item[cobalt_roll].hidden_in_factoriopedia = false
+data_recipe[cobalt_roll].localised_name = {"item-name." .. cobalt_roll}
+data_recipe[cobalt_roll].hidden = false
+data_recipe[cobalt_roll].hidden_in_factoriopedia = false
+data_recipe[cobalt_roll_2].localised_name = {"item-name." .. cobalt_roll}
+data_recipe[cobalt_roll_2].hidden = false
+data_recipe[cobalt_roll_2].hidden_in_factoriopedia = false
+data_item[cobalt_plate].hidden = false
+data_item[cobalt_plate].hidden_in_factoriopedia = false
+--data_recipe[cobalt_plate].hidden = false
+--data_recipe[cobalt_plate].hidden_in_factoriopedia = false
+data_recipe[cobalt_plate_2].hidden = false
+data_recipe[cobalt_plate_2].hidden_in_factoriopedia = false
 if mods[corrundum_mods] then data_recipe[platinum_plate].categories = {smelting} end
 data_recipe[glass_bob].hidden = false
 data_recipe[glass_bob].hidden_in_factoriopedia = false
@@ -143,7 +162,10 @@ data_recipe[solder_molten_angels].hidden_in_factoriopedia = false
 
 data_item[nuclear_fuel].fuel_categories = {transport_fuel}
 
+data_recipe[sodium_oxide].categories = {smelting_filtering}
 data_recipe[magnesium_boride].categories = {smelting_filtering}
+data_recipe[potassium_oxide].categories = {smelting_filtering}
+data_recipe[sulfur_2].categories = {smelting_filtering}
 
 data_assembling[sintering_oven_1].crafting_categories = {angels_sintering_1}
 data_assembling[sintering_oven_2].crafting_categories = {angels_sintering_1, angels_sintering_2}
@@ -153,6 +175,49 @@ data_assembling[sintering_oven_4].crafting_categories = {angels_sintering_1, ang
 data_technology[tech_cobalt_steel_smelting_1].icons = nil
 data_technology[tech_cobalt_steel_smelting_1].icon = "__reskins-assets-angels__/graphics/technology/casting/casting-cobalt.png"
 data_technology[tech_cobalt_steel_smelting_1].icon_size = 256
+
+data_technology[tech_cobalt_casting_2].effects =
+{
+    {type = unlock_recipe, recipe = cobalt_roll},
+    {type = unlock_recipe, recipe = cobalt_plate_2}
+}
+
+data_technology[tech_cobalt_casting_3].effects = {{type = unlock_recipe, recipe = cobalt_roll_2}}
+
+data_technology[tech_advanced_chemistry_4].effects =
+{
+    {type = unlock_recipe, recipe = electrolyser_4},
+    {type = unlock_recipe, recipe = air_filter_4},
+    {type = unlock_recipe, recipe = liquifier_4},
+    {type = unlock_recipe, recipe = chemical_plant_4},
+    {type = unlock_recipe, recipe = advanced_chemical_plant_3},
+    {type = unlock_recipe, recipe = gas_refinery_3},
+    {type = unlock_recipe, recipe = advanced_gas_refinery_2},
+    {type = unlock_recipe, recipe = oil_refinery_3},
+    {type = unlock_recipe, recipe = separator_3},
+    {type = unlock_recipe, recipe = steam_cracker_3},
+    {type = unlock_recipe, recipe = nitrous_acid},
+    {type = unlock_recipe, recipe = nitric_acid_3},
+    {type = unlock_recipe, recipe = ammonia_gas_2},
+    {type = unlock_recipe, recipe = nitrogen_monoxide_2},
+    {type = unlock_recipe, recipe = lubricant},
+    {type = unlock_recipe, recipe = lubricant_2},
+    {type = unlock_recipe, recipe = liquid_fuel_2},
+    {type = unlock_recipe, recipe = cumene_process},
+    {type = unlock_recipe, recipe = bisphenol_a},
+    {type = unlock_recipe, recipe = s_steel_catalyst_carrier},
+    {type = unlock_recipe, recipe = s_steel_catalyst_iron},
+    {type = unlock_recipe, recipe = s_steel_catalyst_nickel},
+    {type = unlock_recipe, recipe = s_steel_catalyst_silver},
+    {type = unlock_recipe, recipe = s_steel_catalyst_platinum},
+    {type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Sn_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Ni_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Zn_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_K_Al},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al}
+}
 
 -- SPACE AGE
 data_recipe[lithium_plate].categories = {chemistry}
@@ -216,7 +281,8 @@ if mods[muluna_mods] then
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_1, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_2, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_anorthite_crushing_1, change = 0.1}, -- Muluna
+        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_2, change = 0.1},
+        {type = change_recipe_productivity, recipe = advanced_anorthite_crushing_1, change = 0.1} -- Muluna
     }
 else
     data_technology[tech_asteroid_productivity].effects =
@@ -241,7 +307,8 @@ else
         {type = change_recipe_productivity, recipe = advanced_metallic_asteroid_crushing_4, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_1, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_2, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_1, change = 0.1}
+        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_1, change = 0.1},
+        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_2, change = 0.1}
     }
 end
 
@@ -259,13 +326,10 @@ if mods[moshine_mods] and not mods[lignumis_mods] then
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_9},
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_10}, -- Moshine
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_11}, -- Moshine
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_1},
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_2},
+        {type = unlock_recipe, recipe = oxygen_fluoride_gas},
         {type = unlock_recipe, recipe = fluoroketone_liquid},
-        {type = unlock_recipe, recipe = oxygen_fluoride_gas_2},
-        {type = unlock_recipe, recipe = magnesium_boride},
-        {type = unlock_recipe, recipe = diborane_gas},
-        {type = unlock_recipe, recipe = pentaborane_liquid},
+        {type = unlock_recipe, recipe = hydrogen_liquid},
+        {type = unlock_recipe, recipe = oxygen_liquid},
         {type = unlock_recipe, recipe = thruster_fuel_4},
         {type = unlock_recipe, recipe = thruster_oxidizer_4}
     }
@@ -283,8 +347,6 @@ if mods[moshine_mods] and not mods[lignumis_mods] then
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_9, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_10, change = 0.1}, -- Moshine
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_11, change = 0.1}, -- Moshine
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_2, change = 0.1}
     }
 elseif mods[lignumis_mods] and not mods[moshine_mods] then
     data_technology[tech_advanced_full_asteroid_processing].effects =
@@ -300,13 +362,10 @@ elseif mods[lignumis_mods] and not mods[moshine_mods] then
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_9},
         --{type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_10}, -- Moshine
         --{type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_11}, -- Moshine
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_1},
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_2},
+        {type = unlock_recipe, recipe = oxygen_fluoride_gas},
         {type = unlock_recipe, recipe = fluoroketone_liquid},
-        {type = unlock_recipe, recipe = oxygen_fluoride_gas_2},
-        {type = unlock_recipe, recipe = magnesium_boride},
-        {type = unlock_recipe, recipe = diborane_gas},
-        {type = unlock_recipe, recipe = pentaborane_liquid},
+        {type = unlock_recipe, recipe = hydrogen_liquid},
+        {type = unlock_recipe, recipe = oxygen_liquid},
         {type = unlock_recipe, recipe = thruster_fuel_4},
         {type = unlock_recipe, recipe = thruster_oxidizer_4}
     }
@@ -324,8 +383,6 @@ elseif mods[lignumis_mods] and not mods[moshine_mods] then
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_9, change = 0.1},
         --{type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_10, change = 0.1}, -- Moshine
         --{type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_11, change = 0.1}, -- Moshine
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_2, change = 0.1}
     }
 elseif mods[moshine_mods] and mods[lignumis_mods] then
     data_technology[tech_advanced_full_asteroid_processing].effects =
@@ -341,13 +398,10 @@ elseif mods[moshine_mods] and mods[lignumis_mods] then
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_9},
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_10}, -- Moshine
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_11}, -- Moshine
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_1},
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_2},
+        {type = unlock_recipe, recipe = oxygen_fluoride_gas},
         {type = unlock_recipe, recipe = fluoroketone_liquid},
-        {type = unlock_recipe, recipe = oxygen_fluoride_gas_2},
-        {type = unlock_recipe, recipe = magnesium_boride},
-        {type = unlock_recipe, recipe = diborane_gas},
-        {type = unlock_recipe, recipe = pentaborane_liquid},
+        {type = unlock_recipe, recipe = hydrogen_liquid},
+        {type = unlock_recipe, recipe = oxygen_liquid},
         {type = unlock_recipe, recipe = thruster_fuel_4},
         {type = unlock_recipe, recipe = thruster_oxidizer_4}
     }
@@ -365,8 +419,6 @@ elseif mods[moshine_mods] and mods[lignumis_mods] then
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_9, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_10, change = 0.1}, -- Moshine
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_11, change = 0.1}, -- Moshine
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_2, change = 0.1}
     }
 end
 

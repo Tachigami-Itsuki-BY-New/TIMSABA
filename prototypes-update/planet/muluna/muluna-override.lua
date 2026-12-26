@@ -1654,12 +1654,11 @@ if mods[muluna_mods] then
         {type = unlock_recipe, recipe = ice_melting},
         {type = unlock_recipe, recipe = nitrogen_oxide_separation},
         {type = unlock_recipe, recipe = chlorine_oxide_separation},
+        {type = unlock_recipe, recipe = sodium_oxide},
         {type = unlock_recipe, recipe = sodium_hydroxide_space},
-        {type = unlock_recipe, recipe = sodium_peroxide},
-        {type = unlock_recipe, recipe = sodium_cyanide_solution_3},
-        {type = unlock_recipe, recipe = lithium_space},
-        {type = unlock_recipe, recipe = hydrogen_liquid_2},
-        {type = unlock_recipe, recipe = oxygen_liquid_2}
+        {type = unlock_recipe, recipe = sodium_carbonate},
+        {type = unlock_recipe, recipe = hydrocyanic_acid},
+        {type = unlock_recipe, recipe = lithium_space}
     }
 
     table.insert(data_technology[plastic .. _productivity].effects, {type = change_recipe_productivity, recipe = plastic_from_wood, change = 0.1})

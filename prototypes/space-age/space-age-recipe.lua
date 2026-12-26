@@ -150,9 +150,9 @@ oxide_asteroid_crushing_2 = "timsaba-oxide-asteroid-crushing-2"
 oxide_asteroid_crushing_3 = "oxide-asteroid-crushing-3"
 oxide_asteroid_crushing_4 = "oxide-asteroid-crushing-4"
 oxide_asteroid_crushing_5 = "oxide-asteroid-crushing-5"
+advanced_oxide_asteroid_crushing_2 = "advanced-oxide-asteroid-crushing-2"
 full_oxide_asteroid_crushing_1 = "full-oxide-asteroid-crushing-1"
-advanced_full_oxide_asteroid_crushing_1 = "advanced-full-oxide-asteroid-crushing-1"
-advanced_full_oxide_asteroid_crushing_2 = "advanced-full-oxide-asteroid-crushing-2"
+full_oxide_asteroid_crushing_2 = "full-oxide-asteroid-crushing-2"
 local function oxide_asteroid_crushing(name, categories, order, type_results, result, amount)
     local recipe =
     {
@@ -175,13 +175,14 @@ local function oxide_asteroid_crushing(name, categories, order, type_results, re
 
     TIMSABA.functions.create_recipes({recipe})
 end
-oxide_asteroid_crushing(oxide_asteroid_crushing_2,               {chemistry}, e_b, fluid,        nitrogen_oxide_I_gas, 120)
-oxide_asteroid_crushing(oxide_asteroid_crushing_3,               {chemistry}, e_c, fluid,          chlorine_oxide_gas, 120)
-oxide_asteroid_crushing(oxide_asteroid_crushing_4,                {crushing}, e_d,  item,                sodium_oxide, 8)
-oxide_asteroid_crushing(oxide_asteroid_crushing_5,                {crushing}, e_e,  item,               lithium_oxide, 8)
-oxide_asteroid_crushing(full_oxide_asteroid_crushing_1,          {chemistry}, g_a, fluid, dinitrogen_tetroxide_angels, 120)
-oxide_asteroid_crushing(advanced_full_oxide_asteroid_crushing_1, {chemistry}, h_a, fluid,         oxygen_fluoride_gas, 120)
-oxide_asteroid_crushing(advanced_full_oxide_asteroid_crushing_2,  {crushing}, h_b,  item,             boron_oxide_III, 8)
+oxide_asteroid_crushing(oxide_asteroid_crushing_2,          {chemistry}, e_b, fluid,     nitrogen_oxide_I_gas, 120)
+oxide_asteroid_crushing(oxide_asteroid_crushing_3,          {chemistry}, e_c, fluid,       chlorine_oxide_I_gas, 120)
+oxide_asteroid_crushing(oxide_asteroid_crushing_4,           {crushing}, e_d,  item,             sodium_oxide, 8)
+oxide_asteroid_crushing(oxide_asteroid_crushing_5,           {crushing}, e_e,  item,            lithium_oxide, 8)
+oxide_asteroid_crushing(advanced_oxide_asteroid_crushing_2, {chemistry}, f_b, fluid, nitrogen_oxide_IV_angels, 120)
+--oxide_asteroid_crushing(advanced_oxide_asteroid_crushing_3, {chemistry}, f_b, fluid,    chlorine_oxide_IV_gas, 120)
+oxide_asteroid_crushing(full_oxide_asteroid_crushing_1,      {crushing}, g_a,  item,          boron_oxide_III, 8)
+oxide_asteroid_crushing(full_oxide_asteroid_crushing_2,     {chemistry}, g_b, fluid,      oxygen_fluoride_gas, 120)
 
 -- SPACE PROCESSING
 sodium_hydroxide_space = "sodium-hydroxide-space"
@@ -230,7 +231,6 @@ TIMSABA.functions.create_recipes
 nitrogen_oxide_separation = "nitrogen-oxide-gas-separation"
 chlorine_oxide_separation = "chlorine-oxide-gas-separation"
 fluoroketone_liquid = "fluoroketone-liquid"
-oxygen_fluoride_gas_2 = oxygen_fluoride_gas .. "-2"
 thruster_fuel_3 = thruster_fuel .. "-3"
 thruster_fuel_4 = thruster_fuel .. "-4"
 thruster_oxidizer_3 = thruster_oxidizer .. "-3"
@@ -259,10 +259,10 @@ TIMSABA.functions.create_recipes
         name = chlorine_oxide_separation,
         categories = {chemistry},
         subgroup = is_space_processing_2,
-        icons = THREE_R_I(chlorine_oxide_gas, chlorine_angels, oxygen_angels),
+        icons = THREE_R_I(chlorine_oxide_I_gas, chlorine_angels, oxygen_angels),
         order = c,
         -- 2Cl₂O(g) --> 2Cl₂(g) + O₂(g)
-        ingredients = {{type = fluid, name = chlorine_oxide_gas, amount = 60}},
+        ingredients = {{type = fluid, name = chlorine_oxide_I_gas, amount = 60}},
         results =
         {
             {type = fluid, name = chlorine_angels, amount = 60},
@@ -271,12 +271,27 @@ TIMSABA.functions.create_recipes
         main_product = chlorine_angels
     },
     {
+        categories = {chemistry},
+        name = oxygen_fluoride_gas,
+        subgroup = is_fluorine_fluid,
+        icons = THREE_I(fluorine, oxygen_angels, oxygen_fluoride_gas),
+        order = d,
+        -- 2F₂(g) + O₂(g) --> 2OF₂(g)
+        ingredients =
+        {
+            {type = fluid, name = fluorine, amount = 60},
+            {type = fluid, name = oxygen_angels, amount = 30}
+        },
+        results = {{type = fluid, name = oxygen_fluoride_gas, amount = 60}},
+        main_product = oxygen_fluoride_gas
+    },
+    {
         localised_name = {"fluid-name." .. fluoroketone_hot},
         name = fluoroketone_liquid,
         categories = {cryogenics},
-        subgroup = is_space_processing_2,
+        subgroup = is_aquilo_fluorine,
         icons = THREE_I(hexafluoropropylene_gas, oxygen_fluoride_gas, C6F12O_png),
-        order = d,
+        order = h_a,
         -- 2C₃F₆(g) + OF₂(g) --> C₆F₁₂O(l) + F₂(g)
         ingredients =
         {
@@ -291,30 +306,15 @@ TIMSABA.functions.create_recipes
         main_product = fluoroketone_hot
     },
     {
-        localised_name = {"fluid-name." .. oxygen_fluoride_gas},
-        categories = {chemistry},
-        name = oxygen_fluoride_gas_2,
-        subgroup = is_space_processing_2,
-        icons = THREE_I(fluorine, oxygen_angels, oxygen_fluoride_gas),
-        order = e,
-        -- 2F₂(g) + O₂(g) --> 2OF₂(g)
-        ingredients =
-        {
-            {type = fluid, name = fluorine, amount = 60},
-            {type = fluid, name = oxygen_angels, amount = 30}
-        },
-        results = {{type = fluid, name = oxygen_fluoride_gas, amount = 60}},
-        main_product = oxygen_fluoride_gas
-    },
-    {
         localised_name = {"fluid-name." .. thruster_fuel},
         categories = {chemistry},
         name = thruster_fuel_3,
         subgroup = is_space_processing_2,
-        icons = TWO_I(dimethylhydrazine_angels, thruster_fuel, number_3),
+        icons = TWO_I(pentaborane_liquid, thruster_fuel, number_3),
         order = y_b,
-        ingredients = {{type = fluid, name = dimethylhydrazine_angels, amount = 60}},
-        results = {{type = fluid, name = thruster_fuel, amount = 480}},
+        allow_productivity = true,
+        ingredients = {{type = fluid, name = pentaborane_liquid, amount = 60}},
+        results = {{type = fluid, name = thruster_fuel, amount = 240}},
         main_product = thruster_fuel
     },
     {
@@ -322,10 +322,11 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         name = thruster_oxidizer_3,
         subgroup = is_space_processing_2,
-        icons = TWO_I(dinitrogen_tetroxide_angels, thruster_oxidizer, number_3),
+        icons = TWO_I(oxygen_fluoride_gas, thruster_oxidizer, number_3),
         order = z_b,
-        ingredients = {{type = fluid, name = dinitrogen_tetroxide_angels, amount = 60}},
-        results = {{type = fluid, name = thruster_oxidizer, amount = 480}},
+        allow_productivity = true,
+        ingredients = {{type = fluid, name = oxygen_fluoride_gas, amount = 60}},
+        results = {{type = fluid, name = thruster_oxidizer, amount = 240}},
         main_product = thruster_oxidizer
     },
     {
@@ -333,10 +334,11 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         name = thruster_fuel_4,
         subgroup = is_space_processing_2,
-        icons = TWO_I(pentaborane_liquid, thruster_fuel, number_4),
+        icons = TWO_I(hydrogen_liquid, thruster_fuel, number_4),
         order = y_b,
-        ingredients = {{type = fluid, name = pentaborane_liquid, amount = 60}},
-        results = {{type = fluid, name = thruster_fuel, amount = 960}},
+        allow_productivity = true,
+        ingredients = {{type = fluid, name = hydrogen_liquid, amount = 60}},
+        results = {{type = fluid, name = thruster_fuel, amount = 480}},
         main_product = thruster_fuel
     },
     {
@@ -344,10 +346,11 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         name = thruster_oxidizer_4,
         subgroup = is_space_processing_2,
-        icons = TWO_I(oxygen_fluoride_gas, thruster_oxidizer, number_4),
+        icons = TWO_I(oxygen_liquid, thruster_oxidizer, number_4),
         order = z_b,
-        ingredients = {{type = fluid, name = oxygen_fluoride_gas, amount = 60}},
-        results = {{type = fluid, name = thruster_oxidizer, amount = 960}},
+        allow_productivity = true,
+        ingredients = {{type = fluid, name = oxygen_liquid, amount = 60}},
+        results = {{type = fluid, name = thruster_oxidizer, amount = 480}},
         main_product = thruster_oxidizer
     }
 })
