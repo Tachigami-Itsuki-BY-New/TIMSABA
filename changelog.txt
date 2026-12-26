@@ -6,6 +6,9 @@ Date: ??.12.2026
     - [All] Added new recipes.
     - [All] Added new technologies.
 
+  Bugfixes:
+    - [All] Fixed errors described in the issue #459.
+
   Balancing:
     - [Nauvis] Migrated recipe outputs from "independent_probability" to "shared_probability". Multi-output recipes now guarantee strictly one result from the list ("either/or"), eliminating empty cycles and double drops.
     - [Nauvis] Logistics impact: Closed production loops no longer lose or generate excess materials. The exact amount of resources you initially load will keep circulating in the system - buffers and automatic top-up/voiding setups are no longer required.

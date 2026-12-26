@@ -938,7 +938,7 @@ data_item[platinum_cable].order = e
 data_recipe[platinum_cable].icons = TWO_I(platinum_plate, platinum_cable)
 data_recipe[platinum_cable].order = e
 data_recipe[platinum_cable].energy_required = 2
-data_recipe[platinum_cable].ingredients = {{type = item, name = gold_plate_bob, amount = 4}}
+data_recipe[platinum_cable].ingredients = {{type = item, name = platinum_plate, amount = 4}}
 data_recipe[platinum_cable].results[1].amount = 2
 
 local platinum_cable_2 = "angels-wire-platinum-2"
