@@ -11,11 +11,11 @@ Date: 26.12.2026
   Balancing:
     - [Nauvis] Migrated recipe outputs from "independent_probability" to "shared_probability". Multi-output recipes now guarantee strictly one result from the list ("either/or"), eliminating empty cycles and double drops.
     - [Nauvis] Logistics impact: Closed production loops no longer lose or generate excess materials. The exact amount of resources you initially load will keep circulating in the system - buffers and automatic top-up/voiding setups are no longer required.
-    - [All] Balanced from the branch "Angel's Bioprocessing".
+    - [All] Balanced from the branch "Angel's Bioprocessing" recipes.
     - [All] Balanced the some recipes.
     - [All] Reworked the all Catalysts.
     - [All] Deleted Processed Coke and Coke Pellet.
-    - [Space Age] Reworked the branches "Thruster Fuel/Oxidizer".
+    - [Space Age] Reworked the branches "Thruster Fuel/Oxidizer" recipes.
 
   Graphics:
     - [Nauvis] Added and updated recipe-based visual tint effects (crafting_machine_tint) for chemical and fluid processing buildings.
@@ -47,7 +47,7 @@ Date: 16.12.2026
     - [All] The volume and capacity of all Storage Tanks and Fluid Wagon by 4.
 
   Balancing:
-    - [All] Balanced from the branchs "Pipe", "Gear Wheel", "Bearing", "Slag Sorting", "Stone Sorting" and "Wire".
+    - [All] Balanced from the branches "Pipe", "Gear Wheel", "Bearing", "Slag Sorting", "Stone Sorting" and "Wire" recipes.
     - [All] Deleted Stone Pipe and Stone Pipe to Ground.
 
   Bugfixes:
@@ -79,7 +79,7 @@ Date: 10.12.2026
     - [All] Fixed errors described in the issue #441.
 
   Balancing:
-    - [All] Balanced from the branchs "Silicon", "Saline Water", "Coal", "Sodium", "Chlorine", "Phosphorus", "Wood" and "Paper" recipes.
+    - [All] Balanced from the branches "Silicon", "Saline Water", "Coal", "Sodium", "Chlorine", "Phosphorus", "Wood" and "Paper" recipes.
     - [All] Balanced the some recipes.
     - [All] Deleted the some recipes.
 ---------------------------------------------------------------------------------------------------
@@ -191,7 +191,7 @@ Date: 26.11.2026
 Version: 2.0.9
 Date: 24.11.2026
   Balancing:
-    - [All] Balanced from the branchs "Ore Processing, "Ore Sorting" and "Geode Processing" recipes.
+    - [All] Balanced from the branches "Ore Processing, "Ore Sorting" and "Geode Processing" recipes.
 
   Modding:
     - [Mods] Updated "Muluna, Moon of Nauvis" mod dependency to version 2.9.16.
