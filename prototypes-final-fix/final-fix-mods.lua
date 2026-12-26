@@ -205,20 +205,17 @@ data_technology[tech_advanced_chemistry_4].effects =
     {type = unlock_recipe, recipe = liquid_fuel_2},
     {type = unlock_recipe, recipe = cumene_process},
     {type = unlock_recipe, recipe = bisphenol_a},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_carrier},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_iron},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_nickel},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_silver},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_platinum},
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = }
+    {type = unlock_recipe, recipe = s_steel_catalyst_carrier},
+    {type = unlock_recipe, recipe = s_steel_catalyst_iron},
+    {type = unlock_recipe, recipe = s_steel_catalyst_nickel},
+    {type = unlock_recipe, recipe = s_steel_catalyst_silver},
+    {type = unlock_recipe, recipe = s_steel_catalyst_platinum},
+    {type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Sn_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Ni_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_K_Al},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al}
 }
 
 -- SPACE AGE

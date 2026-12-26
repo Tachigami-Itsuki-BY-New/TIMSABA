@@ -64,6 +64,9 @@ data:extend
 })
 
 -- ANGELS METALLURGY CASTING
+local tech_graphics_alloys = "__TIMSABA__/graphics/icons/angels/metallurgy/alloys/technology/"
+tech_stainless_steel_smelting = "stainless-steel-smelting"
+tech_aluminium_lithium_smelting = "aluminium-lithium-smelting"
 data:extend
 ({
     -- IRON and STEEL
@@ -179,6 +182,57 @@ data:extend
             {type = unlock_recipe, recipe = nitinol_gear_wheel_casting},
             {type = unlock_recipe, recipe = nitinol_bearing_ball_casting},
             {type = unlock_recipe, recipe = nitinol_bearing_casting}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    -- STAINLESS STEEL
+    {
+        type = technology,
+        name = tech_stainless_steel_smelting,
+        icon = tech_graphics_alloys .. "casting-stainless-steel-tech.png",
+        icon_size = 256,
+        prerequisites = {tech_iron_smelting_1, tech_nickel_smelting_1, tech_chromium_smelting_1, production_science_pack},
+        effects =
+        {
+            {type = unlock_recipe, recipe = stainless_steel_molten},
+            {type = unlock_recipe, recipe = stainless_steel_plate_2}
+        },
+        unit =
+        {
+            count = 100,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    -- ALUMINIUM LITHIUM
+    {
+        type = technology,
+        name = tech_aluminium_lithium_smelting,
+        icon = tech_graphics_alloys .. "casting-aluminium-lithium-tech.png",
+        icon_size = 256,
+        prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack},
+        effects =
+        {
+            {type = unlock_recipe, recipe = aluminium_lithium_molten},
+            {type = unlock_recipe, recipe = aluminium_lithium_plate_2}
         },
         unit =
         {
@@ -640,7 +694,8 @@ data:extend
             {type = unlock_recipe, recipe = raw_graphite_block},
             {type = unlock_recipe, recipe = raw_graphite_block_2},
             {type = unlock_recipe, recipe = graphite_block},
-            {type = unlock_recipe, recipe = graphite_electrode}
+            {type = unlock_recipe, recipe = graphite_electrode},
+            {type = unlock_recipe, recipe = activated_carbon}
         },
         unit =
         {

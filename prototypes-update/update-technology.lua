@@ -1747,7 +1747,8 @@ data_technology[tech_gold_smelting_3].effects =
     {type = unlock_recipe, recipe = sodium_dicyanoaurate_I},
     {type = unlock_recipe, recipe = sodium_dicyanoaurate_I_solution},
     {type = unlock_recipe, recipe = gold_cathode_2},
-    {type = unlock_recipe, recipe = sodium_cyanide_2}
+    {type = unlock_recipe, recipe = sodium_cyanide_2},
+    {type = unlock_recipe, recipe = gold_chloride_dimer_III}
 }
 
 -- COBALT
@@ -1794,7 +1795,7 @@ data_technology[tech_chromium_smelting_2].effects =
     {type = unlock_recipe, recipe = fertilizer_2}
 }
 
-data_technology[tech_chromium_smelting_3].prerequisites = {tech_ore_processing_5, tech_chromium_smelting_2, tech_sulfur_processing_3}
+data_technology[tech_chromium_smelting_3].prerequisites = {tech_ore_processing_5, tech_chromium_smelting_2, tech_sulfur_processing_3, tech_advanced_chemistry_5}
 data_technology[tech_chromium_smelting_3].effects =
 {
     {type = unlock_recipe, recipe = chromium_pellet},
@@ -2420,12 +2421,13 @@ data_technology[tech_advanced_chemistry_3].effects =
     {type = unlock_recipe, recipe = titanium_catalyst_cobalt}
 }
 
-data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3, tech_sulfur_processing_3, tech_platinum_smelting_1}
+data_technology[tech_advanced_chemistry_4].prerequisites = {tech_titanium_processing, tech_stone_smelting_3, processing_unit, tech_advanced_chemistry_3, tech_nitrogen_processing_3, tech_sulfur_processing_3, tech_platinum_smelting_1, tech_stainless_steel_smelting}
 
-table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_stone_smelting_4)
 table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_potassium_processing_2)
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_gold_smelting_3)
 table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_molybdenum_smelting_1)
 table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_rhenium_smelting_1)
+table.insert(data_technology[tech_advanced_chemistry_5].prerequisites, tech_stone_smelting_4)
 data_technology[tech_advanced_chemistry_5].effects =
 {
     {type = unlock_recipe, recipe = advanced_chemical_plant_4},
@@ -2435,6 +2437,7 @@ data_technology[tech_advanced_chemistry_5].effects =
     {type = unlock_recipe, recipe = separator_4},
     {type = unlock_recipe, recipe = steam_cracker_4},
     {type = unlock_recipe, recipe = benzene_angels},
+    {type = unlock_recipe, recipe = nitrogen_oxide_I_gas},
     {type = unlock_recipe, recipe = phenol},
     {type = unlock_recipe, recipe = acetone_angels},
     {type = unlock_recipe, recipe = calcium_sulfate_angels},
@@ -2447,16 +2450,10 @@ data_technology[tech_advanced_chemistry_5].effects =
     {type = unlock_recipe, recipe = methane_from_acetylene_gas},
     {type = unlock_recipe, recipe = ethane_from_acetylene_gas},
     {type = unlock_recipe, recipe = chloroethane_from_acetylene_gas},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
-    --{type = unlock_recipe, recipe = s_steel_catalyst_Mo_Re_zeolite},
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = },
-    --{type = unlock_recipe, recipe = }
+    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Al},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Au_C},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Mo_Re_zeolite}
 }
 
 table.insert(data_technology[tech_advanced_chemistry_6].prerequisites, tech_molybdenum_rhenium_processing)
@@ -2565,6 +2562,8 @@ table.insert(data_technology[tech_bio_processing_red].unit.ingredients, {chemica
 
 data_technology[tech_bio_processing_blue].prerequisites = {tech_bio_processing_red, tech_titanium_processing, tech_stone_smelting_3}
 table.insert(data_technology[tech_bio_processing_blue].unit.ingredients, {production_science_pack, 1})
+
+table.insert(data_technology["angels-bio-wood-processing-2"].effects, {type = unlock_recipe, recipe = activated_carbon_2})
 
 data_technology["angels-bio-processing-alien-1"].prerequisites = {"angels-bio-refugium-fish-1", tech_bio_processing_green, tech_chlorine_processing_1}
 

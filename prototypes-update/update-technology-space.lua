@@ -1,9 +1,8 @@
 -- SPACE
+table.insert(data_technology[rocket_silo].prerequisites, tech_aluminium_lithium_smelting)
 if mods[rocket_silo_construction_mods] then
     data_technology[rocket_silo].effects =
     {
-        {type = unlock_recipe, recipe = aluminium_lithium_molten},
-        {type = unlock_recipe, recipe = aluminium_lithium_plate_2},
         {type = unlock_recipe, recipe = excavation_site},
         {type = unlock_recipe, recipe = rocket_part},
         {type = unlock_recipe, recipe = space_platform_foundation},
@@ -13,8 +12,6 @@ if mods[rocket_silo_construction_mods] then
 else
     data_technology[rocket_silo].effects =
     {
-        {type = unlock_recipe, recipe = aluminium_lithium_molten},
-        {type = unlock_recipe, recipe = aluminium_lithium_plate_2},
         {type = unlock_recipe, recipe = rocket_silo},
         {type = unlock_recipe, recipe = rocket_part},
         {type = unlock_recipe, recipe = space_platform_foundation},

@@ -393,13 +393,47 @@ bearing_molten_recipe(brass_bearing_casting, angels_casting_3, is_alloys_casting
 bearing_molten_recipe(cobalt_steel_bearing_casting, angels_casting_4, is_alloys_casting_5, e, cobalt_steel_molten_angels, cobalt_steel_bearing_ball, cobalt_steel_bearing, lubricant)
 bearing_molten_recipe(nitinol_bearing_casting, angels_casting_4, is_alloys_casting_6, e, nitinol_molten_angels, nitinol_bearing_ball, nitinol_bearing, lubricant)
 
-aluminium_lithium_plate_2 = "aluminium-lithium-plate-2"
+stainless_steel_plate_2 = stainless_steel_plate .. "-2"
+aluminium_lithium_plate_2 = aluminium_lithium_plate .. "-2"
 TIMSABA.functions.create_recipes
 ({
+    -- STAINLESS STEEL
+    {
+        name = stainless_steel_molten,
+        categories = {angels_induction_smelting_4},
+        subgroup = is_alloys_casting_7,
+        icons = THREE_I(iron_ingot, nickel_ingot, chromium_ingot, stainless_steel_molten),
+        order = a,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = item, name = iron_ingot, amount = 16},
+            {type = item, name = nickel_ingot, amount = 16},
+            {type = item, name = chromium_ingot, amount = 16}
+        },
+        results = {{type = fluid, name = stainless_steel_molten, amount = 240}},
+        main_product = stainless_steel_molten,
+        hide_from_signal_gui = true,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(stainless_steel_molten)
+    },
+    {
+        localised_name = {"item-name." .. stainless_steel_plate},
+        name = stainless_steel_plate_2,
+        categories = {angels_casting_4},
+        subgroup = is_alloys_casting_7,
+        icons = TWO_I(stainless_steel_molten, stainless_steel_plate),
+        order = b_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = fluid, name = stainless_steel_molten, amount = 60}},
+        results = {{type = item, name = stainless_steel_plate, amount = 4}},
+        main_product = stainless_steel_plate
+    },
+    -- ALUMINIUM LITHIUM
     {
         name = aluminium_lithium_molten,
         categories = {angels_induction_smelting_4},
-        subgroup = is_alloys_casting_7,
+        subgroup = is_alloys_casting_8,
         icons = THREE_I(aluminium_ingot, lithium_bob, aluminium_lithium_molten),
         order = a,
         energy_required = 8,
@@ -417,7 +451,7 @@ TIMSABA.functions.create_recipes
         localised_name = {"item-name." .. aluminium_lithium_plate},
         name = aluminium_lithium_plate_2,
         categories = {angels_casting_4},
-        subgroup = is_alloys_casting_7,
+        subgroup = is_alloys_casting_8,
         icons = TWO_I(aluminium_lithium_molten, aluminium_lithium_plate),
         order = b_a,
         allow_productivity = true,

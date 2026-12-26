@@ -1600,6 +1600,21 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = sodium_dicyanoaurate_I_solution, amount = 240}},
         main_product = sodium_dicyanoaurate_I_solution
+    },
+    {
+        name = gold_chloride_dimer_III,
+        categories = {angels_chemical_smelting_3},
+        subgroup = is_gold_chemistry,
+        icons = THREE_I(gold_powder, chlorine_angels, gold_chloride_dimer_III),
+        order = e,
+        energy_required = 8, -- 2Au(s) + 3Cl₂(g) --> Au₂Cl₆(s)
+        ingredients =
+        {
+            {type = item, name = gold_powder, amount = 16},
+            {type = fluid, name = chlorine_angels, amount = 360}
+        },
+        results = {{type = item, name = gold_chloride_dimer_III, amount = 8}},
+        main_product = gold_chloride_dimer_III
     }
 })
 

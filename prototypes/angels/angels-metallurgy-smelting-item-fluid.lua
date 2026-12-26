@@ -712,6 +712,20 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_gas(titanium_iodide_IV_gas)
 
+local graphics_gold = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/"
+-- GOLD ITEM
+gold_chloride_dimer_III = "gold-chloride-dimer-III"
+TIMSABA.functions.create_items
+({
+    {
+        localised_description = show_formula and {chemical_formula, "Au2[/font]Cl[font=default-tiny-bold]6[/font]"} or nil,
+        name = gold_chloride_dimer_III,
+        subgroup = is_gold_chemistry,
+        icon = graphics_gold .. gold_chloride_dimer_III .. ".png",
+        order = e
+    }
+})
+
 -- GOLD FLUID
 sodium_dicyanoaurate_I_solution = "sodium-dicyanoaurate-I-solution"
 TIMSABA.functions.create_fluids
@@ -720,7 +734,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "NaAu(CN)[font=default-tiny-bold]2(aq)[/font]"} or nil,
         name = sodium_dicyanoaurate_I_solution,
         subgroup = is_gold_chemistry,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/sodium-dicyanoaurate-I-solution.png",
+        icon = graphics_gold .. sodium_dicyanoaurate_I_solution .. ".png",
         order = c,
         base_color = TIMSABA.functions.fluid_color("NaAuC2N2Wp"),
         flow_color = TIMSABA.functions.flow_color("NaAuC2N2Wp")

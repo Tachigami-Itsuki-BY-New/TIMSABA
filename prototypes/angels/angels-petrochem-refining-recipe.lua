@@ -870,7 +870,7 @@ TIMSABA.functions.create_recipes
         icons = THREE_R_I(ammonium_nitrate_angels, nitrogen_oxide_I_gas, steam),
         order = u,
         -- NH₄NO₃(s) --> N₂O(g) + 2H₂O(g)
-        ingredients = {{type = item, name = ammonium_nitrate_angels, amount = 60}},
+        ingredients = {{type = item, name = ammonium_nitrate_angels, amount = 4}},
         results =
         {
             {type = fluid, name = nitrogen_oxide_I_gas, amount = 60},
@@ -1622,7 +1622,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sulfur_dioxide_angels, amount = 240},
             {type = fluid, name = chlorine_angels, amount = 240}
         },
-        results = {{type = fluid, name = thionyl_chloride_liquid, amount = 240}},
+        results = {{type = fluid, name = thionyl_chloride_liquid, amount = 480}},
         main_product = thionyl_chloride_liquid
     }
 })
@@ -2360,6 +2360,7 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H2O2", "H2S2O8", "WpWpWp", "H2SO4"})
     },
     {
+        localised_name = {"fluid-name." .. hydrogen_peroxide},
         name = hydrogen_peroxide_2,
         categories = {chemistry},
         subgroup = is_others_fluid,
@@ -3477,38 +3478,288 @@ TIMSABA.functions.create_recipes
     }
 })
 
---[[
+-- STAINLESS STEEL
+-- PART 1
 TIMSABA.functions.create_recipes
 ({
     {
-        name = ,
+        name = s_steel_catalyst_carrier,
         categories = {crafting},
-        subgroup = ,
-        icons = ,
-        order = ,
-        -- 
-        ingredients =
-        {
-            {type = , name = , amount = },
-            {type = , name = , amount = }
-        },
-        results = {{type = , name = , amount = }},
-        main_product = 
+        subgroup = is_buildings_gas_refinery,
+        icons = TWO_I(stainless_steel_plate, s_steel_catalyst_carrier),
+        order = e,
+        energy_required = 1, -- stainless_steel_plate --> s_steel_catalyst_carrier
+        ingredients = {{type = item, name = stainless_steel_plate, amount = 1}},
+        results = {{type = item, name = s_steel_catalyst_carrier, amount = 1}},
+        main_product = s_steel_catalyst_carrier
     },
     {
-        name = ,
+        name = s_steel_catalyst_iron,
         categories = {crafting},
-        subgroup = ,
-        icons = ,
-        order = ,
-        -- 
+        subgroup = is_buildings_gas_refinery,
+        icons = TWO_D_I(s_steel_catalyst_carrier, iron_plate, s_steel_catalyst_iron),
+        order = f,
+        -- s_steel_catalyst_carrier + iron_plate --> s_steel_catalyst_iron
         ingredients =
         {
-            {type = , name = , amount = },
-            {type = , name = , amount = }
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = iron_plate, amount = 4}
         },
-        results = {{type = , name = , amount = }},
-        main_product = 
+        results = {{type = item, name = s_steel_catalyst_iron, amount = 4}},
+        main_product = s_steel_catalyst_iron
+    },
+    {
+        name = s_steel_catalyst_nickel,
+        categories = {crafting},
+        subgroup = is_buildings_gas_refinery,
+        icons = TWO_D_I(s_steel_catalyst_carrier, nickel_plate_bob, s_steel_catalyst_nickel),
+        order = g,
+        -- s_steel_catalyst_carrier + nickel_plate --> s_steel_catalyst_nickel
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = nickel_plate_bob, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_nickel, amount = 4}},
+        main_product = s_steel_catalyst_nickel
+    },
+    {
+        name = s_steel_catalyst_silver,
+        categories = {crafting},
+        subgroup = is_buildings_gas_refinery,
+        icons = TWO_D_I(s_steel_catalyst_carrier, silver_plate_bob, s_steel_catalyst_silver),
+        order = h,
+        -- s_steel_catalyst_carrier + silver_plate --> s_steel_catalyst_silver
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = silver_plate_bob, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_silver, amount = 4}},
+        main_product = s_steel_catalyst_silver
+    },
+    {
+        name = s_steel_catalyst_platinum,
+        categories = {crafting},
+        subgroup = is_buildings_gas_refinery,
+        icons = TWO_D_I(s_steel_catalyst_carrier, platinum_plate, s_steel_catalyst_platinum),
+        order = i,
+        -- s_steel_catalyst_carrier + platinum_plate --> s_steel_catalyst_platinum
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = platinum_plate, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_platinum, amount = 4}},
+        main_product = s_steel_catalyst_platinum
+    },
+    {
+        name = s_steel_catalyst_zeolite,
+        categories = {crafting},
+        subgroup = is_buildings_gas_refinery,
+        icons = TWO_D_I(s_steel_catalyst_carrier, active_acidic_zeolite, s_steel_catalyst_zeolite),
+        order = j,
+        -- s_steel_catalyst_carrier + active_acidic_zeolite --> s_steel_catalyst_zeolite
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = active_acidic_zeolite, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_zeolite, amount = 4}},
+        main_product = s_steel_catalyst_zeolite
     }
 })
-]]
+
+if mods[vesta_mods] then
+    TIMSABA.functions.create_items
+    ({
+        {
+            name = s_steel_catalyst_iridium,
+            categories = {crafting},
+            subgroup = is_buildings_gas_refinery,
+            icons = TWO_D_I(s_steel_catalyst_carrier, iridium_plate_mods, s_steel_catalyst_iridium),
+            order = z,
+            -- s_steel_catalyst_carrier + iridium_plate --> s_steel_catalyst_iridium
+            ingredients =
+            {
+                {type = item, name = s_steel_catalyst_carrier, amount = 4},
+                {type = item, name = iridium_plate_mods, amount = 4}
+            },
+            results = {{type = item, name = s_steel_catalyst_iridium, amount = 4}},
+            main_product = s_steel_catalyst_iridium
+        }
+    })
+end
+
+-- PART 2
+TIMSABA.functions.create_recipes
+({
+    {
+        name = s_steel_catalyst_Fe_zeolite,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, iron_plate, active_acidic_zeolite, s_steel_catalyst_Fe_zeolite),
+        order = e,
+        -- s_steel_catalyst_carrier + iron_plate + active_acidic_zeolite --> s_steel_catalyst_Fe_zeolite
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = iron_plate, amount = 4},
+            {type = item, name = active_acidic_zeolite, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Fe_zeolite, amount = 4}},
+        main_product = s_steel_catalyst_Fe_zeolite
+    },
+    {
+        name = s_steel_catalyst_Cu_Al,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, copper_plate, aluminium_oxide, s_steel_catalyst_Cu_Al),
+        order = f,
+        -- s_steel_catalyst_carrier + copper_plate + aluminium_oxide --> s_steel_catalyst_Cu_Al
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = copper_plate, amount = 4},
+            {type = item, name = aluminium_oxide, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Cu_Al, amount = 4}},
+        main_product = s_steel_catalyst_Cu_Al
+    },
+    {
+        name = s_steel_catalyst_Sn_zeolite,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, tin_plate_bob, active_acidic_zeolite, s_steel_catalyst_Sn_zeolite),
+        order = g,
+        -- s_steel_catalyst_carrier + tin_plate + active_acidic_zeolite --> s_steel_catalyst_Sn_zeolite
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = tin_plate_bob, amount = 4},
+            {type = item, name = active_acidic_zeolite, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Sn_zeolite, amount = 4}},
+        main_product = s_steel_catalyst_Sn_zeolite
+    },
+    {
+        name = s_steel_catalyst_Ni_zeolite,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, nickel_oxide_II, active_acidic_zeolite, s_steel_catalyst_Ni_zeolite),
+        order = h,
+        -- s_steel_catalyst_carrier + nickel_oxide_II + active_acidic_zeolite --> s_steel_catalyst_Ni_zeolite
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = nickel_oxide_II, amount = 4},
+            {type = item, name = active_acidic_zeolite, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Ni_zeolite, amount = 4}},
+        main_product = s_steel_catalyst_Ni_zeolite
+    },
+    {
+        name = s_steel_catalyst_Au_C,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, gold_chloride_dimer_III, activated_carbon, s_steel_catalyst_Au_C),
+        order = i,
+        -- s_steel_catalyst_carrier + gold_chloride_dimer_III + activated_carbon --> s_steel_catalyst_Au_C
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = gold_chloride_dimer_III, amount = 2},
+            {type = item, name = activated_carbon, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Au_C, amount = 4}},
+        main_product = s_steel_catalyst_Au_C
+    },
+    {
+        name = s_steel_catalyst_Co_Ni,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, cobalt_plate, nickel_plate_bob, s_steel_catalyst_Co_Ni),
+        order = j,
+        -- s_steel_catalyst_carrier + cobalt_plate + nickel_plate --> s_steel_catalyst_Co_Ni
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = cobalt_plate, amount = 4},
+            {type = item, name = nickel_plate_bob, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Co_Ni, amount = 4}},
+        main_product = s_steel_catalyst_Co_Ni
+    },
+    {
+        name = s_steel_catalyst_K_Al,
+        categories = {crafting},
+        subgroup = is_buildings_advanced_gas_refinery,
+        icons = THREE_D_I(s_steel_catalyst_carrier, potassium_iodide, aluminium_sulfate, s_steel_catalyst_K_Al),
+        order = k,
+        -- s_steel_catalyst_carrier + potassium_iodide + aluminium_sulfate --> s_steel_catalyst_K_Al
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = potassium_iodide, amount = 4},
+            {type = item, name = aluminium_sulfate, amount = 2}
+        },
+        results = {{type = item, name = s_steel_catalyst_K_Al, amount = 4}},
+        main_product = s_steel_catalyst_K_Al
+    }
+})
+
+-- PART 3
+TIMSABA.functions.create_recipes
+({
+    {
+        name = s_steel_catalyst_Fe_K_Cu,
+        categories = {crafting},
+        subgroup = is_buildings_oil_refinery,
+        icons = FOUR_THREE_I(s_steel_catalyst_carrier, iron_plate, potassium_oxide, copper_plate, s_steel_catalyst_Fe_K_Cu),
+        order = e,
+        -- s_steel_catalyst_carrier + iron_plate + potassium_oxide + copper_plate --> s_steel_catalyst_Fe_K_Cu
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = iron_plate, amount = 4},
+            {type = item, name = potassium_oxide, amount = 2},
+            {type = item, name = copper_plate, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Fe_K_Cu, amount = 4}},
+        main_product = s_steel_catalyst_Fe_K_Cu
+    },
+    {
+        name = s_steel_catalyst_Cu_Zn_Al,
+        categories = {crafting},
+        subgroup = is_buildings_oil_refinery,
+        icons = FOUR_THREE_I(s_steel_catalyst_carrier, copper_plate, zinc_oxide, aluminium_oxide, s_steel_catalyst_Cu_Zn_Al),
+        order = f,
+        -- s_steel_catalyst_carrier + copper_plate + zinc_oxide + aluminium_oxide --> s_steel_catalyst_Cu_Zn_Al
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = copper_plate, amount = 4},
+            {type = item, name = zinc_oxide, amount = 4},
+            {type = item, name = aluminium_oxide, amount = 2}
+        },
+        results = {{type = item, name = s_steel_catalyst_Cu_Zn_Al, amount = 4}},
+        main_product = s_steel_catalyst_Cu_Zn_Al
+    },
+    {
+        name = s_steel_catalyst_Mo_Re_zeolite,
+        categories = {crafting},
+        subgroup = is_buildings_oil_refinery,
+        icons = FOUR_THREE_I(s_steel_catalyst_carrier, molybdenum_plate, rhenium_plate, active_acidic_zeolite, s_steel_catalyst_Mo_Re_zeolite),
+        order = g,
+        -- s_steel_catalyst_carrier + molybdenum_plate + rhenium_plate + active_acidic_zeolite --> s_steel_catalyst_Mo_Re_zeolite
+        ingredients =
+        {
+            {type = item, name = s_steel_catalyst_carrier, amount = 4},
+            {type = item, name = molybdenum_plate, amount = 4},
+            {type = item, name = rhenium_plate, amount = 4},
+            {type = item, name = active_acidic_zeolite, amount = 4}
+        },
+        results = {{type = item, name = s_steel_catalyst_Mo_Re_zeolite, amount = 4}},
+        main_product = s_steel_catalyst_Mo_Re_zeolite
+    }
+})

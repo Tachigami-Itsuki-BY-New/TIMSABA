@@ -1368,43 +1368,43 @@ TIMSABA.functions.create_items
     {
         name = s_steel_catalyst_carrier,
         subgroup = is_buildings_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_carrier .. ".png",
-        --icon_size = 32,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_carrier .. ".png",
+        icon_size = 32,
         order = e
     },
     {
         name = s_steel_catalyst_iron,
         subgroup = is_buildings_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_iron .. ".png",
-        --icon_size = 32,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_iron .. ".png",
+        icon_size = 32,
         order = f
     },
     {
         name = s_steel_catalyst_nickel,
         subgroup = is_buildings_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_nickel .. ".png",
-        --icon_size = 32,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_nickel .. ".png",
+        icon_size = 32,
         order = g
     },
     {
         name = s_steel_catalyst_silver,
         subgroup = is_buildings_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_silver .. ".png",
-        --icon_size = 32,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_silver .. ".png",
+        icon_size = 32,
         order = h
     },
     {
         name = s_steel_catalyst_platinum,
         subgroup = is_buildings_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_platinum .. ".png",
-        --icon_size = 32,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_platinum .. ".png",
+        icon_size = 32,
         order = i
     },
     {
         name = s_steel_catalyst_zeolite,
         subgroup = is_buildings_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_zeolite .. ".png",
-        --icon_size = 32,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_zeolite .. ".png",
+        icon_size = 32,
         order = j
     }
 })
@@ -1416,8 +1416,8 @@ if mods[vesta_mods] then
         {
             name = s_steel_catalyst_iridium,
             subgroup = is_buildings_gas_refinery,
-            --icon = graphics_petrochem_catalyst .. s_steel_catalyst_iridium .. ".png",
-            --icon_size = 32,
+            icon = graphics_petrochem_catalyst .. s_steel_catalyst_iridium .. ".png",
+            icon_size = 32,
             order = z
         }
     })
@@ -1436,43 +1436,50 @@ TIMSABA.functions.create_items
     {
         name = s_steel_catalyst_Fe_zeolite,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_zeolite .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_zeolite .. ".png",
+        icon_size = 32,
         order = e
     },
     {
         name = s_steel_catalyst_Cu_Al,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Al .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Al .. ".png",
+        icon_size = 32,
         order = f
     },
     {
         name = s_steel_catalyst_Sn_zeolite,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Sn_zeolite .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Sn_zeolite .. ".png",
+        icon_size = 32,
         order = g
     },
     {
         name = s_steel_catalyst_Ni_zeolite,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Ni_zeolite .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Ni_zeolite .. ".png",
+        icon_size = 32,
         order = h
     },
     {
         name = s_steel_catalyst_Au_C,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Au_C .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Au_C .. ".png",
+        icon_size = 32,
         order = i
     },
     {
         name = s_steel_catalyst_Co_Ni,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Co_Ni .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Co_Ni .. ".png",
+        icon_size = 32,
         order = j
     },
     {
         name = s_steel_catalyst_K_Al,
         subgroup = is_buildings_advanced_gas_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
+        icon_size = 32,
         order = k
     }
 })
@@ -1486,19 +1493,22 @@ TIMSABA.functions.create_items
     {
         name = s_steel_catalyst_Fe_K_Cu,
         subgroup = is_buildings_oil_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
+        icon_size = 32,
         order = e
     },
     {
         name = s_steel_catalyst_Cu_Zn_Al,
         subgroup = is_buildings_oil_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
+        icon_size = 32,
         order = f
     },
     {
         name = s_steel_catalyst_Mo_Re_zeolite,
         subgroup = is_buildings_oil_refinery,
-        --icon = graphics_petrochem_catalyst .. s_steel_catalyst_Mo_Re_zeolite .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Mo_Re_zeolite .. ".png",
+        icon_size = 32,
         order = g
     }
 })

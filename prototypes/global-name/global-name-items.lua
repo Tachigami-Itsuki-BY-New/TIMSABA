@@ -739,7 +739,6 @@ gunmetal_plate_bob = "bob-gunmetal-alloy"
 invar_plate_bob = "bob-invar-alloy"
 cobalt_steel_plate_bob = "bob-cobalt-steel-alloy"
 nitinol_plate_bob = "bob-nitinol-alloy"
-aluminium_lithium_plate = "aluminium-lithium-plate"
 
 -- ANGELS WATER TREATMENT
 mud_angels = "angels-solid-mud"
