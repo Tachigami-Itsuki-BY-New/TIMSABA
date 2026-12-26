@@ -4,6 +4,7 @@ Date: ??.12.2026
   Features:
     - [All] Added new items.
     - [All] Added new recipes.
+    - [All] Added new technologies.
 
   Balancing:
     - [Nauvis] Migrated recipe outputs from "independent_probability" to "shared_probability". Multi-output recipes now guarantee strictly one result from the list ("either/or"), eliminating empty cycles and double drops.
