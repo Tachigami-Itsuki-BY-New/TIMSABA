@@ -718,7 +718,7 @@ gold_chloride_dimer_III = "gold-chloride-dimer-III"
 TIMSABA.functions.create_items
 ({
     {
-        localised_description = show_formula and {chemical_formula, "Au2[/font]Cl[font=default-tiny-bold]6[/font]"} or nil,
+        localised_description = show_formula and {chemical_formula, "Au[font=default-tiny-bold]2[/font]Cl[font=default-tiny-bold]6[/font]"} or nil,
         name = gold_chloride_dimer_III,
         subgroup = is_gold_chemistry,
         icon = graphics_gold .. gold_chloride_dimer_III .. ".png",

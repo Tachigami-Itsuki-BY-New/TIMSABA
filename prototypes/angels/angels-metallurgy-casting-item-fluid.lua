@@ -127,7 +127,7 @@ TIMSABA.functions.create_items
 })
 
 -- ALLOYS FLUID
-stainless_steel_molten = "steinless-steel-molten"
+stainless_steel_molten = "stainless-steel-molten"
 aluminium_lithium_molten = "aluminium-lithium-molten"
 TIMSABA.functions.create_fluids
 ({

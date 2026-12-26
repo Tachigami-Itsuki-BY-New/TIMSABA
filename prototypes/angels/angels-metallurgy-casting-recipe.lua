@@ -402,7 +402,7 @@ TIMSABA.functions.create_recipes
         name = stainless_steel_molten,
         categories = {angels_induction_smelting_4},
         subgroup = is_alloys_casting_7,
-        icons = THREE_I(iron_ingot, nickel_ingot, chromium_ingot, stainless_steel_molten),
+        icons = B_F_L(iron_ingot, nickel_ingot, chromium_ingot, stainless_steel_molten),
         order = a,
         energy_required = 8,
         ingredients =

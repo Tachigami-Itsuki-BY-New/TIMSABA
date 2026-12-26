@@ -3571,7 +3571,7 @@ TIMSABA.functions.create_recipes
 })
 
 if mods[vesta_mods] then
-    TIMSABA.functions.create_items
+    TIMSABA.functions.create_recipes
     ({
         {
             name = s_steel_catalyst_iridium,
