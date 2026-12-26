@@ -78,10 +78,17 @@ TIMSABA.functions.create_items
     -- CASTING
     {
         localised_description = show_formula and {chemical_formula, "U-238"} or nil,
+        name = uranium_238_roll,
+        subgroup = is_uranium_casting,
+        icon = graphics_uranium .. uranium_238_roll .. ".png",
+        order = b
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "U-238"} or nil,
         name = uranium_238_plate,
         subgroup = is_uranium_casting,
         icon = graphics_uranium .. uranium_238_plate .. ".png",
-        order = b
+        order = c
     }
 })
 
@@ -124,8 +131,10 @@ TIMSABA.barreling.add_gas(uranium_fluoride_VI_gas)
 TIMSABA.barreling.add_dangerous_fluid(uranyl_sulfate_solution)
 
 -- RECIPE
-uranium_fluoride_VI_gas_2 = "uranium-fluoride-VI-gas-2"
-uranium_fluoride_VI_gas_3 = "uranium-fluoride-VI-gas-3"
+uranium_fluoride_VI_gas_2 = uranium_fluoride_VI_gas .. "-2"
+uranium_fluoride_VI_gas_3 = uranium_fluoride_VI_gas .. "-3"
+uranium_238_roll_2 = uranium_238_roll .. "-2"
+uranium_238_plate_2 = uranium_238_plate .. "-2"
 TIMSABA.functions.create_recipes
 ({
     -- SMELTING
@@ -305,15 +314,66 @@ TIMSABA.functions.create_recipes
         main_product = uranium_238_molten
     },
     {
+        name = uranium_238_roll,
+        categories = {angels_strand_casting_3},
+        subgroup = is_uranium_casting,
+        icons = TWO_I(uranium_238_molten, uranium_238_roll, number_1),
+        order = b,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = fluid, name = uranium_238_molten, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = uranium_238_roll, amount = 8},
+            {type = fluid, name = steam, amount = 120} -- 240
+        },
+        main_product = uranium_238_roll
+    },
+    {
+        localised_name = {"item-name." .. uranium_238_roll},
+        name = uranium_238_roll_2,
+        categories = {angels_strand_casting_4},
+        subgroup = is_uranium_casting,
+        icons = TWO_I(uranium_238_molten, uranium_238_roll, number_2),
+        order = b_a,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = fluid, name = uranium_238_molten, amount = 240},
+            {type = fluid, name = coolant, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = uranium_238_roll, amount = 16},
+            {type = fluid, name = coolant_used, amount = 120} -- 240
+        },
+        main_product = uranium_238_roll
+    },
+    {
         name = uranium_238_plate,
         categories = {angels_casting_3},
         subgroup = is_uranium_casting,
         icons = TWO_I(uranium_238_molten, uranium_238_plate),
-        order = b,
+        order = c,
         allow_productivity = true,
         allow_quality = true,
-        -- U-238(molten) --> U-238(plate)
         ingredients = {{type = fluid, name = uranium_238_molten, amount = 60}},
+        results = {{type = item, name = uranium_238_plate, amount = 4}},
+        main_product = uranium_238_plate
+    },
+    {
+        localised_name = {"item-name." .. uranium_238_plate},
+        name = uranium_238_plate_2,
+        categories = {advanced_crafting},
+        subgroup = is_uranium_casting,
+        icons = TWO_I(uranium_238_roll, uranium_238_plate),
+        order = c_a,
+        allow_productivity = true,
+        allow_quality = true,
+        ingredients = {{type = item, name = uranium_238_roll, amount = 1}},
         results = {{type = item, name = uranium_238_plate, amount = 4}},
         main_product = uranium_238_plate
     }
@@ -321,14 +381,14 @@ TIMSABA.functions.create_recipes
 
 -- URANIUM 235
 local uranium_fluoride_VI_235_gas_ = "uranium-fluoride-VI-235-gas-"
-uranium_fluoride_VI_235_gas_20pc = "uranium-fluoride-VI-235-gas-20pc"
-uranium_fluoride_VI_235_gas_35pc = "uranium-fluoride-VI-235-gas-35pc"
-uranium_fluoride_VI_235_gas_45pc = "uranium-fluoride-VI-235-gas-45pc"
-uranium_fluoride_VI_235_gas_55pc = "uranium-fluoride-VI-235-gas-55pc"
-uranium_fluoride_VI_235_gas_65pc = "uranium-fluoride-VI-235-gas-65pc"
-uranium_fluoride_VI_235_gas_70pc = "uranium-fluoride-VI-235-gas-70pc"
-uranium_fluoride_VI_235_gas_75pc = "uranium-fluoride-VI-235-gas-75pc"
-uranium_fluoride_VI_235_gas_80pc = "uranium-fluoride-VI-235-gas-80pc"
+uranium_fluoride_VI_235_gas_20pc = uranium_fluoride_VI_235_gas_ .. "20pc"
+uranium_fluoride_VI_235_gas_35pc = uranium_fluoride_VI_235_gas_ .. "35pc"
+uranium_fluoride_VI_235_gas_45pc = uranium_fluoride_VI_235_gas_ .. "45pc"
+uranium_fluoride_VI_235_gas_55pc = uranium_fluoride_VI_235_gas_ .. "55pc"
+uranium_fluoride_VI_235_gas_65pc = uranium_fluoride_VI_235_gas_ .. "65pc"
+uranium_fluoride_VI_235_gas_70pc = uranium_fluoride_VI_235_gas_ .. "70pc"
+uranium_fluoride_VI_235_gas_75pc = uranium_fluoride_VI_235_gas_ .. "75pc"
+uranium_fluoride_VI_235_gas_80pc = uranium_fluoride_VI_235_gas_ .. "80pc"
 local function create_fluid_uranium_fluoride_VI_235_gas(percent, order)
     TIMSABA.functions.create_fluids
     ({

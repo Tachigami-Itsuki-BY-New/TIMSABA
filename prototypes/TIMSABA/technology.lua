@@ -340,9 +340,12 @@ data:extend({copy_tech_cobalt_casting_3})
 
 -- URANIUM
 local graphics_uranium_smelting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/technology/smelting-uranium-tech.png"
+local graphics_uranium_casting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/technology/casting-uranium-238-tech.png"
 tech_uranium_smelting_1 = "uranium-smelting-1"
 tech_uranium_smelting_2 = "uranium-smelting-2"
+tech_uranium_casting_2 = "uranium-casting-2"
 tech_uranium_smelting_3 = "uranium-smelting-3"
+tech_uranium_casting_3 = "uranium-casting-3"
 data:extend
 ({
     {
@@ -395,6 +398,30 @@ data:extend
         }
     },
     {
+        type = technology,
+        name = tech_uranium_casting_2,
+        icon = graphics_uranium_casting_tech,
+        icon_size = 256,
+        prerequisites = {tech_uranium_smelting_2, tech_strand_casting_3},
+        effects =
+        {
+            {type = unlock_recipe, recipe = uranium_238_roll},
+            {type = unlock_recipe, recipe = uranium_238_plate_2}
+        },
+        unit =
+        {
+            count = 200,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    {
         localised_name = {"technology-name." .. tech_uranium_smelting_3},
         localised_description = {"technology-description." .. tech_uranium_smelting_3},
         type = technology,
@@ -407,6 +434,27 @@ data:extend
             {type = unlock_recipe, recipe = uranium_pellet},
             {type = unlock_recipe, recipe = uranium_fluoride_VI_gas_3}
         },
+        unit =
+        {
+            count = 200,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 30
+        }
+    },
+    {
+        type = technology,
+        name = tech_uranium_casting_3,
+        icon = graphics_uranium_casting_tech,
+        icon_size = 256,
+        prerequisites = {tech_uranium_smelting_3, tech_strand_casting_4},
+        effects = {{type = unlock_recipe, recipe = uranium_238_roll_2}},
         unit =
         {
             count = 200,

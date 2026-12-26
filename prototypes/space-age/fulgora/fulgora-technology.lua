@@ -238,12 +238,11 @@ data:extend
 })
 
 -- HOLMIUM
-local graphics_holmium_smelting_tech = "__TIMSABA__/graphics/icons/space-age/fulgora/technology/smelting-holmium-tech.png"
+local graphics_holmium_smelting_tech = "__angelssmeltinggraphics__/graphics/technology/smelting-holmium-tech.png"
 tech_holmium_smelting_1 = "holmium-smelting-1"
 tech_holmium_smelting_2 = "holmium-smelting-2"
 tech_holmium_smelting_3 = "holmium-smelting-3"
 tech_holmium_processing = "holmium-processing"
-local graphics_fulgora_tech = "__TIMSABA__/graphics/icons/space-age/fulgora/technology/"
 data:extend
 ({
     {
@@ -304,7 +303,7 @@ data:extend
         name = tech_holmium_smelting_3,
         icon = graphics_holmium_smelting_tech,
         icon_size = 256,
-        prerequisites = {tech_holmium_smelting_2, tech_vulcanus_metallurgic, tech_brannerite_processing_3},
+        prerequisites = {tech_holmium_smelting_2, tech_vulcanus_metallurgic, tech_brannerite_processing_3, tech_samarskite_processing_3},
         effects =
         {
             {type = unlock_recipe, recipe = holmium_pellet},
@@ -331,6 +330,7 @@ data:extend
 })
 
 -- OTHERS
+local graphics_fulgora_tech = "__TIMSABA__/graphics/icons/space-age/fulgora/technology/"
 tech_advanced_processing_unit = "advanced-processing-unit"
 data:extend
 ({
