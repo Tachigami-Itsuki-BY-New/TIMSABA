@@ -152,16 +152,16 @@ if mods[castra_mods] then
             name = nitrosyl_chloride_reversed,
             categories = {chemistry},
             subgroup = is_nitrogen_fluids,
-            icons = THREE_R_I(nitrosyl_chloride_gas, nitrogen_monoxide_angels, chlorine_angels),
+            icons = THREE_R_I(nitrosyl_chloride_gas, nitrogen_oxide_II_angels, chlorine_angels),
             order = y_a,
             -- 2NOCl(g) --> 2NO(g) + Cl₂(g)
             ingredients = {{type = fluid, name = nitrosyl_chloride_gas, amount = 60}},
             results =
             {
-                {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
+                {type = fluid, name = nitrogen_oxide_II_angels, amount = 60},
                 {type = fluid, name = chlorine_angels, amount = 30}
             },
-            main_product = nitrogen_monoxide_angels
+            main_product = nitrogen_oxide_II_angels
         },
         -- SULFUR
         {

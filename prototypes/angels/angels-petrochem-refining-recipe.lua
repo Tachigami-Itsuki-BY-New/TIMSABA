@@ -72,8 +72,6 @@ TIMSABA.functions.create_recipes
 })
 
 -- BASIC PETROCHEN FLUIDS
-hydrogen_liquid_2 = hydrogen_liquid .. "-2"
-oxygen_liquid_2 = oxygen_liquid .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -95,83 +93,41 @@ TIMSABA.functions.create_recipes
     },
     {
         name = hydrogen_liquid,
-        categories = {angels_cooling},
+        categories = {cryogenics},
         subgroup = is_basic_fluids,
-        icons = TWO_I(hydrogen_angels, hydrogen_liquid, number_1),
+        icons = TWO_I(hydrogen_angels, hydrogen_liquid),
         order = i,
-        energy_required = 4,
+        energy_required = 8,
         ingredients =
         {
-            {type = fluid, name = hydrogen_angels, amount = 60},
-            {type = fluid, name = coolant, amount = 60}
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = fluoroketone_cold, amount = 240}
         },
         results =
         {
-            {type = fluid, name = hydrogen_liquid, amount = 60},
-            {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
+            {type = fluid, name = hydrogen_liquid, amount = 240},
+            {type = fluid, name = fluoroketone_hot, amount = 120} -- 240
         },
         main_product = hydrogen_liquid
     },
     {
-        localised_name = {"fluid-name." .. hydrogen_liquid},
-        name = hydrogen_liquid_2,
-        categories = {angels_cooling},
-        subgroup = is_basic_fluids,
-        icons = TWO_I(hydrogen_angels, hydrogen_liquid, number_2),
-        order = i_a,
-        energy_required = 4,
-        ingredients =
-        {
-            {type = fluid, name = hydrogen_angels, amount = 60},
-            {type = item, name = ice, amount = 4}
-        },
-        results =
-        {
-            {type = fluid, name = hydrogen_liquid, amount = 60},
-            {type = fluid, name = steam, amount = 60, temperature = 915}
-        },
-        main_product = hydrogen_liquid,
-        surface_conditions = {{property = gravity, max = 0, min = 0}}
-    },
-    {
         name = oxygen_liquid,
-        categories = {angels_cooling},
+        categories = {cryogenics},
         subgroup = is_basic_fluids,
-        icons = TWO_I(oxygen_angels, oxygen_liquid, number_1),
+        icons = TWO_I(oxygen_angels, oxygen_liquid),
         order = j,
-        energy_required = 4,
+        energy_required = 8,
         ingredients =
         {
-            {type = fluid, name = oxygen_angels, amount = 60},
-            {type = fluid, name = coolant, amount = 60}
+            {type = fluid, name = oxygen_angels, amount = 240},
+            {type = fluid, name = fluoroketone_cold, amount = 240}
         },
         results =
         {
-            {type = fluid, name = oxygen_liquid, amount = 60},
-            {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
+            {type = fluid, name = oxygen_liquid, amount = 240},
+            {type = fluid, name = fluoroketone_hot, amount = 120} -- 240
         },
         main_product = oxygen_liquid
-    },
-    {
-        localised_name = {"fluid-name." .. oxygen_liquid},
-        name = oxygen_liquid_2,
-        categories = {angels_cooling},
-        subgroup = is_basic_fluids,
-        icons = TWO_I(oxygen_angels, oxygen_liquid, number_2),
-        order = j_a,
-        energy_required = 4,
-        ingredients =
-        {
-            {type = fluid, name = oxygen_angels, amount = 60},
-            {type = item, name = ice, amount = 4}
-        },
-        results =
-        {
-            {type = fluid, name = oxygen_liquid, amount = 60},
-            {type = fluid, name = steam, amount = 60, temperature = 915}
-        },
-        main_product = oxygen_liquid,
-        surface_conditions = {{property = gravity, max = 0, min = 0}}
     }
 })
 
@@ -650,12 +606,12 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", "HHH", "NNN"})
     },
     {
-        localised_name = {"fluid-name." .. nitrogen_monoxide_angels},
+        localised_name = {"fluid-name." .. nitrogen_oxide_II_angels},
         name = nitrogen_monoxide_2,
         categories = {chemistry},
         subgroup = is_nitrogen_fluids,
         -- 4NH₃(g) + 5O₂(g) -cat-> 4NO(g) + 6H₂O(g)
-        icons = TWO_D_I(ammonia_angels, oxygen_angels, nitrogen_monoxide_angels, steam),
+        icons = TWO_D_I(ammonia_angels, oxygen_angels, nitrogen_oxide_II_angels, steam),
         order = c_a,
         ingredients =
         {
@@ -665,12 +621,12 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 60},
             {type = fluid, name = steam, amount = 60},
             {type = item, name = s_steel_catalyst_platinum, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
             {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = nitrogen_monoxide_angels,
+        main_product = nitrogen_oxide_II_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NO", "NH3", "OOO", "StStSt"})
     },
     {
@@ -978,13 +934,13 @@ TIMSABA.functions.create_recipes
         name = nitrogen_oxide_III_liquid,
         categories = {angels_cooling},
         subgroup = is_nitrogen_fluids_2,
-        icons = THREE_I(nitrogen_monoxide_angels, nitrogen_dioxide_angels, nitrogen_oxide_III_liquid),
+        icons = THREE_I(nitrogen_oxide_II_angels, nitrogen_oxide_IV_angels, nitrogen_oxide_III_liquid),
         order = e,
         -- NO(g) + NO₂(g) --> N₂O₃(l)
         ingredients =
         {
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 60}
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 60},
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 60}
         },
         results = {{type = fluid, name = nitrogen_oxide_III_liquid, amount = 60}},
         main_product = nitrogen_oxide_III_liquid
@@ -1009,7 +965,7 @@ TIMSABA.functions.create_recipes
         name = nitrous_acid_decomposition,
         categories = {angels_advanced_chemistry},
         subgroup = is_nitrogen_fluids_2,
-        icons = FIVE_R_I(nitrous_acid, hydrogen_chloride_angels, nitrogen_monoxide_angels, chlorine_angels, steam),
+        icons = FIVE_R_I(nitrous_acid, hydrogen_chloride_angels, nitrogen_oxide_II_angels, chlorine_angels, steam),
         order = f_a,
         energy_required = 8, -- 2HNO₂(l) + 2HCl(g) --> 2NO(g) + Cl₂(g) + 2H₂O(g)
         ingredients =
@@ -1019,11 +975,11 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 240},
             {type = fluid, name = chlorine_angels, amount = 120},
             {type = fluid, name = steam, amount = 240}
         },
-        main_product = nitrogen_monoxide_angels,
+        main_product = nitrogen_oxide_II_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NO", "HNO2HCl", "ClClCl", "StStSt"})
     }
 })
@@ -1105,7 +1061,7 @@ TIMSABA.functions.create_recipes
             {type = item, name = sodium_angels, amount = 16},
             {type = fluid, name = hydrogen_angels, amount = 240},
             {type = fluid, name = oxygen_angels, amount = 240},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 240},
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 240},
             {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
             {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
@@ -1582,7 +1538,7 @@ TIMSABA.functions.create_recipes
         categories = {chemistry},
         subgroup = is_sulfur_fluids,
         icons = THREE_R_I(sulfuric_acid_angels, sulfur_trioxide_gas, steam),
-        order = e_a,
+        order = f_a,
         -- H₂SO₄(l) --> SO₃(g) + H₂O(g)
         ingredients = {{type = fluid, name = sulfuric_acid_angels, amount = 60}},
         results =
@@ -1648,10 +1604,10 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"COCl2", "CO", "ClClCl"})
     },
     {
-        name = chlorine_oxide_gas,
+        name = chlorine_oxide_I_gas,
         categories = {angels_advanced_chemistry},
         subgroup = is_chlorine_fluids,
-        icons = THREE_D_I(chlorine_angels, sodium_carbonate_solution, water_purified_angels, chlorine_oxide_gas, sodium_chlorate_solution, sodium_bicarbonate_solution),
+        icons = THREE_D_I(chlorine_angels, sodium_carbonate_solution, water_purified_angels, chlorine_oxide_I_gas, sodium_chlorate_solution, sodium_bicarbonate_solution),
         order = h,
         energy_required = 8, -- 4Cl₂(g) + 4Na₂CO₃(aq) + 6H₂O(l) --> 2Cl₂O(g) + 4NaCl(aq) + 4NaHCO₃(aq)
         ingredients =
@@ -1662,23 +1618,23 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = fluid, name = chlorine_oxide_gas, amount = 120},
+            {type = fluid, name = chlorine_oxide_I_gas, amount = 120},
             {type = fluid, name = sodium_chlorate_solution, amount = 120}, -- 240
             {type = fluid, name = sodium_bicarbonate_solution, amount = 120} -- 240
         },
-        main_product = chlorine_oxide_gas,
+        main_product = chlorine_oxide_I_gas,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Cl2O", "Cl2Na2CO3Wp", "NaClWp", "NaHCO3Wp"})
     },
     {
         name = hypochlorous_acid,
         categories = {chemistry},
         subgroup = is_chlorine_fluids,
-        icons = THREE_I(chlorine_oxide_gas, water_purified_angels, hypochlorous_acid),
+        icons = THREE_I(chlorine_oxide_I_gas, water_purified_angels, hypochlorous_acid),
         order = i,
         -- Cl₂O(g) + 3H₂O(l) --> 2HClO(aq)
         ingredients =
         {
-            {type = fluid, name = chlorine_oxide_gas, amount = 60},
+            {type = fluid, name = chlorine_oxide_I_gas, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 180}
         },
         results = {{type = fluid, name = hypochlorous_acid, amount = 120}},

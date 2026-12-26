@@ -1067,14 +1067,14 @@ data_recipe[silver_ingot].results[1].amount = 16
 
 local silver_ingot_2 = "angels-ingot-silver-2"
 data_recipe[silver_ingot_2].categories = {angels_chemical_smelting_2}
-data_recipe[silver_ingot_2].icons = THREE_D_I(silver_nitrate_I, nil, nil, silver_ingot, nitrogen_monoxide_angels, oxygen_angels)
+data_recipe[silver_ingot_2].icons = THREE_D_I(silver_nitrate_I, nil, nil, silver_ingot, nitrogen_oxide_II_angels, oxygen_angels)
 data_recipe[silver_ingot_2].order = d_a
 data_recipe[silver_ingot_2].energy_required = 8 -- AgNO₃ --> Ag + NO + O₂
 data_recipe[silver_ingot_2].ingredients[1].amount = 16
 data_recipe[silver_ingot_2].results =
 {
     {type = item, name = silver_ingot, amount = 16},
-    {type = fluid, name = nitrogen_monoxide_angels, amount = 120}, -- 240
+    {type = fluid, name = nitrogen_oxide_II_angels, amount = 120}, -- 240
     {type = fluid, name = oxygen_angels, amount = 120} -- 240
 }
 
@@ -1103,7 +1103,7 @@ data_item[silver_nitrate_I].order = a
 data_recipe[silver_nitrate_I].localised_name = {"item-name.silver-nitrate-I"}
 data_recipe[silver_nitrate_I].categories = {angels_chemical_smelting_2}
 data_recipe[silver_nitrate_I].subgroup = is_silver_chemistry
-data_recipe[silver_nitrate_I].icons = THREE_D_I(silver_processed, nil, nitric_acid_angels, silver_nitrate_I, nitrogen_dioxide_angels, water_purified_angels)
+data_recipe[silver_nitrate_I].icons = THREE_D_I(silver_processed, nil, nitric_acid_angels, silver_nitrate_I, nitrogen_oxide_IV_angels, water_purified_angels)
 data_recipe[silver_nitrate_I].order = a
 data_recipe[silver_nitrate_I].energy_required = 8 -- Ag + 2HNO₃ --> AgNO₃ + NO₂ + H₂O
 data_recipe[silver_nitrate_I].ingredients[1].amount = 16
@@ -1111,7 +1111,7 @@ data_recipe[silver_nitrate_I].ingredients[2].amount = 480
 data_recipe[silver_nitrate_I].results =
 {
     {type = item, name = silver_nitrate_I, amount = 16},
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+    {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
     {type = fluid, name = water_purified_angels, amount = 120} -- 240
 }
 data_recipe[silver_nitrate_I].main_product = silver_nitrate_I
@@ -1331,7 +1331,7 @@ data_fluid[chlorauric_acid].order = a
 TIMSABA.barreling.add_dangerous_fluid(chlorauric_acid)
 data_recipe[chlorauric_acid].categories = {angels_advanced_chemistry}
 data_recipe[chlorauric_acid].subgroup = is_gold_chemistry
-data_recipe[chlorauric_acid].icons = THREE_D_I(gold_processed, nitric_acid_angels, hydrochloric_acid_angels, chlorauric_acid, nitrogen_dioxide_angels, water_purified_angels)
+data_recipe[chlorauric_acid].icons = THREE_D_I(gold_processed, nitric_acid_angels, hydrochloric_acid_angels, chlorauric_acid, nitrogen_oxide_IV_angels, water_purified_angels)
 data_recipe[chlorauric_acid].order = a
 data_recipe[chlorauric_acid].energy_required = 8 -- Au(s) + HNO₃(l) + 4HCl(aq) --> HAuCl₄(aq) + NO₂(g) + 5H₂O(l)
 data_recipe[chlorauric_acid].ingredients =
@@ -1343,7 +1343,7 @@ data_recipe[chlorauric_acid].ingredients =
 data_recipe[chlorauric_acid].results =
 {
     {type = fluid, name = chlorauric_acid, amount = 240},
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+    {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
     {type = fluid, name = water_purified_angels, amount = 720} -- 1200
 }
 data_recipe[chlorauric_acid].main_product = chlorauric_acid

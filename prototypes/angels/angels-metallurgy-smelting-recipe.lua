@@ -324,7 +324,7 @@ TIMSABA.functions.create_recipes
         name = copper_nitrate_II_solution,
         categories = {angels_advanced_chemistry},
         subgroup = is_copper_chemistry,
-        icons = THREE_D_I(copper_oxide_I, nil, nitric_acid_angels, copper_nitrate_II_solution, nitrogen_dioxide_angels, water_purified_angels),
+        icons = THREE_D_I(copper_oxide_I, nil, nitric_acid_angels, copper_nitrate_II_solution, nitrogen_oxide_IV_angels, water_purified_angels),
         order = i,
         energy_required = 8, -- Cu₂O(s) + 6HNO₃(l) --> 2Cu(NO₃)₂(aq) + 2NO₂(g) + H₂O(l)
         ingredients =
@@ -335,7 +335,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = copper_nitrate_II_solution, amount = 240},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 120}, -- 240
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}, -- 240
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
         main_product = copper_nitrate_II_solution

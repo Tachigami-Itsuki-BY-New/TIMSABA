@@ -250,8 +250,8 @@ local nitrogen_fluids =
 {
     [nitrogen_angels] = "NNN",
     [ammonia_angels] = "NH3",
-    [nitrogen_monoxide_angels] = "NO",
-    [nitrogen_dioxide_angels] = "NO2",
+    [nitrogen_oxide_II_angels] = "NO",
+    [nitrogen_oxide_IV_angels] = "NO2",
     [dinitrogen_tetroxide_angels] = "N2O4",
     [ammonium_chloride_solution_angels] = "NH4ClWp",
     [urea_solution_angels] = "N2H4COWp",

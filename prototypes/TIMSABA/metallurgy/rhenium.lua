@@ -300,7 +300,7 @@ TIMSABA.functions.create_recipes
         name = rhenium_acid,
         categories = {angels_advanced_chemistry},
         subgroup = is_rhenium_chemistry,
-        icons = THREE_D_I(rhenium_pellet, nil, nitric_acid_angels, rhenium_acid, nitrogen_dioxide_angels, water_purified_angels),
+        icons = THREE_D_I(rhenium_pellet, nil, nitric_acid_angels, rhenium_acid, nitrogen_oxide_IV_angels, water_purified_angels),
         order = f,
         energy_required = 8, -- Re(s) + 7HNO₃(l) --> HReO₄(aq) + 7NO₂(g) + 3H₂O(l)
         ingredients =
@@ -311,7 +311,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = rhenium_acid, amount = 240},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 960}, -- 1680
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 960}, -- 1680
             {type = fluid, name = water_purified_angels, amount = 480} -- 720
         },
         main_product = rhenium_acid

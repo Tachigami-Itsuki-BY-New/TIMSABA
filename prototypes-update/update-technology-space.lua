@@ -80,8 +80,6 @@ if not mods[muluna_mods] then
         {type = unlock_recipe, recipe = sodium_carbonate},
         {type = unlock_recipe, recipe = hydrocyanic_acid},
         {type = unlock_recipe, recipe = lithium_space},
-        {type = unlock_recipe, recipe = hydrogen_liquid_2},
-        {type = unlock_recipe, recipe = oxygen_liquid_2},
         {type = unlock_recipe, recipe = electric_blast_furnace_1},
         {type = unlock_recipe, recipe = electric_blast_furnace_2},
         {type = unlock_recipe, recipe = electric_blast_furnace_3},
@@ -98,6 +96,7 @@ data_technology[tech_advanced_asteroid_processing].effects =
     {type = unlock_recipe, recipe = advanced_carbonic_asteroid_crushing_1},
     {type = unlock_recipe, recipe = advanced_carbonic_asteroid_crushing_2},
     {type = unlock_recipe, recipe = advanced_oxide_asteroid_crushing_1},
+    {type = unlock_recipe, recipe = advanced_oxide_asteroid_crushing_2},
     {type = unlock_recipe, recipe = advanced_thruster_fuel},
     {type = unlock_recipe, recipe = advanced_thruster_oxidizer}
 }

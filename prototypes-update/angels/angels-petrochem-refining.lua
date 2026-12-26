@@ -386,30 +386,30 @@ data_recipe[ammonia_angels].ingredients =
 data_recipe[ammonia_angels].results = {{type = fluid, name = ammonia_angels, amount = 60}}
 data_recipe[ammonia_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", "HHH", "NNN"})
 
-data_fluid[nitrogen_monoxide_angels].order = c
-TIMSABA.barreling.add_gas(nitrogen_monoxide_angels)
-data_recipe[nitrogen_monoxide_angels].categories = {angels_advanced_chemistry}
-data_recipe[nitrogen_monoxide_angels].icons = FOUR_THREE_R_I(sodium_nitrate_angels, nil, hydrogen_chloride_angels, nitrogen_monoxide_angels, chlorine_angels, salt_angels, steam)
-data_recipe[nitrogen_monoxide_angels].order = c
-data_recipe[nitrogen_monoxide_angels].energy_required = 8 -- 2NaNO₃(s) + 8HCl(g) --> 2NaCl(s) + 3Cl₂(g) + 2NO(g) + 4H₂O(g)
-data_recipe[nitrogen_monoxide_angels].ingredients =
+data_fluid[nitrogen_oxide_II_angels].order = c
+TIMSABA.barreling.add_gas(nitrogen_oxide_II_angels)
+data_recipe[nitrogen_oxide_II_angels].categories = {angels_advanced_chemistry}
+data_recipe[nitrogen_oxide_II_angels].icons = FOUR_THREE_R_I(sodium_nitrate_angels, nil, hydrogen_chloride_angels, nitrogen_oxide_II_angels, chlorine_angels, salt_angels, steam)
+data_recipe[nitrogen_oxide_II_angels].order = c
+data_recipe[nitrogen_oxide_II_angels].energy_required = 8 -- 2NaNO₃(s) + 8HCl(g) --> 2NaCl(s) + 3Cl₂(g) + 2NO(g) + 4H₂O(g)
+data_recipe[nitrogen_oxide_II_angels].ingredients =
 {
     {type = item, name = sodium_nitrate_angels, amount = 16},
     {type = fluid, name = hydrogen_chloride_angels, amount = 960}
 }
-data_recipe[nitrogen_monoxide_angels].results =
+data_recipe[nitrogen_oxide_II_angels].results =
 {
-    {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
+    {type = fluid, name = nitrogen_oxide_II_angels, amount = 240},
     {type = item, name = salt_angels, amount = 8}, -- 16
     {type = fluid, name = chlorine_angels, amount = 240}, -- 360
     {type = fluid, name = steam, amount = 240} -- 480
 }
-data_recipe[nitrogen_monoxide_angels].main_product = nitrogen_monoxide_angels
+data_recipe[nitrogen_oxide_II_angels].main_product = nitrogen_oxide_II_angels
 
-data_recipe[sodium_nitrate_processing].localised_name = {"fluid-name." .. nitrogen_monoxide_angels}
+data_recipe[sodium_nitrate_processing].localised_name = {"fluid-name." .. nitrogen_oxide_II_angels}
 data_recipe[sodium_nitrate_processing].categories = {angels_advanced_chemistry}
 data_recipe[sodium_nitrate_processing].subgroup = is_nitrogen_fluids
-data_recipe[sodium_nitrate_processing].icons = THREE_D_I(sodium_nitrate_angels, copper_powder, sulfuric_acid_angels, nitrogen_monoxide_angels, sodium_sulfate_solution, copper_sulfate_II_solution)
+data_recipe[sodium_nitrate_processing].icons = THREE_D_I(sodium_nitrate_angels, copper_powder, sulfuric_acid_angels, nitrogen_oxide_II_angels, sodium_sulfate_solution, copper_sulfate_II_solution)
 data_recipe[sodium_nitrate_processing].order = c_a
 data_recipe[sodium_nitrate_processing].energy_required = 8 -- 2NaNO₃(s) + 3Cu(s) + 4H₂SO₄(l) --> 2NO(g) + Na₂SO₄(aq) + 3CuSO₄(aq)
 data_recipe[sodium_nitrate_processing].ingredients =
@@ -420,24 +420,24 @@ data_recipe[sodium_nitrate_processing].ingredients =
 }
 data_recipe[sodium_nitrate_processing].results =
 {
-    {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
+    {type = fluid, name = nitrogen_oxide_II_angels, amount = 240},
     {type = fluid, name = sodium_sulfate_solution, amount = 60}, -- 120
     {type = fluid, name = copper_sulfate_II_solution, amount = 240} -- 360
 }
-data_recipe[sodium_nitrate_processing].main_product = nitrogen_monoxide_angels
+data_recipe[sodium_nitrate_processing].main_product = nitrogen_oxide_II_angels
 
-data_fluid[nitrogen_dioxide_angels].order = d
-TIMSABA.barreling.add_gas(nitrogen_dioxide_angels)
-data_recipe[nitrogen_dioxide_angels].icons = THREE_I(nitrogen_monoxide_angels, oxygen_angels, nitrogen_dioxide_angels)
-data_recipe[nitrogen_dioxide_angels].order = d
-data_recipe[nitrogen_dioxide_angels].energy_required = 4 -- 2NO(g) + O₂(g) --> 2NO₂(g)
-data_recipe[nitrogen_dioxide_angels].ingredients =
+data_fluid[nitrogen_oxide_IV_angels].order = d
+TIMSABA.barreling.add_gas(nitrogen_oxide_IV_angels)
+data_recipe[nitrogen_oxide_IV_angels].icons = THREE_I(nitrogen_oxide_II_angels, oxygen_angels, nitrogen_oxide_IV_angels)
+data_recipe[nitrogen_oxide_IV_angels].order = d
+data_recipe[nitrogen_oxide_IV_angels].energy_required = 4 -- 2NO(g) + O₂(g) --> 2NO₂(g)
+data_recipe[nitrogen_oxide_IV_angels].ingredients =
 {
-    {type = fluid, name = nitrogen_monoxide_angels, amount = 60},
+    {type = fluid, name = nitrogen_oxide_II_angels, amount = 60},
     {type = fluid, name = oxygen_angels, amount = 30}
 }
-data_recipe[nitrogen_dioxide_angels].results[1].amount = 60
-data_recipe[nitrogen_dioxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NO2", "NO", "OOO"})
+data_recipe[nitrogen_oxide_IV_angels].results[1].amount = 60
+data_recipe[nitrogen_oxide_IV_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NO2", "NO", "OOO"})
 
 data_fluid[urea_solution_angels].localised_name = {"fluid-name.urea-solution"}
 data_fluid[urea_solution_angels].localised_description = show_formula and {chemical_formula, "(NH[font=default-tiny-bold]2[/font])[font=default-tiny-bold]2[/font]CO[font=default-tiny-bold](aq)[/font]"} or nil
@@ -453,12 +453,12 @@ data_recipe[urea_solution_angels].crafting_machine_tint = TIMSABA.functions.get_
 
 data_fluid[nitric_acid_angels].order = f
 TIMSABA.barreling.add_dangerous_fluid(nitric_acid_angels)
-data_recipe[nitric_acid_angels].icons = TWO_D_I(nitrogen_dioxide_angels, water_purified_angels, nitric_acid_angels, nitrous_acid)
+data_recipe[nitric_acid_angels].icons = TWO_D_I(nitrogen_oxide_IV_angels, water_purified_angels, nitric_acid_angels, nitrous_acid)
 data_recipe[nitric_acid_angels].order = f
 data_recipe[nitric_acid_angels].energy_required = 4 -- 2NO₂(g) + H₂O(l) --> HNO₃(l) + HNO₂(l)
 data_recipe[nitric_acid_angels].ingredients =
 {
-    {type = fluid, name = nitrogen_dioxide_angels, amount = 120},
+    {type = fluid, name = nitrogen_oxide_IV_angels, amount = 120},
     {type = fluid, name = water_purified_angels, amount = 60}
 }
 data_recipe[nitric_acid_angels].results =
@@ -535,10 +535,10 @@ crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2H4", "NH2Cl", "NH
 
 data_fluid[dinitrogen_tetroxide_angels].order = k
 TIMSABA.barreling.add_gas(dinitrogen_tetroxide_angels)
-data_recipe[dinitrogen_tetroxide_angels].icons = TWO_I(nitrogen_dioxide_angels, dinitrogen_tetroxide_angels)
+data_recipe[dinitrogen_tetroxide_angels].icons = TWO_I(nitrogen_oxide_IV_angels, dinitrogen_tetroxide_angels)
 data_recipe[dinitrogen_tetroxide_angels].order = k
 data_recipe[dinitrogen_tetroxide_angels].energy_required = 4 -- 2NO₂(g) --> N₂O₄(g)
-data_recipe[dinitrogen_tetroxide_angels].ingredients = {{type = fluid, name = nitrogen_dioxide_angels, amount = 120}}
+data_recipe[dinitrogen_tetroxide_angels].ingredients = {{type = fluid, name = nitrogen_oxide_IV_angels, amount = 120}}
 data_recipe[dinitrogen_tetroxide_angels].results = {{type = fluid, name = dinitrogen_tetroxide_angels, amount = 60}}
 data_recipe[dinitrogen_tetroxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2O4", "NO2"})
 

@@ -1,4 +1,8 @@
 {
+    "fluid":
+    [
+        ["chlorine-oxide-gas", "chlorine-oxide-I-gas"]
+    ],
     "technology":
     [
         ["boron-processing", "boron-processing-1"],

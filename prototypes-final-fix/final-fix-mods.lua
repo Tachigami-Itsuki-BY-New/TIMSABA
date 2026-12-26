@@ -280,7 +280,8 @@ if mods[muluna_mods] then
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_1, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_2, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_anorthite_crushing_1, change = 0.1}, -- Muluna
+        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_2, change = 0.1},
+        {type = change_recipe_productivity, recipe = advanced_anorthite_crushing_1, change = 0.1} -- Muluna
     }
 else
     data_technology[tech_asteroid_productivity].effects =
@@ -305,7 +306,8 @@ else
         {type = change_recipe_productivity, recipe = advanced_metallic_asteroid_crushing_4, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_1, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_carbonic_asteroid_crushing_2, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_1, change = 0.1}
+        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_1, change = 0.1},
+        {type = change_recipe_productivity, recipe = advanced_oxide_asteroid_crushing_2, change = 0.1}
     }
 end
 
@@ -323,13 +325,10 @@ if mods[moshine_mods] and not mods[lignumis_mods] then
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_9},
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_10}, -- Moshine
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_11}, -- Moshine
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_1},
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_2},
+        {type = unlock_recipe, recipe = oxygen_fluoride_gas},
         {type = unlock_recipe, recipe = fluoroketone_liquid},
-        {type = unlock_recipe, recipe = oxygen_fluoride_gas_2},
-        {type = unlock_recipe, recipe = magnesium_boride},
-        {type = unlock_recipe, recipe = diborane_gas},
-        {type = unlock_recipe, recipe = pentaborane_liquid},
+        {type = unlock_recipe, recipe = hydrogen_liquid},
+        {type = unlock_recipe, recipe = oxygen_liquid},
         {type = unlock_recipe, recipe = thruster_fuel_4},
         {type = unlock_recipe, recipe = thruster_oxidizer_4}
     }
@@ -347,8 +346,6 @@ if mods[moshine_mods] and not mods[lignumis_mods] then
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_9, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_10, change = 0.1}, -- Moshine
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_11, change = 0.1}, -- Moshine
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_2, change = 0.1}
     }
 elseif mods[lignumis_mods] and not mods[moshine_mods] then
     data_technology[tech_advanced_full_asteroid_processing].effects =
@@ -364,13 +361,10 @@ elseif mods[lignumis_mods] and not mods[moshine_mods] then
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_9},
         --{type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_10}, -- Moshine
         --{type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_11}, -- Moshine
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_1},
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_2},
+        {type = unlock_recipe, recipe = oxygen_fluoride_gas},
         {type = unlock_recipe, recipe = fluoroketone_liquid},
-        {type = unlock_recipe, recipe = oxygen_fluoride_gas_2},
-        {type = unlock_recipe, recipe = magnesium_boride},
-        {type = unlock_recipe, recipe = diborane_gas},
-        {type = unlock_recipe, recipe = pentaborane_liquid},
+        {type = unlock_recipe, recipe = hydrogen_liquid},
+        {type = unlock_recipe, recipe = oxygen_liquid},
         {type = unlock_recipe, recipe = thruster_fuel_4},
         {type = unlock_recipe, recipe = thruster_oxidizer_4}
     }
@@ -388,8 +382,6 @@ elseif mods[lignumis_mods] and not mods[moshine_mods] then
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_9, change = 0.1},
         --{type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_10, change = 0.1}, -- Moshine
         --{type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_11, change = 0.1}, -- Moshine
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_2, change = 0.1}
     }
 elseif mods[moshine_mods] and mods[lignumis_mods] then
     data_technology[tech_advanced_full_asteroid_processing].effects =
@@ -405,13 +397,10 @@ elseif mods[moshine_mods] and mods[lignumis_mods] then
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_9},
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_10}, -- Moshine
         {type = unlock_recipe, recipe = advanced_full_metallic_asteroid_crushing_11}, -- Moshine
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_1},
-        {type = unlock_recipe, recipe = advanced_full_oxide_asteroid_crushing_2},
+        {type = unlock_recipe, recipe = oxygen_fluoride_gas},
         {type = unlock_recipe, recipe = fluoroketone_liquid},
-        {type = unlock_recipe, recipe = oxygen_fluoride_gas_2},
-        {type = unlock_recipe, recipe = magnesium_boride},
-        {type = unlock_recipe, recipe = diborane_gas},
-        {type = unlock_recipe, recipe = pentaborane_liquid},
+        {type = unlock_recipe, recipe = hydrogen_liquid},
+        {type = unlock_recipe, recipe = oxygen_liquid},
         {type = unlock_recipe, recipe = thruster_fuel_4},
         {type = unlock_recipe, recipe = thruster_oxidizer_4}
     }
@@ -429,8 +418,6 @@ elseif mods[moshine_mods] and mods[lignumis_mods] then
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_9, change = 0.1},
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_10, change = 0.1}, -- Moshine
         {type = change_recipe_productivity, recipe = advanced_full_metallic_asteroid_crushing_11, change = 0.1}, -- Moshine
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_1, change = 0.1},
-        {type = change_recipe_productivity, recipe = advanced_full_oxide_asteroid_crushing_2, change = 0.1}
     }
 end
 

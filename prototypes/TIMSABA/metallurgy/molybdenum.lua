@@ -247,13 +247,13 @@ TIMSABA.functions.create_recipes
         name = molybdic_acid,
         categories = {angels_advanced_chemistry},
         subgroup = is_molybdenum_chemistry,
-        icons = THREE_D_I(molybdenum_chloride_III_solution, nitrogen_monoxide_angels, water_purified_angels, molybdic_acid, ammonium_chloride_solution_angels, hydrochloric_acid_angels),
+        icons = THREE_D_I(molybdenum_chloride_III_solution, nitrogen_oxide_II_angels, water_purified_angels, molybdic_acid, ammonium_chloride_solution_angels, hydrochloric_acid_angels),
         order = d,
         energy_required = 10, -- 5MoCl₃(aq + 25H₂O(l)) + 3NO(g) + 2H₂O(l) --> 5H₂MoO₄(s) + 3NH₄Cl(aq) + 12HCl(aq)
         ingredients =
         {
             {type = fluid, name = molybdenum_chloride_III_solution, amount = 300},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 180},
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 180},
             {type = fluid, name = water_purified_angels, amount = 120}
         },
         results =

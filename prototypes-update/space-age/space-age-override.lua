@@ -604,11 +604,10 @@ data_recipe[oxide_asteroid_crushing_1].icons = TWO_I(oxide_asteroid_chunk, ice)
 data_recipe[oxide_asteroid_crushing_1].energy_required = 4
 data_recipe[oxide_asteroid_crushing_1].results = {{type = item, name = ice, amount = 8}}
 
-data_recipe[advanced_oxide_asteroid_crushing_1].localised_name = {"recipe-name.oxide-asteroid-crushing", {"fluid-name." .. nitrogen_monoxide_angels}}
-data_recipe[advanced_oxide_asteroid_crushing_1].categories = {chemistry}
-data_recipe[advanced_oxide_asteroid_crushing_1].icons = TWO_I(oxide_asteroid_chunk, nitrogen_monoxide_angels)
+data_recipe[advanced_oxide_asteroid_crushing_1].localised_name = {"recipe-name.oxide-asteroid-crushing", {"item-name." .. silicon_oxide_IV}}
+data_recipe[advanced_oxide_asteroid_crushing_1].icons = TWO_I(oxide_asteroid_chunk, silicon_oxide_IV)
 data_recipe[advanced_oxide_asteroid_crushing_1].energy_required = 4
-data_recipe[advanced_oxide_asteroid_crushing_1].results = {{type = fluid, name = nitrogen_monoxide_angels, amount = 120}}
+data_recipe[advanced_oxide_asteroid_crushing_1].results = {{type = item, name = silicon_oxide_IV, amount = 8}}
 
 local promethium_asteroids =
 {
@@ -914,12 +913,12 @@ data_fluid[thruster_fuel].subgroup = is_space_processing_2
 data_fluid[thruster_fuel].order = y
 TIMSABA.barreling.add_dangerous_fluid(thruster_fuel)
 data_recipe[thruster_fuel].subgroup = is_space_processing
-data_recipe[thruster_fuel].icons = TWO_I(hydrogen_liquid, thruster_fuel, number_1)
+data_recipe[thruster_fuel].icons = TWO_I(dimethylhydrazine_angels, thruster_fuel, number_1)
 data_recipe[thruster_fuel].order = y
 data_recipe[thruster_fuel].allow_quality = false
 data_recipe[thruster_fuel].allow_productivity = false
 data_recipe[thruster_fuel].energy_required = 4
-data_recipe[thruster_fuel].ingredients = {{type = fluid, name = hydrogen_liquid, amount = 60}}
+data_recipe[thruster_fuel].ingredients = {{type = fluid, name = dimethylhydrazine_angels, amount = 60}}
 data_recipe[thruster_fuel].results = {{type = fluid, name = thruster_fuel, amount = 60}}
 data_recipe[thruster_fuel].main_product = thruster_fuel
 
@@ -931,30 +930,28 @@ data_recipe[advanced_thruster_fuel].allow_quality = false
 data_recipe[advanced_thruster_fuel].allow_productivity = false
 data_recipe[advanced_thruster_fuel].energy_required = 4
 data_recipe[advanced_thruster_fuel].ingredients = {{type = fluid, name = hydrazine_angels, amount = 60}}
-data_recipe[advanced_thruster_fuel].results = {{type = fluid, name = thruster_fuel, amount = 240}}
+data_recipe[advanced_thruster_fuel].results = {{type = fluid, name = thruster_fuel, amount = 120}}
 
 data_fluid[thruster_oxidizer].subgroup = is_space_processing_2
 data_fluid[thruster_oxidizer].order = z
 TIMSABA.barreling.add_dangerous_fluid(thruster_oxidizer)
 data_recipe[thruster_oxidizer].subgroup = is_space_processing_2
-data_recipe[thruster_oxidizer].icons = TWO_I(oxygen_liquid, thruster_oxidizer, number_1)
+data_recipe[thruster_oxidizer].icons = TWO_I(nitric_acid_angels, thruster_oxidizer, number_1)
 data_recipe[thruster_oxidizer].order = z
 data_recipe[thruster_oxidizer].allow_quality = false
-data_recipe[thruster_oxidizer].allow_productivity = false
-data_recipe[thruster_oxidizer].energy_required = 4
-data_recipe[thruster_oxidizer].ingredients = {{type = fluid, name = oxygen_liquid, amount = 60}}
+data_recipe[thruster_oxidizer].energy_required = 4 -- HNO₃(l)
+data_recipe[thruster_oxidizer].ingredients = {{type = fluid, name = nitric_acid_angels, amount = 60}}
 data_recipe[thruster_oxidizer].results = {{type = fluid, name = thruster_oxidizer, amount = 60}}
 data_recipe[thruster_oxidizer].main_product = thruster_oxidizer
 
 data_recipe[advanced_thruster_oxidizer].localised_name = {"fluid-name." .. thruster_oxidizer}
 data_recipe[advanced_thruster_oxidizer].subgroup = is_space_processing_2
-data_recipe[advanced_thruster_oxidizer].icons = TWO_I(nitric_acid_angels, thruster_oxidizer, number_2)
+data_recipe[advanced_thruster_oxidizer].icons = TWO_I(dinitrogen_tetroxide_angels, thruster_oxidizer, number_2)
 data_recipe[advanced_thruster_oxidizer].order = z_a
 data_recipe[advanced_thruster_oxidizer].allow_quality = false
-data_recipe[advanced_thruster_oxidizer].allow_productivity = false
 data_recipe[advanced_thruster_oxidizer].energy_required = 4
-data_recipe[advanced_thruster_oxidizer].ingredients = {{type = fluid, name = nitric_acid_angels, amount = 60}}
-data_recipe[advanced_thruster_oxidizer].results = {{type = fluid, name = thruster_oxidizer, amount = 240}}
+data_recipe[advanced_thruster_oxidizer].ingredients = {{type = fluid, name = dinitrogen_tetroxide_angels, amount = 60}}
+data_recipe[advanced_thruster_oxidizer].results = {{type = fluid, name = thruster_oxidizer, amount = 120}}
 
 bobmods.lib.recipe.update_recycling_recipe
 ({

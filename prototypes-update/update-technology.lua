@@ -2209,8 +2209,8 @@ data_technology[tech_nitrogen_processing_2].effects =
 {
     {type = unlock_recipe, recipe = air_filter_2},
     {type = unlock_recipe, recipe = ammonia_angels},
-    {type = unlock_recipe, recipe = nitrogen_monoxide_angels},
-    {type = unlock_recipe, recipe = nitrogen_dioxide_angels},
+    {type = unlock_recipe, recipe = nitrogen_oxide_II_angels},
+    {type = unlock_recipe, recipe = nitrogen_oxide_IV_angels},
     {type = unlock_recipe, recipe = sodium_nitrate_solution},
     {type = unlock_recipe, recipe = sodium_nitrate_solution_electrolysis},
     {type = unlock_recipe, recipe = urea_solution_angels},
@@ -2463,7 +2463,7 @@ table.insert(data_technology[tech_advanced_chemistry_7].prerequisites, tech_adva
 data_technology[tech_explosives_2].prerequisites = {explosives, tech_bio_processing_green, military_science_pack}
 data_technology[tech_explosives_2].effects =
 {
-    {type = unlock_recipe, recipe = chlorine_oxide_gas},
+    {type = unlock_recipe, recipe = chlorine_oxide_I_gas},
     {type = unlock_recipe, recipe = hypochlorous_acid},
     {type = unlock_recipe, recipe = glycerol_dichlorohydrin},
     {type = unlock_recipe, recipe = glycerol_angels},

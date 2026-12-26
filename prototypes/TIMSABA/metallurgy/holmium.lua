@@ -254,7 +254,7 @@ TIMSABA.functions.create_recipes
         name = holmium_nitrate_III_solution,
         categories = {angels_chemical_smelting_4},
         subgroup = is_holmium_chemistry,
-        icons = THREE_D_I(holmium_processed, dinitrogen_tetroxide_angels, water_purified_angels, holmium_nitrate_III_solution, nil, nitrogen_monoxide_angels),
+        icons = THREE_D_I(holmium_processed, dinitrogen_tetroxide_angels, water_purified_angels, holmium_nitrate_III_solution, nil, nitrogen_oxide_II_angels),
         order = c,
         energy_required = 8, -- Ho(s) + 3N₂O₄(g) + H₂O(l) --> Ho(NO₃)₃(aq) + 3NO(g)
         ingredients =
@@ -266,7 +266,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = holmium_nitrate_III_solution, amount = 240},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 480} -- 720
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 480} -- 720
         },
         main_product = holmium_nitrate_III_solution
     },
@@ -274,14 +274,14 @@ TIMSABA.functions.create_recipes
         name = holmium_oxide_III,
         categories = {angels_advanced_chemistry},
         subgroup = is_holmium_chemistry,
-        icons = FOUR_D_I(holmium_nitrate_III_solution, nil, nil, nil, holmium_oxide_III, nitrogen_dioxide_angels, oxygen_angels, steam),
+        icons = FOUR_D_I(holmium_nitrate_III_solution, nil, nil, nil, holmium_oxide_III, nitrogen_oxide_IV_angels, oxygen_angels, steam),
         order = d,
         energy_required = 8, -- 4Ho(NO₃)₃(aq) --> 2Ho₂O₃(s) + 12NO₂(g) + 3O₂(g) + 4H₂O(g)
         ingredients = {{type = fluid, name = holmium_nitrate_III_solution, amount = 240}},
         results =
         {
             {type = item, name = holmium_oxide_III, amount = 8},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 480}, -- 720
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 480}, -- 720
             {type = fluid, name = oxygen_angels, amount = 120}, -- 180
             {type = fluid, name = steam, amount = 120} -- 240
         },

@@ -656,7 +656,7 @@ TIMSABA.barreling.add_dangerous_fluid(thionyl_chloride_liquid)
 local graphics_petrochem_chlorine = "__TIMSABA__/graphics/icons/angels/petrochem/chlorine/"
 -- CHLORINE FLUID
 phosgene_gas = "phosgene-gas"
-chlorine_oxide_gas = "chlorine-oxide-gas"
+chlorine_oxide_I_gas = "chlorine-oxide-I-gas"
 hypochlorous_acid = "hypochlorous-acid-solution"
 chloroethane_gas = "chloroethane-gas"
 chlorobutane_liquid = "chlorobutane-liquid"
@@ -674,9 +674,9 @@ TIMSABA.functions.create_fluids
     },
     {
         localised_description = show_formula and {chemical_formula, "Cl[font=default-tiny-bold]2[/font]O"} or nil,
-        name = chlorine_oxide_gas,
+        name = chlorine_oxide_I_gas,
         subgroup = is_chlorine_fluids,
-        icon = graphics_petrochem_chlorine .. chlorine_oxide_gas .. ".png",
+        icon = graphics_petrochem_chlorine .. chlorine_oxide_I_gas .. ".png",
         order = h,
         base_color = TIMSABA.functions.fluid_color("Cl2O"),
         flow_color = TIMSABA.functions.flow_color("Cl2O")
@@ -719,7 +719,7 @@ TIMSABA.functions.create_fluids
     }
 })
 TIMSABA.barreling.add_gas(phosgene_gas)
-TIMSABA.barreling.add_gas(chlorine_oxide_gas)
+TIMSABA.barreling.add_gas(chlorine_oxide_I_gas)
 TIMSABA.barreling.add_dangerous_fluid(hypochlorous_acid)
 TIMSABA.barreling.add_gas(chloroethane_gas)
 TIMSABA.barreling.add_dangerous_fluid(chlorobutane_liquid)

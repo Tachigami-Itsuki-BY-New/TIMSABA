@@ -290,7 +290,7 @@ TIMSABA.functions.create_recipes
         name = germanium_chloride_IV,
         categories = {angels_advanced_chemistry},
         subgroup = is_germanium_chemistry,
-        icons = THREE_D_I(germanium_processed, nitric_acid_angels, hydrochloric_acid_angels, germanium_chloride_IV, nitrogen_monoxide_angels, water_purified_angels),
+        icons = THREE_D_I(germanium_processed, nitric_acid_angels, hydrochloric_acid_angels, germanium_chloride_IV, nitrogen_oxide_II_angels, water_purified_angels),
         order = c,
         energy_required = 12, -- 3Ge(s) + 4HNO₃(l) + 12HCl(sq) --> 3GeCl₄(l) + 4NO(g) + 8H₂O(l)
         ingredients =
@@ -302,7 +302,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = germanium_chloride_IV, amount = 360},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 240}, -- 480
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 240}, -- 480
             {type = fluid, name = water_purified_angels, amount = 480} -- 960
         },
         main_product = germanium_chloride_IV

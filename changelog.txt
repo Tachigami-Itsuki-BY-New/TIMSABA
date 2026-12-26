@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.21
-Date: ??.12.2026
+Date: 26.12.2026
   Features:
     - [All] Added new items, fluids, recipes and technologies.
 
@@ -14,6 +14,7 @@ Date: ??.12.2026
     - [All] Balanced the some recipes.
     - [All] Reworked the all Catalysts.
     - [All] Deleted Processed Coke and Coke Pellet.
+    - [Space Age] Reworked the branches "Thruster Fuel/Oxidizer".
 
   Graphics:
     - [Nauvis] Added and updated recipe-based visual tint effects (crafting_machine_tint) for chemical and fluid processing buildings.

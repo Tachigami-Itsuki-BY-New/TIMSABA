@@ -281,14 +281,14 @@ TIMSABA.functions.create_recipes
         name = sodium_nitrite,
         categories = {angels_advanced_chemistry},
         subgroup = is_aquilo_recipe,
-        icons = THREE_D_I(sodium_carbonate_solution, nitrogen_monoxide_angels, nitrogen_dioxide_angels, sodium_nitrite, carbon_dioxide_angels, water_purified_angels),
+        icons = THREE_D_I(sodium_carbonate_solution, nitrogen_oxide_II_angels, nitrogen_oxide_IV_angels, sodium_nitrite, carbon_dioxide_angels, water_purified_angels),
         order = i,
         energy_required = 8, -- Na₂CO₃(aq) + NO(g) + NO₂(g) --> 2NaNO₂(s) + CO₂(g) + H₂O(l)
         ingredients =
         {
             {type = fluid, name = sodium_carbonate_solution, amount = 240},
-            {type = fluid, name = nitrogen_monoxide_angels, amount = 240},
-            {type = fluid, name = nitrogen_dioxide_angels, amount = 240}
+            {type = fluid, name = nitrogen_oxide_II_angels, amount = 240},
+            {type = fluid, name = nitrogen_oxide_IV_angels, amount = 240}
         },
         results =
         {
