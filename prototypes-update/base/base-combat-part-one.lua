@@ -441,7 +441,7 @@ if mods[bobwarfare] then
     end
 
     data_item[petroleum_jelly].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]32[/font]H[font=default-tiny-bold]66[/font]"} or nil
-    data_recipe[petroleum_jelly].icons = TWO_D_I(hydrogen_angels, carbon_monoxide_angels, petroleum_jelly, steam)
+    data_recipe[petroleum_jelly].icons = TWO_D_I(hydrogen_angels, carbon_monoxide_angels, petroleum_jelly, steam, number_1)
     data_recipe[petroleum_jelly].allow_productivity = false
     data_recipe[petroleum_jelly].energy_required = 4 -- (2n+1)H₂(g) + nCO(g) --> CnH2n+2(s) + nH₂O(g) (n = 32) petroleum_jelly (18-35)
     data_recipe[petroleum_jelly].ingredients =

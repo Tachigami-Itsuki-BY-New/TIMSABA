@@ -2479,12 +2479,12 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = fuel_oil_angels, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 60},
-            {type = item, name = s_steel_catalyst_platinum, amount = 1},
+            {type = item, name = s_steel_catalyst_nickel, amount = 1},
         },
         results =
         {
             {type = fluid, name = liquid_fuel_bob, amount = 120},
-            {type = item, name = s_steel_catalyst_platinum, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_nickel, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
             {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = liquid_fuel_bob,
@@ -2523,7 +2523,7 @@ TIMSABA.functions.create_recipes
         name = methane_from_ethane,
         categories = {chemistry},
         subgroup = is_methane,
-        icons = TWO_I(ethane_angels, methane_angels),
+        icons = TWO_I(ethane_angels, methane_angels, number_1),
         order = a_a,
         -- C₂H₆(g) + H₂(g) -cat-> 2CH₄(g)
         ingredients =
@@ -2540,7 +2540,7 @@ TIMSABA.functions.create_recipes
         name = methane_and_propene_from_butane,
         categories = {chemistry},
         subgroup = is_methane,
-        icons = THREE_R_I(butane_angels, methane_angels, propene_angels),
+        icons = THREE_R_I(butane_angels, methane_angels, propene_angels, number_1),
         order = a_b,
         -- C₄H₁₀(g) -cat-> CH₄(g) + C₃H₆(g)
         ingredients =
@@ -2629,7 +2629,7 @@ TIMSABA.functions.create_recipes
         name = ethane_and_ethylene_from_butane,
         categories = {chemistry},
         subgroup = is_ethane,
-        icons = THREE_R_I(butane_angels, ethane_angels, ethylene_angels),
+        icons = THREE_R_I(butane_angels, ethane_angels, ethylene_angels, number_1),
         order = a_a,
         -- C₄H₁₀(g) -cat-> C₂H₆(g) + C₂H₄(g)
         ingredients =
@@ -2689,10 +2689,10 @@ TIMSABA.functions.create_recipes
         main_product = polyethylene
     },
     {
-        name = ethylene_oxide,
+        name = ethylene_oxide_gas,
         categories = {chemistry},
         subgroup = is_ethane,
-        icons = THREE_I(ethylene_angels, oxygen_angels, ethylene_oxide),
+        icons = THREE_I(ethylene_angels, oxygen_angels, ethylene_oxide_gas, number_1),
         order = e,
         -- 2C₂H₄(g) + O₂(g) -cat-> 2C₂H₄O(g)
         ingredients =
@@ -2703,21 +2703,21 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = fluid, name = ethylene_oxide, amount = 60}
+            {type = fluid, name = ethylene_oxide_gas, amount = 60}
         },
-        main_product = ethylene_oxide,
+        main_product = ethylene_oxide_gas,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4O", "C2H4", "O2"})
     },
     {
         name = ethylene_carbonate,
         categories = {chemistry},
         subgroup = is_ethane,
-        icons = THREE_I(ethylene_oxide, carbon_dioxide_angels, ethylene_carbonate),
+        icons = THREE_I(ethylene_oxide_gas, carbon_dioxide_angels, ethylene_carbonate, number_1),
         order = f,
         -- C₂H₄O(g) + CO₂(g) -cat-> C₃H₄O₃(l)
         ingredients =
         {
-            {type = fluid, name = ethylene_oxide, amount = 60},
+            {type = fluid, name = ethylene_oxide_gas, amount = 60},
             {type = fluid, name = carbon_dioxide_angels, amount = 60},
             {type = item, name = catalyst_K_Al, amount = 1}
         },
@@ -2750,12 +2750,12 @@ TIMSABA.functions.create_recipes
         name = ethylene_glycol_liquid,
         categories = {chemistry},
         subgroup = is_ethane,
-        icons = THREE_I(ethylene_oxide, water_purified_angels, ethylene_glycol_liquid),
+        icons = THREE_I(ethylene_oxide_gas, water_purified_angels, ethylene_glycol_liquid),
         order = h,
         -- C₂H₄O(l) + H₂O(l) --> C₂H₆O₂(l)
         ingredients =
         {
-            {type = fluid, name = ethylene_oxide, amount = 60},
+            {type = fluid, name = ethylene_oxide_gas, amount = 60},
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = ethylene_glycol_liquid, amount = 60}},
@@ -2815,7 +2815,7 @@ TIMSABA.functions.create_recipes
         name = butene_gas,
         categories = {chemistry},
         subgroup = is_butane,
-        icons = TWO_I(ethylene_angels, butene_gas),
+        icons = TWO_I(ethylene_angels, butene_gas, number_1),
         order = b,
         -- 2C₂H₄(g) -cat-> C₄H₈(g)
         ingredients =
@@ -2831,7 +2831,7 @@ TIMSABA.functions.create_recipes
         name = butene_gas_from_butane_gas,
         categories = {chemistry},
         subgroup = is_butane,
-        icons = THREE_R_I(butane_angels, butene_gas, hydrogen_angels),
+        icons = THREE_R_I(butane_angels, butene_gas, hydrogen_angels, number_1),
         order = b_a,
         -- C₄H₁₀(g) -cat-> C₄H₈(g) + H₂(g)
         ingredients =

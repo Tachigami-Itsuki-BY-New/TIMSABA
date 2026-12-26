@@ -1570,7 +1570,7 @@ data_recipe[steam_cracking_fuel_oil].results =
 
 local steam_cracking_naphtha = "angels-steam-cracking-naphtha"
 data_recipe[steam_cracking_naphtha].subgroup = is_synthesis_gas
-data_recipe[steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, synthesis_angels, residual_angels)
+data_recipe[steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, synthesis_angels, residual_angels, number_1)
 data_recipe[steam_cracking_naphtha].order = a_c
 data_recipe[steam_cracking_naphtha].energy_required = 8 -- C₈H₁₈(l) + 8H₂O(g) --> 4(H₂ + CO)(synthesis gas) + 2(CH₄ + CO₂)(g) + 9H₂(g)
 data_recipe[steam_cracking_naphtha].ingredients =
@@ -1588,14 +1588,13 @@ data_recipe[steam_cracking_naphtha].results =
 local steam_cracking_gas_residual = "angels-steam-cracking-gas-residual"
 data_recipe[steam_cracking_gas_residual].categories = {chemistry}
 data_recipe[steam_cracking_gas_residual].subgroup = is_synthesis_gas
-data_recipe[steam_cracking_gas_residual].icons = TWO_I(residual_angels, synthesis_angels)
+data_recipe[steam_cracking_gas_residual].icons = TWO_I(residual_angels, synthesis_angels, number_1)
 data_recipe[steam_cracking_gas_residual].order = a_d
 data_recipe[steam_cracking_gas_residual].energy_required = 4 -- (CH₄ + CO₂)(g) -cat-> 2(H₂ + CO)(g)
 data_recipe[steam_cracking_gas_residual].ingredients =
 {
     {type = fluid, name = residual_angels, amount = 60},
-    {type = item, name = catalyst_nickel, amount = 1},
-    {type = item, name = catalyst_zeolite, amount = 1}
+    {type = item, name = catalyst_Ni_zeolite, amount = 1}
 }
 data_recipe[steam_cracking_gas_residual].results =
 {
@@ -1626,7 +1625,7 @@ data_recipe[synthesis_gas_separation].crafting_machine_tint = TIMSABA.functions.
 local synthesis_gas_methanation = "angels-gas-synthesis-methanation"
 data_recipe[synthesis_gas_methanation].categories = {angels_advanced_gas_refining}
 data_recipe[synthesis_gas_methanation].subgroup = is_synthesis_gas
-data_recipe[synthesis_gas_methanation].icons = FOUR_R_I(synthesis_angels, methane_angels, ethane_angels, butane_angels)
+data_recipe[synthesis_gas_methanation].icons = FOUR_R_I(synthesis_angels, methane_angels, ethane_angels, butane_angels, number_1)
 data_recipe[synthesis_gas_methanation].order = a_g
 data_recipe[synthesis_gas_methanation].energy_required = 8 -- 16(H₂ + CO)(g) + 27H₂(g) -cat-> 8CH₄(g) + 2C₂H₆(g) + C₄H₁₀(g) + 16H₂O(g)
 data_recipe[synthesis_gas_methanation].ingredients =
@@ -1646,7 +1645,7 @@ data_recipe[synthesis_gas_methanation].results =
 local synthesis_gas_methanol = "angels-gas-synthesis-methanol"
 data_recipe[synthesis_gas_methanol].categories = {angels_advanced_chemistry}
 data_recipe[synthesis_gas_methanol].subgroup = is_synthesis_gas
-data_recipe[synthesis_gas_methanol].icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, methanol_angels, nil, steam)
+data_recipe[synthesis_gas_methanol].icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, methanol_angels, nil, steam, number_1)
 data_recipe[synthesis_gas_methanol].order = a_g
 data_recipe[synthesis_gas_methanol].energy_required = 8 -- (H₂ + CO)(g) + CO₂(g) + 4H₂(g) -cat-> 2CH₄O(l) + H₂O(g)
 data_recipe[synthesis_gas_methanol].ingredients =
@@ -1665,7 +1664,7 @@ data_recipe[synthesis_gas_methanol].results =
 local naphtha_catalyst = "angels-liquid-naphtha-catalyst"
 data_recipe[naphtha_catalyst].categories = {angels_advanced_chemistry}
 data_recipe[naphtha_catalyst].subgroup = is_synthesis_gas
-data_recipe[naphtha_catalyst].icons = TWO_D_I(synthesis_angels, residual_angels, naphtha_angels, steam)
+data_recipe[naphtha_catalyst].icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, naphtha_angels, nil, steam, number_1)
 data_recipe[naphtha_catalyst].order = a_h
 data_recipe[naphtha_catalyst].energy_required = 8 -- 4(H₂ + CO)(synthesis gas) + 4CO₂(g) + 17H₂(g) -cat-> C₈H₁₈(l) + 12H₂O(g)
 data_recipe[naphtha_catalyst].ingredients =
@@ -1825,7 +1824,7 @@ data_fluid[methanol_angels].subgroup = is_methane
 data_fluid[methanol_angels].order = b
 TIMSABA.barreling.add_dangerous_fluid(methanol_angels)
 data_recipe[methanol_angels].subgroup = is_methane
-data_recipe[methanol_angels].icons = THREE_I(carbon_monoxide_angels, hydrogen_angels, methanol_angels)
+data_recipe[methanol_angels].icons = THREE_I(carbon_monoxide_angels, hydrogen_angels, methanol_angels, number_1)
 data_recipe[methanol_angels].order = b
 data_recipe[methanol_angels].energy_required = 4 -- CO(g) + 2H₂(g) -cat-> CH₄O(l)
 data_recipe[methanol_angels].ingredients =
@@ -1857,7 +1856,7 @@ data_fluid[formaldehyde_angels].subgroup = is_methane
 data_fluid[formaldehyde_angels].order = c
 TIMSABA.barreling.add_gas(formaldehyde_angels)
 data_recipe[formaldehyde_angels].subgroup = is_methane
-data_recipe[formaldehyde_angels].icons = TWO_I(methanol_angels, formaldehyde_angels)
+data_recipe[formaldehyde_angels].icons = TWO_I(methanol_angels, formaldehyde_angels, number_1)
 data_recipe[formaldehyde_angels].order = c
 data_recipe[formaldehyde_angels].energy_required = 4 -- 2CH₄O(l) + O₂(g) -cat-> 2CH₂O(g) + 2H₂O(g)
 data_recipe[formaldehyde_angels].ingredients =
@@ -1902,7 +1901,7 @@ data_fluid[propene_angels].order = c
 TIMSABA.barreling.add_gas(propene_angels)
 data_recipe[propene_angels].categories = {chemistry}
 data_recipe[propene_angels].subgroup = is_ethane
-data_recipe[propene_angels].icons = THREE_I(ethane_angels, butene_gas, propene_angels)
+data_recipe[propene_angels].icons = THREE_I(ethane_angels, butene_gas, propene_angels, number_1)
 data_recipe[propene_angels].order = c
 data_recipe[propene_angels].energy_required = 4 -- C₂H₆(g) + C₄H₈(g) -cat-> 2C₃H₆(g) + H₂(g)
 data_recipe[propene_angels].ingredients =
@@ -2005,7 +2004,7 @@ data_fluid[ethylbenzene_angels].order = e
 TIMSABA.barreling.add_dangerous_fluid(ethylbenzene_angels)
 data_recipe[ethylbenzene_angels].categories = {chemistry}
 data_recipe[ethylbenzene_angels].subgroup = is_butane
-data_recipe[ethylbenzene_angels].icons = THREE_I(benzene_angels, ethylene_angels, ethylbenzene_angels)
+data_recipe[ethylbenzene_angels].icons = THREE_I(benzene_angels, ethylene_angels, ethylbenzene_angels, number_1)
 data_recipe[ethylbenzene_angels].order = e
 -- C₂H₄(g) + C₆H₆(l) -cat-> C₈H₁₀(l)
 data_recipe[ethylbenzene_angels].ingredients =
@@ -2280,7 +2279,7 @@ TIMSABA.barreling.add_dangerous_fluid(toluene_angels)
 data_recipe[toluene_angels].localised_name = {"fluid-name." .. toluene_angels}
 data_recipe[toluene_angels].categories = {angels_advanced_chemistry}
 data_recipe[toluene_angels].subgroup = is_explosives
-data_recipe[toluene_angels].icons = FOUR_R_I(naphtha_angels, methane_angels, toluene_angels, hydrogen_angels)
+data_recipe[toluene_angels].icons = FOUR_R_I(naphtha_angels, methane_angels, toluene_angels, hydrogen_angels, number_1)
 data_recipe[toluene_angels].order = e
 data_recipe[toluene_angels].energy_required = 8 -- C₈H₁₈(l) -cat-> C₇H₈(l) + CH₄(g) + 3H₂(g)
 data_recipe[toluene_angels].ingredients =
@@ -2298,7 +2297,7 @@ data_recipe[toluene_angels].results =
 local toluene_from_benzene = "angels-liquid-toluene-from-benzene"
 data_recipe[toluene_from_benzene].localised_name = {"fluid-name." .. toluene_angels}
 data_recipe[toluene_from_benzene].subgroup = is_explosives
-data_recipe[toluene_from_benzene].icons = TWO_D_I(benzene_angels, chloromethane_angels, toluene_angels, hydrogen_chloride_angels)
+data_recipe[toluene_from_benzene].icons = TWO_D_I(benzene_angels, chloromethane_angels, toluene_angels, hydrogen_chloride_angels, number_1)
 data_recipe[toluene_from_benzene].order = e_a
 data_recipe[toluene_from_benzene].energy_required = 4 -- C₆H₆(l) + CH₃Cl(g) -cat-> C₇H₈(l) + HCl(g)
 data_recipe[toluene_from_benzene].ingredients =

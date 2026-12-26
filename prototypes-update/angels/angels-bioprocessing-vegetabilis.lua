@@ -773,7 +773,7 @@ data_item_subgroup["angels-bio-plastic"].order = e_d
 
 data_fluid[propionic_acid].order = c
 TIMSABA.barreling.add_dangerous_fluid(propionic_acid)
-data_recipe[propionic_acid].icons = FOUR_I(ethylene_angels, carbon_monoxide_angels, water_purified_angels, propionic_acid)
+data_recipe[propionic_acid].icons = THREE_D_I(ethylene_angels, carbon_monoxide_angels, water_purified_angels, propionic_acid, nil, nil, number_1)
 data_recipe[propionic_acid].order = c
 data_recipe[propionic_acid].energy_required = 8 -- C₂H₄(g) + CO(g) + H₂O(l) -cat-> C₃H₆O₂(l)
 data_recipe[propionic_acid].ingredients =

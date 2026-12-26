@@ -256,13 +256,13 @@ data_fluid[coolant].order = a
 TIMSABA.barreling.add_dangerous_fluid(coolant)
 data_recipe[coolant].categories = {angels_advanced_chemistry}
 data_recipe[coolant].subgroup = is_coolant
-data_recipe[coolant].icons = THREE_I(water_purified_angels, ethylene_oxide, coolant)
+data_recipe[coolant].icons = THREE_I(water_purified_angels, ethylene_oxide_gas, coolant)
 data_recipe[coolant].order = a
 data_recipe[coolant].energy_required = 8 -- С₂H₄O + H₂O -H₂SO₄-> C₂H₆O₂
 data_recipe[coolant].ingredients =
 {
     {type = fluid, name = water_purified_angels, amount = 240},
-    {type = fluid, name = ethylene_oxide, amount = 240},
+    {type = fluid, name = ethylene_oxide_gas, amount = 240},
     {type = fluid, name = sulfuric_acid_angels, amount = 240}
 }
 data_recipe[coolant].results =

@@ -1019,7 +1019,7 @@ TIMSABA.functions.create_items
 })
 
 -- ETHANE FLUID
-ethylene_oxide = "ethylene-oxide-gas"
+ethylene_oxide_gas = "ethylene-oxide-gas"
 ethylene_carbonate = "ethylene-carbonate-liquid"
 isoprene_liquid = "isoprene-liquid"
 ethylene_glycol_liquid = "ethylene-glycol-liquid"
@@ -1028,9 +1028,9 @@ TIMSABA.functions.create_fluids
 ({
     {
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]2[/font]H[font=default-tiny-bold]4[/font]O"} or nil,
-        name = ethylene_oxide,
+        name = ethylene_oxide_gas,
         subgroup = is_ethane,
-        icon = graphics_petrochem_carbons .. ethylene_oxide .. ".png",
+        icon = graphics_petrochem_carbons .. ethylene_oxide_gas .. ".png",
         order = e,
         base_color = TIMSABA.functions.fluid_color("C2H4O"),
         flow_color = TIMSABA.functions.flow_color("C2H4O")
@@ -1072,7 +1072,7 @@ TIMSABA.functions.create_fluids
         flow_color = TIMSABA.functions.flow_color("C2H2O2")
     }
 })
-TIMSABA.barreling.add_gas(ethylene_oxide)
+TIMSABA.barreling.add_gas(ethylene_oxide_gas)
 TIMSABA.barreling.add_dangerous_fluid(ethylene_carbonate)
 TIMSABA.barreling.add_dangerous_fluid(isoprene_liquid)
 TIMSABA.barreling.add_dangerous_fluid(ethylene_glycol_liquid)
@@ -1428,6 +1428,7 @@ s_steel_catalyst_Fe_zeolite = "s-steel-catalyst-Fe-zeolite"
 s_steel_catalyst_Cu_Al = "s-steel-catalyst-Cu-Al"
 s_steel_catalyst_Sn_zeolite = "s-steel-catalyst-Sn-zeolite"
 s_steel_catalyst_Ni_zeolite = "s-steel-catalyst-Ni-zeolite"
+s_steel_catalyst_Zn_zeolite = "s-steel-catalyst-Zn-zeolite"
 s_steel_catalyst_Au_C = "s-steel-catalyst-Au-C"
 s_steel_catalyst_Co_Ni = "s-steel-catalyst-Co-Ni"
 s_steel_catalyst_K_Al = "s-steel-catalyst-K-Al"
@@ -1462,25 +1463,32 @@ TIMSABA.functions.create_items
         order = h
     },
     {
+        name = s_steel_catalyst_Zn_zeolite,
+        subgroup = is_buildings_advanced_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Zn_zeolite .. ".png",
+        icon_size = 32,
+        order = i
+    },
+    {
         name = s_steel_catalyst_Au_C,
         subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Au_C .. ".png",
         icon_size = 32,
-        order = i
+        order = j
     },
     {
         name = s_steel_catalyst_Co_Ni,
         subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Co_Ni .. ".png",
         icon_size = 32,
-        order = j
+        order = k
     },
     {
         name = s_steel_catalyst_K_Al,
         subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
         icon_size = 32,
-        order = k
+        order = l
     }
 })
 
