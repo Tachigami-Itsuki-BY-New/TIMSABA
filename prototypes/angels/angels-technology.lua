@@ -228,7 +228,7 @@ data:extend
         name = tech_aluminium_lithium_smelting,
         icon = tech_graphics_alloys .. "casting-aluminium-lithium-tech.png",
         icon_size = 256,
-        prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack},
+        prerequisites = {},
         effects =
         {
             {type = unlock_recipe, recipe = aluminium_lithium_molten},
