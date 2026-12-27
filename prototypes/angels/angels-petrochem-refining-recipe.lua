@@ -3716,7 +3716,7 @@ if mods[vesta_mods] then
         {
             name = s_steel_catalyst_iridium,
             categories = {crafting},
-            subgroup = is_buildings_gas_refinery,
+            subgroup = is_buildings_advanced_gas_refinery,
             icons = TWO_D_I(s_steel_catalyst_carrier, iridium_plate_mods, s_steel_catalyst_iridium),
             order = z,
             -- s_steel_catalyst_carrier + iridium_plate --> s_steel_catalyst_iridium

@@ -1508,7 +1508,7 @@ if mods[vesta_mods] then
     ({
         {
             name = s_steel_catalyst_iridium,
-            subgroup = is_buildings_gas_refinery,
+            subgroup = is_buildings_advanced_gas_refinery,
             icon = graphics_petrochem_catalyst .. s_steel_catalyst_iridium .. ".png",
             icon_size = 32,
             order = z
