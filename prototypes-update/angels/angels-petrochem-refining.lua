@@ -1570,7 +1570,7 @@ data_recipe[steam_cracking_fuel_oil].results =
 
 local steam_cracking_naphtha = "angels-steam-cracking-naphtha"
 data_recipe[steam_cracking_naphtha].subgroup = is_synthesis_gas
-data_recipe[steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, synthesis_angels, residual_angels, number_1)
+data_recipe[steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, synthesis_angels, residual_angels)
 data_recipe[steam_cracking_naphtha].order = a_c
 data_recipe[steam_cracking_naphtha].energy_required = 8 -- C₈H₁₈(l) + 8H₂O(g) --> 4(H₂ + CO)(synthesis gas) + 2(CH₄ + CO₂)(g) + 9H₂(g)
 data_recipe[steam_cracking_naphtha].ingredients =
@@ -1918,7 +1918,7 @@ data_recipe[propene_angels].results =
 data_recipe[propene_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6", "C2H6", "C4H8", "HHH"})
 
 data_recipe[catalyst_steam_cracking_naphtha].subgroup = is_ethane
-data_recipe[catalyst_steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, propene_angels, ethane_angels)
+data_recipe[catalyst_steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, propene_angels, ethane_angels, number_1)
 data_recipe[catalyst_steam_cracking_naphtha].order = c_a
 data_recipe[catalyst_steam_cracking_naphtha].energy_required = 8 -- C₈H₁₈(l) -H₂O(g)/cat-> 2C₃H₆(g) + C₂H₆(g)
 data_recipe[catalyst_steam_cracking_naphtha].ingredients =

@@ -1407,14 +1407,14 @@ TIMSABA.functions.create_items
     },
     {
         name = s_steel_catalyst_Fe_K_Cu,
-        subgroup = is_buildings_oil_refinery,
+        subgroup = is_buildings_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
         icon_size = 32,
         order = j
     },
     {
         name = s_steel_catalyst_Cu_Zn_Al,
-        subgroup = is_buildings_oil_refinery,
+        subgroup = is_buildings_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
         icon_size = 32,
         order = k

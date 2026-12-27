@@ -209,14 +209,14 @@ data_technology[tech_advanced_chemistry_4].effects =
     {type = unlock_recipe, recipe = s_steel_catalyst_iron},
     {type = unlock_recipe, recipe = s_steel_catalyst_nickel},
     {type = unlock_recipe, recipe = s_steel_catalyst_silver},
-    {type = unlock_recipe, recipe = s_steel_catalyst_platinum},
     {type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
+    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al},
     {type = unlock_recipe, recipe = s_steel_catalyst_Sn_zeolite},
     {type = unlock_recipe, recipe = s_steel_catalyst_Ni_zeolite},
     {type = unlock_recipe, recipe = s_steel_catalyst_Zn_zeolite},
     {type = unlock_recipe, recipe = s_steel_catalyst_K_Al},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al}
+    {type = unlock_recipe, recipe = s_steel_catalyst_platinum}
 }
 
 -- SPACE AGE
