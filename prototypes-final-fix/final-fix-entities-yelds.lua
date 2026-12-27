@@ -91,11 +91,12 @@ if settings.startup[setting_loot_from_spaceship].value then
         end
     end
     local function add_loot_in_crash_site_spaceship(name, amount)
-        if data_entity_owner[name] then
+        local data_entity_owner_name = data_entity_owner[name]
+        if data_entity_owner_name then
             if mods[lignumis_mods] then
-                data_entity_owner[name].minable =
+                data_entity_owner_name.minable =
                 {
-                    mining_time = data_entity_owner[name].minable.mining_time,
+                    mining_time = data_entity_owner_name.minable.mining_time,
                     results =
                     {
                         {type = item, name = lumber, amount = amount},
@@ -103,9 +104,9 @@ if settings.startup[setting_loot_from_spaceship].value then
                     }
                 }
             else
-                data_entity_owner[name].minable =
+                data_entity_owner_name.minable =
                 {
-                    mining_time = data_entity_owner[name].minable.mining_time,
+                    mining_time = data_entity_owner_name.minable.mining_time,
                     results =
                     {
                         {type = item, name = iron_plate, amount = amount},
@@ -114,11 +115,12 @@ if settings.startup[setting_loot_from_spaceship].value then
                 }
             end
         end
-        if data_container[name] then
+        local data_container_name = data_container[name]
+        if data_container_name then
             if mods[lignumis_mods] then
-                data_container[name].minable =
+                data_container_name.minable =
                 {
-                    mining_time = data_container[name].minable.mining_time,
+                    mining_time = data_container_name.minable.mining_time,
                     results =
                     {
                         {type = item, name = lumber, amount = amount},
@@ -126,9 +128,9 @@ if settings.startup[setting_loot_from_spaceship].value then
                     }
                 }
             else
-                data_container[name].minable =
+                data_container_name.minable =
                 {
-                    mining_time = data_container[name].minable.mining_time,
+                    mining_time = data_container_name.minable.mining_time,
                     results =
                     {
                         {type = item, name = iron_plate, amount = amount},

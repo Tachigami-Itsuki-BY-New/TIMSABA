@@ -95,6 +95,7 @@ acetic_anhydride_2 = "acetic-anhydride-2"
 acetic_anhydride_3 = "acetic-anhydride-3"
 ethanol_liquid_2 = "ethanol-liquid-2"
 ethanol_liquid_3 = "ethanol-liquid-3"
+propionic_acid_2 = "propionic-acid-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -253,6 +254,29 @@ TIMSABA.functions.create_recipes
         },
         main_product = cellulose_diacetate,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C10H14O7", "C12H16O8", "WpWpWp", "C2H4O2"})
+    },
+    {
+        localised_name = {"fluid-name." .. propionic_acid},
+        name = propionic_acid_2,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_bio_plastic,
+        icons = THREE_D_I(ethylene_angels, carbon_monoxide_angels, water_purified_angels, propionic_acid, nil, nil, number_2),
+        order = c_a,
+        energy_required = 8, -- C₂H₄(g) + CO(g) + H₂O(l) -cat-> C₃H₆O₂(l) 
+        ingredients =
+        {
+            {type = fluid, name = ethylene_angels, amount = 240},
+            {type = fluid, name = carbon_monoxide_angels, amount = 240},
+            {type = fluid, name = water_purified_angels, amount = 240},
+            {type = item, name = s_steel_catalyst_nickel, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = propionic_acid, amount = 240},
+            {type = item, name = s_steel_catalyst_nickel, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = propionic_acid
     }
 })
 

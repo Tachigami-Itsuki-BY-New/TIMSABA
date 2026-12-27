@@ -2235,13 +2235,13 @@ TIMSABA.functions.create_recipes
         name = lithium_hexafluorophosphate_solution_carbonate,
         categories = {angels_liquifying},
         subgroup = is_lithium_fluid,
-        icons = THREE_I(lithium_hexafluorophosphate, ethylene_carbonate, lithium_hexafluorophosphate_solution_carbonate),
+        icons = THREE_I(lithium_hexafluorophosphate, ethylene_carbonate_liquid, lithium_hexafluorophosphate_solution_carbonate),
         order = i,
         -- LiPF₆(s) + C₃H₄O₃(l) --> LiPF₆(carbonate)
         ingredients =
         {
             {type = item, name = lithium_hexafluorophosphate, amount = 4},
-            {type = fluid, name = ethylene_carbonate, amount = 60}
+            {type = fluid, name = ethylene_carbonate_liquid, amount = 60}
         },
         results = {{type = fluid, name = lithium_hexafluorophosphate_solution_carbonate, amount = 60}},
         main_product = lithium_hexafluorophosphate_solution_carbonate,
@@ -2492,10 +2492,118 @@ TIMSABA.functions.create_recipes
     }
 })
 
+-- SYNTHESIS
+steam_cracking_gas_residual_2 = "steam-cracking-gas-residual-2"
+synthesis_gas_methanation_2 = "synthesis-gas-methanation-2"
+synthesis_gas_methanol_2 = "synthesis-gas-methanol-2"
+naphtha_catalyst_2 = "naphtha-catalyst-2"
+TIMSABA.functions.create_recipes
+({
+    {
+        localised_name = {"recipe-name." .. steam_cracking_gas_residual},
+        name = steam_cracking_gas_residual_2,
+        categories = {chemistry},
+        subgroup = is_synthesis_gas,
+        icons = TWO_I(residual_angels, synthesis_angels, number_2),
+        order = a_d .. "-" .. a,
+        -- (CH₄ + CO₂)(g) -cat-> 2(H₂ + CO)(g)
+        ingredients =
+        {
+            {type = fluid, name = residual_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_Ni_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = synthesis_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_Ni_zeolite, amount = 1},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1}
+        },
+        main_product = synthesis_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({synthesis_angels, residual_angels})
+    },
+    {
+        localised_name = {"recipe-name." .. synthesis_gas_methanation},
+        name = synthesis_gas_methanation_2,
+        categories = {angels_advanced_gas_refining},
+        subgroup = is_synthesis_gas,
+        icons = FOUR_R_I(synthesis_angels, methane_angels, ethane_angels, butane_angels, number_2),
+        order = a_g .. "-" .. a,
+        energy_required = 8, -- 16(H₂ + CO)(g) + 27H₂(g) -cat-> 8CH₄(g) + 2C₂H₆(g) + C₄H₁₀(g) + 16H₂O(g)
+        ingredients =
+        {
+            {type = fluid, name = synthesis_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 405},
+            {type = item, name = s_steel_catalyst_Fe_K_Cu, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = methane_angels, amount = 120},
+            {type = fluid, name = ethane_angels, amount = 30},
+            {type = fluid, name = butane_angels, amount = 15},
+            {type = fluid, name = steam, amount = 240},
+            {type = item, name = s_steel_catalyst_Fe_K_Cu, amount = 1},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1}
+        },
+        main_product = methane_angels
+    },
+    {
+        localised_name = {"recipe-name." .. synthesis_gas_methanol},
+        name = synthesis_gas_methanol_2,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_synthesis_gas,
+        icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, methanol_angels, nil, steam, number_2),
+        order = a_h .. "-" .. a,
+        energy_required = 8, -- (H₂ + CO)(g) + CO₂(g) + 4H₂(g) -cat-> 2CH₄O(l) + H₂O(g)
+        ingredients =
+        {
+            {type = fluid, name = synthesis_angels, amount = 120},
+            {type = fluid, name = carbon_dioxide_angels, amount = 120},
+            {type = fluid, name = hydrogen_angels, amount = 480},
+            {type = item, name = s_steel_catalyst_Cu_Zn_Al, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = methanol_angels, amount = 240},
+            {type = fluid, name = steam, amount = 120},
+            {type = item, name = s_steel_catalyst_Cu_Zn_Al, amount = 1},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1}
+        },
+        main_product = methanol_angels
+    },
+    {
+        localised_name = {"recipe-name." .. naphtha_catalyst},
+        name = naphtha_catalyst_2,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_synthesis_gas,
+        icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, naphtha_angels, nil, steam, number_2),
+        order = a_i .. "-" .. a,
+        energy_required = 8, -- 4(H₂ + CO)(synthesis gas) + 4CO₂(g) + 17H₂(g) -cat-> C₈H₁₈(l) + 12H₂O(g)
+        ingredients =
+        {
+            {type = fluid, name = synthesis_angels, amount = 120},
+            {type = fluid, name = carbon_dioxide_angels, amount = 120},
+            {type = fluid, name = hydrogen_angels, amount = 510},
+            {type = item, name = s_steel_catalyst_Fe_K_Cu, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = naphtha_angels, amount = 30},
+            {type = fluid, name = steam, amount = 360},
+            {type = item, name = s_steel_catalyst_Fe_K_Cu, amount = 1},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1}
+        },
+        main_product = naphtha_angels
+    }
+})
+
 -- METHANE
 methane_from_ethane = "methane-from-ethane"
+methane_from_ethane_2 = methane_from_ethane .. "-2"
 methane_and_propene_from_butane = "methane-and-propene-from-butane"
+methane_and_propene_from_butane_2 = methane_and_propene_from_butane .. "-2"
 methane_from_acetylene_gas = "methane-from-acetylene-gas"
+methanol_liquid_2 = "methanol-liquid-2"
+formaldehyde_gas_2 = "formaldehyde-gas-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -2530,9 +2638,32 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = ethane_angels, amount = 60},
             {type = fluid, name = hydrogen_angels, amount = 60},
-            {type = item, name = catalyst_nickel, amount = 1},
+            {type = item, name = catalyst_nickel, amount = 1}
         },
         results = {{type = fluid, name = methane_angels, amount = 120}},
+        main_product = methane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "C2H6", "HHH"})
+    },
+    {
+        localised_name = {"recipe-name." .. methane_from_ethane},
+        name = methane_from_ethane_2,
+        categories = {chemistry},
+        subgroup = is_methane,
+        icons = TWO_I(ethane_angels, methane_angels, number_2),
+        order = a_a .. "-" .. a,
+        -- C₂H₆(g) + H₂(g) -cat-> 2CH₄(g)
+        ingredients =
+        {
+            {type = fluid, name = ethane_angels, amount = 60},
+            {type = fluid, name = hydrogen_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_nickel, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = methane_angels, amount = 120},
+            {type = item, name = s_steel_catalyst_nickel, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
         main_product = methane_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "C2H6", "HHH"})
     },
@@ -2552,6 +2683,29 @@ TIMSABA.functions.create_recipes
         {
             {type = fluid, name = methane_angels, amount = 60},
             {type = fluid, name = propene_angels, amount = 60}
+        },
+        main_product = methane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "C4H10", nil, "C3H6"})
+    },
+    {
+        localised_name = {"recipe-name." .. methane_and_propene_from_butane},
+        name = methane_and_propene_from_butane_2,
+        categories = {chemistry},
+        subgroup = is_methane,
+        icons = THREE_R_I(butane_angels, methane_angels, propene_angels, number_2),
+        order = a_b .. "-" .. a,
+        -- C₄H₁₀(g) -cat-> CH₄(g) + C₃H₆(g)
+        ingredients =
+        {
+            {type = fluid, name = butane_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = methane_angels, amount = 60},
+            {type = fluid, name = propene_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = methane_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4", "C4H10", nil, "C3H6"})
@@ -2579,6 +2733,53 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4", "C2H2", "HHH"})
     },
     {
+        localised_name = {"fluid-name." .. methanol_angels},
+        name = methanol_liquid_2,
+        categories = {chemistry},
+        subgroup = is_methane,
+        icons = THREE_I(carbon_monoxide_angels, hydrogen_angels, methanol_angels, number_2),
+        order = b_a,
+        -- CO(g) + 2H₂(g) -cat-> CH₄O(l)
+        ingredients =
+        {
+            {type = fluid, name = carbon_monoxide_angels, amount = 60},
+            {type = fluid, name = hydrogen_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_Cu_Zn_Al, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = methanol_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_Cu_Zn_Al, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = methanol_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4O", "CO", "HHH"})
+    },
+    {
+        localised_name = {"fluid-name." .. formaldehyde_angels},
+        name = formaldehyde_gas_2,
+        categories = {chemistry},
+        subgroup = is_methane,
+        icons = TWO_I(methanol_angels, formaldehyde_angels, number_2),
+        order = c_a,
+        -- 2CH₄O(l) + O₂(g) -cat-> 2CH₂O(g) + 2H₂O(g)
+        ingredients =
+        {
+            {type = fluid, name = methanol_angels, amount = 60},
+            {type = fluid, name = oxygen_angels, amount = 30},
+            {type = item, name = s_steel_catalyst_silver, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = formaldehyde_angels, amount = 60},
+            {type = fluid, name = steam, amount = 60},
+            {type = item, name = s_steel_catalyst_silver, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = formaldehyde_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH2O", "CH4O", "OOO", "StStSt"})
+    },
+    {
         name = dimethyl_carbonate,
         categories = {chemistry},
         subgroup = is_methane,
@@ -2597,12 +2798,17 @@ TIMSABA.functions.create_recipes
         },
         main_product = dimethyl_carbonate,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6O3", "CH4O", "COCl2", "HCl"})
-    },
+    }
 })
 
 -- ETHANE
 ethane_and_ethylene_from_butane = "ethane-and-ethylene-from-butane"
+ethane_and_ethylene_from_butane_2 = ethane_and_ethylene_from_butane .. "-2"
 ethane_from_acetylene_gas = "ethane-from-acetylene-gas"
+propene_gas_2 = "propene-gas-2"
+catalyst_steam_cracking_naphtha_2 = "catalyst-steam-cracking-naphtha-2"
+ethylene_oxide_gas_2 = ethylene_oxide_gas .. "-2"
+ethylene_carbonate_liquid_2 = ethylene_carbonate_liquid .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -2646,6 +2852,29 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "C4H10", nil, "C2H4"})
     },
     {
+        localised_name = {"recipe-name." .. ethane_and_ethylene_from_butane},
+        name = ethane_and_ethylene_from_butane_2,
+        categories = {chemistry},
+        subgroup = is_ethane,
+        icons = THREE_R_I(butane_angels, ethane_angels, ethylene_angels, number_2),
+        order = a_a .. "-" .. a,
+        -- C₄H₁₀(g) -cat-> C₂H₆(g) + C₂H₄(g)
+        ingredients =
+        {
+            {type = fluid, name = butane_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = ethane_angels, amount = 60},
+            {type = fluid, name = ethylene_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = ethane_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "C4H10", nil, "C2H4"})
+    },
+    {
         name = ethane_from_acetylene_gas,
         categories = {chemistry},
         subgroup = is_ethane,
@@ -2666,6 +2895,54 @@ TIMSABA.functions.create_recipes
         },
         main_product = ethane_angels,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "C2H2", "HHH"})
+    },
+    {
+        localised_name = {"fluid-name." .. propene_angels},
+        name = propene_gas_2,
+        categories = {chemistry},
+        subgroup = is_ethane,
+        icons = THREE_I(ethane_angels, butene_gas, propene_angels, number_2),
+        order = c_a,
+        -- C₂H₆(g) + C₄H₈(g) -cat-> 2C₃H₆(g) + H₂(g)
+        ingredients =
+        {
+            {type = fluid, name = ethane_angels, amount = 60},
+            {type = fluid, name = butene_gas, amount = 60},
+            {type = item, name = s_steel_catalyst_Sn_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = propene_angels, amount = 120},
+            {type = fluid, name = hydrogen_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_Sn_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = propene_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6", "C2H6", "C4H8", "HHH"})
+    },
+    {
+        localised_name = {"recipe-name." .. catalyst_steam_cracking_naphtha},
+        name = catalyst_steam_cracking_naphtha_2,
+        categories = {angels_steam_cracking},
+        subgroup = is_ethane,
+        icons = THREE_R_I(naphtha_angels, propene_angels, ethane_angels, number_2),
+        order = c_a .. "-" .. a,
+        energy_required = 8, -- C₈H₁₈(l) -H₂O(g)/cat-> 2C₃H₆(g) + C₂H₆(g)
+        ingredients =
+        {
+            {type = fluid, name = naphtha_angels, amount = 240},
+            {type = fluid, name = steam, amount = 240},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = propene_angels, amount = 480},
+            {type = fluid, name = ethane_angels, amount = 240},
+            {type = fluid, name = steam, amount = 120}, -- 240
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = ethane_angels
     },
     {
         name = polyethylene,
@@ -2709,10 +2986,33 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4O", "C2H4", "O2"})
     },
     {
-        name = ethylene_carbonate,
+        localised_name = {"fluid-name." .. ethylene_oxide_gas},
+        name = ethylene_oxide_gas_2,
         categories = {chemistry},
         subgroup = is_ethane,
-        icons = THREE_I(ethylene_oxide_gas, carbon_dioxide_angels, ethylene_carbonate, number_1),
+        icons = THREE_I(ethylene_angels, oxygen_angels, ethylene_oxide_gas, number_2),
+        order = e_a,
+        -- 2C₂H₄(g) + O₂(g) -cat-> 2C₂H₄O(g)
+        ingredients =
+        {
+            {type = fluid, name = ethylene_angels, amount = 60},
+            {type = fluid, name = oxygen_angels, amount = 30},
+            {type = item, name = s_steel_catalyst_silver, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = ethylene_oxide_gas, amount = 60},
+            {type = item, name = s_steel_catalyst_silver, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = ethylene_oxide_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H4O", "C2H4", "O2"})
+    },
+    {
+        name = ethylene_carbonate_liquid,
+        categories = {chemistry},
+        subgroup = is_ethane,
+        icons = THREE_I(ethylene_oxide_gas, carbon_dioxide_angels, ethylene_carbonate_liquid, number_1),
         order = f,
         -- C₂H₄O(g) + CO₂(g) -cat-> C₃H₄O₃(l)
         ingredients =
@@ -2721,8 +3021,30 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = carbon_dioxide_angels, amount = 60},
             {type = item, name = catalyst_K_Al, amount = 1}
         },
-        results = {{type = fluid, name = ethylene_carbonate, amount = 60}},
-        main_product = ethylene_carbonate,
+        results = {{type = fluid, name = ethylene_carbonate_liquid, amount = 60}},
+        main_product = ethylene_carbonate_liquid,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H4O3", "C2H4O", "CO2"})
+    },
+    {
+        name = ethylene_carbonate_liquid_2,
+        categories = {chemistry},
+        subgroup = is_ethane,
+        icons = THREE_I(ethylene_oxide_gas, carbon_dioxide_angels, ethylene_carbonate_liquid, number_1),
+        order = f_a,
+        -- C₂H₄O(g) + CO₂(g) -cat-> C₃H₄O₃(l)
+        ingredients =
+        {
+            {type = fluid, name = ethylene_oxide_gas, amount = 60},
+            {type = fluid, name = carbon_dioxide_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_K_Al, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = ethylene_carbonate_liquid, amount = 60},
+            {type = item, name = s_steel_catalyst_K_Al, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = ethylene_carbonate_liquid,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H4O3", "C2H4O", "CO2"})
     },
     {
@@ -2788,7 +3110,10 @@ TIMSABA.functions.create_recipes
 })
 
 -- BUTANE
+butene_gas_2 = butene_gas .. "-2"
 butene_gas_from_butane_gas = "butene-gas-from-butane-gas"
+butene_gas_from_butane_gas_2 = butene_gas_from_butane_gas .. "-2"
+ethylbenzene_liquid_2 = "ethylbenzene-liquid-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -2828,11 +3153,33 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C2H4"})
     },
     {
+        localised_name = {"fluid-name." .. butene_gas},
+        name = butene_gas_2,
+        categories = {chemistry},
+        subgroup = is_butane,
+        icons = TWO_I(ethylene_angels, butene_gas, number_2),
+        order = b_a,
+        -- 2C₂H₄(g) -cat-> C₄H₈(g)
+        ingredients =
+        {
+            {type = fluid, name = ethylene_angels, amount = 120},
+            {type = item, name = s_steel_catalyst_Ni_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = butene_gas, amount = 60},
+            {type = item, name = s_steel_catalyst_Ni_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = butene_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C2H4"})
+    },
+    {
         name = butene_gas_from_butane_gas,
         categories = {chemistry},
         subgroup = is_butane,
         icons = THREE_R_I(butane_angels, butene_gas, hydrogen_angels, number_1),
-        order = b_a,
+        order = b_b .. "-" .. a,
         -- C₄H₁₀(g) -cat-> C₄H₈(g) + H₂(g)
         ingredients =
         {
@@ -2846,6 +3193,52 @@ TIMSABA.functions.create_recipes
         },
         main_product = butene_gas,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C4H10", nil, "HHH"})
+    },
+    {
+        localised_name = {"recipe-name." .. butene_gas_from_butane_gas},
+        name = butene_gas_from_butane_gas_2,
+        categories = {chemistry},
+        subgroup = is_butane,
+        icons = THREE_R_I(butane_angels, butene_gas, hydrogen_angels, number_2),
+        order = b_b .. "-" .. b,
+        -- C₄H₁₀(g) -cat-> C₄H₈(g) + H₂(g)
+        ingredients =
+        {
+            {type = fluid, name = butane_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_Sn_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = butene_gas, amount = 60},
+            {type = fluid, name = hydrogen_angels, amount = 30}, -- 60
+            {type = item, name = s_steel_catalyst_Sn_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = butene_gas,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C4H10", nil, "HHH"})
+    },
+    {
+        localised_name = {"fluid-name." .. ethylbenzene_angels},
+        name = ethylbenzene_liquid_2,
+        categories = {chemistry},
+        subgroup = is_butane,
+        icons = THREE_I(benzene_angels, ethylene_angels, ethylbenzene_angels, number_2),
+        order = e_a,
+        -- C₂H₄(g) + C₆H₆(l) -cat-> C₈H₁₀(l)
+        ingredients =
+        {
+            {type = fluid, name = benzene_angels, amount = 60},
+            {type = fluid, name = ethylene_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = ethylbenzene_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = ethylbenzene_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C8H10", "C2H4", "C6H6"})
     },
     {
         name = phenol,
@@ -3055,13 +3448,7 @@ TIMSABA.functions.create_recipes
         },
         main_product = formic_acid,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH2O2", "CH2O", "CuO2H2", "Cu2OWp"})
-    },
-    --[[{
-        1
-    },
-    {
-        1
-    }]]
+    }
 })
 
 -- PLASTIC
@@ -3174,6 +3561,8 @@ TIMSABA.functions.create_recipes
 })
 
 -- EXPLOSIVES
+toluene_liquid_2 = "toluene-liquid-2"
+toluene_from_benzene_2 = "toluene-from-benzene-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -3195,6 +3584,53 @@ TIMSABA.functions.create_recipes
         },
         main_product = glycerol_dichlorohydrin,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H6Cl2O", "C3H5Cl", "HClOWp", "WpWpWp"})
+    },
+    {
+        localised_name = {"fluid-name." .. toluene_angels},
+        name = toluene_liquid_2,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_explosives,
+        icons = FOUR_R_I(naphtha_angels, methane_angels, toluene_angels, hydrogen_angels, number_2),
+        order = e_a,
+        energy_required = 8, -- C₈H₁₈(l) -cat-> C₇H₈(l) + CH₄(g) + 3H₂(g)
+        ingredients =
+        {
+            {type = fluid, name = naphtha_angels, amount = 240},
+            {type = item, name = s_steel_catalyst_Zn_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = toluene_angels, amount = 240},
+            {type = fluid, name = methane_angels, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 720},
+            {type = item, name = s_steel_catalyst_Zn_zeolite, amount = 1},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1}
+        },
+        main_product = toluene_angels
+    },
+    {
+        localised_name = {"recipe-name." .. toluene_from_benzene},
+        name = toluene_from_benzene_2,
+        categories = {chemistry},
+        subgroup = is_explosives,
+        icons = TWO_D_I(benzene_angels, chloromethane_angels, toluene_angels, hydrogen_chloride_angels, number_2),
+        order = e_b .. "-" .. b,
+        -- C₆H₆(l) + CH₃Cl(g) -cat-> C₇H₈(l) + HCl(g)
+        ingredients =
+        {
+            {type = fluid, name = benzene_angels, amount = 60},
+            {type = fluid, name = chloromethane_angels, amount = 60},
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = toluene_angels, amount = 60},
+            {type = fluid, name = hydrogen_chloride_angels, amount = 30}, -- 60
+            {type = item, name = s_steel_catalyst_zeolite, amount = 1},
+            {type = item, name = s_steel_catalyst_carrier, amount = 1}
+        },
+        main_product = toluene_angels,
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C7H8", "C6H6", "CH3Cl", "HCl"})
     }
 })
 

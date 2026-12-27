@@ -1585,7 +1585,6 @@ data_recipe[steam_cracking_naphtha].results =
     {type = fluid, name = hydrogen_angels, amount = 960} -- 1080
 }
 
-local steam_cracking_gas_residual = "angels-steam-cracking-gas-residual"
 data_recipe[steam_cracking_gas_residual].categories = {chemistry}
 data_recipe[steam_cracking_gas_residual].subgroup = is_synthesis_gas
 data_recipe[steam_cracking_gas_residual].icons = TWO_I(residual_angels, synthesis_angels, number_1)
@@ -1596,10 +1595,7 @@ data_recipe[steam_cracking_gas_residual].ingredients =
     {type = fluid, name = residual_angels, amount = 60},
     {type = item, name = catalyst_Ni_zeolite, amount = 1}
 }
-data_recipe[steam_cracking_gas_residual].results =
-{
-    {type = fluid, name = synthesis_angels, amount = 60}
-}
+data_recipe[steam_cracking_gas_residual].results = {{type = fluid, name = synthesis_angels, amount = 60}}
 data_recipe[steam_cracking_gas_residual].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({synthesis_angels, residual_angels})
 
 local synthesis_gas_reforming = "angels-gas-synthesis-reforming"
@@ -1622,7 +1618,6 @@ data_recipe[synthesis_gas_separation].results[1].amount = 60
 data_recipe[synthesis_gas_separation].results[2].amount = 60
 data_recipe[synthesis_gas_separation].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO", synthesis_angels, nil, "HHH"})
 
-local synthesis_gas_methanation = "angels-gas-synthesis-methanation"
 data_recipe[synthesis_gas_methanation].categories = {angels_advanced_gas_refining}
 data_recipe[synthesis_gas_methanation].subgroup = is_synthesis_gas
 data_recipe[synthesis_gas_methanation].icons = FOUR_R_I(synthesis_angels, methane_angels, ethane_angels, butane_angels, number_1)
@@ -1642,11 +1637,10 @@ data_recipe[synthesis_gas_methanation].results =
     {type = fluid, name = steam, amount = 240}
 }
 
-local synthesis_gas_methanol = "angels-gas-synthesis-methanol"
 data_recipe[synthesis_gas_methanol].categories = {angels_advanced_chemistry}
 data_recipe[synthesis_gas_methanol].subgroup = is_synthesis_gas
 data_recipe[synthesis_gas_methanol].icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, methanol_angels, nil, steam, number_1)
-data_recipe[synthesis_gas_methanol].order = a_g
+data_recipe[synthesis_gas_methanol].order = a_h
 data_recipe[synthesis_gas_methanol].energy_required = 8 -- (H₂ + CO)(g) + CO₂(g) + 4H₂(g) -cat-> 2CH₄O(l) + H₂O(g)
 data_recipe[synthesis_gas_methanol].ingredients =
 {
@@ -1661,11 +1655,10 @@ data_recipe[synthesis_gas_methanol].results =
     {type = fluid, name = steam, amount = 120}
 }
 
-local naphtha_catalyst = "angels-liquid-naphtha-catalyst"
 data_recipe[naphtha_catalyst].categories = {angels_advanced_chemistry}
 data_recipe[naphtha_catalyst].subgroup = is_synthesis_gas
 data_recipe[naphtha_catalyst].icons = THREE_D_I(synthesis_angels, carbon_dioxide_angels, hydrogen_angels, naphtha_angels, nil, steam, number_1)
-data_recipe[naphtha_catalyst].order = a_h
+data_recipe[naphtha_catalyst].order = a_i
 data_recipe[naphtha_catalyst].energy_required = 8 -- 4(H₂ + CO)(synthesis gas) + 4CO₂(g) + 17H₂(g) -cat-> C₈H₁₈(l) + 12H₂O(g)
 data_recipe[naphtha_catalyst].ingredients =
 {
@@ -2195,40 +2188,51 @@ data_item[explosives].stack_size = 200
 data_recipe[explosives].subgroup = is_explosives
 data_recipe[explosives].icons = R_P_I(explosives, nil, nil, number_1)
 data_recipe[explosives].order = a
+-- Coal + S(s) + NaNO₃(s) --> Explosives
 data_recipe[explosives].ingredients =
 {
-    {type = item, name = coal, amount = 1},
+    {type = item, name = coal, amount = 4},
     {type = item, name = sulfur, amount = 1},
-    {type = fluid, name = water_purified_angels, amount = 15}
+    {type = item, name = sodium_nitrate_angels, amount = 2}
 }
 data_recipe[explosives].results[1].amount = 1
-data_recipe[explosives].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_red, "CSWp", "CSWp"})
+data_recipe[explosives].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_red, "ССS", "NaNO3"})
 
 data_recipe[explosives_nitroglycerin].subgroup = is_explosives
 data_recipe[explosives_nitroglycerin].icons = R_P_I(explosives, nil, nil, number_2)
 data_recipe[explosives_nitroglycerin].order = a_a
-data_recipe[explosives_nitroglycerin].energy_required = 8
+data_recipe[explosives_nitroglycerin].energy_required = 8 -- Coal + C₃H₈O₃(l) + 3HNO₃(l) -H₂SO₄(l)-> Explosives C₃H₅(NO₃)₃(l) + 3H₂O(l)
 data_recipe[explosives_nitroglycerin].ingredients =
 {
-    {type = item, name = coal, amount = 8},
+    {type = item, name = coal, amount = 16},
     {type = fluid, name = glycerol_angels, amount = 240},
-    {type = fluid, name = sulfuric_acid_angels, amount = 120},
-    {type = fluid, name = nitric_acid_angels, amount = 120}
+    {type = fluid, name = nitric_acid_angels, amount = 720},
+    {type = fluid, name = sulfuric_acid_angels, amount = 240}
 }
-data_recipe[explosives_nitroglycerin].results[1].amount = 8
+data_recipe[explosives_nitroglycerin].results =
+{
+    {type = item, name = explosives, amount = 16},
+    {type = fluid, name = water_purified_angels, amount = 480}, -- 720
+    {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
+}
 
 local explosives_trinitrotoluene = "angels-solid-trinitrotoluene"
 data_recipe[explosives_trinitrotoluene].subgroup = is_explosives
 data_recipe[explosives_trinitrotoluene].icons = R_P_I(explosives, nil, nil, number_3)
 data_recipe[explosives_trinitrotoluene].order = a_b
-data_recipe[explosives_trinitrotoluene].energy_required = 8
+data_recipe[explosives_trinitrotoluene].energy_required = 8 -- C₇H₈(l) + 3HNO₃(l) -H₂SO₄(l)-> Explosives C₇H₅N₃O₆(s) + 3H₂O(l)
 data_recipe[explosives_trinitrotoluene].ingredients =
 {
     {type = fluid, name = toluene_angels, amount = 240},
-    {type = fluid, name = sulfuric_acid_angels, amount = 120},
-    {type = fluid, name = nitric_acid_angels, amount = 120}
+    {type = fluid, name = nitric_acid_angels, amount = 720},
+    {type = fluid, name = sulfuric_acid_angels, amount = 240}
 }
-data_recipe[explosives_trinitrotoluene].results = {{type = item, name = explosives, amount = 16}}
+data_recipe[explosives_trinitrotoluene].results =
+{
+    {type = item, name = explosives, amount = 16},
+    {type = fluid, name = water_purified_angels, amount = 480}, -- 720
+    {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
+}
 
 data_fluid[glycerol_angels].subgroup = is_explosives
 data_fluid[glycerol_angels].order = c
@@ -2257,17 +2261,17 @@ if mods[bobwarfare] then
     TIMSABA.barreling.add_dangerous_fluid(nitroglycerin_bob)
     data_recipe[nitroglycerin_bob].localised_name = {"fluid-name.nitroglycerin-liquid"}
     data_recipe[nitroglycerin_bob].icons = TWO_D_I(glycerol_angels, nitric_acid_angels, nitroglycerin_bob, water_purified_angels)
-    data_recipe[nitroglycerin_bob].energy_required = 8 -- C₃H₈O₃ + HNO₃ -H₂SO₄-> C₃H₅N₃O₉ + H₂O
+    data_recipe[nitroglycerin_bob].energy_required = 8 -- C₃H₈O₃(l) + 3HNO₃(l) -H₂SO₄(l-> C₃H₅(NO₃)₃(l) + 3H₂O(l)
     data_recipe[nitroglycerin_bob].ingredients =
     {
         {type = fluid, name = glycerol_angels, amount = 240},
-        {type = fluid, name = nitric_acid_angels, amount = 240},
+        {type = fluid, name = nitric_acid_angels, amount = 720},
         {type = fluid, name = sulfuric_acid_angels, amount = 240}
     }
     data_recipe[nitroglycerin_bob].results =
     {
         {type = fluid, name = nitroglycerin_bob, amount = 240},
-        {type = fluid, name = water_purified_angels, amount = 240},
+        {type = fluid, name = water_purified_angels, amount = 480}, -- 720
         {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
     }
     data_recipe[nitroglycerin_bob].main_product = nitroglycerin_bob
@@ -2294,11 +2298,10 @@ data_recipe[toluene_angels].results =
     {type = fluid, name = hydrogen_angels, amount = 720}
 }
 
-local toluene_from_benzene = "angels-liquid-toluene-from-benzene"
 data_recipe[toluene_from_benzene].localised_name = {"fluid-name." .. toluene_angels}
 data_recipe[toluene_from_benzene].subgroup = is_explosives
 data_recipe[toluene_from_benzene].icons = TWO_D_I(benzene_angels, chloromethane_angels, toluene_angels, hydrogen_chloride_angels, number_1)
-data_recipe[toluene_from_benzene].order = e_a
+data_recipe[toluene_from_benzene].order = e_b
 data_recipe[toluene_from_benzene].energy_required = 4 -- C₆H₆(l) + CH₃Cl(g) -cat-> C₇H₈(l) + HCl(g)
 data_recipe[toluene_from_benzene].ingredients =
 {

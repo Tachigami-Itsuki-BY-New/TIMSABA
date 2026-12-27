@@ -697,7 +697,7 @@ data_technology[battery_lithium_ion].effects =
     {type = unlock_recipe, recipe = phosgene_gas},
     {type = unlock_recipe, recipe = dimethyl_carbonate},
     {type = unlock_recipe, recipe = ethylene_oxide_gas},
-    {type = unlock_recipe, recipe = ethylene_carbonate},
+    {type = unlock_recipe, recipe = ethylene_carbonate_liquid},
     {type = unlock_recipe, recipe = lithium_cobaltate_III_bob},
     {type = unlock_recipe, recipe = battery_lithium_ion},
     {type = unlock_recipe, recipe = acetic_anhydride_3}
@@ -790,6 +790,9 @@ data_technology[tech_deuterium_power].effects =
 }
 
 -- COMBAT
+data_technology[cordite .. _processing].prerequisites = {nitroglycerin_bob .. _processing, tech_advanced_chemistry_3}
+table.insert(data_technology[cordite .. _processing].unit.ingredients, {chemical_science_pack, 1})
+
 data_technology[tech_military_3].prerequisites = {chemical_science_pack, military_science_pack, tech_gunmetal_smelting_1, "flammables", tech_glass_smelting_1, tech_brass_processing, tech_aluminium_smelting_1}
 
 data_technology[tech_uranium_ammo].prerequisites = {tank_1, tech_military_4, tech_uranium_smelting_1}
@@ -2441,6 +2444,7 @@ data_technology[tech_advanced_chemistry_5].effects =
     {type = unlock_recipe, recipe = benzene_angels},
     {type = unlock_recipe, recipe = nitrogen_oxide_I_gas},
     {type = unlock_recipe, recipe = phenol},
+    {type = unlock_recipe, recipe = bisphenol_a},
     {type = unlock_recipe, recipe = acetone_angels},
     {type = unlock_recipe, recipe = calcium_sulfate_angels},
     {type = unlock_recipe, recipe = calcium_oxide_from_calcium_hydroxide},

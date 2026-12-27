@@ -1020,7 +1020,7 @@ TIMSABA.functions.create_items
 
 -- ETHANE FLUID
 ethylene_oxide_gas = "ethylene-oxide-gas"
-ethylene_carbonate = "ethylene-carbonate-liquid"
+ethylene_carbonate_liquid = "ethylene-carbonate-liquid"
 isoprene_liquid = "isoprene-liquid"
 ethylene_glycol_liquid = "ethylene-glycol-liquid"
 glyoxal_liquid = "glyoxal-liquid"
@@ -1037,9 +1037,9 @@ TIMSABA.functions.create_fluids
     },
     {
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]3[/font]"} or nil,
-        name = ethylene_carbonate,
+        name = ethylene_carbonate_liquid,
         subgroup = is_ethane,
-        icon = graphics_petrochem_carbons .. ethylene_carbonate .. ".png",
+        icon = graphics_petrochem_carbons .. ethylene_carbonate_liquid .. ".png",
         order = f,
         base_color = TIMSABA.functions.fluid_color("C3H4O3"),
         flow_color = TIMSABA.functions.flow_color("C3H4O3")
@@ -1073,7 +1073,7 @@ TIMSABA.functions.create_fluids
     }
 })
 TIMSABA.barreling.add_gas(ethylene_oxide_gas)
-TIMSABA.barreling.add_dangerous_fluid(ethylene_carbonate)
+TIMSABA.barreling.add_dangerous_fluid(ethylene_carbonate_liquid)
 TIMSABA.barreling.add_dangerous_fluid(isoprene_liquid)
 TIMSABA.barreling.add_dangerous_fluid(ethylene_glycol_liquid)
 TIMSABA.barreling.add_dangerous_fluid(glyoxal_liquid)

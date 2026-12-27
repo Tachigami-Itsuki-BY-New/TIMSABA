@@ -154,6 +154,11 @@ explosives_nitroglycerin = "angels-solid-nitroglycerin"
 rocket_booster_2 = "angels-rocket-booster-2"
 condensates_refining = "angels-condensates-refining"
 mineral_oil_catalyst = "angels-liquid-mineral-oil-catalyst"
+toluene_from_benzene = "angels-liquid-toluene-from-benzene"
+steam_cracking_gas_residual = "angels-steam-cracking-gas-residual"
+synthesis_gas_methanation = "angels-gas-synthesis-methanation"
+synthesis_gas_methanol = "angels-gas-synthesis-methanol"
+naphtha_catalyst = "angels-liquid-naphtha-catalyst"
 
 -- ANGELS BIOPROCESSING NAUVIS
 algae_green_simple = "angels-algae-green-simple"

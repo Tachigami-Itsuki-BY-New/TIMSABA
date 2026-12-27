@@ -282,7 +282,7 @@ data_recipe[battery_lithium_ion].ingredients =
     {type = item, name = lithium_cobaltate_III_bob, amount = 1},
     {type = item, name = carbon_angels, amount = 1},
     {type = item, name = plastic, amount = 2},
-    {type = fluid, name = ethylene_carbonate, amount = 30},
+    {type = fluid, name = ethylene_carbonate_liquid, amount = 30},
     {type = fluid, name = dimethyl_carbonate, amount = 30}
 }
 
