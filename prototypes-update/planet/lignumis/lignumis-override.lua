@@ -23,6 +23,7 @@ if mods[lignumis_mods] then
     data_recipe[wooden_gear_wheel].subgroup = is_lignumis_wood
     data_recipe[wooden_gear_wheel].icons = TWO_I(lumber, wooden_gear_wheel)
     data_recipe[wooden_gear_wheel].order = b
+    data_recipe[wooden_gear_wheel].results[1].amount = 1
 
     data_recipe[basic_circuit_board_mods].localised_name = {"item-name." .. basic_circuit_board}
     if mods[muluna_mods] then
@@ -248,7 +249,7 @@ if mods[lignumis_mods] then
     data_recipe[wood_transport_belt].ingredients =
     {
         {type = item, name = wooden_gear_wheel, amount = 2},
-        {type = item, name = lumber, amount = 1}
+        {type = item, name = lumber, amount = 2}
     }
     data_transport_belt[wood_transport_belt].subgroup = is_lignumis_logistic
     data_transport_belt[wood_transport_belt].order = a
@@ -459,7 +460,7 @@ if mods[lignumis_mods] then
     data_recipe[burner_assembling_machine].ingredients =
     {
         {type = item, name = wooden_gear_wheel, amount = 4},
-        {type = item, name = basic_circuit_board, amount = 4},
+        {type = item, name = basic_circuit_board, amount = 8},
         {type = item, name = lumber, amount = 8}
     }
     data_assembling[burner_assembling_machine].subgroup = is_lignumis_building
@@ -532,7 +533,7 @@ if mods[lignumis_mods] then
     {
         {type = item, name = wooden_gear_wheel, amount = 4},
         {type = item, name = basic_circuit_board, amount = 8},
-        {type = item, name = lumber, amount = 4},
+        {type = item, name = lumber, amount = 8},
         {type = item, name = stone_brick, amount = 8}
     }
     data_lab[wood_lab].subgroup = is_lignumis_building
@@ -581,7 +582,7 @@ if mods[lignumis_mods] then
     data_recipe[provisional_rocket_silo].energy_required = 32
     data_recipe[provisional_rocket_silo].ingredients =
     {
-        {type = item, name = wooden_gear_wheel, amount = 128},
+        {type = item, name = wooden_gear_wheel, amount = 512},
         {type = item, name = basic_circuit_board, amount = 128},
         {type = item, name = lumber, amount = 512},
         {type = item, name = stone_brick, amount = 512},

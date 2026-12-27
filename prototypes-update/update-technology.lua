@@ -2103,8 +2103,6 @@ data_technology[tech_ore_processing_2].effects =
     {type = unlock_recipe, recipe = pellet_press_1}
 }
 
-data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
-
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_molybdenum_processing)
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_stone_smelting_5)
 

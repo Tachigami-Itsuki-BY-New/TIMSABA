@@ -224,7 +224,7 @@ TIMSABA.functions.create_buildings
             {type = item, name = copper_tungsten_pipe, amount = 16},
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 16},
-            {type = item, name = copper_tungsten_plate_bob, amount = 8},
+            {type = item, name = copper_tungsten_plate_bob, amount = 16},
             {type = item, name = filtration_unit_3, amount = 1}
         },
 
@@ -246,7 +246,7 @@ TIMSABA.functions.create_buildings
             {type = item, name = copper_tungsten_pipe, amount = 16},
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 64},
-            {type = item, name = copper_tungsten_plate_bob, amount = 32},
+            {type = item, name = copper_tungsten_plate_bob, amount = 16},
             {type = item, name = crystallizer_3, amount = 1}
         },
 
@@ -530,7 +530,7 @@ TIMSABA.functions.create_buildings
         {
             {type = item, name = processing_unit, amount = 8},
             {type = item, name = titanium_pipe, amount = 32},
-            {type = item, name = titanium_plate_bob, amount = 16},
+            {type = item, name = titanium_plate_bob, amount = 32},
             {type = item, name = reinforced_concrete_brick, amount = 64},
             {type = item, name = hydro_plant_3, amount = 1}
         },
@@ -553,8 +553,8 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_pipe, amount = 32},
-            {type = item, name = brass_plate_bob, amount = 8},
+            {type = item, name = brass_pipe, amount = 16},
+            {type = item, name = aluminium_plate_bob, amount = 16},
             {type = item, name = concrete_brick, amount = 16},
             {type = item, name = washing_plant_2, amount = 1}
         },
@@ -579,8 +579,8 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 32},
-            {type = item, name = titanium_plate_bob, amount = 8},
+            {type = item, name = titanium_pipe, amount = 16},
+            {type = item, name = titanium_plate_bob, amount = 16},
             {type = item, name = reinforced_concrete_brick, amount = 16},
             {type = item, name = washing_plant_3, amount = 1}
         },
@@ -603,7 +603,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 8},
-            {type = item, name = copper_tungsten_pipe, amount = 16},
+            {type = item, name = copper_tungsten_pipe, amount = 64},
             {type = item, name = copper_tungsten_plate_bob, amount = 64},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 64},
             {type = item, name = salination_plant_2, amount = 1}
@@ -629,7 +629,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 8},
-            {type = item, name = molybdenum_rhenium_pipe, amount = 16},
+            {type = item, name = molybdenum_rhenium_pipe, amount = 64},
             {type = item, name = molybdenum_rhenium_plate, amount = 64},
             {type = item, name = carbon_concrete_brick, amount = 64},
             {type = item, name = salination_plant_3, amount = 1}
@@ -652,9 +652,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 2},
-            {type = item, name = copper_tungsten_pipe, amount = 16},
-            {type = item, name = copper_tungsten_plate_bob, amount = 4},
-            {type = item, name = reinforced_titanium_concrete_brick, amount = 4},
+            {type = item, name = copper_tungsten_pipe, amount = 8},
+            {type = item, name = copper_tungsten_plate_bob, amount = 8},
+            {type = item, name = reinforced_titanium_concrete_brick, amount = 8},
             {type = item, name = electric_boiler_3, amount = 1}
         },
 
@@ -680,7 +680,7 @@ TIMSABA.functions.create_buildings
             {type = item, name = advanced_circuit, amount = 4},
             {type = item, name = brass_pipe, amount = 8},
             {type = item, name = concrete_brick, amount = 16},
-            {type = item, name = brass_plate_bob, amount = 8},
+            {type = item, name = aluminium_plate_bob, amount = 8},
             {type = item, name = cooling_tower_1, amount = 1}
         },
 
@@ -868,9 +868,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = electronic_circuit, amount = 4},
-            {type = item, name = bronze_pipe, amount = 8},
+            {type = item, name = bronze_pipe, amount = 4},
             {type = item, name = bronze_plate_bob, amount = 4},
-            {type = item, name = clay_brick, amount = 4},
+            {type = item, name = clay_brick, amount = 8},
             {type = item, name = bio_generator_t_1, amount = 1}
         },
 
@@ -895,9 +895,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_pipe, amount = 8},
-            {type = item, name = brass_plate_bob, amount = 4},
-            {type = item, name = concrete_brick, amount = 4},
+            {type = item, name = brass_pipe, amount = 4},
+            {type = item, name = aluminium_plate_bob, amount = 4},
+            {type = item, name = concrete_brick, amount = 8},
             {type = item, name = bio_generator_t_2, amount = 1}
         },
 
@@ -921,9 +921,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 4},
             {type = item, name = titanium_plate_bob, amount = 4},
-            {type = item, name = reinforced_concrete_brick, amount = 4},
+            {type = item, name = reinforced_concrete_brick, amount = 8},
             {type = item, name = bio_generator_t_3, amount = 1}
         },
 
@@ -945,9 +945,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = electronic_circuit, amount = 4},
-            {type = item, name = bronze_pipe, amount = 8},
+            {type = item, name = bronze_pipe, amount = 4},
             {type = item, name = bronze_plate_bob, amount = 4},
-            {type = item, name = clay_brick, amount = 4},
+            {type = item, name = clay_brick, amount = 8},
             {type = item, name = bio_generator_s_1, amount = 1}
         },
 
@@ -972,9 +972,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_pipe, amount = 8},
-            {type = item, name = brass_plate_bob, amount = 4},
-            {type = item, name = concrete_brick, amount = 4},
+            {type = item, name = brass_pipe, amount = 4},
+            {type = item, name = aluminium_plate_bob, amount = 4},
+            {type = item, name = concrete_brick, amount = 8},
             {type = item, name = bio_generator_s_2, amount = 1}
         },
 
@@ -998,9 +998,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 4},
             {type = item, name = titanium_plate_bob, amount = 4},
-            {type = item, name = reinforced_concrete_brick, amount = 4},
+            {type = item, name = reinforced_concrete_brick, amount = 8},
             {type = item, name = bio_generator_s_3, amount = 1}
         },
 
@@ -1022,9 +1022,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = electronic_circuit, amount = 4},
-            {type = item, name = bronze_pipe, amount = 8},
+            {type = item, name = bronze_pipe, amount = 4},
             {type = item, name = bronze_plate_bob, amount = 4},
-            {type = item, name = clay_brick, amount = 4},
+            {type = item, name = clay_brick, amount = 8},
             {type = item, name = bio_generator_d_1, amount = 1}
         },
 
@@ -1049,9 +1049,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_pipe, amount = 8},
-            {type = item, name = brass_plate_bob, amount = 4},
-            {type = item, name = concrete_brick, amount = 4},
+            {type = item, name = brass_pipe, amount = 4},
+            {type = item, name = aluminium_plate_bob, amount = 4},
+            {type = item, name = concrete_brick, amount = 8},
             {type = item, name = bio_generator_d_2, amount = 1}
         },
 
@@ -1075,9 +1075,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 4},
             {type = item, name = titanium_plate_bob, amount = 4},
-            {type = item, name = reinforced_concrete_brick, amount = 4},
+            {type = item, name = reinforced_concrete_brick, amount = 8},
             {type = item, name = bio_generator_d_3, amount = 1}
         },
 
@@ -1127,7 +1127,7 @@ TIMSABA.functions.create_buildings
         {
             {type = item, name = advanced_circuit, amount = 4},
             {type = item, name = brass_pipe, amount = 16},
-            {type = item, name = brass_plate_bob, amount = 16},
+            {type = item, name = aluminium_plate_bob, amount = 16},
             {type = item, name = concrete_brick, amount = 32},
             {type = item, name = bio_arboretum_2, amount = 1}
         },
@@ -1200,8 +1200,8 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_pipe, amount = 8},
-            {type = item, name = brass_plate_bob, amount = 16},
+            {type = item, name = brass_pipe, amount = 16},
+            {type = item, name = aluminium_plate_bob, amount = 16},
             {type = item, name = concrete_brick, amount = 32},
             {type = item, name = basic_farm_1, amount = 1}
         },
@@ -1227,7 +1227,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 16},
             {type = item, name = titanium_plate_bob, amount = 16},
             {type = item, name = reinforced_concrete_brick, amount = 32},
             {type = item, name = basic_farm_2, amount = 1}
@@ -1253,7 +1253,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = nitinol_pipe, amount = 8},
+            {type = item, name = nitinol_pipe, amount = 16},
             {type = item, name = nitinol_plate_bob, amount = 16},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 32},
             {type = item, name = basic_farm_3, amount = 1}
@@ -1279,7 +1279,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 16},
             {type = item, name = titanium_plate_bob, amount = 16},
             {type = item, name = reinforced_concrete_brick, amount = 32},
             {type = item, name = temperate_farm_1, amount = 1}
@@ -1306,7 +1306,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = nitinol_pipe, amount = 8},
+            {type = item, name = nitinol_pipe, amount = 16},
             {type = item, name = nitinol_plate_bob, amount = 16},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 32},
             {type = item, name = temperate_farm_2, amount = 1}
@@ -1332,7 +1332,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = molybdenum_rhenium_pipe, amount = 8},
+            {type = item, name = molybdenum_rhenium_pipe, amount = 16},
             {type = item, name = molybdenum_rhenium_plate, amount = 16},
             {type = item, name = carbon_concrete_brick, amount = 32},
             {type = item, name = temperate_farm_3, amount = 1}
@@ -1356,7 +1356,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 16},
             {type = item, name = titanium_plate_bob, amount = 16},
             {type = item, name = reinforced_concrete_brick, amount = 32},
             {type = item, name = swamp_farm_1, amount = 1}
@@ -1383,7 +1383,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = nitinol_pipe, amount = 8},
+            {type = item, name = nitinol_pipe, amount = 16},
             {type = item, name = nitinol_plate_bob, amount = 16},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 32},
             {type = item, name = swamp_farm_2, amount = 1}
@@ -1409,7 +1409,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = molybdenum_rhenium_pipe, amount = 8},
+            {type = item, name = molybdenum_rhenium_pipe, amount = 16},
             {type = item, name = molybdenum_rhenium_plate, amount = 16},
             {type = item, name = carbon_concrete_brick, amount = 32},
             {type = item, name = swamp_farm_3, amount = 1}
@@ -1433,7 +1433,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 8},
+            {type = item, name = titanium_pipe, amount = 16},
             {type = item, name = titanium_plate_bob, amount = 16},
             {type = item, name = reinforced_concrete_brick, amount = 32},
             {type = item, name = desert_farm_1, amount = 1}
@@ -1460,7 +1460,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = nitinol_pipe, amount = 8},
+            {type = item, name = nitinol_pipe, amount = 16},
             {type = item, name = nitinol_plate_bob, amount = 16},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 32},
             {type = item, name = desert_farm_2, amount = 1}
@@ -1486,7 +1486,7 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = molybdenum_rhenium_pipe, amount = 8},
+            {type = item, name = molybdenum_rhenium_pipe, amount = 16},
             {type = item, name = molybdenum_rhenium_plate, amount = 16},
             {type = item, name = carbon_concrete_brick, amount = 32},
             {type = item, name = desert_farm_3, amount = 1}
@@ -1509,9 +1509,9 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = brass_gear_wheel, amount = 8},
+            {type = item, name = brass_gear_wheel, amount = 4},
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_plate_bob, amount = 4},
+            {type = item, name = aluminium_plate_bob, amount = 4},
             {type = item, name = concrete_brick, amount = 4},
             {type = item, name = seed_extractor_1, amount = 1}
         },
@@ -1536,7 +1536,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = titanium_gear_wheel, amount = 8},
+            {type = item, name = titanium_gear_wheel, amount = 4},
             {type = item, name = processing_unit, amount = 4},
             {type = item, name = titanium_plate_bob, amount = 4},
             {type = item, name = reinforced_concrete_brick, amount = 4},
@@ -1562,7 +1562,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = nitinol_gear_wheel, amount = 8},
+            {type = item, name = nitinol_gear_wheel, amount = 4},
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = nitinol_plate_bob, amount = 4},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 4},
@@ -1586,7 +1586,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = steel_gear_wheel, amount = 8},
+            {type = item, name = steel_gear_wheel, amount = 4},
             {type = item, name = electronic_circuit, amount = 4},
             {type = item, name = steel_plate, amount = 4},
             {type = item, name = clay_brick, amount = 8},
@@ -1613,7 +1613,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = brass_gear_wheel, amount = 8},
+            {type = item, name = brass_gear_wheel, amount = 4},
             {type = item, name = advanced_circuit, amount = 4},
             {type = item, name = brass_plate_bob, amount = 4},
             {type = item, name = concrete_brick, amount = 8},
@@ -1639,7 +1639,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = titanium_gear_wheel, amount = 8},
+            {type = item, name = titanium_gear_wheel, amount = 4},
             {type = item, name = processing_unit, amount = 4},
             {type = item, name = titanium_plate_bob, amount = 4},
             {type = item, name = reinforced_concrete_brick, amount = 8},
@@ -1667,7 +1667,7 @@ TIMSABA.functions.create_buildings
         {
             {type = item, name = brass_gear_wheel, amount = 16},
             {type = item, name = advanced_circuit, amount = 8},
-            {type = item, name = brass_plate_bob, amount = 16},
+            {type = item, name = aluminium_plate_bob, amount = 16},
             {type = item, name = concrete_brick, amount = 16},
             {type = item, name = bio_processor_1, amount = 1}
         },
@@ -1742,7 +1742,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = brass_gear_wheel, amount = 8},
+            {type = item, name = brass_gear_wheel, amount = 4},
             {type = item, name = advanced_circuit, amount = 4},
             {type = item, name = brass_pipe, amount = 4},
             {type = item, name = concrete_brick, amount = 8},
@@ -1770,7 +1770,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = titanium_gear_wheel, amount = 8},
+            {type = item, name = titanium_gear_wheel, amount = 4},
             {type = item, name = processing_unit, amount = 4},
             {type = item, name = titanium_pipe, amount = 4},
             {type = item, name = reinforced_concrete_brick, amount = 8},
@@ -1797,7 +1797,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = nitinol_gear_wheel, amount = 8},
+            {type = item, name = nitinol_gear_wheel, amount = 4},
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = nitinol_pipe, amount = 4},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 8},
@@ -1822,7 +1822,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = brass_gear_wheel, amount = 8},
+            {type = item, name = brass_gear_wheel, amount = 4},
             {type = item, name = advanced_circuit, amount = 4},
             {type = item, name = brass_pipe, amount = 8},
             {type = item, name = concrete_brick, amount = 8},
@@ -1850,7 +1850,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = titanium_gear_wheel, amount = 8},
+            {type = item, name = titanium_gear_wheel, amount = 4},
             {type = item, name = processing_unit, amount = 4},
             {type = item, name = titanium_pipe, amount = 8},
             {type = item, name = reinforced_concrete_brick, amount = 8},
@@ -1877,7 +1877,7 @@ TIMSABA.functions.create_buildings
 
         ingredients =
         {
-            {type = item, name = nitinol_gear_wheel, amount = 8},
+            {type = item, name = nitinol_gear_wheel, amount = 4},
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = nitinol_pipe, amount = 8},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 8},
@@ -1963,9 +1963,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_circuit, amount = 4},
-            {type = item, name = brass_pipe, amount = 64},
+            {type = item, name = brass_pipe, amount = 32},
             {type = item, name = concrete_brick, amount = 16},
-            {type = item, name = brass_plate_bob, amount = 4},
+            {type = item, name = brass_plate_bob, amount = 32},
             {type = item, name = fish_refugium_1, amount = 1}
         },
 
@@ -1990,9 +1990,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = processing_unit, amount = 4},
-            {type = item, name = titanium_pipe, amount = 64},
+            {type = item, name = titanium_pipe, amount = 32},
             {type = item, name = reinforced_concrete_brick, amount = 16},
-            {type = item, name = titanium_plate_bob, amount = 4},
+            {type = item, name = titanium_plate_bob, amount = 32},
             {type = item, name = fish_refugium_2, amount = 1}
         },
 
@@ -2016,9 +2016,9 @@ TIMSABA.functions.create_buildings
         ingredients =
         {
             {type = item, name = advanced_processing_unit, amount = 4},
-            {type = item, name = nitinol_pipe, amount = 64},
+            {type = item, name = nitinol_pipe, amount = 32},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 16},
-            {type = item, name = nitinol_plate_bob, amount = 4},
+            {type = item, name = nitinol_plate_bob, amount = 32},
             {type = item, name = fish_refugium_3, amount = 1}
         },
 
@@ -2042,7 +2042,7 @@ TIMSABA.functions.create_buildings
             {type = item, name = brass_gear_wheel, amount = 4},
             {type = item, name = advanced_circuit, amount = 1},
             {type = item, name = concrete_brick, amount = 8},
-            {type = item, name = brass_plate_bob, amount = 8},
+            {type = item, name = aluminium_plate_bob, amount = 4},
             {type = item, name = butchery_1, amount = 1}
         },
 
@@ -2051,7 +2051,7 @@ TIMSABA.functions.create_buildings
         localised_description = {"entity-description.angels-bio-butchery"},
         module_slots = 2,
         crafting_speed = 2,
-        pollution = -2,
+        pollution = 0,
         drain = 30 .. kW,
         energy_usage = 210 .. kW,
         heating_energy = data_assembling[assembling_machine_1].heating_energy,
@@ -2069,7 +2069,7 @@ TIMSABA.functions.create_buildings
             {type = item, name = titanium_gear_wheel, amount = 4},
             {type = item, name = processing_unit, amount = 1},
             {type = item, name = reinforced_concrete_brick, amount = 8},
-            {type = item, name = titanium_plate_bob, amount = 8},
+            {type = item, name = titanium_plate_bob, amount = 4},
             {type = item, name = butchery_2, amount = 1}
         },
 
@@ -2078,7 +2078,7 @@ TIMSABA.functions.create_buildings
         localised_description = {"entity-description.angels-bio-butchery"},
         module_slots = 3,
         crafting_speed = 3,
-        pollution = -3,
+        pollution = 0,
         drain = 45 .. kW,
         energy_usage = 315 .. kW,
         heating_energy = data_assembling[assembling_machine_1].heating_energy,
@@ -2095,14 +2095,14 @@ TIMSABA.functions.create_buildings
             {type = item, name = nitinol_gear_wheel, amount = 4},
             {type = item, name = advanced_processing_unit, amount = 1},
             {type = item, name = reinforced_titanium_concrete_brick, amount = 8},
-            {type = item, name = nitinol_plate_bob, amount = 8},
+            {type = item, name = nitinol_plate_bob, amount = 4},
             {type = item, name = butchery_3, amount = 1}
         },
 
         base_prototype = data_furnace[butchery_1],
 
         localised_description = {"entity-description.angels-bio-butchery"},
-        pollution = -4,
+        pollution = 0,
         heating_energy = data_assembling[assembling_machine_1].heating_energy,
         allowed_effects = {speed, consumption, pollution},
         allowed_module_categories = {speed, efficiency, pollution_create}
@@ -2128,7 +2128,7 @@ TIMSABA.functions.create_buildings
         localised_description = {"entity-description.angels-bio-hatchery"},
         module_slots = 2,
         crafting_speed = 2,
-        pollution = -2,
+        pollution = 0,
         drain = 30 .. kW,
         energy_usage = 210 .. kW,
         heating_energy = data_assembling[assembling_machine_1].heating_energy,
@@ -2155,7 +2155,7 @@ TIMSABA.functions.create_buildings
         localised_description = {"entity-description.angels-bio-hatchery"},
         module_slots = 3,
         crafting_speed = 3,
-        pollution = -3,
+        pollution = 0,
         drain = 45 .. kW,
         energy_usage = 315 .. kW,
         heating_energy = data_assembling[assembling_machine_1].heating_energy,
@@ -2179,7 +2179,7 @@ TIMSABA.functions.create_buildings
         base_prototype = data_furnace[hatchery_1],
 
         localised_description = {"entity-description.angels-bio-hatchery"},
-        pollution = -4,
+        pollution = 0,
         heating_energy = data_assembling[assembling_machine_1].heating_energy,
         allowed_effects = {speed, consumption, pollution},
         allowed_module_categories = {speed, efficiency, pollution_create}
@@ -2195,8 +2195,8 @@ TIMSABA.functions.create_buildings
         {
             {type = item, name = processing_unit, amount = 4},
             {type = item, name = titanium_pipe, amount = 32},
-            {type = item, name = titanium_plate_bob, amount = 16},
-            {type = item, name = reinforced_concrete_brick, amount = 16},
+            {type = item, name = titanium_plate_bob, amount = 32},
+            {type = item, name = reinforced_concrete_brick, amount = 32},
             {type = item, name = puffer_refugium_1, amount = 1}
         },
 
@@ -2222,8 +2222,8 @@ TIMSABA.functions.create_buildings
         {
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = nitinol_pipe, amount = 32},
-            {type = item, name = nitinol_plate_bob, amount = 16},
-            {type = item, name = reinforced_titanium_concrete_brick, amount = 16},
+            {type = item, name = nitinol_plate_bob, amount = 32},
+            {type = item, name = reinforced_titanium_concrete_brick, amount = 32},
             {type = item, name = puffer_refugium_2, amount = 1}
         },
 
@@ -2248,8 +2248,8 @@ TIMSABA.functions.create_buildings
         {
             {type = item, name = advanced_processing_unit, amount = 4},
             {type = item, name = molybdenum_rhenium_pipe, amount = 32},
-            {type = item, name = molybdenum_rhenium_plate, amount = 16},
-            {type = item, name = carbon_concrete_brick, amount = 16},
+            {type = item, name = molybdenum_rhenium_plate, amount = 32},
+            {type = item, name = carbon_concrete_brick, amount = 32},
             {type = item, name = puffer_refugium_3, amount = 1}
         },
 

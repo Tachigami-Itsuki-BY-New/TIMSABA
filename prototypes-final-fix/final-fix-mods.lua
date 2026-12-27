@@ -61,8 +61,8 @@ data_assembling[oil_refinery_1].order = a
 
 data_storage_tank[storage_tank_A1].fluid_box.volume = 122880
 data_storage_tank[storage_tank_A2].fluid_box.volume = 122880
-data_storage_tank[storage_tank_A3].fluid_box.volume = 245760
-data_storage_tank[pressure_tank_A1].fluid_box.volume = 491520
+data_storage_tank[storage_tank_A3].fluid_box.volume = 61440
+data_storage_tank[pressure_tank_A1].fluid_box.volume = 245760
 
 data_resource[ore_saphirite].icons = nil
 data_resource[ore_saphirite].icon = data_item[ore_saphirite].icon
@@ -293,7 +293,11 @@ else
     }
 end
 
+data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
+
 -- SPACE AGE
+table.insert(data_technology[rocket_silo].prerequisites, tech_aluminium_lithium_smelting)
+
 data_recipe[lithium_plate].categories = {chemistry}
 data_technology[tech_lithium_processing_aquilo].prerequisites = {planet_discovery_aquilo}
 

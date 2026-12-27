@@ -36,7 +36,7 @@ if mods[lignumis_mods] then
             ingredients =
             {
                 {type = item, name = basic_circuit_board, amount = 1},
-                {type = item, name = wooden_gear_wheel, amount = 4},
+                {type = item, name = wooden_gear_wheel, amount = 8},
                 {type = item, name = lumber, amount = 8},
                 {type = item, name = stone, amount = 8}
             },
