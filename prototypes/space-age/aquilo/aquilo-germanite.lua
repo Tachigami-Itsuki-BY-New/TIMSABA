@@ -1,4 +1,4 @@
-local graphics_germanite = "__TIMSABA__/graphics/icons/space-age/aquilo/germanite/"
+local graphics_germanite = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/germanite/"
 
 germanite_ore = "germanite-ore"
 germanite_crushed = "germanite-crushed"

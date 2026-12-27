@@ -1,5 +1,5 @@
 if mods[corrundum_mods] then
-    local graphics_chalcopyrite = "__TIMSABA__/graphics/icons/corrundum/chalcopyrite-ore/"
+    local graphics_chalcopyrite = "__TIMSABA-graphics__/graphics/icons/corrundum/chalcopyrite-ore/"
 
     chalcopyrite_crushed = "chalcopyrite-crushed"
     chalcopyrite_chunks = "chalcopyrite-chunks"

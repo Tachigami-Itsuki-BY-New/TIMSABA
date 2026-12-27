@@ -1,6 +1,6 @@
 {
     "name": "TIMSABA",
-    "version": "2.0.21",
+    "version": "2.0.22",
     "factorio_version": "2.1",
     "title": "Project T.I.M.S.A.B.A. (Angel's, Bob's and Space Age)",
     "author": "Tachugami_Istuki",
@@ -13,6 +13,7 @@
         "space-age = 2.1.28",
         "? quality = 2.1.28",
         "recycler = 2.1.28",
+        "TIMSABA-graphics = 2.0.0",
 
         "bobassembly",
         "bobelectronics",

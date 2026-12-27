@@ -1,4 +1,4 @@
-local graphics_samarskite = "__TIMSABA__/graphics/icons/space-age/vulcanus/samarskite-ore/"
+local graphics_samarskite = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/samarskite-ore/"
 
 samarskite_ore = "samarskite-ore"
 samarskite_crushed = "samarskite-crushed"

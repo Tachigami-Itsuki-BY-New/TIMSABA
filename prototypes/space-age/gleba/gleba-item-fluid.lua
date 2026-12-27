@@ -1,5 +1,5 @@
 local space_age_item_sounds = require("__space-age__.prototypes.item_sounds")
-local graphics_gleba = "__TIMSABA__/graphics/icons/space-age/gleba/"
+local graphics_gleba = "__TIMSABA-graphics__/graphics/icons/space-age/gleba/"
 
 jivolite_bacteria = "jivolite-bacteria"
 crotinnium_bacteria = "crotinnium-bacteria"

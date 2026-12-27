@@ -2,7 +2,7 @@ planet_discovery_aquilo = "planet-discovery-aquilo"
 tech_lithium_processing_aquilo = "lithium-processing"
 
 -- ANTIMONITE
-local graphics_antimonite_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/antimonite-processing.png"
+local graphics_antimonite_tech = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/technology/antimonite-processing.png"
 tech_antimonite_processing_1 = "antimonite-processing-1"
 tech_antimonite_processing_2 = "antimonite-processing-2"
 tech_antimonite_processing_3 = "antimonite-processing-3"
@@ -124,7 +124,7 @@ data:extend
 })
 
 -- GERMANITE
-local graphics_germanite_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/germanite-processing.png"
+local graphics_germanite_tech = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/technology/germanite-processing.png"
 tech_germanite_processing_1 = "germanite-processing-1"
 tech_germanite_processing_2 = "germanite-processing-2"
 tech_germanite_processing_3 = "germanite-processing-3"
@@ -246,7 +246,7 @@ data:extend
 })
 
 -- ANTIMONY
-local graphics_antimony_smelting_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/smelting-antimony-tech.png"
+local graphics_antimony_smelting_tech = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/technology/smelting-antimony-tech.png"
 tech_antimony_smelting_1 = "antimony-smelting-1"
 tech_antimony_smelting_2 = "antimony-smelting-2"
 tech_antimony_smelting_3 = "antimony-smelting-3"
@@ -359,7 +359,7 @@ data:extend
 })
 
 -- GERMANIUM
-local graphics_germanium_smelting_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/smelting-germanium-tech.png"
+local graphics_germanium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/technology/smelting-germanium-tech.png"
 tech_germanium_smelting_1 = "germanium-smelting-1"
 tech_germanium_smelting_2 = "germanium-smelting-2"
 tech_germanium_smelting_3 = "germanium-smelting-3"
@@ -470,7 +470,7 @@ data:extend
 })
 
 -- GALIUM
-local graphics_gallium_smelting_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/smelting-gallium-tech.png"
+local graphics_gallium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/technology/smelting-gallium-tech.png"
 tech_gallium_smelting_1 = "gallium-smelting-1"
 tech_gallium_smelting_2 = "gallium-smelting-2"
 tech_gallium_smelting_3 = "gallium-smelting-3"
@@ -581,7 +581,7 @@ data:extend
 })
 
 -- OTHERS
-local graphics_aquilo_tech = "__TIMSABA__/graphics/icons/space-age/aquilo/technology/"
+local graphics_aquilo_tech = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/technology/"
 tech_aquilo_cryogenics = "aquilo-cryogenics"
 data:extend
 ({

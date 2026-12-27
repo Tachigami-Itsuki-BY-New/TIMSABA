@@ -795,13 +795,13 @@ if mods[muluna_mods] then
 
     data_item[vacuum_heating_tower].subgroup = is_muluna_heating
     data_item[vacuum_heating_tower].icons = nil
-    data_item[vacuum_heating_tower].icon = "__TIMSABA__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
+    data_item[vacuum_heating_tower].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
     data_item[vacuum_heating_tower].order = z
     data_item[vacuum_heating_tower].stack_size = 32
     data_item[vacuum_heating_tower].weight = 31250
     data_recipe[vacuum_heating_tower].subgroup = is_muluna_heating
     data_recipe[vacuum_heating_tower].icons = nil
-    data_recipe[vacuum_heating_tower].icon = "__TIMSABA__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
+    data_recipe[vacuum_heating_tower].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
     data_recipe[vacuum_heating_tower].order = z
     data_recipe[vacuum_heating_tower].energy_required = 8
     if mods[bobmodules] then
@@ -876,13 +876,13 @@ if mods[muluna_mods] then
     -- BUILDING
     data_item[steam_stone_furnace].subgroup = is_muluna_building
     data_item[steam_stone_furnace].icons = nil
-    data_item[steam_stone_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
+    data_item[steam_stone_furnace].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
     data_item[steam_stone_furnace].order = a
     data_item[steam_stone_furnace].stack_size = 32
     data_item[steam_stone_furnace].weight = 31250
     data_recipe[steam_stone_furnace].subgroup = is_muluna_building
     data_recipe[steam_stone_furnace].icons = nil
-    data_recipe[steam_stone_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
+    data_recipe[steam_stone_furnace].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
     data_recipe[steam_stone_furnace].order = a
     data_recipe[steam_stone_furnace].energy_required = 4
     data_recipe[steam_stone_furnace].ingredients =
@@ -892,7 +892,7 @@ if mods[muluna_mods] then
     }
     data_furnace[steam_stone_furnace].subgroup = is_muluna_building
     data_furnace[steam_stone_furnace].icons = nil
-    data_furnace[steam_stone_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
+    data_furnace[steam_stone_furnace].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-stone-furnace.png"
     data_furnace[steam_stone_furnace].order = a
     data_furnace[steam_stone_furnace].energy_usage = (675 / 6) .. kW
     data_furnace[steam_stone_furnace].energy_source.effectivity = 0.25
@@ -901,13 +901,13 @@ if mods[muluna_mods] then
 
     data_item[steam_steel_furnace].subgroup = is_muluna_building
     data_item[steam_steel_furnace].icons = nil
-    data_item[steam_steel_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
+    data_item[steam_steel_furnace].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
     data_item[steam_steel_furnace].order = b
     data_item[steam_steel_furnace].stack_size = 32
     data_item[steam_steel_furnace].weight = 31250
     data_recipe[steam_steel_furnace].subgroup = is_muluna_building
     data_recipe[steam_steel_furnace].icons = nil
-    data_recipe[steam_steel_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
+    data_recipe[steam_steel_furnace].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
     data_recipe[steam_steel_furnace].order = b
     data_recipe[steam_steel_furnace].energy_required = 4
     data_recipe[steam_steel_furnace].ingredients =
@@ -917,7 +917,7 @@ if mods[muluna_mods] then
     }
     data_furnace[steam_steel_furnace].subgroup = is_muluna_building
     data_furnace[steam_steel_furnace].icons = nil
-    data_furnace[steam_steel_furnace].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
+    data_furnace[steam_steel_furnace].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-steel-furnace.png"
     data_furnace[steam_steel_furnace].order = b
     data_furnace[steam_steel_furnace].energy_usage = (675 / 6) .. kW
     data_furnace[steam_steel_furnace].energy_source.effectivity = 0.5
@@ -926,13 +926,13 @@ if mods[muluna_mods] then
 
     data_item[steam_crusher].subgroup = is_muluna_building
     data_item[steam_crusher].icons = nil
-    data_item[steam_crusher].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-crusher.png"
+    data_item[steam_crusher].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-crusher.png"
     data_item[steam_crusher].order = c
     data_item[steam_crusher].stack_size = 32
     data_item[steam_crusher].weight = 31250
     data_recipe[steam_crusher].subgroup = is_muluna_building
     data_recipe[steam_crusher].icons = nil
-    data_recipe[steam_crusher].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-crusher.png"
+    data_recipe[steam_crusher].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-crusher.png"
     data_recipe[steam_crusher].order = c
     data_recipe[steam_crusher].energy_required = 8
     data_recipe[steam_crusher].ingredients =
@@ -943,7 +943,7 @@ if mods[muluna_mods] then
     }
     data_assembling[steam_crusher].subgroup = is_muluna_building
     data_assembling[steam_crusher].icons = nil
-    data_assembling[steam_crusher].icon = "__TIMSABA__/graphics/icons/muluna/muluna-steam-crusher.png"
+    data_assembling[steam_crusher].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-steam-crusher.png"
     data_assembling[steam_crusher].order = c
     data_assembling[steam_crusher].crafting_speed = 0.5
     data_assembling[steam_crusher].energy_usage = (675 / 6) .. kW
@@ -1386,11 +1386,11 @@ if mods[muluna_mods] then
 
     -- TECHNOLOGY
     data_technology[thruster_oxidizer].icons = nil
-    data_technology[thruster_oxidizer].icon = "__TIMSABA__/graphics/icons/muluna/technology/thruster-oxidizer-technology.png"
+    data_technology[thruster_oxidizer].icon = "__TIMSABA-graphics__/graphics/icons/muluna/technology/thruster-oxidizer-technology.png"
     data_technology[thruster_oxidizer].icon_size = 256
 
     data_technology[thruster_fuel].icons = nil
-    data_technology[thruster_fuel].icon = "__TIMSABA__/graphics/icons/muluna/technology/thruster-fuel-technology.png"
+    data_technology[thruster_fuel].icon = "__TIMSABA-graphics__/graphics/icons/muluna/technology/thruster-fuel-technology.png"
     data_technology[thruster_fuel].icon_size = 256
 
     data_technology[advanced_boiler].prerequisites = {metallic_asteroid_crushing_1, carbonic_asteroid_crushing_1, oxide_asteroid_crushing_1}
@@ -1512,7 +1512,7 @@ if mods[muluna_mods] then
     }
 
     local tech_wood_gas_processing = "wood-gas-processing"
-    data_technology[tech_wood_gas_processing].icon = "__TIMSABA__/graphics/icons/muluna/technology/wood-gas-processing.png"
+    data_technology[tech_wood_gas_processing].icon = "__TIMSABA-graphics__/graphics/icons/muluna/technology/wood-gas-processing.png"
     data_technology[tech_wood_gas_processing].icon_size = 256
     data_technology[tech_wood_gas_processing].research_trigger = {type = craft_item, item = cellulose_fiber_angels}
 
@@ -1535,11 +1535,11 @@ if mods[muluna_mods] then
     data_technology[tech_alice_propellant].prerequisites = {tech_wood_gas_processing}
 
     local tech_advanced_wood_gas_processing = "advanced-wood-gas-processing"
-    data_technology[tech_advanced_wood_gas_processing].icon = "__TIMSABA__/graphics/icons/muluna/technology/advanced-wood-gas-processing.png"
+    data_technology[tech_advanced_wood_gas_processing].icon = "__TIMSABA-graphics__/graphics/icons/muluna/technology/advanced-wood-gas-processing.png"
     data_technology[tech_advanced_wood_gas_processing].icon_size = 256
 
     local tech_wood_gas_processing_to_crude_oil = "wood-gas-processing-to-crude-oil"
-    data_technology[tech_wood_gas_processing_to_crude_oil].icon = "__TIMSABA__/graphics/icons/muluna/technology/wood-gas-processing-to-crude-oil.png"
+    data_technology[tech_wood_gas_processing_to_crude_oil].icon = "__TIMSABA-graphics__/graphics/icons/muluna/technology/wood-gas-processing-to-crude-oil.png"
     data_technology[tech_wood_gas_processing_to_crude_oil].icon_size = 256
 
     local function greenhouse_technology_icon(item_sprite,item_sprite_size)
@@ -1591,7 +1591,7 @@ if mods[muluna_mods] then
     table.insert(data_technology[crusher_2].prerequisites, tech_niobium_iron_processing)
 
     data_technology[vacuum_heating_tower].icons = nil
-    data_technology[vacuum_heating_tower].icon = "__TIMSABA__/graphics/icons/muluna/technology/muluna-vacuum-heating-tower-technology.png"
+    data_technology[vacuum_heating_tower].icon = "__TIMSABA-graphics__/graphics/icons/muluna/technology/muluna-vacuum-heating-tower-technology.png"
     data_technology[vacuum_heating_tower].icon_size = 256
     table.insert(data_technology[vacuum_heating_tower].unit.ingredients, {utility_science_pack, 1})
 

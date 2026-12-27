@@ -1,5 +1,5 @@
 if mods[tellus_mods] then
-    local graphics_tellus = "__TIMSABA__/graphics/icons/tellus/"
+    local graphics_tellus = "__TIMSABA-graphics__/graphics/icons/tellus/"
 
     if settings.startup[setting_dye_secondary_color].value then
         orange_dye = "orange-dye"

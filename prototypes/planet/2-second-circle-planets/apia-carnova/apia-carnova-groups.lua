@@ -6,7 +6,7 @@ if mods[apia_carnova_mods] then
             type = item_group,
             name = ig_apia_carnova,
             order = data_planet[planet_apia].order,
-            icon = "__TIMSABA__/graphics/icons/apia-and-carnova/apia-and-carnova-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/apia-and-carnova/apia-and-carnova-planet.png",
             icon_size = 128
         }
     })

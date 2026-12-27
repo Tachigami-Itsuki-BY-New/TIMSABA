@@ -6,7 +6,7 @@ if mods[corrundum_mods] then
             type = item_group,
             name = ig_corrundum,
             order = data_planet[planet_corrundum].order,
-            icon = "__TIMSABA__/graphics/icons/corrundum/corrundum-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/corrundum/corrundum-planet.png",
             icon_size = 128
         }
     })

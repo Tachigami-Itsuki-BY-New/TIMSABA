@@ -1,4 +1,4 @@
-local graphics_bobs = "__TIMSABA__/graphics/icons/bobs/"
+local graphics_bobs = "__TIMSABA-graphics__/graphics/icons/bobs/"
 copper_tungsten_gear_wheel = "copper-tungsten-gear-wheel"
 iron_bearing_ball = "iron-bearing-ball"
 brass_bearing_ball = "brass-bearing-ball"

@@ -1,4 +1,4 @@
-local graphics_arsenic = "__TIMSABA__/graphics/icons/space-age/aquilo/arsenic/"
+local graphics_arsenic = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/arsenic/"
 
 -- GROUPS
 local is_arsenic = "is-arsenic"

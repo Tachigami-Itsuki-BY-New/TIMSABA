@@ -1,5 +1,5 @@
 if mods[castra_mods] then
-    local graphics_castra = "__TIMSABA__/graphics/icons/castra/"
+    local graphics_castra = "__TIMSABA-graphics__/graphics/icons/castra/"
 
     -- CASTRA AIR
     castra_air = "castra-air"

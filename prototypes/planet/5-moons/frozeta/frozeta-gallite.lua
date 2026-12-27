@@ -1,5 +1,5 @@
 if mods[secretas_frozeta_mods] then
-    local graphics_gallite = "__TIMSABA__/graphics/icons/frozeta/gallite/"
+    local graphics_gallite = "__TIMSABA-graphics__/graphics/icons/frozeta/gallite/"
 
     gallite_ore = "gallite-ore"
     gallite_crushed = "gallite-crushed"

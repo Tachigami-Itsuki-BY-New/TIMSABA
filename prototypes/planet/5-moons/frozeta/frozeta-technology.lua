@@ -1,6 +1,6 @@
 if mods[secretas_frozeta_mods] then
     -- GALLITE
-    local graphics_gallite_tech = "__TIMSABA__/graphics/icons/frozeta/technology/gallite-processing.png"
+    local graphics_gallite_tech = "__TIMSABA-graphics__/graphics/icons/frozeta/technology/gallite-processing.png"
     tech_gallite_processing_1 = "gallite-processing-1"
     tech_gallite_processing_2 = "gallite-processing-2"
     tech_gallite_processing_3 = "gallite-processing-3"
@@ -121,7 +121,7 @@ if mods[secretas_frozeta_mods] then
     })
 
     -- SYLVANITE
-    local graphics_sylvanite_tech = "__TIMSABA__/graphics/icons/frozeta/technology/sylvanite-processing.png"
+    local graphics_sylvanite_tech = "__TIMSABA-graphics__/graphics/icons/frozeta/technology/sylvanite-processing.png"
     tech_sylvanite_processing_1 = "sylvanite-processing-1"
     tech_sylvanite_processing_2 = "sylvanite-processing-2"
     tech_sylvanite_processing_3 = "sylvanite-processing-3"

@@ -1,5 +1,5 @@
 if mods[lignumis_mods] then
-    local graphics_wodginite = "__TIMSABA__/graphics/icons/lignumis/wodginite/"
+    local graphics_wodginite = "__TIMSABA-graphics__/graphics/icons/lignumis/wodginite/"
 
     wodginite_patch = "gold-patch"
 

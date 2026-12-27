@@ -500,7 +500,7 @@ if mods[muluna_mods] then
 
     data_assembling[vacuum_heating_tower].subgroup = is_muluna_heating
     data_assembling[vacuum_heating_tower].icons = nil
-    data_assembling[vacuum_heating_tower].icon = "__TIMSABA__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
+    data_assembling[vacuum_heating_tower].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
     data_assembling[vacuum_heating_tower].order = z
     data_assembling[vacuum_heating_tower].crafting_speed = 64
     data_assembling[vacuum_heating_tower].energy_usage = 14400 .. kW
@@ -512,7 +512,7 @@ if mods[muluna_mods] then
     local vacuum_heating_tower_reactor = "heat-assembling-machine-muluna-vacuum-heating-tower-reactor"
     data_reactor[vacuum_heating_tower_reactor].subgroup = is_muluna_heating
     data_reactor[vacuum_heating_tower_reactor].icons = nil
-    data_reactor[vacuum_heating_tower_reactor].icon = "__TIMSABA__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
+    data_reactor[vacuum_heating_tower_reactor].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
     data_reactor[vacuum_heating_tower_reactor].order = z
     data_reactor[vacuum_heating_tower_reactor].consumption = 86400 .. kW
     data_reactor[vacuum_heating_tower_reactor].heat_buffer.max_temperature = 2000
@@ -1103,11 +1103,11 @@ if mods[space_age_science_packs] then
     if mods[bobtech] then
         if settings.startup[setting_science_pack_nostalgia].value == false then
             data_technology[transport_science_pack].icons = nil
-            data_technology[transport_science_pack].icon = "__TIMSABA__/graphics/icons/bobs/technology/sasp-transport-science-pack-technology.png"
+            data_technology[transport_science_pack].icon = "__TIMSABA-graphics__/graphics/icons/bobs/technology/sasp-transport-science-pack-technology.png"
             data_technology[transport_science_pack].icon_size = 256
 
             data_technology[tech_alien_research].icons = nil
-            data_technology[tech_alien_research].icon = "__TIMSABA__/graphics/icons/bobs/technology/sasp-gold-science-pack-technology.png"
+            data_technology[tech_alien_research].icon = "__TIMSABA-graphics__/graphics/icons/bobs/technology/sasp-gold-science-pack-technology.png"
             data_technology[tech_alien_research].icon_size = 256
         end
     end
@@ -1115,11 +1115,11 @@ if mods[space_age_science_packs] then
     if mods[lignumis_mods] then
         if settings.startup[setting_science_pack_nostalgia].value == false then
             data_technology[wood_science_pack].icons = nil
-            data_technology[wood_science_pack].icon = "__TIMSABA__/graphics/icons/lignumis/technology/sasp-" .. wood_science_pack .. "-technology.png"
+            data_technology[wood_science_pack].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/technology/sasp-" .. wood_science_pack .. "-technology.png"
             data_technology[wood_science_pack].icon_size = 256
 
             data_technology[steam_science_pack].icons = nil
-            data_technology[steam_science_pack].icon = "__TIMSABA__/graphics/icons/lignumis/technology/sasp-" .. steam_science_pack .. "-technology.png"
+            data_technology[steam_science_pack].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/technology/sasp-" .. steam_science_pack .. "-technology.png"
             data_technology[steam_science_pack].icon_size = 256
         end
     end

@@ -6,7 +6,7 @@ if mods [vesta_mods] then
             type = item_group,
             name = ig_vesta,
             order = data_planet[planet_vesta].order,
-            icon = "__TIMSABA__/graphics/icons/vesta/vesta-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/vesta/vesta-planet.png",
             icon_size = 128
         }
     })

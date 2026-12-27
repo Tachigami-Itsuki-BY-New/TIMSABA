@@ -290,7 +290,7 @@ local underlay_name = "pipe-underlay"
 local function underlay_animation(filename)
     return
     {
-        filename = "__TIMSABA__/graphics/entity/fluid-centrifuge/" .. filename .. ".png",
+        filename = "__TIMSABA-graphics__/graphics/entity/fluid-centrifuge/" .. filename .. ".png",
         priority = extra_high,
         width = 256,
         height = 256,

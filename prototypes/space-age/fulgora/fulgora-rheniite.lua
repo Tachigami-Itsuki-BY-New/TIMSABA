@@ -1,4 +1,4 @@
-local graphics_rheniite = "__TIMSABA__/graphics/icons/space-age/fulgora/rheniite/"
+local graphics_rheniite = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/rheniite/"
 
 rheniite_ore = "rheniite-ore"
 rheniite_crushed = "rheniite-crushed"

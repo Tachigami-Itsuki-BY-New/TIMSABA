@@ -1,4 +1,4 @@
-local graphics_vanadium = "__TIMSABA__/graphics/icons/space-age/fulgora/vanadium/"
+local graphics_vanadium = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/vanadium/"
 
 -- GROUPS
 local is_vanadium = "is-vanadium"

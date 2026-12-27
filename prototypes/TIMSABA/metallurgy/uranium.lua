@@ -1,5 +1,5 @@
-local graphics_uranium = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/"
-local graphics_uranium_enrichment = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/enrichment/"
+local graphics_uranium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/uranium/"
+local graphics_uranium_enrichment = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/uranium/enrichment/"
 
 -- GROUPS
 is_uranium = "is-uranium"

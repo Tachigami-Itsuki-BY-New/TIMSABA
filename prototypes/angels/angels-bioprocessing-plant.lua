@@ -14,7 +14,7 @@ local gleba_tree_particle_effects =
 }
 
 local function gleba_tree_variation_progression_frames(name, suffix, progression_frames, width, height, x, y, shift, scale_multiplier, surface, flags)
-    local partial_path = "__TIMSABA__/graphics/entity/plant/" .. name .. "/" .. name .. "-" .. suffix
+    local partial_path = "__TIMSABA-graphics__/graphics/entity/plant/" .. name .. "/" .. name .. "-" .. suffix
     local filenames = {}
     for i = 1, progression_frames do
         filenames[i] = (i == 1 and partial_path or partial_path .. "-" .. i) .. ".png"
@@ -58,7 +58,7 @@ local function gleba_tree_variations(name, variation_count, per_row, scale_multi
         {
             trunk =
             {
-                filename = "__TIMSABA__/graphics/entity/plant/" .. name .. "/" .. name .. "-trunk.png",
+                filename = "__TIMSABA-graphics__/graphics/entity/plant/" .. name .. "/" .. name .. "-trunk.png",
                 flags = {"mipmap"},
                 surface = "gleba",
                 width = width,
@@ -79,7 +79,7 @@ local function gleba_tree_variations(name, variation_count, per_row, scale_multi
             {
                 pictures =
                 {
-                    filename = "__TIMSABA__/graphics/entity/plant/" .. name .. "/" .. name .. "-effect-map.png",
+                    filename = "__TIMSABA-graphics__/graphics/entity/plant/" .. name .. "/" .. name .. "-effect-map.png",
                     surface = surface,
                     width = width,
                     height = height,
@@ -102,7 +102,7 @@ local function gleba_tree_variations(name, variation_count, per_row, scale_multi
             branches_when_mined_manually = 15,
             branches_when_mined_automatically = 8
         }
-        table.insert(variation.shadow.filenames, "__TIMSABA__/graphics/entity/plant/" .. name .. "/" .. name .. "-shadow.png")
+        table.insert(variation.shadow.filenames, "__TIMSABA-graphics__/graphics/entity/plant/" .. name .. "/" .. name .. "-shadow.png")
         variation.shadow.frame_count = variation.shadow.frame_count + 1
 
         if crop_particle_2 then -- yumako
@@ -175,13 +175,13 @@ local function gleba_tree_growth_variations(name, variation_count, per_row, scal
         end
         local growth_variation =
         {
-            growth_warp = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-growth-warp.png", name, name)),
-            trunk_warp = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-trunk-warp.png", name, name)),
-            shadow_warp = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-shadow-warp.png", name, name)),
-            harvest_warp = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-harvest-warp.png", name, name)),
-            trunk_alpha = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-trunk-alpha.png", name, name)),
-            shadow_alpha = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-shadow-alpha.png", name, name)),
-            harvest_alpha = make_variation_sprite(string.format("__TIMSABA__/graphics/entity/plant/%s/%s-harvest-alpha.png", name, name)),
+            growth_warp = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-growth-warp.png", name, name)),
+            trunk_warp = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-trunk-warp.png", name, name)),
+            shadow_warp = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-shadow-warp.png", name, name)),
+            harvest_warp = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-harvest-warp.png", name, name)),
+            trunk_alpha = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-trunk-alpha.png", name, name)),
+            shadow_alpha = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-shadow-alpha.png", name, name)),
+            harvest_alpha = make_variation_sprite(string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-harvest-alpha.png", name, name)),
             progress_exponent = 1.0,
         }
         table.insert(growth_variations, growth_variation)
@@ -196,7 +196,7 @@ local function gleba_tree_growth_mounds(name, variation_count, scale_multiplier)
     for i = 1, variation_count do
         table.insert(growth_mounds,
         {
-            filename = string.format("__TIMSABA__/graphics/entity/plant/%s/%s-mound.png", name, name),
+            filename = string.format("__TIMSABA-graphics__/graphics/entity/plant/%s/%s-mound.png", name, name),
             x = 0,
             y = 0,
             width = 100,

@@ -2,7 +2,7 @@ if mods[paracelsin_mods] then
     planet_discovery_paracelsin = "planet-discovery-paracelsin"
 
     -- SPHALERITE
-    local graphics_sphalerite_tech = "__TIMSABA__/graphics/icons/paracelsin/technology/sphalerite-processing.png"
+    local graphics_sphalerite_tech = "__TIMSABA-graphics__/graphics/icons/paracelsin/technology/sphalerite-processing.png"
     tech_sphalerite_processing_1 = "sphalerite-processing-1"
     tech_sphalerite_processing_2 = "sphalerite-processing-2"
     tech_sphalerite_processing_3 = "sphalerite-processing-3"
@@ -123,7 +123,7 @@ if mods[paracelsin_mods] then
     })
 
     -- TETRAHEDRITE
-    local graphics_tetrahedrite_tech = "__TIMSABA__/graphics/icons/paracelsin/technology/tetrahedrite-processing.png"
+    local graphics_tetrahedrite_tech = "__TIMSABA-graphics__/graphics/icons/paracelsin/technology/tetrahedrite-processing.png"
     tech_tetrahedrite_processing_1 = "tetrahedrite-processing-1"
     tech_tetrahedrite_processing_2 = "tetrahedrite-processing-2"
     tech_tetrahedrite_processing_3 = "tetrahedrite-processing-3"

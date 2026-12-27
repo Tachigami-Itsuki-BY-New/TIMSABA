@@ -6,7 +6,7 @@ TIMSABA.functions.create_items
     {
         name = antimonite_asteroid_chunk,
         subgroup = is_space_environment_4,
-        icon = "__TIMSABA__/graphics/entity/asteroid/antimonite-asteroid-chunk.png",
+        icon = "__TIMSABA-graphics__/graphics/entity/asteroid/antimonite-asteroid-chunk.png",
         order = e,
         stack_size = 64,
         weight = 15625
@@ -14,7 +14,7 @@ TIMSABA.functions.create_items
     {
         name = germanite_asteroid_chunk,
         subgroup = is_space_environment_5,
-        icon = "__TIMSABA__/graphics/entity/asteroid/germanite-asteroid-chunk.png",
+        icon = "__TIMSABA-graphics__/graphics/entity/asteroid/germanite-asteroid-chunk.png",
         order = e,
         stack_size = 64,
         weight = 15625
@@ -148,12 +148,12 @@ data:extend({
         name = "antimonite-asteroid-particle-big",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-big.png",
             width = 36, height = 36, variation_count = 120, line_length = 12, scale = 0.5
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-big.png",
             width = 36, height = 36, variation_count = 120, line_length = 12, scale = 0.5, tint = {0, 0, 0, 0.5}, shift = {0.2, 0.2}
         }},
         life_time = 240, ended_in_water_trigger_effect = false
@@ -163,12 +163,12 @@ data:extend({
         name = "antimonite-asteroid-chunk-particle-medium",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-medium.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-medium.png",
             width = 22, height = 20, variation_count = 120, line_length = 12, scale = 0.8
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-medium.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-medium.png",
             width = 22, height = 20, variation_count = 120, line_length = 12, scale = 0.8, tint = {0, 0, 0, 0.5}, shift = {0.15, 0.15}
         }},
         life_time = 180, ended_in_water_trigger_effect = false
@@ -178,12 +178,12 @@ data:extend({
         name = "antimonite-asteroid-particle-small",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-small.png",
             width = 14, height = 16, variation_count = 120, line_length = 12, scale = 1
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-small.png",
             width = 14, height = 16, variation_count = 120, line_length = 12, scale = 1, tint = {0, 0, 0, 0.5}, shift = {0.1, 0.1}
         }},
         life_time = 120, ended_in_water_trigger_effect = false
@@ -193,12 +193,12 @@ data:extend({
         name = "antimonite-asteroid-particle-top-big",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-big.png",
             width = 82, height = 86, variation_count = 96, line_length = 16, scale = 0.5
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-big.png",
             width = 82, height = 86, variation_count = 96, line_length = 16, scale = 0.5, tint = {0, 0, 0, 0.5}, shift = {0.3, 0.3}
         }},
         life_time = 80, render_layer = "air-object", movement_modifier = 0.1, ended_in_water_trigger_effect = false
@@ -208,12 +208,12 @@ data:extend({
         name = "antimonite-asteroid-particle-top-small",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-small.png",
             width = 62, height = 56, variation_count = 96, line_length = 16, scale = 0.5
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/antimonite-asteroid-particle-top-small.png",
             width = 62, height = 56, variation_count = 96, line_length = 16, scale = 0.5, tint = {0, 0, 0, 0.5}, shift = {0.2, 0.2}
         }},
         life_time = 80, render_layer = "air-object", movement_modifier = 0.1, ended_in_water_trigger_effect = false
@@ -224,12 +224,12 @@ data:extend({
         name = "germanite-asteroid-particle-big",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-big.png",
             width = 36, height = 36, variation_count = 120, line_length = 12, scale = 0.5
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-big.png",
             width = 36, height = 36, variation_count = 120, line_length = 12, scale = 0.5, tint = {0, 0, 0, 0.5}, shift = {0.2, 0.2}
         }},
         life_time = 240, ended_in_water_trigger_effect = false
@@ -239,12 +239,12 @@ data:extend({
         name = "germanite-asteroid-chunk-particle-medium",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-medium.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-medium.png",
             width = 22, height = 20, variation_count = 120, line_length = 12, scale = 0.8
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-medium.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-medium.png",
             width = 22, height = 20, variation_count = 120, line_length = 12, scale = 0.8, tint = {0, 0, 0, 0.5}, shift = {0.15, 0.15}
         }},
         life_time = 180, ended_in_water_trigger_effect = false
@@ -254,12 +254,12 @@ data:extend({
         name = "germanite-asteroid-particle-small",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-small.png",
             width = 14, height = 16, variation_count = 120, line_length = 12, scale = 1
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-small.png",
             width = 14, height = 16, variation_count = 120, line_length = 12, scale = 1, tint = {0, 0, 0, 0.5}, shift = {0.1, 0.1}
         }},
         life_time = 120, ended_in_water_trigger_effect = false
@@ -269,12 +269,12 @@ data:extend({
         name = "germanite-asteroid-particle-top-big",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-big.png",
             width = 82, height = 86, variation_count = 96, line_length = 16, scale = 0.5
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-big.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-big.png",
             width = 82, height = 86, variation_count = 96, line_length = 16, scale = 0.5, tint = {0, 0, 0, 0.5}, shift = {0.3, 0.3}
         }},
         life_time = 80, render_layer = "air-object", movement_modifier = 0.1, ended_in_water_trigger_effect = false
@@ -284,12 +284,12 @@ data:extend({
         name = "germanite-asteroid-particle-top-small",
         pictures =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-small.png",
             width = 62, height = 56, variation_count = 96, line_length = 16, scale = 0.5
         }},
         shadows =
         {{
-            filename = "__TIMSABA__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-small.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/particles/asteroid-particle/germanite-asteroid-particle-top-small.png",
             width = 62, height = 56, variation_count = 96, line_length = 16, scale = 0.5, tint = {0, 0, 0, 0.5}, shift = {0.2, 0.2}
         }},
         life_time = 80, render_layer = "air-object", movement_modifier = 0.1, ended_in_water_trigger_effect = false
@@ -427,21 +427,21 @@ local function asteroid_variation(asteroid_type, suffix, scale, size)
     {
         color_texture =
         {
-            filename = "__TIMSABA__/graphics/entity/asteroid/" .. asteroid_type .. "/" .. asteroid_sizes[size] .. "/" .. "asteroid-" .. asteroid_type .. "-" .. asteroid_sizes[size] .. "-colour-" .. suffix .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/asteroid/" .. asteroid_type .. "/" .. asteroid_sizes[size] .. "/" .. "asteroid-" .. asteroid_type .. "-" .. asteroid_sizes[size] .. "-colour-" .. suffix .. ".png",
             size =  sizes_resolution[size][1],
             scale = scale
         },
         shadow_shift = {0.25 * size, 0.25 * size},
         normal_map =
         {
-            filename = "__TIMSABA__/graphics/entity/asteroid/" .. asteroid_type .. "/" .. asteroid_sizes[size].."/".."asteroid-" .. asteroid_type .. "-" .. asteroid_sizes[size] .. "-normal-" .. suffix .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/asteroid/" .. asteroid_type .. "/" .. asteroid_sizes[size].."/".."asteroid-" .. asteroid_type .. "-" .. asteroid_sizes[size] .. "-normal-" .. suffix .. ".png",
             premul_alpha = false,
             size = sizes_resolution[size][1],
             scale = scale
         },
         roughness_map =
         {
-            filename = "__TIMSABA__/graphics/entity/asteroid/" .. asteroid_type .. "/" .. asteroid_sizes[size] .. "/" .. "asteroid-" .. asteroid_type .. "-" .. asteroid_sizes[size] .. "-roughness-" .. suffix .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/asteroid/" .. asteroid_type .. "/" .. asteroid_sizes[size] .. "/" .. "asteroid-" .. asteroid_type .. "-" .. asteroid_sizes[size] .. "-roughness-" .. suffix .. ".png",
             premul_alpha = false,
             size = sizes_resolution[size][1],
             scale = scale
@@ -611,7 +611,7 @@ for asteroid_size, asteroid_size_name in pairs(asteroid_sizes) do
                 order = size_letters[asteroid_size_name],
                 overkill_fraction = asteroid_size_name ~= "chunk" and 0.01 or nil,
                 localised_description = {"entity-description." .. asteroid_type .. "-asteroid"},
-                icon = "__TIMSABA__/graphics/entity/asteroid/" .. asteroid_name .. ".png",
+                icon = "__TIMSABA-graphics__/graphics/entity/asteroid/" .. asteroid_name .. ".png",
                 icon_size = 64,
                 selection_box = asteroid_size_name ~= "chunk" and {{-selection_radius, -selection_radius}, {selection_radius, selection_radius}} or nil,
                 collision_box = asteroid_size_name ~= "chunk" and {{-collision_radius, -collision_radius}, {collision_radius, collision_radius}} or nil,

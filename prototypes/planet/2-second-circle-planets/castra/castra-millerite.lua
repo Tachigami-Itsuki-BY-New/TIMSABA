@@ -1,5 +1,5 @@
 if mods[castra_mods] then
-    local graphics_millerite = "__TIMSABA__/graphics/icons/castra/millerite/"
+    local graphics_millerite = "__TIMSABA-graphics__/graphics/icons/castra/millerite/"
 
     millerite_crushed = "millerite-crushed"
     millerite_chunks = "millerite-chunks"

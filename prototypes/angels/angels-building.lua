@@ -48,7 +48,7 @@ TIMSABA.functions.create_buildings
     {
         name = ore_leaching_plant_4,
         subgroup = is_ore_leaching_angels,
-        icons = TIMSABA.numeral_tier({icon = "__TIMSABA__/graphics/icons/angels/building/ore-leaching-plant-4.png", icon_size = 32}, 4, angelsmods.refining.number_tint),
+        icons = TIMSABA.numeral_tier({icon = "__TIMSABA-graphics__/graphics/icons/angels/building/ore-leaching-plant-4.png", icon_size = 32}, 4, angelsmods.refining.number_tint),
 
         ingredients =
         {

@@ -6,7 +6,7 @@ if mods[secretas_frozeta_mods] then
             type = item_group,
             name = ig_frozeta,
             order = data_planet[planet_frozeta].order,
-            icon = "__TIMSABA__/graphics/icons/frozeta/frozeta-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/frozeta/frozeta-planet.png",
             icon_size = 128
         }
     })

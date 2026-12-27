@@ -1,5 +1,5 @@
 if mods[corrundum_mods] then
-    local graphics_sperrylite = "__TIMSABA__/graphics/icons/corrundum/sperrylite-ore/"
+    local graphics_sperrylite = "__TIMSABA-graphics__/graphics/icons/corrundum/sperrylite-ore/"
 
     sperrylite_crushed = "sperrylite-crushed"
     sperrylite_chunks = "sperrylite-chunks"

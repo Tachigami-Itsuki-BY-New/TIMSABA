@@ -1,4 +1,4 @@
-local graphics_fulgora = "__TIMSABA__/graphics/icons/space-age/fulgora/"
+local graphics_fulgora = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/"
 
 -- AIR
 fulgora_air = "fulgora-air"

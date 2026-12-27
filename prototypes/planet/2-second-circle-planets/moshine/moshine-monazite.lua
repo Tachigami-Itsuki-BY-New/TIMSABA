@@ -1,5 +1,5 @@
 if mods[moshine_mods] then
-    local graphics_monazite = "__TIMSABA__/graphics/icons/moshine/monazite/"
+    local graphics_monazite = "__TIMSABA-graphics__/graphics/icons/moshine/monazite/"
 
     monazite_ore = "monazite-ore"
     monazite_crushed = "monazite-crushed"

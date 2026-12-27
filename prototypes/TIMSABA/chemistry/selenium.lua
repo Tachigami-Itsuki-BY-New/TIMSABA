@@ -1,4 +1,4 @@
-local graphics_selenium = "__TIMSABA__/graphics/icons/angels/petrochem/selenium/"
+local graphics_selenium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/selenium/"
 
 -- GROUPS
 is_selenium = "is-selenium"

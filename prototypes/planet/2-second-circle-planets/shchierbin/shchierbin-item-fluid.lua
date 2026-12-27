@@ -1,5 +1,5 @@
 if mods[shchierbin_mods] then
-    local graphics_vanadium = "__TIMSABA__/graphics/icons/shchierbin/vanadium/"
+    local graphics_vanadium = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadium/"
 
     -- VANADIUM ITEM
     vanadium_processed = "vanadium-processed"

@@ -64,7 +64,7 @@ data:extend
 })
 
 -- ANGELS METALLURGY CASTING
-local tech_graphics_alloys = "__TIMSABA__/graphics/icons/angels/metallurgy/alloys/technology/"
+local tech_graphics_alloys = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/alloys/technology/"
 tech_stainless_steel_smelting = "stainless-steel-smelting"
 tech_aluminium_lithium_smelting = "aluminium-lithium-smelting"
 data:extend

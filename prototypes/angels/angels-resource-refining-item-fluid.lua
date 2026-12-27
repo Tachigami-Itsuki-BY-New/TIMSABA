@@ -1,4 +1,4 @@
-local graphics_resource = "__TIMSABA__/graphics/icons/angels/resource/"
+local graphics_resource = "__TIMSABA-graphics__/graphics/icons/angels/resource/"
 -- ITEM
 purified_catalyst = "purified-catalyst"
 powdered_chlorine_bleach = "powdered-chlorine-bleach"

@@ -705,8 +705,8 @@ if mods[moshine_mods] then
     data_resource[fulgoran_data_source].minable.results[1].amount_max = 120
 
     local steam_geyser = "steam-geyser"
-    data_resource[steam_geyser].icon = "__TIMSABA__/graphics/icons/moshine/steam-geyser.png"
-    data_resource[steam_geyser].stages.layers[1].filename = "__TIMSABA__/graphics/icons/moshine/steam-geyser-entity.png"
+    data_resource[steam_geyser].icon = "__TIMSABA-graphics__/graphics/icons/moshine/steam-geyser.png"
+    data_resource[steam_geyser].stages.layers[1].filename = "__TIMSABA-graphics__/graphics/icons/moshine/steam-geyser-entity.png"
     data_resource[steam_geyser].order = g
     data_resource[steam_geyser].minable.results[1] = {type = fluid, name = steam, amount_min = 30, amount_max = 30, temperature = 915}
 end
@@ -986,8 +986,8 @@ end
 -- SHCHIERBIN
 if mods[shchierbin_mods] then
     local natural_gas_geyser = "natural-gas-geyser"
-    data_resource[natural_gas_geyser].icon = "__TIMSABA__/graphics/icons/shchierbin/natural-gas-geyser.png"
-    data_resource[natural_gas_geyser].stages.layers[1].filename = "__TIMSABA__/graphics/icons/shchierbin/natural-gas-geyser-entity.png"
+    data_resource[natural_gas_geyser].icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/natural-gas-geyser.png"
+    data_resource[natural_gas_geyser].stages.layers[1].filename = "__TIMSABA-graphics__/graphics/icons/shchierbin/natural-gas-geyser-entity.png"
     data_resource[natural_gas_geyser].minable.results[1].amount_min = 30
     data_resource[natural_gas_geyser].minable.results[1].amount_max = 30
 
@@ -1244,9 +1244,9 @@ if mods[lignumis_mods] then
 
     data_resource[wodginite_patch].localised_name = {"entity-name.wodginite-patch"}
     data_resource[wodginite_patch].subgroup = "mineable-fluids"
-    data_resource[wodginite_patch].icon = "__TIMSABA__/graphics/icons/lignumis/wodginite/wodginite-patch.png"
+    data_resource[wodginite_patch].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/wodginite/wodginite-patch.png"
     data_resource[wodginite_patch].minable.result = wodginite_ore
-    data_resource[wodginite_patch].stages.sheet.filename = "__TIMSABA__/graphics/icons/lignumis/wodginite/resource/wodginite-patch.png"
+    data_resource[wodginite_patch].stages.sheet.filename = "__TIMSABA-graphics__/graphics/icons/lignumis/wodginite/resource/wodginite-patch.png"
 end
 
 -- MODS

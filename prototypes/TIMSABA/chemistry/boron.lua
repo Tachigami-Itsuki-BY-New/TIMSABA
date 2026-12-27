@@ -1,4 +1,4 @@
-local graphics_boron = "__TIMSABA__/graphics/icons/angels/petrochem/boron/"
+local graphics_boron = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/boron/"
 
 -- GROUPS
 is_boron = "is-boron"

@@ -1,7 +1,7 @@
 planet_discovery_vulcanus = "planet-discovery-vulcanus"
 
 -- WOLFRAMITE
-local graphics_wolframite_tech = "__TIMSABA__/graphics/icons/space-age/vulcanus/technology/wolframite-processing.png"
+local graphics_wolframite_tech = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/technology/wolframite-processing.png"
 tech_wolframite_processing_1 = "wolframite-processing-1"
 tech_wolframite_processing_2 = "wolframite-processing-2"
 tech_wolframite_processing_3 = "wolframite-processing-3"
@@ -120,7 +120,7 @@ data:extend
 })
 
 -- SAMARSKITE
-local graphics_samarskite_tech = "__TIMSABA__/graphics/icons/space-age/vulcanus/technology/samarskite-processing.png"
+local graphics_samarskite_tech = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/technology/samarskite-processing.png"
 tech_samarskite_processing_1 = "samarskite-processing-1"
 tech_samarskite_processing_2 = "samarskite-processing-2"
 tech_samarskite_processing_3 = "samarskite-processing-3"
@@ -238,11 +238,11 @@ data:extend
 })
 
 -- NIOBIUM
-local graphics_niobium_smelting_tech = "__TIMSABA__/graphics/icons/space-age/vulcanus/technology/casting-niobium-technology.png"
+local graphics_niobium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/technology/casting-niobium-technology.png"
 tech_niobium_smelting_1 = "niobium-smelting-1"
 tech_niobium_smelting_2 = "niobium-smelting-2"
 tech_niobium_smelting_3 = "niobium-smelting-3"
-local graphics_vulcanus_tech = "__TIMSABA__/graphics/icons/space-age/vulcanus/technology/"
+local graphics_vulcanus_tech = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/technology/"
 tech_niobium_titanium_processing = "niobium-titanium-processing"
 tech_niobium_iron_processing = "niobium-iron-processing"
 tech_niobium_tungsten_molybdenum_processing = "niobium-tungsten-molybdenum-processing"
@@ -344,7 +344,7 @@ data:extend
     {
         type = technology,
         name = tech_niobium_titanium_processing,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/niobium/" .. niobium_titanium_plate .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/niobium/" .. niobium_titanium_plate .. ".png",
         --icon = graphics_vulcanus_tech .. tech_niobium_titanium_processing .. ".png",
         icon_size = 64,
         --icon_size = 256,
@@ -374,7 +374,7 @@ data:extend
     {
         type = technology,
         name = tech_niobium_iron_processing,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/niobium/" .. niobium_iron_plate .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/niobium/" .. niobium_iron_plate .. ".png",
         --icon = graphics_vulcanus_tech .. tech_niobium_iron_processing .. ".png",
         icon_size = 64,
         --icon_size = 256,
@@ -405,7 +405,7 @@ data:extend
     {
         type = technology,
         name = tech_niobium_tungsten_molybdenum_processing,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/niobium/" .. niobium_tungsten_molybdenum_plate .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/niobium/" .. niobium_tungsten_molybdenum_plate .. ".png",
         --icon = graphics_vulcanus_tech .. tech_niobium_tungsten_molybdenum_processing .. ".png",
         icon_size = 64,
         --icon_size = 256,

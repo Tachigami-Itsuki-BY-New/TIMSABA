@@ -1,4 +1,4 @@
-local graphics_vulcanus = "__TIMSABA__/graphics/icons/space-age/vulcanus/wolframite-ore/"
+local graphics_vulcanus = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/wolframite-ore/"
 
 wolframite_crushed = "wolframite-crushed"
 wolframite_chunks = "wolframite-chunks"

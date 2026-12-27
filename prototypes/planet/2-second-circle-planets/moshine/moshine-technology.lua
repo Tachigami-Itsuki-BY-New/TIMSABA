@@ -4,7 +4,7 @@ if mods[moshine_mods] then
     tech_machine_learning = "moshine-tech-data-processor"
 
     -- MONAZITE
-    local graphics_monazite_tech = "__TIMSABA__/graphics/icons/moshine/technology/monazite-processing.png"
+    local graphics_monazite_tech = "__TIMSABA-graphics__/graphics/icons/moshine/technology/monazite-processing.png"
     tech_monazite_processing_1 = "monazite-processing-1"
     tech_monazite_processing_2 = "monazite-processing-2"
     tech_monazite_processing_3 = "monazite-processing-3"
@@ -124,7 +124,7 @@ if mods[moshine_mods] then
     })
 
     -- AESCHYNITE
-    local graphics_aeschynite_tech = "__TIMSABA__/graphics/icons/moshine/technology/aeschynite-processing.png"
+    local graphics_aeschynite_tech = "__TIMSABA-graphics__/graphics/icons/moshine/technology/aeschynite-processing.png"
     tech_aeschynite_processing_1 = "aeschynite-processing-1"
     tech_aeschynite_processing_2 = "aeschynite-processing-2"
     tech_aeschynite_processing_3 = "aeschynite-processing-3"
@@ -244,7 +244,7 @@ if mods[moshine_mods] then
     })
 
     -- NEODYMIUM
-    local graphics_neodymium_smelting_tech = "__TIMSABA__/graphics/icons/moshine/neodymium/technology/smelting-neodymium-tech.png"
+    local graphics_neodymium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/moshine/neodymium/technology/smelting-neodymium-tech.png"
     tech_neodymium_smelting_1 = "neodymium-smelting-1"
     local tech_neodymium_smelting_2 = "neodymium-smelting-2"
     tech_neodymium_smelting_3 = "neodymium-smelting-3"

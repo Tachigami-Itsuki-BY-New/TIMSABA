@@ -1012,7 +1012,7 @@ if mods[pelagos_mods] then
 
     local tech_biodiesel = "pelagos-biodiesel"
     data_technology[tech_biodiesel].icons = nil
-    data_technology[tech_biodiesel].icon = "__TIMSABA__/graphics/icons/pelagos/technology/biodiesel-tech.png"
+    data_technology[tech_biodiesel].icon = "__TIMSABA-graphics__/graphics/icons/pelagos/technology/biodiesel-tech.png"
     data_technology[tech_biodiesel].icon_size = 256
     data_technology[tech_biodiesel].unit.ingredients =
     {

@@ -824,7 +824,7 @@ function TIMSABA.functions.create_resource(resource_parameters, autoplace_parame
         {
             sheet =
             {
-                filename = "__TIMSABA__/graphics/icons/angels/resource/ores/" .. resource_parameters.name .. ".png",
+                filename = "__TIMSABA-graphics__/graphics/icons/angels/resource/ores/" .. resource_parameters.name .. ".png",
                 priority = extra_high,
                 size = 128,
                 frame_count = 8,

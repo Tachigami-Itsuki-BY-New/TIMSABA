@@ -1,4 +1,4 @@
-local graphics_potassium = "__TIMSABA__/graphics/icons/angels/petrochem/potassium/"
+local graphics_potassium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/potassium/"
 
 -- GROUPS
 is_potassium = "is-potassium"

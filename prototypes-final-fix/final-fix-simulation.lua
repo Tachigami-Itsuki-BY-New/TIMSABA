@@ -12,4 +12,4 @@ end]]
 
 -- AQUILO
 
---main_menu_simulations.???.save = "__TIMSABA__/menu-simulations/menu-simulation-.zip"
+--main_menu_simulations.???.save = "__TIMSABA-graphics__/menu-simulations/menu-simulation-.zip"

@@ -49,7 +49,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
     {
         straight_vertical_single =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-vertical-single.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-vertical-single.png",
             priority = extra_high,
             width = 160,
             height = 160,
@@ -57,7 +57,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         straight_vertical =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-vertical.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-vertical.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -65,7 +65,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         straight_vertical_window =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-vertical-window.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-vertical-window.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -73,7 +73,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         straight_horizontal_window =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-horizontal-window.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-horizontal-window.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -81,7 +81,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         straight_horizontal =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-horizontal.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-straight-horizontal.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -89,7 +89,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         corner_up_right =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-up-right.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-up-right.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -97,7 +97,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         corner_up_left =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-up-left.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-up-left.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -105,7 +105,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         corner_down_right =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-down-right.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-down-right.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -113,7 +113,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         corner_down_left =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-down-left.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-corner-down-left.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -121,7 +121,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         t_up =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-up.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-up.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -129,7 +129,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         t_down =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-down.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-down.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -137,7 +137,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         t_right =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-right.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-right.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -145,7 +145,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         t_left =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-left.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-t-left.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -153,7 +153,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         cross =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cross.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cross.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -161,7 +161,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         ending_up =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-up.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-up.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -169,7 +169,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         ending_down =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-down.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-down.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -177,7 +177,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         ending_right =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-right.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-right.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -185,7 +185,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         ending_left =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-left.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-ending-left.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -193,7 +193,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         horizontal_window_background =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-horizontal-window-background.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-horizontal-window-background.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -201,7 +201,7 @@ function Public.TIMSABA_pipepictures(pipe_type)
         },
         vertical_window_background =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-vertical-window-background.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-vertical-window-background.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -436,7 +436,7 @@ function Public.TIMSABA_pipetogroundpictures(pipe_type)
     {
         north =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-up.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-up.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -444,7 +444,7 @@ function Public.TIMSABA_pipetogroundpictures(pipe_type)
         },
         south =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-down.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-down.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -452,7 +452,7 @@ function Public.TIMSABA_pipetogroundpictures(pipe_type)
         },
         east =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-right.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-right.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -460,7 +460,7 @@ function Public.TIMSABA_pipetogroundpictures(pipe_type)
         },
         west =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-left.png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe-to-ground/pipe-to-ground-left.png",
             priority = extra_high,
             width = 128,
             height = 128,
@@ -477,7 +477,7 @@ function Public.TIMSABA_pipecoverspictures(pipe_type)
             layers =
             {
                 {
-                    filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-north.png",
+                    filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-north.png",
                     priority = extra_high,
                     width = 128,
                     height = 128,
@@ -498,7 +498,7 @@ function Public.TIMSABA_pipecoverspictures(pipe_type)
             layers =
             {
                 {
-                    filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-east.png",
+                    filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-east.png",
                     priority = extra_high,
                     width = 128,
                     height = 128,
@@ -519,7 +519,7 @@ function Public.TIMSABA_pipecoverspictures(pipe_type)
             layers =
             {
                 {
-                    filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-south.png",
+                    filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-south.png",
                     priority = extra_high,
                     width = 128,
                     height = 128,
@@ -540,7 +540,7 @@ function Public.TIMSABA_pipecoverspictures(pipe_type)
             layers =
             {
                 {
-                    filename = "__TIMSABA__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-west.png",
+                    filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. pipe_type .. "/pipe/pipe-cover-west.png",
                     priority = extra_high,
                     width = 128,
                     height = 128,

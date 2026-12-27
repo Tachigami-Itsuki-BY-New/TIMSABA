@@ -1,6 +1,6 @@
 if mods[lignumis_mods] then
     -- WODGINITE
-    local graphics_wodginite_tech = "__TIMSABA__/graphics/icons/lignumis/technology/wodginite-processing.png"
+    local graphics_wodginite_tech = "__TIMSABA-graphics__/graphics/icons/lignumis/technology/wodginite-processing.png"
     tech_wodginite_processing_1 = "wodginite-processing-1"
     tech_wodginite_processing_2 = "wodginite-processing-2"
     tech_wodginite_processing_3 = "wodginite-processing-3"
@@ -116,7 +116,7 @@ if mods[lignumis_mods] then
     })
 
     -- TANTALUM
-    local graphics_tantalum_smelting_tech = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/casting-tantalum-technology.png"
+    local graphics_tantalum_smelting_tech = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/technology/casting-tantalum-technology.png"
     tech_tantalum_smelting_1 = "tantalum-smelting-1"
     tech_tantalum_smelting_2 = "tantalum-smelting-2"
     tech_tantalum_smelting_3 = "tantalum-smelting-3"
@@ -212,8 +212,8 @@ if mods[lignumis_mods] then
         {
             type = technology,
             name = tech_tantalum_tungsten_processing,
-            icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/tantalum-tungsten-plate.png",
-            --icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/tantalum-tungsten-processing.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/tantalum-tungsten-plate.png",
+            --icon = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/technology/tantalum-tungsten-processing.png",
             icon_size = 64,
             --icon_size = 256,
             prerequisites = {tech_tantalum_smelting_1, tech_tungsten_smelting_3, tech_powder_metallurgy_6},
@@ -242,8 +242,8 @@ if mods[lignumis_mods] then
         {
             type = technology,
             name = tech_tantalum_molybdenum_rhenium_processing,
-            icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/tantalum-molybdenum-rhenium-plate.png",
-            --icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/tantalum-molybdenum-rhenium-processing.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/tantalum-molybdenum-rhenium-plate.png",
+            --icon = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/technology/tantalum-molybdenum-rhenium-processing.png",
             icon_size = 64,
             --icon_size = 256,
             prerequisites = {tech_tantalum_smelting_1, tech_molybdenum_smelting_2, tech_rhenium_smelting_2, tech_powder_metallurgy_6},
@@ -271,8 +271,8 @@ if mods[lignumis_mods] then
         {
             type = technology,
             name = tech_tantalum_niobium_processing,
-            icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/tantalum-niobium-plate.png",
-            --icon = "__TIMSABA__/graphics/icons/lignumis/tantalum/technology/tantalum-niobium-processing.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/tantalum-niobium-plate.png",
+            --icon = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/technology/tantalum-niobium-processing.png",
             icon_size = 64,
             --icon_size = 256,
             prerequisites = {tech_tantalum_smelting_1, tech_niobium_smelting_1, tech_powder_metallurgy_6},

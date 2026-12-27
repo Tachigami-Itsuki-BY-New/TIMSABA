@@ -2,7 +2,7 @@ if mods[corrundum_mods] then
     planet_discovery_corrundum = "planet-discovery-corrundum"
 
     -- CHALCOPYRITE
-    local graphics_chalcopyrite_tech = "__TIMSABA__/graphics/icons/corrundum/technology/chalcopyrite-processing.png"
+    local graphics_chalcopyrite_tech = "__TIMSABA-graphics__/graphics/icons/corrundum/technology/chalcopyrite-processing.png"
     tech_chalcopyrite_processing_1 = "timsaba-chalcopyrite-processing-1"
     tech_chalcopyrite_processing_2 = "timsaba-chalcopyrite-processing-2"
     tech_chalcopyrite_processing_3 = "timsaba-chalcopyrite-processing-3"
@@ -123,7 +123,7 @@ if mods[corrundum_mods] then
     })
 
     -- SPERRYLITE
-    local graphics_sperrylite_tech = "__TIMSABA__/graphics/icons/corrundum/technology/sperrylite-processing.png"
+    local graphics_sperrylite_tech = "__TIMSABA-graphics__/graphics/icons/corrundum/technology/sperrylite-processing.png"
     tech_sperrylite_processing_1 = "sperrylite-processing-1"
     tech_sperrylite_processing_2 = "sperrylite-processing-2"
     tech_sperrylite_processing_3 = "sperrylite-processing-3"

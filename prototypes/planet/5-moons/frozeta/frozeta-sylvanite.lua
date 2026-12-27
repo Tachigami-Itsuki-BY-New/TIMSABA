@@ -1,5 +1,5 @@
 if mods[secretas_frozeta_mods] then
-    local graphics_sylvanite = "__TIMSABA__/graphics/icons/frozeta/sylvanite/"
+    local graphics_sylvanite = "__TIMSABA-graphics__/graphics/icons/frozeta/sylvanite/"
 
     sylvanite_ore = "sylvanite-ore"
     sylvanite_crushed = "sylvanite-crushed"

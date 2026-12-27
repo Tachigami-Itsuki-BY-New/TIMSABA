@@ -5,7 +5,7 @@ data:extend
         type = item_group,
         name = ig_gleba,
         order = data_planet[planet_gleba].order,
-        icon = "__TIMSABA__/graphics/icons/space-age/gleba/gleba-planet.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/gleba/gleba-planet.png",
         icon_size = 128,
     }
 })

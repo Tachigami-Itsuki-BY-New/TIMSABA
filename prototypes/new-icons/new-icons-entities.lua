@@ -6,14 +6,14 @@ local TIMSABA_pipetoground_disabled_visualizaton = require("lib.pipes").TIMSABA_
 
 -- MULUNA
 if mods[muluna_mods] then
-    data_pipe[aluminium_pipe].icons = {{icon = "__TIMSABA__/graphics/icons/muluna/".. aluminium_pipe .. ".png", icon_size = 64}}
+    data_pipe[aluminium_pipe].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/muluna/".. aluminium_pipe .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(3, aluminium_pipe, pipe)
 
     data_pipe[aluminium_pipe].pictures = TIMSABA_pipepictures("aluminium")
     local corpse_name_aluminium_pipe = data_pipe[aluminium_pipe].corpse
     data_corpse[corpse_name_aluminium_pipe].animation = make_rotated_animation_variations_from_sheet(2,
     {
-        filename = "__TIMSABA__/graphics/entity/pipes/aluminium/" .. pipe .. "/remnants/pipe-remnants.png",
+        filename = "__TIMSABA-graphics__/graphics/entity/pipes/aluminium/" .. pipe .. "/remnants/pipe-remnants.png",
         width = 122,
         height = 120,
         line_length = 1,
@@ -22,7 +22,7 @@ if mods[muluna_mods] then
         scale = 0.5
     })
 
-    data_pipe_to_ground[aluminium_pipe_to_ground].icons = {{icon = "__TIMSABA__/graphics/icons/muluna/".. aluminium_pipe_to_ground .. ".png", icon_size = 64}}
+    data_pipe_to_ground[aluminium_pipe_to_ground].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/muluna/".. aluminium_pipe_to_ground .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(3, aluminium_pipe_to_ground, pipe_to_ground)
 
     data_pipe_to_ground[aluminium_pipe_to_ground].fluid_box.pipe_covers = TIMSABA_pipecoverspictures("aluminium")
@@ -32,7 +32,7 @@ if mods[muluna_mods] then
     local corpse_name_aluminium_pipe_to_ground = data_pipe_to_ground[aluminium_pipe_to_ground].corpse
     data_corpse[corpse_name_aluminium_pipe_to_ground].animation =
     {
-        filename = "__TIMSABA__/graphics/entity/pipes/aluminium/" .. pipe_to_ground .. "/remnants/pipe-to-ground-remnants.png",
+        filename = "__TIMSABA-graphics__/graphics/entity/pipes/aluminium/" .. pipe_to_ground .. "/remnants/pipe-to-ground-remnants.png",
         width = 90,
         height = 80,
         line_length = 1,
@@ -44,13 +44,13 @@ end
 
 -- PARACELSIN
 if mods[paracelsin_mods] then
-    data_pipe[galvanized_pipe].icons = {{icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_pipe .. ".png", icon_size = 64}}
+    data_pipe[galvanized_pipe].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_pipe .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(6, galvanized_pipe, pipe)
 
     data_pipe[galvanized_pipe].pictures = TIMSABA_pipepictures("galvanized")
     data_pipe[galvanized_pipe].corpse = galvanized_pipe .. _remnants
 
-    data_pipe_to_ground[galvanized_pipe_to_ground].icons = {{icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_pipe_to_ground .. ".png", icon_size = 64}}
+    data_pipe_to_ground[galvanized_pipe_to_ground].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_pipe_to_ground .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(6, galvanized_pipe_to_ground, pipe_to_ground)
 
     data_pipe_to_ground[galvanized_pipe_to_ground].fluid_box.pipe_covers = TIMSABA_pipecoverspictures("galvanized")
@@ -59,19 +59,19 @@ if mods[paracelsin_mods] then
     data_pipe_to_ground[galvanized_pipe_to_ground].disabled_visualization = TIMSABA_pipetoground_disabled_visualizaton()
     data_pipe_to_ground[galvanized_pipe_to_ground].corpse = galvanized_pipe_to_ground .. _remnants
 
-    data_storage_tank[galvanized_storage_tank].icons = {{icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_storage_tank .. ".png", icon_size = 64}}
+    data_storage_tank[galvanized_storage_tank].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_storage_tank .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(6, galvanized_storage_tank, storage_tank)
 
-    data_storage_tank[galvanized_storage_tank].pictures.picture.sheets[1].filename = "__TIMSABA__/graphics/entity/storage-tank/galvanized/storage-tank.png"
+    data_storage_tank[galvanized_storage_tank].pictures.picture.sheets[1].filename = "__TIMSABA-graphics__/graphics/entity/storage-tank/galvanized/storage-tank.png"
     data_storage_tank[galvanized_storage_tank].corpse = galvanized_storage_tank .. _remnants
 
-    data_pump[galvanized_pump].icons = {{icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_pump .. ".png", icon_size = 64}}
+    data_pump[galvanized_pump].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_pump .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(6, galvanized_pump, pump)
 
-    data_pump[galvanized_pump].animations.north.filename = "__TIMSABA__/graphics/entity/" .. pump .. "/galvanized/pump-north.png"
-    data_pump[galvanized_pump].animations.east.filename = "__TIMSABA__/graphics/entity/" .. pump .. "/galvanized/pump-east.png"
-    data_pump[galvanized_pump].animations.south.filename = "__TIMSABA__/graphics/entity/" .. pump .. "/galvanized/pump-south.png"
-    data_pump[galvanized_pump].animations.west.filename = "__TIMSABA__/graphics/entity/" .. pump .. "/galvanized/pump-west.png"
+    data_pump[galvanized_pump].animations.north.filename = "__TIMSABA-graphics__/graphics/entity/" .. pump .. "/galvanized/pump-north.png"
+    data_pump[galvanized_pump].animations.east.filename = "__TIMSABA-graphics__/graphics/entity/" .. pump .. "/galvanized/pump-east.png"
+    data_pump[galvanized_pump].animations.south.filename = "__TIMSABA-graphics__/graphics/entity/" .. pump .. "/galvanized/pump-south.png"
+    data_pump[galvanized_pump].animations.west.filename = "__TIMSABA-graphics__/graphics/entity/" .. pump .. "/galvanized/pump-west.png"
     data_pump[galvanized_pump].corpse = galvanized_pump .. _remnants
 
     local TIMSABA_connector_graphics = table.deepcopy(data_pump[pump_1].fluid_wagon_connector_graphics)
@@ -84,7 +84,7 @@ if mods[paracelsin_mods] then
                 if value.filename and type(value.filename) == "string" then
                     if string.find(value.filename, "__base__/graphics/entity/pump/connector/") then
                         if not string.find(key, "shadow") and not string.find(value.filename, "shadow") then
-                            value.filename = string.gsub(value.filename, "__base__/graphics/entity/pump/connector/", "__TIMSABA__/graphics/entity/pump/galvanized/connector/")
+                            value.filename = string.gsub(value.filename, "__base__/graphics/entity/pump/connector/", "__TIMSABA-graphics__/graphics/entity/pump/galvanized/connector/")
                         end
                     end
                 else

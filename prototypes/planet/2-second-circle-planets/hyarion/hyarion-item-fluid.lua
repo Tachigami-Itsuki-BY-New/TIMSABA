@@ -1,5 +1,5 @@
 if mods[hyarion_mods] then
-    local graphics_hyarion = "__TIMSABA__/graphics/icons/hyarion/"
+    local graphics_hyarion = "__TIMSABA-graphics__/graphics/icons/hyarion/"
 
     hyarion_air = "hyarion-air"
     TIMSABA.functions.create_fluids

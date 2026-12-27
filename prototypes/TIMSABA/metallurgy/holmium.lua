@@ -1,4 +1,4 @@
-local graphics_holmium = "__TIMSABA__/graphics/icons/space-age/fulgora/holmium/"
+local graphics_holmium = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/holmium/"
 local graphics_smelting = "__angelssmeltinggraphics__/graphics/icons/"
 
 -- GROUPS

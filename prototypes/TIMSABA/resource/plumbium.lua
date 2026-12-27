@@ -1,4 +1,4 @@
-local graphics_plumbium = "__TIMSABA__/graphics/icons/angels/resource/plumbium/"
+local graphics_plumbium = "__TIMSABA-graphics__/graphics/icons/angels/resource/plumbium/"
 
 -- Plumbium / Pb + Mn + Ni + Zn + Co + W
 

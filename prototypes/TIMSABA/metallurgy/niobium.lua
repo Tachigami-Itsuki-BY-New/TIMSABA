@@ -1,4 +1,4 @@
-local graphics_niobium = "__TIMSABA__/graphics/icons/space-age/vulcanus/niobium/"
+local graphics_niobium = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/niobium/"
 
 -- GROUPS
 local is_niobium = "is-niobium"
@@ -213,7 +213,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "NH[font=default-tiny-bold]4[/font]F[font=default-tiny-bold](aq)[/font]"} or nil,
         name = ammonium_fluoride_solution,
         subgroup = is_nitrogen_fluids,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/ammonium-fluoride-solution.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/ammonium-fluoride-solution.png",
         order = v,
         base_color = TIMSABA.functions.fluid_color("NH4FWp"),
         flow_color = TIMSABA.functions.flow_color("NH4FWp")
@@ -223,7 +223,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "N[font=default-tiny-bold]2[/font]"} or nil,
         name = nitrogen_liquid,
         subgroup = is_aquilo_air,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/nitrogen-liquid.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/nitrogen-liquid.png",
         order = e,
         base_color = TIMSABA.functions.fluid_color("NNN"),
         flow_color = TIMSABA.functions.flow_color("NNN"),

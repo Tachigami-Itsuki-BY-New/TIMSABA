@@ -1,4 +1,4 @@
-local graphics_stannium = "__TIMSABA__/graphics/icons/angels/resource/stannium/"
+local graphics_stannium = "__TIMSABA-graphics__/graphics/icons/angels/resource/stannium/"
 
 -- Stannium / Sn + Mg + Al + Ag + U + Th
 

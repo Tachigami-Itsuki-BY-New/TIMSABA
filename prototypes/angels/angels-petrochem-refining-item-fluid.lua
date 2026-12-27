@@ -1,4 +1,4 @@
-local graphics_petrochem_basics = "__TIMSABA__/graphics/icons/angels/petrochem/basics/"
+local graphics_petrochem_basics = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/basics/"
 -- BASIC PETROCHEN FLUIDS
 tritium_gas = "tritium-gas"
 argon_gas = "argon-gas"
@@ -167,7 +167,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(carbonic_acid)
 
-local graphics_petrochem_nitrogen = "__TIMSABA__/graphics/icons/angels/petrochem/nitrogen/"
+local graphics_petrochem_nitrogen = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/nitrogen/"
 -- NITROGEN ITEM
 local is_nitrogen = "angels-petrochem-nitrogen"
 ammonium_sulfate = "ammonium-sulfate"
@@ -429,7 +429,7 @@ TIMSABA.functions.create_fluids
 TIMSABA.barreling.add_gas(hydrogen_fluoride_liquefied)
 TIMSABA.barreling.add_gas(oxygen_fluoride_gas)
 
-local graphics_petrochem_sodium = "__TIMSABA__/graphics/icons/angels/petrochem/sodium/"
+local graphics_petrochem_sodium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/sodium/"
 -- SODIUM ITEM
 sodium_peroxide = "sodium-peroxide"
 sodium_oxide = "sodium-oxide"
@@ -601,7 +601,7 @@ TIMSABA.barreling.add_dangerous_fluid(sodium_cyanide_solution)
 TIMSABA.barreling.add_dangerous_fluid(sodium_iodide_solution)
 TIMSABA.barreling.add_dangerous_fluid(sodium_lauryl_sulfate_solution)
 
-local graphics_petrochem_sulfur = "__TIMSABA__/graphics/icons/angels/petrochem/sulfur/"
+local graphics_petrochem_sulfur = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/sulfur/"
 -- SULFUR ITEM
 peroxydisulfuric_acid = "peroxydisulfuric-acid"
 TIMSABA.functions.create_items
@@ -653,7 +653,7 @@ TIMSABA.barreling.add_gas(sulfur_trioxide_gas)
 TIMSABA.barreling.add_dangerous_fluid(sulfur_dichloride_liquid)
 TIMSABA.barreling.add_dangerous_fluid(thionyl_chloride_liquid)
 
-local graphics_petrochem_chlorine = "__TIMSABA__/graphics/icons/angels/petrochem/chlorine/"
+local graphics_petrochem_chlorine = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/chlorine/"
 -- CHLORINE FLUID
 phosgene_gas = "phosgene-gas"
 chlorine_oxide_I_gas = "chlorine-oxide-I-gas"
@@ -725,7 +725,7 @@ TIMSABA.barreling.add_gas(chloroethane_gas)
 TIMSABA.barreling.add_dangerous_fluid(chlorobutane_liquid)
 TIMSABA.barreling.add_dangerous_fluid(chlorosulfonic_acid)
 
-local graphics_petrochem_calcium = "__TIMSABA__/graphics/icons/angels/petrochem/calcium/"
+local graphics_petrochem_calcium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/calcium/"
 -- CALCIUM ITEM
 calcium = "timsaba-calcium"
 calcium_oxide = "calcium-oxide"
@@ -834,7 +834,7 @@ TIMSABA.barreling.add_dangerous_fluid(calcium_chloride_solution)
 TIMSABA.barreling.add_dangerous_fluid(calcium_hydroxide_solution)
 TIMSABA.barreling.add_dangerous_fluid(calcium_hypochlorite_solution)
 
-local graphics_petrochem_lithium = "__TIMSABA__/graphics/icons/angels/petrochem/lithium/"
+local graphics_petrochem_lithium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/lithium/"
 -- LITHIUM ITEM
 lithium_hydride = "lithium-hydride"
 lithium_hydroxide = "lithium-hydroxide"
@@ -988,7 +988,7 @@ TIMSABA.barreling.add_gas(hydrogen_cyanide_gas)
 TIMSABA.barreling.add_dangerous_fluid(hydrocyanic_acid)
 TIMSABA.barreling.add_dangerous_fluid(ionic_liquid)
 
-local graphics_petrochem_carbons = "__TIMSABA__/graphics/icons/angels/petrochem/carbons/"
+local graphics_petrochem_carbons = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/carbons/"
 -- METHANE FLUID
 dimethyl_carbonate = "dimethyl-carbonate-liquid"
 TIMSABA.functions.create_fluids
@@ -1206,7 +1206,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]21[/font]H[font=default-tiny-bold]24[/font]O[font=default-tiny-bold]4[/font]"} or nil,
         name = epoxy_resin_liquid,
         subgroup = is_resin,
-        icon = "__TIMSABA__/graphics/icons/angels/petrochem/solids/epoxy-resine-liquid.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/solids/epoxy-resine-liquid.png",
         order = c,
         base_color = {r = 0.812, g = 0.686, b = 0.635, a = 1.000},
         flow_color = {r = 0.812, g = 0.686, b = 0.635, a = 0.500}
@@ -1222,7 +1222,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]6[/font]Cl[font=default-tiny-bold]2[/font]O"} or nil,
         name = glycerol_dichlorohydrin,
         subgroup = is_explosives,
-        icon = "__TIMSABA__/graphics/icons/angels/petrochem/explosives/glycerol-dichlorohydrin-liquid.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/explosives/glycerol-dichlorohydrin-liquid.png",
         order = b,
         base_color = TIMSABA.functions.fluid_color("C3H6Cl2O"),
         flow_color = TIMSABA.functions.flow_color("C3H6Cl2O")
@@ -1230,7 +1230,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(glycerol_dichlorohydrin)
 
-local graphics_petrochem_catalyst = "__TIMSABA__/graphics/icons/angels/petrochem/catalyst/"
+local graphics_petrochem_catalyst = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/catalyst/"
 -- CATALYST
 zeolite = "zeolite"
 active_acidic_zeolite = "active-acidic-zeolite"

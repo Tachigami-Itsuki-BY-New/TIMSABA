@@ -13,7 +13,7 @@ if mods[tellus_mods] then
 
             local simulations = require("prototypes.factoriopedia-simulations")
 
-            local graphics_tellus = "__TIMSABA__/graphics/icons/tellus/"
+            local graphics_tellus = "__TIMSABA-graphics__/graphics/icons/tellus/"
 
             local function make_pipes(color, order, simulation)
                 return
@@ -199,7 +199,7 @@ if mods[tellus_mods] then
                 }
             }
 
-            local graphics_stone_path = "__TIMSABA__/graphics/terrain/stone-path/"
+            local graphics_stone_path = "__TIMSABA-graphics__/graphics/terrain/stone-path/"
 
             local function make_stone_path(color, order, color_code)
                 return
@@ -310,7 +310,7 @@ if mods[tellus_mods] then
 
             local concrete_vehicle_speed_modifier = 0.8
 
-            local graphics_concrete = "__TIMSABA__/graphics/terrain/concrete/"
+            local graphics_concrete = "__TIMSABA-graphics__/graphics/terrain/concrete/"
 
             local function make_concrete(color, order, color_code)
                 return
@@ -433,7 +433,7 @@ if mods[tellus_mods] then
 
             local tile_graphics = require("__base__/prototypes/tile/tile-graphics")
 
-            local graphics_hazard = "__TIMSABA__/graphics/terrain/hazard/"
+            local graphics_hazard = "__TIMSABA-graphics__/graphics/terrain/hazard/"
 
             local function make_hazard_concrete(color, order, color_code)
                 return
@@ -522,7 +522,7 @@ if mods[tellus_mods] then
 
             local concrete_vehicle_speed_modifier = 0.8
 
-            local graphics_hazard = "__TIMSABA__/graphics/terrain/hazard/"
+            local graphics_hazard = "__TIMSABA-graphics__/graphics/terrain/hazard/"
 
             local function make_reinforced_hazard_concrete(color, order, color_code)
                 return
@@ -606,9 +606,9 @@ if mods[tellus_mods] then
             local hit_effects = require("__base__.prototypes.entity.hit-effects")
             local sounds = require("__base__.prototypes.entity.sounds")
 
-            local graphics_tellus = "__TIMSABA__/graphics/icons/tellus/"
+            local graphics_tellus = "__TIMSABA-graphics__/graphics/icons/tellus/"
 
-            local graphics_wall = "__TIMSABA__/graphics/entity/wall/"
+            local graphics_wall = "__TIMSABA-graphics__/graphics/entity/wall/"
 
             local function make_wall(color, order)
                 return
@@ -1038,7 +1038,7 @@ if mods[tellus_mods] then
             color_name = name:match("planetaris%-([^%-]+)%-concrete%-brick")
         end
 
-        local graphics_tutorial_grid = "__TIMSABA__/graphics/terrain/tutorial-grid/"
+        local graphics_tutorial_grid = "__TIMSABA-graphics__/graphics/terrain/tutorial-grid/"
 
         grid.variants.main[1].picture = graphics_tutorial_grid .. color_name .. "/tutorial-grid1.png"
         grid.variants.main[2].picture = graphics_tutorial_grid .. color_name .. "/tutorial-grid2.png"

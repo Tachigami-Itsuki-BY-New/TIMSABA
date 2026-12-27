@@ -43,9 +43,9 @@ if mods[space_age_science_packs] then
                 gold_science_pack_bob
             }
             for _, pack in pairs(list_bob_tech) do
-                data_item[pack].icon = "__TIMSABA__/graphics/icons/bobs/sasp-" .. pack .. ".png"
+                data_item[pack].icon = "__TIMSABA-graphics__/graphics/icons/bobs/sasp-" .. pack .. ".png"
                 data_item[pack].icons = nil
-                data_recipe[pack].icon = "__TIMSABA__/graphics/icons/bobs/sasp-" .. pack .. ".png"
+                data_recipe[pack].icon = "__TIMSABA-graphics__/graphics/icons/bobs/sasp-" .. pack .. ".png"
                 data_recipe[pack].icons = nil
             end
         end
@@ -59,7 +59,7 @@ if mods[space_age_science_packs] then
                 steam_science_pack
             }
             for _, pack in pairs(list_bob_tech) do
-                data_item[pack].icon = "__TIMSABA__/graphics/icons/lignumis/sasp-" .. pack .. ".png"
+                data_item[pack].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/sasp-" .. pack .. ".png"
                 data_item[pack].icons = nil
             end
         end

@@ -1,6 +1,6 @@
 if mods[corrundum_mods] then
     if not mods[vesta_mods] then
-        local graphics_iridium = "__TIMSABA__/graphics/icons/vesta/iridium/"
+        local graphics_iridium = "__TIMSABA-graphics__/graphics/icons/vesta/iridium/"
         iridium_ore = "iridium-ore"
         TIMSABA.functions.create_items
         ({
@@ -26,7 +26,7 @@ if mods[corrundum_mods] then
         {
             name = corrundum_air,
             subgroup = is_corrundum_air,
-            icon = "__TIMSABA__/graphics/icons/corrundum/corrundum-air.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/corrundum/corrundum-air.png",
             order = a,
             base_color = {r = 114 / 255, g = 114 / 255, b = 088 / 255},
             flow_color = {r = 125 / 255, g = 125 / 255, b = 100 / 255}

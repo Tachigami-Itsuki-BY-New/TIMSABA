@@ -5,7 +5,7 @@ data:extend
         type = item_group,
         name = ig_vulcanus,
         order = data_planet[planet_vulcanus].order,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/vulcanus-planet.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/vulcanus-planet.png",
         icon_size = 128,
     }
 })

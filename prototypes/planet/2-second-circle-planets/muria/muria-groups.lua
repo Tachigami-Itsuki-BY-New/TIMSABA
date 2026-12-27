@@ -6,7 +6,7 @@ if mods[muria_mods] then
             type = item_group,
             name = ig_muria,
             order = data_planet[planet_muria].order,
-            icon = "__TIMSABA__/graphics/icons/muria/muria-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/muria/muria-planet.png",
             icon_size = 128
         }
     })

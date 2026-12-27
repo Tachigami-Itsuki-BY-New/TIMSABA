@@ -3,7 +3,7 @@ if mods[shchierbin_mods] then
     tech_calcium_processing = "calcium-processing"
 
     -- VANADINITE
-    local graphics_vanadinite_tech = "__TIMSABA__/graphics/icons/shchierbin/technology/vanadinite-processing.png"
+    local graphics_vanadinite_tech = "__TIMSABA-graphics__/graphics/icons/shchierbin/technology/vanadinite-processing.png"
     tech_vanadinite_processing_1 = "vanadinite-processing-1"
     tech_vanadinite_processing_2 = "vanadinite-processing-2"
     tech_vanadinite_processing_3 = "vanadinite-processing-3"
@@ -122,7 +122,7 @@ if mods[shchierbin_mods] then
         }
     })
 
-    local graphics_vanadium_smelting_tech = "__TIMSABA__/graphics/icons/shchierbin/vanadium/technology/smelting-vanadium-tech.png"
+    local graphics_vanadium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadium/technology/smelting-vanadium-tech.png"
     tech_vanadium_smelting_1 = "vanadium-smelting-1"
     tech_vanadium_smelting_2 = "vanadium-smelting-2"
     tech_vanadium_smelting_3 = "vanadium-smelting-3"
@@ -217,8 +217,8 @@ if mods[shchierbin_mods] then
         {
             type = technology,
             name = tech_titanium_aluminium_vanadium_processing,
-            icon = "__TIMSABA__/graphics/icons/shchierbin/vanadium/titanium-aluminium-vanadium-plate.png",
-            --icon = "__TIMSABA__/graphics/icons/shchierbin/vanadium/technology/titanium-aluminium-vanadium-processing.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadium/titanium-aluminium-vanadium-plate.png",
+            --icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadium/technology/titanium-aluminium-vanadium-processing.png",
             icon_size = 64,
             --icon_size = 256,
             prerequisites = {tech_vanadium_smelting_1, vanadium_science_pack, tech_vulcanus_metallurgic},

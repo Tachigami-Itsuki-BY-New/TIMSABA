@@ -53,7 +53,7 @@ data:extend
         remove_on_tile_placement = false,
         animation = make_rotated_animation_variations_from_sheet(2,
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/nitinol/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/nitinol/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
             width = 122,
             height = 120,
             line_length = 1,
@@ -79,7 +79,7 @@ data:extend
         remove_on_tile_placement = false,
         animation =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/nitinol/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/nitinol/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
             width = 90,
             height = 80,
             line_length = 1,
@@ -91,7 +91,7 @@ data:extend
     {
         type = corpse,
         name = molybdenum_rhenium_pipe .. _remnants,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe .. ".png",
         flags = {flag_placeable_neutral, flag_not_on_map},
         hidden_in_factoriopedia = true,
         subgroup = is_energy_pipe_distribution_remnants,
@@ -105,7 +105,7 @@ data:extend
         remove_on_tile_placement = false,
         animation = make_rotated_animation_variations_from_sheet(2,
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/molybdenum-rhenium/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/molybdenum-rhenium/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
             width = 122,
             height = 120,
             line_length = 1,
@@ -117,7 +117,7 @@ data:extend
     {
         type = corpse,
         name = molybdenum_rhenium_pipe_to_ground .. _remnants,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe_to_ground .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe_to_ground .. ".png",
         flags = {flag_placeable_neutral, flag_not_on_map},
         hidden_in_factoriopedia = true,
         subgroup = is_energy_pipe_distribution_remnants,
@@ -131,7 +131,7 @@ data:extend
         remove_on_tile_placement = false,
         animation =
         {
-            filename = "__TIMSABA__/graphics/entity/pipes/molybdenum-rhenium/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
+            filename = "__TIMSABA-graphics__/graphics/entity/pipes/molybdenum-rhenium/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
             width = 90,
             height = 80,
             line_length = 1,
@@ -153,7 +153,7 @@ if mods[tellus_mods] then
                     {
                         type = corpse,
                         name = color .. "-" .. pipe .. _remnants,
-                        icon = "__TIMSABA__/graphics/icons/tellus/" .. color .. "-" .. pipe .. ".png",
+                        icon = "__TIMSABA-graphics__/graphics/icons/tellus/" .. color .. "-" .. pipe .. ".png",
                         flags = {flag_placeable_neutral, flag_not_on_map},
                         hidden_in_factoriopedia = true,
                         subgroup = is_energy_pipe_distribution_remnants,
@@ -167,7 +167,7 @@ if mods[tellus_mods] then
                         remove_on_tile_placement = false,
                         animation = make_rotated_animation_variations_from_sheet(2,
                         {
-                            filename = "__TIMSABA__/graphics/entity/pipes/" .. color .. "/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
+                            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. color .. "/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
                             width = 122,
                             height = 120,
                             line_length = 1,
@@ -179,7 +179,7 @@ if mods[tellus_mods] then
                     {
                         type = corpse,
                         name = color .. "-" .. pipe_to_ground .. _remnants,
-                        icon = "__TIMSABA__/graphics/icons/tellus/" .. color .. "-" .. pipe_to_ground .. ".png",
+                        icon = "__TIMSABA-graphics__/graphics/icons/tellus/" .. color .. "-" .. pipe_to_ground .. ".png",
                         flags = {flag_placeable_neutral, flag_not_on_map},
                         hidden_in_factoriopedia = true,
                         subgroup = is_energy_pipe_distribution_remnants,
@@ -193,7 +193,7 @@ if mods[tellus_mods] then
                         remove_on_tile_placement = false,
                         animation =
                         {
-                            filename = "__TIMSABA__/graphics/entity/pipes/" .. color .. "/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
+                            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. color .. "/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
                             width = 90,
                             height = 80,
                             line_length = 1,
@@ -228,7 +228,7 @@ if mods[tellus_mods] then
                         remove_on_tile_placement = false,
                         animation = make_rotated_animation_variations_from_sheet(2,
                         {
-                            filename = "__TIMSABA__/graphics/entity/pipes/" .. color .. "/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
+                            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. color .. "/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
                             width = 122,
                             height = 120,
                             line_length = 1,
@@ -254,7 +254,7 @@ if mods[tellus_mods] then
                         remove_on_tile_placement = false,
                         animation =
                         {
-                            filename = "__TIMSABA__/graphics/entity/pipes/" .. color .. "/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
+                            filename = "__TIMSABA-graphics__/graphics/entity/pipes/" .. color .. "/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
                             width = 90,
                             height = 80,
                             line_length = 1,
@@ -282,7 +282,7 @@ if mods[paracelsin_mods] then
         {
             type = corpse,
             name = galvanized_pipe .. _remnants,
-            icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_pipe .. ".png",
+            icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_pipe .. ".png",
             flags = {flag_placeable_neutral, flag_not_on_map},
             hidden_in_factoriopedia = true,
             subgroup = is_energy_pipe_distribution_remnants,
@@ -296,7 +296,7 @@ if mods[paracelsin_mods] then
             remove_on_tile_placement = false,
             animation = make_rotated_animation_variations_from_sheet(2,
             {
-                filename = "__TIMSABA__/graphics/entity/pipes/galvanized/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
+                filename = "__TIMSABA-graphics__/graphics/entity/pipes/galvanized/" .. pipe .. "/" .. remnants .. "/" .. pipe .. _remnants .. ".png",
                 width = 122,
                 height = 120,
                 line_length = 1,
@@ -308,7 +308,7 @@ if mods[paracelsin_mods] then
         {
             type = corpse,
             name = galvanized_pipe_to_ground .. _remnants,
-            icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_pipe_to_ground .. ".png",
+            icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_pipe_to_ground .. ".png",
             flags = {flag_placeable_neutral, flag_not_on_map},
             hidden_in_factoriopedia = true,
             subgroup = is_energy_pipe_distribution_remnants,
@@ -322,7 +322,7 @@ if mods[paracelsin_mods] then
             remove_on_tile_placement = false,
             animation =
             {
-                filename = "__TIMSABA__/graphics/entity/pipes/galvanized/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
+                filename = "__TIMSABA-graphics__/graphics/entity/pipes/galvanized/" .. pipe_to_ground .. "/" .. remnants .. "/" .. pipe_to_ground .. _remnants .. ".png",
                 width = 90,
                 height = 80,
                 line_length = 1,
@@ -334,7 +334,7 @@ if mods[paracelsin_mods] then
         {
             type = corpse,
             name = galvanized_storage_tank .. _remnants,
-            icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_storage_tank .. ".png",
+            icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_storage_tank .. ".png",
             flags = {flag_placeable_neutral, "building-direction-8-way", flag_not_on_map},
             hidden_in_factoriopedia = true,
             subgroup = "storage-remnants",
@@ -349,7 +349,7 @@ if mods[paracelsin_mods] then
             remove_on_tile_placement = false,
             animation = make_rotated_animation_variations_from_sheet(1,
             {
-                filename = "__TIMSABA__/graphics/entity/" .. storage_tank .. "/galvanized/" .. remnants .. "/" .. storage_tank .. _remnants .. ".png",
+                filename = "__TIMSABA-graphics__/graphics/entity/" .. storage_tank .. "/galvanized/" .. remnants .. "/" .. storage_tank .. _remnants .. ".png",
                 line_length = 1,
                 width = 426,
                 height = 282,
@@ -361,7 +361,7 @@ if mods[paracelsin_mods] then
         {
             type = corpse,
             name = galvanized_pump .. _remnants,
-            icon = "__TIMSABA__/graphics/icons/paracelsin/" .. galvanized_pump .. ".png",
+            icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/" .. galvanized_pump .. ".png",
             flags = {flag_placeable_neutral, flag_not_on_map},
             hidden_in_factoriopedia = true,
             subgroup = is_energy_pipe_distribution_remnants,
@@ -376,7 +376,7 @@ if mods[paracelsin_mods] then
             remove_on_tile_placement = false,
             animation = make_rotated_animation_variations_from_sheet (1,
             {
-                filename = "__TIMSABA__/graphics/entity/" .. pump .. "/galvanized/" .. remnants .. "/" .. pump .. _remnants .. ".png",
+                filename = "__TIMSABA-graphics__/graphics/entity/" .. pump .. "/galvanized/" .. remnants .. "/" .. pump .. _remnants .. ".png",
                 line_length = 1,
                 width = 188,
                 height = 186,

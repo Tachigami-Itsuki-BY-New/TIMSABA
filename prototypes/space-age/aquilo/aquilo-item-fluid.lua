@@ -1,4 +1,4 @@
-local graphics_aquilo = "__TIMSABA__/graphics/icons/space-age/aquilo/"
+local graphics_aquilo = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/"
 
 -- AQUILO AIR
 aquilo_air = "aquilo-air"

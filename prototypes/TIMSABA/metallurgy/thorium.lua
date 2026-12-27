@@ -1,4 +1,4 @@
-local graphics_thorium = "__TIMSABA__/graphics/icons/angels/metallurgy/thorium/"
+local graphics_thorium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/thorium/"
 
 -- GROUPS
 is_thorium = "is-thorium"

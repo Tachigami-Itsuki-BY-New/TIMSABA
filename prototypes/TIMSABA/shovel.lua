@@ -4,7 +4,7 @@ data:extend
     {
         type = "selection-tool",
         name = shovel,
-        icon = "__TIMSABA__/graphics/icons/shovel.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/shovel.png",
         icon_size = 64,
         flags = {"not-stackable", "hide-from-bonus-gui"},
         subgroup = tool,

@@ -413,7 +413,7 @@ data_technology[planet_discovery_vulcanus].unit.ingredients =
     {space_science_pack, 1}
 }
 
-data_technology[tungsten_carbide].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png"
+data_technology[tungsten_carbide].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png"
 data_technology[tungsten_carbide].icon_size = 64
 data_technology[tungsten_carbide].prerequisites = {tech_wolframite_processing_1}
 data_technology[tungsten_carbide].effects =

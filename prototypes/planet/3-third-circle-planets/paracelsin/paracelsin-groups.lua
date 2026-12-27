@@ -6,7 +6,7 @@ if mods[paracelsin_mods] then
             type = item_group,
             name = ig_paracelsin,
             order = data_planet[planet_paracelsin].order,
-            icon = "__TIMSABA__/graphics/icons/paracelsin/paracelsin-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/paracelsin/paracelsin-planet.png",
             icon_size = 128,
         }
     })

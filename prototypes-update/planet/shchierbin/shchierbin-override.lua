@@ -316,7 +316,7 @@ if mods[shchierbin_mods] then
     data_technology[vanadium_science_pack].prerequisites = {tech_natural_gas_processing, tech_chlorine_processing, tech_vanadium_smelting_1}
 
     data_technology[vanadium_steel_plate].icon = "__shchierbin__/graphics/item/vanadium-steel-plate.png"
-    --data_technology[vanadium_steel_plate].icon = "__TIMSABA__/graphics/icons/shchierbin/vanadium/technology/vanadium-steel-processing.png"
+    --data_technology[vanadium_steel_plate].icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadium/technology/vanadium-steel-processing.png"
     data_technology[vanadium_steel_plate].icon_size = 64
     table.insert(data_technology[vanadium_steel_plate].prerequisites, tech_vulcanus_metallurgic)
     data_technology[vanadium_steel_plate].effects =
