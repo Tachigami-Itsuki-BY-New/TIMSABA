@@ -1811,7 +1811,6 @@ data_fluid[methane_angels].subgroup = is_methane
 data_fluid[methane_angels].order = a
 TIMSABA.barreling.add_gas(methane_angels)
 
-data_fluid[methanol_angels].localised_name = {"fluid-name.methanol-liquid"}
 data_fluid[methanol_angels].localised_description = show_formula and {chemical_formula, "CH[font=default-tiny-bold]4[/font]O"} or nil
 data_fluid[methanol_angels].subgroup = is_methane
 data_fluid[methanol_angels].order = b
@@ -1831,7 +1830,7 @@ data_recipe[methanol_angels].crafting_machine_tint = TIMSABA.functions.get_recip
 
 data_recipe[steam_cracking_methane].subgroup = is_methane
 data_recipe[steam_cracking_methane].icons = THREE_R_I(methane_angels, methanol_angels, hydrogen_angels)
-data_recipe[steam_cracking_methane].order = b_a
+data_recipe[steam_cracking_methane].order = b_b
 data_recipe[steam_cracking_methane].energy_required = 8 -- CH₄(g) + H₂O(g) -H₂O(g)-> CH₄O(l) + H₂(g)
 data_recipe[steam_cracking_methane].ingredients =
 {
@@ -1912,7 +1911,7 @@ data_recipe[propene_angels].crafting_machine_tint = TIMSABA.functions.get_recipe
 
 data_recipe[catalyst_steam_cracking_naphtha].subgroup = is_ethane
 data_recipe[catalyst_steam_cracking_naphtha].icons = THREE_R_I(naphtha_angels, propene_angels, ethane_angels, number_1)
-data_recipe[catalyst_steam_cracking_naphtha].order = c_a
+data_recipe[catalyst_steam_cracking_naphtha].order = c_b
 data_recipe[catalyst_steam_cracking_naphtha].energy_required = 8 -- C₈H₁₈(l) -H₂O(g)/cat-> 2C₃H₆(g) + C₂H₆(g)
 data_recipe[catalyst_steam_cracking_naphtha].ingredients =
 {
@@ -2298,7 +2297,6 @@ data_recipe[toluene_angels].results =
     {type = fluid, name = hydrogen_angels, amount = 720}
 }
 
-data_recipe[toluene_from_benzene].localised_name = {"fluid-name." .. toluene_angels}
 data_recipe[toluene_from_benzene].subgroup = is_explosives
 data_recipe[toluene_from_benzene].icons = TWO_D_I(benzene_angels, chloromethane_angels, toluene_angels, hydrogen_chloride_angels, number_1)
 data_recipe[toluene_from_benzene].order = e_b

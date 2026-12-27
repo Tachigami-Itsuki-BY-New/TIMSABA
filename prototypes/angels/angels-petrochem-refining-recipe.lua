@@ -2500,7 +2500,7 @@ naphtha_catalyst_2 = "naphtha-catalyst-2"
 TIMSABA.functions.create_recipes
 ({
     {
-        localised_name = {"recipe-name." .. steam_cracking_gas_residual},
+        localised_name = {"fluid-name." .. synthesis_angels},
         name = steam_cracking_gas_residual_2,
         categories = {chemistry},
         subgroup = is_synthesis_gas,
@@ -2756,7 +2756,7 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4O", "CO", "HHH"})
     },
     {
-        localised_name = {"fluid-name." .. formaldehyde_angels},
+        localised_name = {"recipe-name." .. formaldehyde_angels},
         name = formaldehyde_gas_2,
         categories = {chemistry},
         subgroup = is_methane,
@@ -2897,7 +2897,7 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6", "C2H2", "HHH"})
     },
     {
-        localised_name = {"fluid-name." .. propene_angels},
+        localised_name = {"recipe-name." .. propene_angels},
         name = propene_gas_2,
         categories = {chemistry},
         subgroup = is_ethane,
@@ -2926,7 +2926,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_steam_cracking},
         subgroup = is_ethane,
         icons = THREE_R_I(naphtha_angels, propene_angels, ethane_angels, number_2),
-        order = c_a .. "-" .. a,
+        order = c_b .. "-" .. a,
         energy_required = 8, -- C₈H₁₈(l) -H₂O(g)/cat-> 2C₃H₆(g) + C₂H₆(g)
         ingredients =
         {
@@ -3026,10 +3026,11 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C3H4O3", "C2H4O", "CO2"})
     },
     {
+        localised_name = {"fluid-name." .. ethylene_carbonate_liquid},
         name = ethylene_carbonate_liquid_2,
         categories = {chemistry},
         subgroup = is_ethane,
-        icons = THREE_I(ethylene_oxide_gas, carbon_dioxide_angels, ethylene_carbonate_liquid, number_1),
+        icons = THREE_I(ethylene_oxide_gas, carbon_dioxide_angels, ethylene_carbonate_liquid, number_2),
         order = f_a,
         -- C₂H₄O(g) + CO₂(g) -cat-> C₃H₄O₃(l)
         ingredients =
@@ -3218,7 +3219,7 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H8", "C4H10", nil, "HHH"})
     },
     {
-        localised_name = {"fluid-name." .. ethylbenzene_angels},
+        localised_name = {"recipe-name." .. ethylbenzene_angels},
         name = ethylbenzene_liquid_2,
         categories = {chemistry},
         subgroup = is_butane,

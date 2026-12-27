@@ -790,8 +790,14 @@ data_technology[tech_deuterium_power].effects =
 }
 
 -- COMBAT
+data_technology[nitroglycerin_bob .. _processing].prerequisites = {tech_explosives_2, tech_nitrogen_processing_2}
+
 data_technology[cordite .. _processing].prerequisites = {nitroglycerin_bob .. _processing, tech_advanced_chemistry_3}
 table.insert(data_technology[cordite .. _processing].unit.ingredients, {chemical_science_pack, 1})
+
+table.insert(data_technology[bullet .. "s"].unit.ingredients, {chemical_science_pack, 1})
+
+table.insert(data_technology["bob-" .. shotgun_shell .. "s"].unit.ingredients, {chemical_science_pack, 1})
 
 data_technology[tech_military_3].prerequisites = {chemical_science_pack, military_science_pack, tech_gunmetal_smelting_1, "flammables", tech_glass_smelting_1, tech_brass_processing, tech_aluminium_smelting_1}
 
