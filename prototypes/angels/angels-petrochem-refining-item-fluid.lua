@@ -1361,8 +1361,13 @@ s_steel_catalyst_carrier = "s-steel-catalyst-carrier"
 s_steel_catalyst_iron = "s-steel-catalyst-iron"
 s_steel_catalyst_nickel = "s-steel-catalyst-nickel"
 s_steel_catalyst_silver = "s-steel-catalyst-silver"
-s_steel_catalyst_platinum = "s-steel-catalyst-platinum"
 s_steel_catalyst_zeolite = "s-steel-catalyst-zeolite"
+s_steel_catalyst_Fe_K_Cu = "s-steel-catalyst-Fe-K-Cu"
+s_steel_catalyst_Cu_Zn_Al = "s-steel-catalyst-Cu-Zn-Al"
+s_steel_catalyst_Sn_zeolite = "s-steel-catalyst-Sn-zeolite"
+s_steel_catalyst_Ni_zeolite = "s-steel-catalyst-Ni-zeolite"
+s_steel_catalyst_Zn_zeolite = "s-steel-catalyst-Zn-zeolite"
+s_steel_catalyst_K_Al = "s-steel-catalyst-K-Al"
 TIMSABA.functions.create_items
 ({
     {
@@ -1394,16 +1399,104 @@ TIMSABA.functions.create_items
         order = h
     },
     {
-        name = s_steel_catalyst_platinum,
+        name = s_steel_catalyst_zeolite,
         subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_zeolite .. ".png",
+        icon_size = 32,
+        order = i
+    },
+    {
+        name = s_steel_catalyst_Fe_K_Cu,
+        subgroup = is_buildings_oil_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
+        icon_size = 32,
+        order = j
+    },
+    {
+        name = s_steel_catalyst_Cu_Zn_Al,
+        subgroup = is_buildings_oil_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
+        icon_size = 32,
+        order = k
+    },
+    {
+        name = s_steel_catalyst_Sn_zeolite,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Sn_zeolite .. ".png",
+        icon_size = 32,
+        order = l
+    },
+    {
+        name = s_steel_catalyst_Ni_zeolite,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Ni_zeolite .. ".png",
+        icon_size = 32,
+        order = m
+    },
+    {
+        name = s_steel_catalyst_Zn_zeolite,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Zn_zeolite .. ".png",
+        icon_size = 32,
+        order = n
+    },
+    {
+        name = s_steel_catalyst_K_Al,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
+        icon_size = 32,
+        order = o
+    }
+})
+
+-- Part 2
+s_steel_catalyst_Fe_zeolite = "s-steel-catalyst-Fe-zeolite"
+s_steel_catalyst_Cu_Al = "s-steel-catalyst-Cu-Al"
+s_steel_catalyst_Au_C = "s-steel-catalyst-Au-C"
+s_steel_catalyst_Co_Ni = "s-steel-catalyst-Co-Ni"
+s_steel_catalyst_platinum = "s-steel-catalyst-platinum"
+s_steel_catalyst_Mo_Re_zeolite = "s-steel-catalyst-Mo-Re-zeolite"
+TIMSABA.functions.create_items
+({
+    {
+        name = s_steel_catalyst_Fe_zeolite,
+        subgroup = is_buildings_advanced_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_zeolite .. ".png",
+        icon_size = 32,
+        order = e
+    },
+    {
+        name = s_steel_catalyst_Cu_Al,
+        subgroup = is_buildings_advanced_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Al .. ".png",
+        icon_size = 32,
+        order = f
+    },
+    {
+        name = s_steel_catalyst_Au_C,
+        subgroup = is_buildings_advanced_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Au_C .. ".png",
+        icon_size = 32,
+        order = g
+    },
+    {
+        name = s_steel_catalyst_Co_Ni,
+        subgroup = is_buildings_advanced_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Co_Ni .. ".png",
+        icon_size = 32,
+        order = h
+    },
+    {
+        name = s_steel_catalyst_platinum,
+        subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_platinum .. ".png",
         icon_size = 32,
         order = i
     },
     {
-        name = s_steel_catalyst_zeolite,
-        subgroup = is_buildings_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_zeolite .. ".png",
+        name = s_steel_catalyst_Mo_Re_zeolite,
+        subgroup = is_buildings_advanced_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Mo_Re_zeolite .. ".png",
         icon_size = 32,
         order = j
     }
@@ -1422,101 +1515,3 @@ if mods[vesta_mods] then
         }
     })
 end
-
--- Part 2
-s_steel_catalyst_Fe_zeolite = "s-steel-catalyst-Fe-zeolite"
-s_steel_catalyst_Cu_Al = "s-steel-catalyst-Cu-Al"
-s_steel_catalyst_Sn_zeolite = "s-steel-catalyst-Sn-zeolite"
-s_steel_catalyst_Ni_zeolite = "s-steel-catalyst-Ni-zeolite"
-s_steel_catalyst_Zn_zeolite = "s-steel-catalyst-Zn-zeolite"
-s_steel_catalyst_Au_C = "s-steel-catalyst-Au-C"
-s_steel_catalyst_Co_Ni = "s-steel-catalyst-Co-Ni"
-s_steel_catalyst_K_Al = "s-steel-catalyst-K-Al"
-TIMSABA.functions.create_items
-({
-    {
-        name = s_steel_catalyst_Fe_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_zeolite .. ".png",
-        icon_size = 32,
-        order = e
-    },
-    {
-        name = s_steel_catalyst_Cu_Al,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Al .. ".png",
-        icon_size = 32,
-        order = f
-    },
-    {
-        name = s_steel_catalyst_Sn_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Sn_zeolite .. ".png",
-        icon_size = 32,
-        order = g
-    },
-    {
-        name = s_steel_catalyst_Ni_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Ni_zeolite .. ".png",
-        icon_size = 32,
-        order = h
-    },
-    {
-        name = s_steel_catalyst_Zn_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Zn_zeolite .. ".png",
-        icon_size = 32,
-        order = i
-    },
-    {
-        name = s_steel_catalyst_Au_C,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Au_C .. ".png",
-        icon_size = 32,
-        order = j
-    },
-    {
-        name = s_steel_catalyst_Co_Ni,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Co_Ni .. ".png",
-        icon_size = 32,
-        order = k
-    },
-    {
-        name = s_steel_catalyst_K_Al,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
-        icon_size = 32,
-        order = l
-    }
-})
-
--- Part 3
-s_steel_catalyst_Fe_K_Cu = "s-steel-catalyst-Fe-K-Cu"
-s_steel_catalyst_Cu_Zn_Al = "s-steel-catalyst-Cu-Zn-Al"
-s_steel_catalyst_Mo_Re_zeolite = "s-steel-catalyst-Mo-Re-zeolite"
-TIMSABA.functions.create_items
-({
-    {
-        name = s_steel_catalyst_Fe_K_Cu,
-        subgroup = is_buildings_oil_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
-        icon_size = 32,
-        order = e
-    },
-    {
-        name = s_steel_catalyst_Cu_Zn_Al,
-        subgroup = is_buildings_oil_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
-        icon_size = 32,
-        order = f
-    },
-    {
-        name = s_steel_catalyst_Mo_Re_zeolite,
-        subgroup = is_buildings_oil_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Mo_Re_zeolite .. ".png",
-        icon_size = 32,
-        order = g
-    }
-})
