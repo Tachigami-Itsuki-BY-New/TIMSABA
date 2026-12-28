@@ -1087,6 +1087,7 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = rocket_fuel}
     }
 
+    data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
     data_technology[rocket_silo].prerequisites = {rocket_fuel, tech_heat_shield, tech_robots_4, tech_advanced_material_processing_4, tech_multi_purpose_furnace_2, tech_aluminium_lithium_smelting, tech_copper_tungsten_processing}
 
     data_technology[tech_space_platform_thruster].prerequisites = {rocket_silo}

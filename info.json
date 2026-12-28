@@ -46,6 +46,7 @@
         "reskins-bobs",
         "reskins-assets-bobs",
         "reskins-angels",
+        "reskins-assets-angels",
         "reskins-compatibility",
 
         "+ PlanetsLib = 2.5.4",
