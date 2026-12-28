@@ -3462,7 +3462,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_plastic,
         icons = TWO_I(methyl_methacrylate, liquid_plastic_angels),
         order = a_d,
-        energy_required = 64, -- C₅H₈O₂(l) -C₈H₁₂N₄(s)-> жидкий пластик
+        energy_required = 32, -- C₅H₈O₂(l) -C₈H₁₂N₄(s)-> жидкий пластик
         ingredients =
         {
             {type = fluid, name = methyl_methacrylate, amount = 960},
