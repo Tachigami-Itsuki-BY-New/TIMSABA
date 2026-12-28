@@ -129,7 +129,7 @@ data:extend
             {type = item, name = advanced_processing_unit, amount = 512},
             {type = item, name = stainless_steel_plate, amount = 512},
             {type = item, name = uranium_238_plate, amount = 512},
-            {type = item, name = molybdenum_rhenium_plate, amount = 512},
+            {type = item, name = molybdenum_rhenium_pipe, amount = 512},
             {type = item, name = carbon_concrete_brick, amount = 1024}
         },
         results = {{type = item, name = heavy_water_reactor, amount = 1}},
@@ -255,11 +255,11 @@ data:extend
         energy_required = 32,
         ingredients =
         {
-            {type = item, name = advanced_processing_unit, amount = 256},
-            {type = item, name = stainless_steel_plate, amount = 512},
-            {type = item, name = uranium_238_plate, amount = 512},
-            {type = item, name = molybdenum_rhenium_plate, amount = 512},
-            {type = item, name = carbon_concrete_brick, amount = 512}
+            {type = item, name = advanced_processing_unit, amount = 64},
+            {type = item, name = stainless_steel_plate, amount = 64},
+            {type = item, name = uranium_238_plate, amount = 64},
+            {type = item, name = molybdenum_rhenium_pipe, amount = 64},
+            {type = item, name = carbon_concrete_brick, amount = 128}
         },
         results = {{type = item, name = heavy_water_generator, amount = 1}},
         main_product = heavy_water_generator
