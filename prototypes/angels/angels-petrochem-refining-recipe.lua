@@ -101,7 +101,7 @@ TIMSABA.functions.create_recipes
         ingredients =
         {
             {type = fluid, name = hydrogen_angels, amount = 240},
-            {type = fluid, name = fluoroketone_cold, amount = 240}
+            {type = fluid, name = fluoroketone, amount = 240}
         },
         results =
         {
@@ -120,7 +120,7 @@ TIMSABA.functions.create_recipes
         ingredients =
         {
             {type = fluid, name = oxygen_angels, amount = 240},
-            {type = fluid, name = fluoroketone_cold, amount = 240}
+            {type = fluid, name = fluoroketone, amount = 240}
         },
         results =
         {
@@ -1024,7 +1024,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = hydrogen_fluoride_liquefied, amount = 60},
-            {type = fluid, name = coolant_used, amount = 30, temperature = 300} -- 60
+            {type = fluid, name = coolant_hot, amount = 30, temperature = 300} -- 60
         },
         main_product = hydrogen_fluoride_liquefied
     }

@@ -1,11 +1,6 @@
 data_item[wooden_chest].stack_size = 32
 data_item[wooden_chest].weight = 31250
-if mods[muluna_mods] then
-    if not mods[lignumis_mods] then
-        data_recipe[wooden_chest].categories = {crafting}
-    end
-    table.insert(data_recipe[wooden_chest].categories, advanced_wood_processing)
-end
+data_recipe[wooden_chest].categories = {crafting}
 if mods[lignumis_mods] then
     data_recipe[wooden_chest].ingredients[1].name = lumber
     data_recipe[wooden_chest].ingredients[1].amount = 8
@@ -523,12 +518,7 @@ for _, BUILD in pairs(entities) do
         end
     end
 end
-if mods[lignumis_mods] then
-    table.insert(data_recipe[T0_inserter].categories, lignumis_wood_processing)
-    if mods[muluna_mods] then
-        table.insert(data_recipe[T0_inserter].categories, advanced_wood_processing)
-    end
-end
+data_recipe[T0_inserter].categories = {crafting}
 data_inserter[T0_inserter].energy_per_rotation = (450/2.6/2) .. kJ -- rotation_speed
 data_inserter[T0_inserter].energy_per_movement = ((450/2.6/2) * 1.75) .. kJ -- extension_speed
 data_inserter[T0_inserter].energy_source.fuel_categories = {base_fuel, advanced_fuel}
@@ -800,9 +790,7 @@ end
 
 data_item[small_electric_pole].stack_size = 64
 data_item[small_electric_pole].weight = 15625
-if mods[muluna_mods] then
-    table.insert(data_recipe[small_electric_pole].categories, advanced_wood_processing)
-end
+data_recipe[small_electric_pole].categories = {crafting}
 data_recipe[small_electric_pole].ingredients[1].amount = 2
 data_electric_pole[small_electric_pole].maximum_wire_distance = 10.5
 data_electric_pole[small_electric_pole].supply_area_distance = 3.5

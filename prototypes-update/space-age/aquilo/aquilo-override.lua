@@ -5,15 +5,14 @@ data_fluid[fluorine].subgroup = is_aquilo_fluorine
 data_fluid[fluorine].order = a
 TIMSABA.barreling.add_gas(fluorine)
 
+data_fluid[fluoroketone].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]6[/font]F[font=default-tiny-bold]12[/font]O"} or nil
+data_fluid[fluoroketone].subgroup = is_aquilo_fluorine
+data_fluid[fluoroketone].order = h
+TIMSABA.barreling.add_dangerous_fluid(fluoroketone)
+
 data_fluid[fluoroketone_hot].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]6[/font]F[font=default-tiny-bold]12[/font]O"} or nil
 data_fluid[fluoroketone_hot].subgroup = is_aquilo_fluorine
-data_fluid[fluoroketone_hot].order = h
-TIMSABA.barreling.add_dangerous_fluid(fluoroketone_hot)
-
-data_fluid[fluoroketone_cold].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]6[/font]F[font=default-tiny-bold]12[/font]O"} or nil
-data_fluid[fluoroketone_cold].subgroup = is_aquilo_fluorine
-data_fluid[fluoroketone_cold].order = i
-TIMSABA.barreling.add_dangerous_fluid(fluoroketone_cold)
+data_fluid[fluoroketone_hot].order = i
 
 -- RECIPE
 data_item[ice].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O"} or nil
@@ -120,7 +119,7 @@ data_recipe[cryogenic_science_pack].ingredients =
     {type = item, name = antimony_plate, amount = 8},
     {type = item, name = germanium_plate, amount = 8},
     {type = fluid, name = ammonia_solution, amount = 240},
-    {type = fluid, name = fluoroketone_cold, amount = 60, ignored_by_stats = 30}
+    {type = fluid, name = fluoroketone, amount = 60, ignored_by_stats = 30}
 }
 data_recipe[cryogenic_science_pack].results[2].amount = 30
 data_recipe[cryogenic_science_pack].results[2].ignored_by_stats = 30
@@ -200,7 +199,6 @@ data_reactor_fusion[fusion_reactor].neighbour_bonus = 1.5
 data_reactor_fusion[fusion_reactor].max_fluid_usage = 30/60
 data_reactor_fusion[fusion_reactor].power_input = 15360 .. kW
 
-local fusion_generator = "fusion-generator"
 data_item[fusion_generator].subgroup = is_aquilo_power
 data_item[fusion_generator].order = b
 data_item[fusion_generator].stack_size = 16
@@ -228,12 +226,12 @@ data_generator_fusion[fusion_generator].energy_source.output_flow_limit = (24576
 local fusion_plasma = "fusion-plasma"
 data_fluid[fusion_plasma].subgroup = is_aquilo_power
 data_fluid[fusion_plasma].order = c
-local heat_capacity_fusion_plasma = (245760 / (30 * 1000000))
-data_fluid[fusion_plasma].heat_capacity = heat_capacity_fusion_plasma .. kJ
+data_fluid[fusion_plasma].heat_capacity = (245760 / (30 * 1000000)) .. kJ
 
 data_item[fusion_power_cell].subgroup = is_aquilo_power
 data_item[fusion_power_cell].order = d
 data_item[fusion_power_cell].fuel_value = (245760 * 512 * 0.9375) .. kJ
+data_item[fusion_power_cell].burnt_result = muon_fusion_catalyst
 data_recipe[fusion_power_cell].subgroup = is_aquilo_power
 data_recipe[fusion_power_cell].order = d
 data_recipe[fusion_power_cell].energy_required = 8
@@ -265,7 +263,7 @@ data_recipe[railgun].ingredients =
     {type = item, name = superconductor, amount = 8},
     {type = item, name = niobium_titanium_cable, amount = 4},
     {type = item, name = quantum_processor, amount = 4},
-    {type = fluid, name = fluoroketone_cold, amount = 15}
+    {type = fluid, name = fluoroketone, amount = 15}
 }
 
 
@@ -284,7 +282,7 @@ data_recipe[railgun_turret].ingredients =
     {type = item, name = superconductor, amount = 64},
     {type = item, name = quantum_processor, amount = 16},
     {type = item, name = carbon_fiber, amount = 32},
-    {type = fluid, name = fluoroketone_cold, amount = 120}
+    {type = fluid, name = fluoroketone, amount = 120}
 }
 
 data_ammo_turret[railgun_turret].subgroup = is_aquilo_war
@@ -412,8 +410,8 @@ data_technology[cryogenic_plant].effects =
     {type = unlock_recipe, recipe = tetrafluoroethylene_gas},
     {type = unlock_recipe, recipe = hexafluoropropylene_gas},
     {type = unlock_recipe, recipe = hexafluoropropylene_oxide_gas},
-    {type = unlock_recipe, recipe = fluoroketone_hot},
-    {type = unlock_recipe, recipe = fluoroketone_cold},
+    {type = unlock_recipe, recipe = fluoroketone},
+    {type = unlock_recipe, recipe = fluoroketone_2},
     {type = unlock_recipe, recipe = nitrogen_liquid}
 }
 data_technology[cryogenic_plant].research_trigger = {type = craft_item, item = lithium_bob}

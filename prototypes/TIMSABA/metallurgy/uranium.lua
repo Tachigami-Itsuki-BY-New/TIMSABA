@@ -348,7 +348,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = uranium_238_roll, amount = 16},
-            {type = fluid, name = coolant_used, amount = 120} -- 240
+            {type = fluid, name = coolant_hot, amount = 120} -- 240
         },
         main_product = uranium_238_roll
     },

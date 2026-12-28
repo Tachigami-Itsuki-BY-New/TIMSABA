@@ -29,7 +29,7 @@ local function coolant_rolls_recipe(name, order, molten, roll)
     data_recipe[name].results =
     {
         {type = item, name = roll, amount = 16},
-        {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
+        {type = fluid, name = coolant_hot, amount = 120, temperature = 300} -- 240
     }
     data_recipe[name].main_product = roll
 end
@@ -65,7 +65,7 @@ local function coolant_wire_coils_recipe(name, order, molten, wire_coil)
     data_recipe[name].results =
     {
         {type = item, name = wire_coil, amount = 32},
-        {type = fluid, name = coolant_used, amount = 120, temperature = 300} -- 240
+        {type = fluid, name = coolant_hot, amount = 120, temperature = 300} -- 240
     }
     data_recipe[name].main_product = wire_coil
 end

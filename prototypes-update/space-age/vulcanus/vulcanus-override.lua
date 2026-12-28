@@ -251,7 +251,7 @@ data_recipe[foundation].ingredients =
     {type = item, name = niobium_tungsten_molybdenum_plate, amount = 4},
     {type = item, name = molybdenum_rhenium_plate, amount = 4},
     {type = item, name = carbon_fiber, amount = 4},
-    {type = fluid, name = fluoroketone_cold, amount = 30}
+    {type = fluid, name = fluoroketone, amount = 30}
 }
 data_tile[foundation].subgroup = is_vulcanus_tungsten
 data_tile[foundation].order = e

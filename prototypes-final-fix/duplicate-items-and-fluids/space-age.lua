@@ -74,7 +74,7 @@ local fluoroketone_cooling = "fluoroketone-cooling"
 local replacements =
 {
 	[fluoroketone] = fluoroketone_hot,
-	[fluoroketone_cooling] = fluoroketone_cold
+	[fluoroketone_cooling] = fluoroketone
 }
 for _, technology in pairs(data_technology or {}) do
 	if technology.effects then
@@ -92,7 +92,7 @@ data_recipe[fluoroketone] = nil
 data_recipe[fluoroketone_cooling] = nil
 
 if data_recipe[yeet_item_ .. fluoroketone_hot .. _barrel] then data_recipe[yeet_item_ .. fluoroketone_hot .. _barrel] = nil end
-if data_recipe[yeet_item_ .. fluoroketone_cold .. _barrel] then data_recipe[yeet_item_ .. fluoroketone_cold .. _barrel] = nil end
+if data_recipe[yeet_item_ .. fluoroketone .. _barrel] then data_recipe[yeet_item_ .. fluoroketone .. _barrel] = nil end
 
 for i, prerequisite in ipairs(data_technology[battery_lithium_ion].prerequisites) do
     if prerequisite == cryogenic_science_pack then

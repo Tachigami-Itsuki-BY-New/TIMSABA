@@ -3,12 +3,10 @@ data_item[burner_ore_crusher].subgroup = is_ore_crusher
 data_item[burner_ore_crusher].order = a
 data_item[burner_ore_crusher].stack_size = 32
 data_item[burner_ore_crusher].weight = 31250
+data_recipe[burner_ore_crusher].categories = {crafting}
 data_recipe[burner_ore_crusher].subgroup = is_ore_crusher
 data_recipe[burner_ore_crusher].order = a
 data_recipe[burner_ore_crusher].energy_required = 4
-if mods[muluna_mods] and mods[lignumis_mods] then
-    data_recipe[burner_ore_crusher].categories = util.table.deepcopy(data_recipe[small_electric_pole].categories)
-end
 if mods[lignumis_mods] then
     data_recipe[burner_ore_crusher].enabled = false
     data_recipe[burner_ore_crusher].ingredients =

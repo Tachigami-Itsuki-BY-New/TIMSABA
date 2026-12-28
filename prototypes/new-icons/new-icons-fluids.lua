@@ -23,27 +23,27 @@ data_fluid[lubricant].base_color = {r = 038 / 255, g = 127 / 255, b = 018 / 255}
 data_fluid[lubricant].flow_color = {r = 050 / 255, g = 130 / 255, b = 032 / 255}
 
 -- SPACE AGE
-data_fluid[thruster_fuel].icon = "__TIMSABA-graphics__/graphics/icons/space-age/thruster-fuel.png"
+data_fluid[thruster_fuel].icon = "__TIMSABA-graphics__/graphics/icons/space-age/" .. thruster_fuel .. ".png"
 data_fluid[thruster_fuel].base_color = {r = 255 / 255, g = 159 / 255, b = 038 / 255}
 data_fluid[thruster_fuel].flow_color = {r = 255 / 255, g = 164 / 255, b = 049 / 255}
 
-data_fluid[thruster_oxidizer].icon = "__TIMSABA-graphics__/graphics/icons/space-age/thruster-oxidizer.png"
+data_fluid[thruster_oxidizer].icon = "__TIMSABA-graphics__/graphics/icons/space-age/" .. thruster_oxidizer .. ".png"
 data_fluid[thruster_oxidizer].base_color = {r = 038 / 255, g = 211 / 255, b = 253 / 255}
 data_fluid[thruster_oxidizer].flow_color = {r = 049 / 255, g = 213 / 255, b = 253 / 255}
 
-data_fluid[fluorine].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/fluorine.png"
+data_fluid[fluorine].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. fluorine .. ".png"
 data_fluid[fluorine].base_color = TIMSABA.functions.fluid_color("FFF")
 data_fluid[fluorine].flow_color = TIMSABA.functions.flow_color("FFF")
 
-data_fluid[ammonia_solution].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/ammoniacal-solution.png"
+data_fluid[ammonia_solution].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. ammonia_solution .. ".png"
 data_fluid[ammonia_solution].base_color = TIMSABA.functions.fluid_color("NH3Wp")
 data_fluid[ammonia_solution].flow_color = TIMSABA.functions.flow_color("NH3Wp")
 
-data_fluid[fluoroketone_cold].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/fluoroketone-cold.png"
-data_fluid[fluoroketone_cold].base_color = TIMSABA.functions.fluid_color("C6F12O")
-data_fluid[fluoroketone_cold].flow_color = TIMSABA.functions.flow_color("C6F12O")
+data_fluid[fluoroketone].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. fluoroketone .. ".png"
+data_fluid[fluoroketone].base_color = TIMSABA.functions.fluid_color("C6F12O")
+data_fluid[fluoroketone].flow_color = TIMSABA.functions.flow_color("C6F12O")
 
-data_fluid[fluoroketone_hot].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/fluoroketone-hot.png"
+data_fluid[fluoroketone_hot].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. fluoroketone_hot .. ".png"
 data_fluid[fluoroketone_hot].base_color = TIMSABA.functions.fluid_color("C6F12O")
 data_fluid[fluoroketone_hot].flow_color = TIMSABA.functions.flow_color("C6F12O")
 
@@ -151,7 +151,7 @@ local water_fluids =
     [water_purified_angels] = "WpWpWp",
     [water_mineralized_angels] = {base = {095, 089, 085}, flow = {103, 097, 094}},
     [coolant] = "C2H6O2",
-    [coolant_used] = "C2H6O2",
+    [coolant_hot] = "C2H6O2",
     [water_yellow_waste] = "WpSSWp",
     [water_red_waste] = "WpNOWp",
     [water_green_waste] = "WpClClWp",
@@ -164,7 +164,7 @@ local water_fluids =
     [water_saline_angels] = {base = {098, 143, 204}, flow = {106, 149, 207}}
 }
 for fluid_name, info in pairs(water_fluids) do
-    if fluid_name == coolant or fluid_name == coolant_used then
+    if fluid_name == coolant or fluid_name == coolant_hot then
         data_fluid[fluid_name].icon_size = nil
     else
         data_fluid[fluid_name].icons = nil

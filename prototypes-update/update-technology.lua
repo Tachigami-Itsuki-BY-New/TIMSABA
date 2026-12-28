@@ -2185,7 +2185,7 @@ data_technology[tech_coolant_1].effects =
 {
     {type = unlock_recipe, recipe = cooling_tower_2},
     {type = unlock_recipe, recipe = coolant},
-    {type = unlock_recipe, recipe = coolant_used_filtration_1},
+    {type = unlock_recipe, recipe = coolant_hot_filtration_1},
     {type = unlock_recipe, recipe = coolant_cool_100},
     {type = unlock_recipe, recipe = coolant_cool_200},
     {type = unlock_recipe, recipe = coolant_cool_300}
@@ -2195,7 +2195,7 @@ table.insert(data_technology[tech_coolant_2].prerequisites, tech_tungsten_proces
 data_technology[tech_coolant_2].effects =
 {
     {type = unlock_recipe, recipe = cooling_tower_3},
-    {type = unlock_recipe, recipe = coolant_used_filtration_2}
+    {type = unlock_recipe, recipe = coolant_hot_filtration_2}
 }
 
 -- ANGELS PETROCHEM REFINING

@@ -188,6 +188,7 @@ input = "input"
 output = "output"
 input_output = "input-output"
 secondary_input = "secondary-input"
+secondary_output = "secondary-output"
 item_group = "item-group"
 item_subgroup = "item-subgroup"
 extra_high = "extra-high"
@@ -389,10 +390,6 @@ heating_png = "__TIMSABA-graphics__/graphics/icons/heating.png"
 stonks_png = "__TIMSABA-graphics__/graphics/icons/stonks.png"
 ice_translucent_png = "__TIMSABA-graphics__/graphics/icons/ice-translucent.png"
 electricity_png = "__TIMSABA-graphics__/graphics/icons/electricity.png"
-
-NHH = "__TIMSABA-graphics__/graphics/icons/fluid/NHH.png"
-C2H4_O2H2_png = "__TIMSABA-graphics__/graphics/icons/fluid/C2H4(OH)2.png"
-C6F12O_png = "__TIMSABA-graphics__/graphics/icons/fluid/C6F12O.png"
 
 He_png = "__TIMSABA-graphics__/graphics/icons/vesta/vesta_helium.png"
 

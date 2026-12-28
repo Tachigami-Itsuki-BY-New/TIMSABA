@@ -241,9 +241,7 @@ if mods[lignumis_mods] then
     -- LOGISTICS
     data_item[wood_transport_belt].subgroup = is_lignumis_logistic
     data_item[wood_transport_belt].order = a
-    if mods[muluna_mods] then
-        table.insert(data_recipe[wood_transport_belt].categories, advanced_wood_processing)
-    end
+    data_recipe[wood_transport_belt].categories = {crafting}
     data_recipe[wood_transport_belt].subgroup = is_lignumis_logistic
     data_recipe[wood_transport_belt].order = a
     data_recipe[wood_transport_belt].ingredients =
@@ -266,9 +264,7 @@ if mods[lignumis_mods] then
     data_item[wood_underground_belt].order = b
     data_item[wood_underground_belt].stack_size = 64
     data_item[wood_underground_belt].weight = 15625
-    if mods[muluna_mods] then
-        table.insert(data_recipe[wood_underground_belt].categories, advanced_wood_processing)
-    end
+    data_recipe[wood_underground_belt].categories = {crafting}
     data_recipe[wood_underground_belt].subgroup = is_lignumis_logistic
     data_recipe[wood_underground_belt].order = b
     data_recipe[wood_underground_belt].energy_required = 2
@@ -292,9 +288,7 @@ if mods[lignumis_mods] then
     data_item[wood_splitter].order = c
     data_item[wood_splitter].stack_size = 64
     data_item[wood_splitter].weight = 15625
-    if mods[muluna_mods] then
-        table.insert(data_recipe[wood_splitter].categories, advanced_wood_processing)
-    end
+    data_recipe[wood_splitter].categories = {crafting}
     data_recipe[wood_splitter].subgroup = is_lignumis_logistic
     data_recipe[wood_splitter].order = c
     data_recipe[wood_splitter].ingredients =
@@ -398,9 +392,7 @@ if mods[lignumis_mods] then
     data_item[burner_agricultural_tower].order = a
     data_item[burner_agricultural_tower].stack_size = 32
     data_item[burner_agricultural_tower].weight = 31250
-    if mods[muluna_mods] then
-        table.insert(data_recipe[burner_agricultural_tower].categories, advanced_wood_processing)
-    end
+    data_recipe[burner_agricultural_tower].categories = {crafting}
     data_recipe[burner_agricultural_tower].subgroup = is_lignumis_building
     data_recipe[burner_agricultural_tower].order = a
     data_recipe[burner_agricultural_tower].energy_required = 8
@@ -417,9 +409,7 @@ if mods[lignumis_mods] then
     data_agricultural_tower[burner_agricultural_tower].energy_usage = 240 .. kW
 
     local burner_agricultural_tower_copper = burner_agricultural_tower .. "-copper"
-    if mods[muluna_mods] then
-        table.insert(data_recipe[burner_agricultural_tower_copper].categories, advanced_wood_processing)
-    end
+    data_recipe[burner_agricultural_tower_copper].categories = {crafting}
     data_recipe[burner_agricultural_tower_copper].subgroup = is_lignumis_building
     data_recipe[burner_agricultural_tower_copper].icons = BUILDING_R_I(burner_agricultural_tower, copper_plate)
     data_recipe[burner_agricultural_tower_copper].order = a_a
@@ -447,15 +437,15 @@ if mods[lignumis_mods] then
     data_furnace[desiccation_furnace].fluid_boxes[1].volume = 480
 
     local assembler_pictures = require("__base__.prototypes.entity.assembler-pictures")
-    data_item[burner_assembling_machine].subgroup = is_lignumis_building
-    data_item[burner_assembling_machine].order = c
+
+    local is_extraction_machine = "extraction-machine"
+    data_item[burner_assembling_machine].subgroup = is_extraction_machine
+    data_item[burner_assembling_machine].order = b
     data_item[burner_assembling_machine].stack_size = 32
     data_item[burner_assembling_machine].weight = 31250
-    if mods[muluna_mods] then
-        data_recipe[burner_assembling_machine].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
-    end
-    data_recipe[burner_assembling_machine].subgroup = is_lignumis_building
-    data_recipe[burner_assembling_machine].order = c
+    data_recipe[burner_assembling_machine].categories = {crafting}
+    data_recipe[burner_assembling_machine].subgroup = is_extraction_machine
+    data_recipe[burner_assembling_machine].order = b
     data_recipe[burner_assembling_machine].energy_required = 1
     data_recipe[burner_assembling_machine].ingredients =
     {
@@ -463,8 +453,8 @@ if mods[lignumis_mods] then
         {type = item, name = basic_circuit_board, amount = 8},
         {type = item, name = lumber, amount = 8}
     }
-    data_assembling[burner_assembling_machine].subgroup = is_lignumis_building
-    data_assembling[burner_assembling_machine].order = c
+    data_assembling[burner_assembling_machine].subgroup = is_extraction_machine
+    data_assembling[burner_assembling_machine].order = b
     data_assembling[burner_assembling_machine].crafting_speed = 0.5
     data_assembling[burner_assembling_machine].energy_usage = 240 .. kW
     data_assembling[burner_assembling_machine].next_upgrade = assembling_machine_1
@@ -490,14 +480,31 @@ if mods[lignumis_mods] then
     data_assembling[burner_assembling_machine].fluid_boxes_off_when_no_fluid_recipe = true
     data_assembling[burner_assembling_machine].crafting_categories = util.table.deepcopy(data_assembling[assembling_machine_2].crafting_categories)
 
-    data_item[lumber_mill_lignumis].subgroup = is_lignumis_building
+    data_item[wood_lab].subgroup = is_extraction_machine
+    data_item[wood_lab].order = c
+    data_item[wood_lab].stack_size = 32
+    data_item[wood_lab].weight = 31250
+    data_recipe[wood_lab].categories = {crafting}
+    data_recipe[wood_lab].subgroup = is_extraction_machine
+    data_recipe[wood_lab].order = c
+    data_recipe[wood_lab].ingredients =
+    {
+        {type = item, name = wooden_gear_wheel, amount = 4},
+        {type = item, name = basic_circuit_board, amount = 8},
+        {type = item, name = lumber, amount = 8},
+        {type = item, name = stone_brick, amount = 8}
+    }
+    data_lab[wood_lab].subgroup = is_extraction_machine
+    data_lab[wood_lab].order = c
+    data_lab[wood_lab].energy_usage = 240 .. kW
+    data_lab[wood_lab].energy_source.emissions_per_minute.pollution = 4
+
+    data_item[lumber_mill_lignumis].subgroup = is_bio_arboretum
     data_item[lumber_mill_lignumis].order = e
     data_item[lumber_mill_lignumis].stack_size = 32
     data_item[lumber_mill_lignumis].weight = 31250
-    if mods[muluna_mods] then
-        data_recipe[lumber_mill_lignumis].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
-    end
-    data_recipe[lumber_mill_lignumis].subgroup = is_lignumis_building
+    data_recipe[lumber_mill_lignumis].categories = {crafting}
+    data_recipe[lumber_mill_lignumis].subgroup = is_bio_arboretum
     data_recipe[lumber_mill_lignumis].order = e
     data_recipe[lumber_mill_lignumis].energy_required = 64
     data_recipe[lumber_mill_lignumis].ingredients =
@@ -510,7 +517,7 @@ if mods[lignumis_mods] then
         {type = item, name = bronze_plate_bob, amount = 64},
         {type = item, name = assembling_machine_1, amount = 2}
     }
-    data_assembling[lumber_mill_lignumis].subgroup = is_lignumis_building
+    data_assembling[lumber_mill_lignumis].subgroup = is_bio_arboretum
     data_assembling[lumber_mill_lignumis].order = e
     data_assembling[lumber_mill_lignumis].crafting_speed = 1
     data_assembling[lumber_mill_lignumis].module_slots = 2
@@ -519,27 +526,6 @@ if mods[lignumis_mods] then
     if mods[muluna_mods] then
         data_assembling[lumber_mill_lignumis].next_upgrade = lumber_mill_muluna
     end
-
-    data_item[wood_lab].subgroup = is_lignumis_building
-    data_item[wood_lab].order = h
-    data_item[wood_lab].stack_size = 32
-    data_item[wood_lab].weight = 31250
-    if mods[muluna_mods] then
-        data_recipe[wood_lab].categories = util.table.deepcopy(data_recipe[burner_agricultural_tower].categories)
-    end
-    data_recipe[wood_lab].subgroup = is_lignumis_building
-    data_recipe[wood_lab].order = h
-    data_recipe[wood_lab].ingredients =
-    {
-        {type = item, name = wooden_gear_wheel, amount = 4},
-        {type = item, name = basic_circuit_board, amount = 8},
-        {type = item, name = lumber, amount = 8},
-        {type = item, name = stone_brick, amount = 8}
-    }
-    data_lab[wood_lab].subgroup = is_lignumis_building
-    data_lab[wood_lab].order = h
-    data_lab[wood_lab].energy_usage = 240 .. kW
-    data_lab[wood_lab].energy_source.emissions_per_minute.pollution = 4
 
     if mods[quality] then
         data_item[quality_assembler].subgroup = is_lignumis_building
@@ -669,10 +655,7 @@ if mods[lignumis_mods] then
     data_item[basic_radar].order = e
     data_item[basic_radar].stack_size = 32
     data_item[basic_radar].weight = 31250
-    data_recipe[basic_radar].categories = {crafting, lignumis_wood_processing}
-    if mods[muluna_mods] then
-        table.insert(data_recipe[basic_radar].categories, advanced_wood_processing)
-    end
+    data_recipe[basic_radar].categories = {crafting}
     data_recipe[basic_radar].subgroup = is_lignumis_war
     data_recipe[basic_radar].order = e
     data_recipe[basic_radar].energy_required = 8
@@ -682,10 +665,7 @@ if mods[lignumis_mods] then
 
     data_item[basic_gun_turret].subgroup = is_lignumis_war
     data_item[basic_gun_turret].order = f
-    table.insert(data_recipe[basic_gun_turret].categories, lignumis_wood_processing)
-    if mods[muluna_mods] then
-        table.insert(data_recipe[basic_gun_turret].categories, advanced_wood_processing)
-    end
+    data_recipe[basic_gun_turret].categories = {crafting}
     data_recipe[basic_gun_turret].subgroup = is_lignumis_war
     data_recipe[basic_gun_turret].order = f
     data_recipe[basic_gun_turret].ingredients =
@@ -706,10 +686,7 @@ if mods[lignumis_mods] then
     end
 
     local basic_gun_turret_copper = basic_gun_turret .. "-copper"
-    table.insert(data_recipe[basic_gun_turret_copper].categories, lignumis_wood_processing)
-    if mods[muluna_mods] then
-        table.insert(data_recipe[basic_gun_turret_copper].categories, advanced_wood_processing)
-    end
+    data_recipe[basic_gun_turret_copper].categories = {crafting}
     data_recipe[basic_gun_turret_copper].subgroup = is_lignumis_war
     data_recipe[basic_gun_turret_copper].icons = BUILDING_R_I(basic_gun_turret, copper_plate)
     data_recipe[basic_gun_turret_copper].order = f_a

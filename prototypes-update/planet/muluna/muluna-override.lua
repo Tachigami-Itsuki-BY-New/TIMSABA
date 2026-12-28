@@ -250,7 +250,7 @@ if mods[muluna_mods] then
 
     local tree_growth_greenhouse_vulcanus = "muluna-tree-growth-greenhouse-vulcanus"
     data_recipe[tree_growth_greenhouse_vulcanus].subgroup = is_muluna_recipe_tree
-    data_recipe[tree_growth_greenhouse_vulcanus].icons = CORNER_I(tree_angels, nil, fluoroketone_cold, oxygen_angels, fluoroketone_hot, number_1)
+    data_recipe[tree_growth_greenhouse_vulcanus].icons = CORNER_I(tree_angels, nil, fluoroketone, oxygen_angels, fluoroketone_hot, number_1)
     data_recipe[tree_growth_greenhouse_vulcanus].order = a_d
     data_recipe[tree_growth_greenhouse_vulcanus].energy_required = 64
     data_recipe[tree_growth_greenhouse_vulcanus].ingredients =
@@ -258,7 +258,7 @@ if mods[muluna_mods] then
         {type = item, name = tree_seed, amount = 32},
         {type = item, name = nutrients, amount = 32},
         {type = fluid, name = carbon_dioxide_angels, amount = 1920},
-        {type = fluid, name = fluoroketone_cold, amount = 480},
+        {type = fluid, name = fluoroketone, amount = 480},
         {type = fluid, name = water, amount = 480}
     }
     data_recipe[tree_growth_greenhouse_vulcanus].results =
@@ -271,7 +271,7 @@ if mods[muluna_mods] then
 
     local tree_growth_greenhouse_water_saving_vulcanus = "muluna-tree-growth-greenhouse-water-saving-vulcanus"
     data_recipe[tree_growth_greenhouse_water_saving_vulcanus].subgroup = is_muluna_recipe_tree
-    data_recipe[tree_growth_greenhouse_water_saving_vulcanus].icons = CORNER_I(tree_angels, nil, fluoroketone_cold, oxygen_angels, fluoroketone_hot, number_2)
+    data_recipe[tree_growth_greenhouse_water_saving_vulcanus].icons = CORNER_I(tree_angels, nil, fluoroketone, oxygen_angels, fluoroketone_hot, number_2)
     data_recipe[tree_growth_greenhouse_water_saving_vulcanus].order = a_e
     data_recipe[tree_growth_greenhouse_water_saving_vulcanus].energy_required = 128
     data_recipe[tree_growth_greenhouse_water_saving_vulcanus].ingredients =
@@ -279,7 +279,7 @@ if mods[muluna_mods] then
         {type = item, name = tree_seed, amount = 32},
         {type = item, name = nutrients, amount = 32},
         {type = fluid, name = carbon_dioxide_angels, amount = 1920},
-        {type = fluid, name = fluoroketone_cold, amount = 960},
+        {type = fluid, name = fluoroketone, amount = 960},
         {type = fluid, name = water, amount = 240}
     }
     data_recipe[tree_growth_greenhouse_water_saving_vulcanus].results =
@@ -353,7 +353,7 @@ if mods[muluna_mods] then
 
     local greenhouse_growth_jellynut = "muluna-greenhouse-growth-jellynut"
     data_recipe[greenhouse_growth_jellynut].subgroup = is_muluna_recipe_jellynut
-    data_recipe[greenhouse_growth_jellynut].icons = CORNER_I(jellynut_seedless, nil, fluoroketone_cold, oxygen_angels, fluoroketone_hot, number_1)
+    data_recipe[greenhouse_growth_jellynut].icons = CORNER_I(jellynut_seedless, nil, fluoroketone, oxygen_angels, fluoroketone_hot, number_1)
     data_recipe[greenhouse_growth_jellynut].order = a_b
     data_recipe[greenhouse_growth_jellynut].energy_required = 64
     data_recipe[greenhouse_growth_jellynut].ingredients =
@@ -361,7 +361,7 @@ if mods[muluna_mods] then
         {type = item, name = jellynut_seed, amount = 8},
         {type = item, name = nutrients, amount = 32},
         {type = fluid, name = carbon_dioxide_angels, amount = 1920},
-        {type = fluid, name = fluoroketone_cold, amount = 480},
+        {type = fluid, name = fluoroketone, amount = 480},
         {type = fluid, name = water, amount = 480}
     }
     data_recipe[greenhouse_growth_jellynut].results =
@@ -373,7 +373,7 @@ if mods[muluna_mods] then
 
     local greenhouse_growth_water_saving_jellynut = "muluna-greenhouse-growth-water-saving-jellynut"
     data_recipe[greenhouse_growth_water_saving_jellynut].subgroup = is_muluna_recipe_jellynut
-    data_recipe[greenhouse_growth_water_saving_jellynut].icons = CORNER_I(jellynut_seedless, nil, fluoroketone_cold, oxygen_angels, fluoroketone_hot, number_2)
+    data_recipe[greenhouse_growth_water_saving_jellynut].icons = CORNER_I(jellynut_seedless, nil, fluoroketone, oxygen_angels, fluoroketone_hot, number_2)
     data_recipe[greenhouse_growth_water_saving_jellynut].order = a_c
     data_recipe[greenhouse_growth_water_saving_jellynut].energy_required = 128
     data_recipe[greenhouse_growth_water_saving_jellynut].ingredients =
@@ -381,7 +381,7 @@ if mods[muluna_mods] then
         {type = item, name = jellynut_seed, amount = 8},
         {type = item, name = nutrients, amount = 32},
         {type = fluid, name = carbon_dioxide_angels, amount = 1920},
-        {type = fluid, name = fluoroketone_cold, amount = 960},
+        {type = fluid, name = fluoroketone, amount = 960},
         {type = fluid, name = water, amount = 240}
     }
     data_recipe[greenhouse_growth_water_saving_jellynut].results =
@@ -432,7 +432,7 @@ if mods[muluna_mods] then
 
     local greenhouse_growth_yumako = "muluna-greenhouse-growth-yumako"
     data_recipe[greenhouse_growth_yumako].subgroup = is_muluna_recipe_yumako
-    data_recipe[greenhouse_growth_yumako].icons = CORNER_I(yumako_seedless, nil, fluoroketone_cold, oxygen_angels, fluoroketone_hot, number_1)
+    data_recipe[greenhouse_growth_yumako].icons = CORNER_I(yumako_seedless, nil, fluoroketone, oxygen_angels, fluoroketone_hot, number_1)
     data_recipe[greenhouse_growth_yumako].order = a_b
     data_recipe[greenhouse_growth_yumako].energy_required = 256
     data_recipe[greenhouse_growth_yumako].ingredients =
@@ -440,7 +440,7 @@ if mods[muluna_mods] then
         {type = item, name = yumako_seed, amount = 8},
         {type = item, name = nutrients, amount = 32},
         {type = fluid, name = carbon_dioxide_angels, amount = 1920},
-        {type = fluid, name = fluoroketone_cold, amount = 480},
+        {type = fluid, name = fluoroketone, amount = 480},
         {type = fluid, name = water, amount = 480}
     }
     data_recipe[greenhouse_growth_yumako].results =
@@ -452,7 +452,7 @@ if mods[muluna_mods] then
 
     local greenhouse_growth_water_saving_yumako = "muluna-greenhouse-growth-water-saving-yumako"
     data_recipe[greenhouse_growth_water_saving_yumako].subgroup = is_muluna_recipe_yumako
-    data_recipe[greenhouse_growth_water_saving_yumako].icons = CORNER_I(yumako_seedless, nil, fluoroketone_cold, oxygen_angels, fluoroketone_hot, number_2)
+    data_recipe[greenhouse_growth_water_saving_yumako].icons = CORNER_I(yumako_seedless, nil, fluoroketone, oxygen_angels, fluoroketone_hot, number_2)
     data_recipe[greenhouse_growth_water_saving_yumako].order = a_c
     data_recipe[greenhouse_growth_water_saving_yumako].energy_required = 512
     data_recipe[greenhouse_growth_water_saving_yumako].ingredients =
@@ -460,7 +460,7 @@ if mods[muluna_mods] then
         {type = item, name = yumako_seed, amount = 8},
         {type = item, name = nutrients, amount = 32},
         {type = fluid, name = carbon_dioxide_angels, amount = 1920},
-        {type = fluid, name = fluoroketone_cold, amount = 960},
+        {type = fluid, name = fluoroketone, amount = 960},
         {type = fluid, name = water, amount = 240}
     }
     data_recipe[greenhouse_growth_water_saving_yumako].results =
@@ -1018,7 +1018,7 @@ if mods[muluna_mods] then
             {type = item, name = biolab, amount = 4},
             {type = item, name = antimony_plate, amount = 32},
             {type = item, name = germanium_plate, amount = 32},
-            {type = fluid, name = fluoroketone_cold, amount = 480}
+            {type = fluid, name = fluoroketone, amount = 480}
         }
     else
         data_recipe[cryolab].ingredients =
@@ -1030,7 +1030,7 @@ if mods[muluna_mods] then
             {type = item, name = biolab, amount = 4},
             {type = item, name = antimony_plate, amount = 32},
             {type = item, name = germanium_plate, amount = 32},
-            {type = fluid, name = fluoroketone_cold, amount = 480}
+            {type = fluid, name = fluoroketone, amount = 480}
         }
     end
     data_lab[cryolab].subgroup = is_muluna_building
@@ -1430,8 +1430,7 @@ if mods[muluna_mods] then
     data_technology[tech_wood_cultivation].effects =
     {
         {type = unlock_recipe, recipe = tree_growth_greenhouse},
-        {type = unlock_recipe, recipe = tree_growth_greenhouse_water_saving},
-        {type = unlock_recipe, recipe = tree_crushing}
+        {type = unlock_recipe, recipe = tree_growth_greenhouse_water_saving}
     }
 
     local tech_anorthite_processing = "muluna-anorthite-processing"
@@ -1559,7 +1558,7 @@ if mods[muluna_mods] then
         }
     end
     local tech_fertilized_greenhouses_vulcanus = "muluna-fertilized-greenhouses-vulcanus"
-    data_technology[tech_fertilized_greenhouses_vulcanus].icons = greenhouse_technology_icon(data_fluid[fluoroketone_cold].icon, 64)
+    data_technology[tech_fertilized_greenhouses_vulcanus].icons = greenhouse_technology_icon(data_fluid[fluoroketone].icon, 64)
     data_technology[tech_fertilized_greenhouses_vulcanus].effects =
     {
         {type = unlock_recipe, recipe = tree_growth_greenhouse_vulcanus},

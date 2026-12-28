@@ -343,7 +343,7 @@ if mods[corrundum_mods] then
     data_recipe[dry_ice_alt].ingredients =
     {
         {type = fluid, name = carbon_dioxide_angels, amount = 480},
-        {type = fluid, name = fluoroketone_cold, amount = 60}
+        {type = fluid, name = fluoroketone, amount = 60}
     }
     data_recipe[dry_ice_alt].results =
     {

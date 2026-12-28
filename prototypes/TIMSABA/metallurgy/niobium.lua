@@ -545,15 +545,16 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = TWO_I(nitrogen_angels, nitrogen_liquid),
         order = e,
+        energy_required = 8, -- N₂(g) -C₆F₁₂O(l)-> N₂(l)
         ingredients =
         {
             {type = fluid, name = nitrogen_angels, amount = 240},
-            {type = fluid, name = fluoroketone_cold, amount = 60}
+            {type = fluid, name = fluoroketone, amount = 240}
         },
         results =
         {
             {type = fluid, name = nitrogen_liquid, amount = 240},
-            {type = fluid, name = fluoroketone_hot, amount = 30} -- 60
+            {type = fluid, name = fluoroketone_hot, amount = 120} -- 240
         },
         main_product = nitrogen_liquid
     },
