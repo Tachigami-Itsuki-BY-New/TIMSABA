@@ -9,7 +9,7 @@ if mods[shattered_mods] then
     {
 		[americium_241_angels] = americium_241_shattered,
         [curium_245_angels] = curium_245_shattered,
-        [thorium_232_bob] = thorium_shattered,
+        [thorium_oxide_IV_232] = thorium_shattered,
         [argon_mods] = argon_gas,
         [helium_mods] = helium_vesta,
         [liquid_nitrogen_shattered] = nitrogen_liquid,
@@ -26,7 +26,7 @@ if mods[shattered_mods] then
 	{
 		americium_241_angels,
 		curium_245_angels,
-		thorium_232_bob
+		thorium_oxide_IV_232
 	}
 	for _, name in ipairs(mod_items) do
 		data_item[name] = nil

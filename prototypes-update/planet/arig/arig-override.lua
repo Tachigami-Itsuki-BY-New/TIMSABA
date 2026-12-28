@@ -440,8 +440,8 @@ if mods[arig_mods] then
     data_recipe[hyper_transport_belt_arig].energy_required = 0.5
     data_recipe[hyper_transport_belt_arig].ingredients =
     {
-        {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 4},
-        {type = item, name = niobium_iron_bearing, amount = 2},
+        {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 2},
+        {type = item, name = niobium_iron_bearing, amount = 1},
         {type = item, name = vulcanus_transport_belt, amount = 2},
         {type = item, name = niobium_titanium_plate, amount = 4}
     }

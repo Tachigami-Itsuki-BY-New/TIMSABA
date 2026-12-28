@@ -515,14 +515,14 @@ for _, BUILD in pairs(ractors) do
     data_reactor[BUILD.name].energy_source.fuel_categories = BUILD.fuel_categories
     data_reactor[BUILD.name].heat_buffer.minimum_glow_temperature = 250
 end
-local function nuclear_reactor_recipe(name, circuit, heat_pipe, material, reactor, plate)
+local function nuclear_reactor_recipe(name, circuit, heat_pipe, material, reactor, plate_1, plate_2)
     local ingredients =
     {
-        {type = item, name = circuit,             amount = 512},
+        {type = item, name = circuit,             amount = 256},
         {type = item, name = heat_pipe,           amount = 32},
-        {type = item, name = lead_plate_bob,      amount = 256},
+        {type = item, name = plate_1,             amount = 256},
+        {type = item, name = plate_2,             amount = 256},
         {type = item, name = uranium_238_plate,   amount = 256},
-        {type = item, name = plate,               amount = 256},
         {type = item, name = material,            amount = 512}
     }
     if reactor then
@@ -530,9 +530,9 @@ local function nuclear_reactor_recipe(name, circuit, heat_pipe, material, reacto
     end
     data_recipe[name].ingredients = ingredients
 end
-nuclear_reactor_recipe(uranium_reactor,           advanced_circuit, heat_pipe_1,                     concrete_brick,             nil,           brass_plate_bob)
-nuclear_reactor_recipe(thorium_reactor,            processing_unit, heat_pipe_2,          reinforced_concrete_brick, uranium_reactor,        tungsten_plate_bob)
-nuclear_reactor_recipe(deuterium_reactor, advanced_processing_unit, heat_pipe_3, reinforced_titanium_concrete_brick, thorium_reactor, copper_tungsten_plate_bob)
+nuclear_reactor_recipe(uranium_reactor,           advanced_circuit, heat_pipe_1,                     concrete_brick,             nil,           brass_plate_bob,            lead_plate_bob)
+nuclear_reactor_recipe(thorium_reactor,            processing_unit, heat_pipe_2,          reinforced_concrete_brick, uranium_reactor,        tungsten_plate_bob, stainless_steel_plate)
+nuclear_reactor_recipe(deuterium_reactor, advanced_processing_unit, heat_pipe_3, reinforced_titanium_concrete_brick, thorium_reactor, copper_tungsten_plate_bob, stainless_steel_plate)
 
 data_item_subgroup["angels-power-nuclear-heat-pipe"].order = c_f
 

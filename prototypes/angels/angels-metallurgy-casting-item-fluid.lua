@@ -150,3 +150,18 @@ TIMSABA.functions.create_fluids
         flow_color = TIMSABA.functions.flow_color("AlLi")
     }
 })
+
+-- SALT
+molten_salt = "molten-salt"
+TIMSABA.functions.create_fluids
+({
+    {
+        localised_description = show_formula and {chemical_formula, "NaCl"} or nil,
+        name = molten_salt,
+        subgroup = is_salt_casting,
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/salt/" .. molten_salt .. ".png",
+        order = a,
+        base_color = TIMSABA.functions.fluid_color("MsMsMs"),
+        flow_color = TIMSABA.functions.flow_color("MsMsMs")
+    }
+})

@@ -490,8 +490,7 @@ data:extend
         {
             {type = unlock_recipe, recipe = calcium_chloride_solution_from_calcium_oxide},
             {type = unlock_recipe, recipe = calcium},
-            {type = unlock_recipe, recipe = thorium_oxide_IV},
-            {type = unlock_recipe, recipe = thorium_232_bob}
+            {type = unlock_recipe, recipe = thorium_oxide_IV_232}
         },
         research_trigger = {type = craft_item, item = thorium_ore_bob}
     },
@@ -508,7 +507,7 @@ data:extend
             {type = unlock_recipe, recipe = thorium_processed},
             {type = unlock_recipe, recipe = thorium_nitrate_IV_solution},
             {type = unlock_recipe, recipe = thorium_hydroxide_IV},
-            {type = unlock_recipe, recipe = thorium_oxide_IV_2},
+            {type = unlock_recipe, recipe = thorium_oxide_IV_232_2},
             {type = unlock_recipe, recipe = ammonium_nitrate_2},
             {type = unlock_recipe, recipe = gaseous_nitric_acid}
         },
@@ -538,7 +537,7 @@ data:extend
         {
             {type = unlock_recipe, recipe = thorium_pellet},
             {type = unlock_recipe, recipe = thorium_fluoride_IV},
-            {type = unlock_recipe, recipe = thorium_oxide_IV_3}
+            {type = unlock_recipe, recipe = thorium_oxide_IV_232_3}
         },
         unit =
         {

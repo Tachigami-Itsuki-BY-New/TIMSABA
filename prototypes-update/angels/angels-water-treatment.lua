@@ -12,6 +12,19 @@ data_recipe[water_purified_angels].ingredients[1].amount = 480
 data_recipe[water_purified_angels].results[1].amount = 240
 data_recipe[water_purified_angels].results[2].amount = 240
 
+local water_synthesis = "angels-water-synthesis"
+data_recipe[water_synthesis].subgroup = is_water_treatment_fluid
+data_recipe[water_synthesis].icons = THREE_I(hydrogen_angels, oxygen_angels, water_purified_angels)
+data_recipe[water_synthesis].order = b_d
+data_recipe[water_synthesis].energy_required = 4 -- 2H₂(g) + O₂(g) --> 2H₂O(l)
+data_recipe[water_synthesis].ingredients =
+{
+    {type = fluid, name = hydrogen_angels, amount = 60},
+    {type = fluid, name = oxygen_angels, amount = 30}
+}
+data_recipe[water_synthesis].results[1].amount = 60
+data_recipe[water_synthesis].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"WpWpWp", "HHH", "OOO"})
+
 local coolant_cool_steam = "angels-coolant-cool-steam"
 data_recipe[coolant_cool_steam].subgroup = is_water_treatment_fluid
 data_recipe[coolant_cool_steam].icons = TWO_I(steam, water_purified_angels)

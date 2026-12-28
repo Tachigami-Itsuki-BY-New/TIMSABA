@@ -50,9 +50,9 @@ if mods[lignumis_mods] then
         -- SEED EXTRACTOR
         {
             name = burner_seed_extractor,
-            subgroup = is_lignumis_building,
+            subgroup = "angels-bio-processing-blocks",
             icons = angelsmods.functions.add_number_icon_layer({{icon = "__angelsbioprocessinggraphics__/graphics/icons/seed-extractor.png", icon_size = 32}}, 0, angelsmods.petrochem.number_tint),
-            order = g,
+            order = d,
 
             ingredients =
             {

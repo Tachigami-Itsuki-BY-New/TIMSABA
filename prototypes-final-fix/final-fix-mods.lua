@@ -660,6 +660,8 @@ if mods[moshine_mods] then
 end
 
 if mods[panglia_mods] then
+    data_recipe[panglite_fiber].categories = {smelting_filtering}
+
     table.insert(data_technology[processing_unit .. _productivity].effects, {type = change_recipe_productivity, recipe = processing_unit_from_panglite_fiber, change = 0.1})
 end
 

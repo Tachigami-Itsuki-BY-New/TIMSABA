@@ -183,9 +183,8 @@ data_recipe[fusion_reactor].order = a
 data_recipe[fusion_reactor].energy_required = 64
 data_recipe[fusion_reactor].ingredients =
 {
+    {type = item, name = niobium_tungsten_molybdenum_plate, amount = 256},
     {type = item, name = niobium_titanium_plate, amount = 256},
-    {type = item, name = niobium_iron_bearing, amount = 256},
-    {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 256},
     {type = item, name = niobium_titanium_cable, amount = 256},
     {type = item, name = quantum_processor, amount = 256},
     {type = item, name = superconductor, amount = 256},
@@ -208,10 +207,10 @@ data_recipe[fusion_generator].order = b
 data_recipe[fusion_generator].energy_required = 32
 data_recipe[fusion_generator].ingredients =
 {
-    {type = item, name = niobium_titanium_plate, amount = 128},
-    {type = item, name = niobium_iron_bearing, amount = 128},
+    {type = item, name = niobium_tungsten_molybdenum_plate, amount = 128},
     {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 128},
-    {type = item, name = niobium_titanium_cable, amount = 128},
+    {type = item, name = niobium_iron_bearing, amount = 128},
+    {type = item, name = niobium_titanium_plate, amount = 128},
     {type = item, name = quantum_processor, amount = 64},
     {type = item, name = superconductor, amount = 128},
     {type = item, name = semiconductor, amount = 128},
@@ -237,16 +236,16 @@ data_recipe[fusion_power_cell].order = d
 data_recipe[fusion_power_cell].energy_required = 8
 data_recipe[fusion_power_cell].ingredients =
 {
-    {type = item, name = muon_fusion_catalyst, amount = 1},
-    {type = item, name = lithium_bob, amount = 8},
-    {type = item, name = tungsten_plate_bob, amount = 8},
-    {type = item, name = lead_plate_bob, amount = 32},
-    {type = item, name = uranium_238_plate, amount = 32},
-    {type = item, name = holmium_plate, amount = 8},
+    {type = item, name = muon_fusion_catalyst, amount = 4},
+    {type = item, name = lithium_bob, amount = 16},
+    {type = item, name = tungsten_plate_bob, amount = 16},
+    {type = item, name = stainless_steel_plate, amount = 16},
+    {type = item, name = uranium_238_plate, amount = 16},
+    {type = item, name = holmium_plate, amount = 16},
     {type = fluid, name = deuterium_angels, amount = 240},
     {type = fluid, name = tritium_gas, amount = 240}
 }
-data_recipe[fusion_power_cell].results[1].amount = 1
+data_recipe[fusion_power_cell].results[1].amount = 16
 
 -- WAR
 data_gun[railgun].subgroup = is_aquilo_war
@@ -419,7 +418,13 @@ data_technology[cryogenic_plant].research_trigger = {type = craft_item, item = l
 table.insert(data_technology[cryogenic_science_pack].effects, {type = unlock_recipe, recipe = aquilo_slag_processing})
 
 table.insert(data_technology[fusion_reactor].prerequisites, tech_tritium_power)
-table.insert(data_technology[fusion_reactor].effects, {type = unlock_recipe, recipe = advanced_tritium_fuel_cell_reprocessing})
+data_technology[fusion_reactor].effects =
+{
+    {type = unlock_recipe, recipe = electrorefining_thorium_reprocessing},
+    {type = unlock_recipe, recipe = fusion_reactor},
+    {type = unlock_recipe, recipe = fusion_generator},
+    {type = unlock_recipe, recipe = fusion_power_cell}
+}
 
 if mods[bobequipment] then
     data_technology[fusion_reactor_eq].prerequisites = {fusion_reactor, fission_reactor_eq_4}

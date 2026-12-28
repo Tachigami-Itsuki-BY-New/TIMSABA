@@ -264,8 +264,8 @@ data_recipe[vulcanus_transport_belt].localised_name = {"entity-name.vulcanus-tra
 data_recipe[vulcanus_transport_belt].subgroup = is_vulcanus_logistic
 data_recipe[vulcanus_transport_belt].ingredients =
 {
-    {type = item, name = molybdenum_gear_wheel, amount = 4},
-    {type = item, name = rhenium_bearing, amount = 2},
+    {type = item, name = molybdenum_gear_wheel, amount = 2},
+    {type = item, name = rhenium_bearing, amount = 1},
     {type = item, name = T5_transport_belt, amount = 2},
     {type = item, name = molybdenum_rhenium_plate, amount = 4}
 }

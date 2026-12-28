@@ -1,10 +1,9 @@
 -- INTERMEDIATE PRODUCTS
-uranium_processing = "uranium-processing"
-
-thorium_processing = "angels-thorium-processing"
-advanced_mixed_oxide_reprocessing = "angels-advanced-mixed-oxide-reprocessing"
+plutonium_recovery = "angels-americium-regeneration"
+advanced_uranium_reprocessing = "angels-advanced-uranium-reprocessing"
+MOX_reprocessing = "angels-mixed-oxide-reprocessing"
+advanced_MOX_reprocessing = "angels-advanced-mixed-oxide-reprocessing"
 thorium_fuel_cell_reprocessing = "angels-thorium-fuel-cell-reprocessing"
-plutonium_breeding = "angels-plutonium-breeding"
 advanced_thorium_fuel_cell_reprocessing = "angels-advanced-thorium-fuel-cell-reprocessing"
 deuterium_fuel_cell_reprocessing = "angels-deuterium-fuel-cell-reprocessing"
 
@@ -78,6 +77,7 @@ titanium_chloride_IV_2 = "angels-liquid-titanium-tetrachloride-2"
 titanium_plate_angels = "angels-plate-titanium"
 gold_cathode_2 = "angels-cathode-gold-2"
 cobalt_oxide_II_III_3 = "angels-solid-cobalt-oxide-3"
+uranium_processing = "uranium-processing"
 chromium_ingot_2 = "angels-ingot-chrome-2"
 chromium_ingot_3 = "angels-ingot-chrome-3"
 tungsten_plate_angels = "angels-plate-tungsten"

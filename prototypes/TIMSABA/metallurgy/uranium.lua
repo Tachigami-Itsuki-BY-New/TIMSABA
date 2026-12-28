@@ -22,6 +22,11 @@ uranium_fluoride_IV = "uranium-fluoride-IV"
 ammonium_diuranate = "ammonium-diuranate"
 uranium_oxide_VI = "uranium-oxide-VI"
 uranium_fluoride_IV_238 = "uranium-fluoride-IV-238"
+uranium_oxide_IV_234 = "uranium-oxide-IV-234"
+uranium_oxide_IV_235 = "uranium-oxide-IV-235"
+uranium_oxide_IV_238 = "uranium-oxide-IV-238"
+plutonium_oxide_IV_239 = "plutonium-oxide-IV-239"
+curium_oxide_IV_245 = "curium-oxide-IV-245"
 TIMSABA.functions.create_items
 ({
     {
@@ -74,6 +79,41 @@ TIMSABA.functions.create_items
         subgroup = is_uranium_235,
         icon = graphics_uranium_enrichment .. uranium_fluoride_IV_238 .. ".png",
         order = i
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-234"} or nil,
+        name = uranium_oxide_IV_234,
+        subgroup = is_uranium_235,
+        --icon = graphics_uranium_enrichment .. uranium_oxide_IV_234 .. ".png",
+        order = j
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-235"} or nil,
+        name = uranium_oxide_IV_235,
+        subgroup = is_uranium_235,
+        --icon = graphics_uranium_enrichment .. uranium_oxide_IV_235 .. ".png",
+        order = k
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-238"} or nil,
+        name = uranium_oxide_IV_238,
+        subgroup = is_uranium_235,
+        --icon = graphics_uranium_enrichment .. uranium_oxide_IV_238 .. ".png",
+        order = l
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "PuO[font=default-tiny-bold]2[/font]-239"} or nil,
+        name = plutonium_oxide_IV_239,
+        subgroup = is_uranium_235,
+        --icon = graphics_uranium_enrichment .. plutonium_oxide_IV_239 .. ".png",
+        order = m
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "CmO[font=default-tiny-bold]2[/font]-245"} or nil,
+        name = curium_oxide_IV_245,
+        subgroup = is_uranium_235,
+        --icon = graphics_uranium_enrichment .. curium_oxide_IV_245 .. ".png",
+        order = n
     },
     -- CASTING
     {

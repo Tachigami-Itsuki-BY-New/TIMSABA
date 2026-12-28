@@ -1,16 +1,18 @@
 -- BASIC PETROCHEN
 water_saline_electrolysis_2 = "water-saline-electrolysis-2"
 water_thermal_electrolysis = "water-thermal-electrolysis"
-water_thermal_electrolysis_2 = "water-thermal-electrolysis-2"
+water_thermal_electrolysis_2 = water_thermal_electrolysis .. "-2"
+water_superheavy_electrolysis = "water-superheavy-electrolysis"
+water_superheavy_electrolysis_2 = water_superheavy_electrolysis .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
-        localised_name = {"recipe-name." .. water_saline_electrolysis},
+        localised_name = {"recipe-name." .. water_saline_electrolysis_2},
         name = water_saline_electrolysis_2,
         categories = {angels_electrolysis},
         subgroup = is_basics,
         icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_2),
-        order = d_b,
+        order = c_b,
         energy_required = 8, -- 4H₂O(2NaCl)(l) --> Cl₂(g) + 4H₂(g) + 2O₂(g)
         ingredients =
         {
@@ -32,7 +34,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_electrolysis},
         subgroup = is_basics,
         icons = FOUR_R_I(water_thermal_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1),
-        order = d_b,
+        order = d_a,
         energy_required = 16, -- 4H₂O(MeCln)(l) --> 4Cl₂(g) + 4H₂(g) + 2O₂(g)
         ingredients =
         {
@@ -47,7 +49,7 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"ClClCl", water_thermal_angels, "HHH"})
     },
     {
-        localised_name = {"recipe-name." .. water_thermal_electrolysis},
+        localised_name = {"recipe-name." .. water_thermal_electrolysis_2},
         name = water_thermal_electrolysis_2,
         categories = {angels_electrolysis},
         subgroup = is_basics,
@@ -68,6 +70,44 @@ TIMSABA.functions.create_recipes
             {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"ClClCl", water_thermal_angels, "HHH"})
+    },
+    {
+        name = water_superheavy_electrolysis,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_superheavy, tritium_gas, nil, oxygen_angels, number_1),
+        order = f_a,
+        energy_required = 16, -- 2T₂O(l) --> 2T₂(g) + O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_superheavy, amount = 240}
+        },
+        results =
+        {
+            {type = fluid, name = tritium_gas, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120}
+        }
+    },
+    {
+        localised_name = {"recipe-name." .. water_superheavy_electrolysis_2},
+        name = water_superheavy_electrolysis_2,
+        categories = {angels_electrolysis},
+        subgroup = is_basics,
+        icons = FOUR_R_I(water_superheavy, tritium_gas, nil, oxygen_angels, number_2),
+        order = f_b,
+        energy_required = 8, -- 2T₂O(l) --> 2T₂(g) + O₂(g)
+        ingredients =
+        {
+            {type = fluid, name = water_superheavy, amount = 240},
+            {type = item, name = electrode, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = tritium_gas, amount = 240},
+            {type = fluid, name = oxygen_angels, amount = 120},
+            {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        }
     }
 })
 

@@ -1594,29 +1594,15 @@ data_item[uranium_238].localised_description = show_formula and {chemical_formul
 data_item[uranium_238].subgroup = is_uranium
 data_item[uranium_238].order = f
 
-data_recipe[uranium_processing].subgroup = is_uranium
-data_recipe[uranium_processing].icons = FOUR_R_I(uranium_fluoride_VI_gas, uranium_234, uranium_235, uranium_238)
-data_recipe[uranium_processing].order = g
-data_recipe[uranium_processing].energy_required = 4 -- UF₆(g)(234/235/238) --> U-234 + U-235 + U-238 + 3F₂(g)
-data_recipe[uranium_processing].allow_productivity = false
-data_recipe[uranium_processing].ingredients = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 60}}
-data_recipe[uranium_processing].results =
-{
-    {type = item, name = uranium_234, amount = 4, shared_probability = {min = 0.0, max = 0.0055}},
-    {type = item, name = uranium_235, amount = 4, shared_probability = {min = 0.0055, max = 0.0125}},
-    {type = item, name = uranium_238, amount = 4, shared_probability = {min = 0.0125, max = 0.9875}},
-    {type = fluid, name = fluorine, amount = 180}
-}
-
 -- THORIUM
 data_item[thorium_ore_bob].localised_description = show_formula and {chemical_formula, "Th"} or nil
 data_item[thorium_ore_bob].subgroup = is_thorium
 data_item[thorium_ore_bob].order = a
 
-data_item[thorium_232_bob].localised_description = show_formula and {chemical_formula, "Th-232"} or nil
-data_item[thorium_232_bob].subgroup = is_thorium
-data_item[thorium_232_bob].order = d
-data_item[thorium_232_bob].stack_size = 200
+data_item[thorium_oxide_IV_232].localised_description = show_formula and {chemical_formula, "ThO[font=default-tiny-bold]2[/font]-232"} or nil
+data_item[thorium_oxide_IV_232].subgroup = is_thorium
+data_item[thorium_oxide_IV_232].order = d
+data_item[thorium_oxide_IV_232].stack_size = 200
 
 -- CHROMIUM
 data_item_subgroup["angels-chrome"].order = q

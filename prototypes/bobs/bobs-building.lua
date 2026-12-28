@@ -574,11 +574,11 @@ data:extend
         energy_required = 64,
         ingredients =
         {
-            {type = item, name = advanced_processing_unit, amount = 512},
+            {type = item, name = advanced_processing_unit, amount = 256},
             {type = item, name = heat_pipe_4, amount = 32},
-            {type = item, name = lead_plate_bob, amount = 256},
             {type = item, name = uranium_238_plate, amount = 256},
             {type = item, name = molybdenum_rhenium_plate, amount = 256},
+            {type = item, name = stainless_steel_plate, amount = 256},
             {type = item, name = carbon_concrete_brick, amount = 512},
             {type = item, name = deuterium_reactor, amount = 1}
         },

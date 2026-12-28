@@ -13,7 +13,7 @@ if mods[flare_stack_mods] then
         {
             [uranium_234_fuel_cell] = true,
             [uranium_235_fuel_cell] = true,
-            [mixed_oxide_fuel_cell] = true,
+            [MOX_fuel_cell] = true,
             [thorium_fuel_cell] = true,
             [deuterium_fuel_cell] = true,
             [tritium_fuel_cell] = true,

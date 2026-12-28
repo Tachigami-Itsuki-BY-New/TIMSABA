@@ -57,21 +57,21 @@ data_recipe[water_separation_2].results =
     {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
 
-local water_synthesis = "angels-water-synthesis"
-data_recipe[water_synthesis].icons = THREE_I(hydrogen_angels, oxygen_angels, water_purified_angels)
-data_recipe[water_synthesis].order = b_c
-data_recipe[water_synthesis].energy_required = 4 -- 2H₂(g) + O₂(g) --> 2H₂O(l)
-data_recipe[water_synthesis].ingredients =
+data_recipe[water_saline_electrolysis].subgroup = is_basics
+data_recipe[water_saline_electrolysis].icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1)
+data_recipe[water_saline_electrolysis].order = c_a
+data_recipe[water_saline_electrolysis].energy_required = 16 -- 4H₂O(2NaCl)(l) --> Cl₂(g) + 2H₂(g) + O₂(g)
+data_recipe[water_saline_electrolysis].ingredients = {{type = fluid, name = water_saline_angels, amount = 240}}
+data_recipe[water_saline_electrolysis].results =
 {
-    {type = fluid, name = hydrogen_angels, amount = 60},
-    {type = fluid, name = oxygen_angels, amount = 30}
+    {type = fluid, name = chlorine_angels, amount = 60},
+    {type = fluid, name = hydrogen_angels, amount = 240},
+    {type = fluid, name = oxygen_angels, amount = 120}
 }
-data_recipe[water_synthesis].results[1].amount = 60
-data_recipe[water_synthesis].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"WpWpWp", "HHH", "OOO"})
 
 local heavy_water_separation = "angels-heavy-water-separation"
 data_recipe[heavy_water_separation].icons = FOUR_R_I(water_heavy_angels, deuterium_angels, nil, oxygen_angels, number_1)
-data_recipe[heavy_water_separation].order = c_a
+data_recipe[heavy_water_separation].order = e_a
 data_recipe[heavy_water_separation].energy_required = 16 -- 2D₂O(l) --> 2D₂(g) + O₂(g)
 data_recipe[heavy_water_separation].ingredients[1].amount = 240
 data_recipe[heavy_water_separation].results =
@@ -82,7 +82,7 @@ data_recipe[heavy_water_separation].results =
 
 local heavy_water_electrolysis_2 = "angels-heavy-water-separation-2"
 data_recipe[heavy_water_electrolysis_2].icons = FOUR_R_I(water_heavy_angels, deuterium_angels, nil, oxygen_angels, number_2)
-data_recipe[heavy_water_electrolysis_2].order = c_b
+data_recipe[heavy_water_electrolysis_2].order = e_b
 data_recipe[heavy_water_electrolysis_2].energy_required = 8 -- 2D₂O(l) --> 2D₂(g) + O₂(g)
 data_recipe[heavy_water_electrolysis_2].ingredients =
 {
@@ -95,18 +95,6 @@ data_recipe[heavy_water_electrolysis_2].results =
     {type = fluid, name = oxygen_angels, amount = 120},
     {type = item, name = electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
     {type = item, name = electrode_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
-}
-
-data_recipe[water_saline_electrolysis].subgroup = is_basics
-data_recipe[water_saline_electrolysis].icons = FOUR_R_I(water_saline_angels, hydrogen_angels, chlorine_angels, oxygen_angels, number_1)
-data_recipe[water_saline_electrolysis].order = d_a
-data_recipe[water_saline_electrolysis].energy_required = 16 -- 4H₂O(2NaCl)(l) --> Cl₂(g) + 2H₂(g) + O₂(g)
-data_recipe[water_saline_electrolysis].ingredients = {{type = fluid, name = water_saline_angels, amount = 240}}
-data_recipe[water_saline_electrolysis].results =
-{
-    {type = fluid, name = chlorine_angels, amount = 60},
-    {type = fluid, name = hydrogen_angels, amount = 240},
-    {type = fluid, name = oxygen_angels, amount = 120}
 }
 
 -- BASIC PETROCHEN FLUIDS
@@ -1760,6 +1748,7 @@ data_item[nuclear_fuel].fuel_value = 983200 .. kJ
 data_item[nuclear_fuel].fuel_acceleration_multiplier = 2.5
 data_item[nuclear_fuel].fuel_top_speed_multiplier = 1.25
 data_item[nuclear_fuel].fuel_emissions_multiplier = nil
+data_recipe[nuclear_fuel].categories = {advanced_crafting}
 data_recipe[nuclear_fuel].icons = THREE_I(rocket_fuel, uranium_235, nuclear_fuel)
 data_recipe[nuclear_fuel].order = f
 data_recipe[nuclear_fuel].energy_required = 32
@@ -1771,6 +1760,7 @@ data_item[plutonium_fuel_angels].stack_size = 50
 data_item[plutonium_fuel_angels].fuel_categories = {transport_fuel}
 data_item[plutonium_fuel_angels].fuel_value = 1966400 .. kJ
 data_item[plutonium_fuel_angels].fuel_top_speed_multiplier = 1.25
+data_recipe[plutonium_fuel_angels].categories = {advanced_crafting}
 if mods[shattered_mods] then
     data_recipe[plutonium_fuel_angels].icons = THREE_I(rocket_fuel, plutonium_239_shattered, plutonium_fuel_angels)
 else
@@ -1786,6 +1776,7 @@ data_item[fusion_fuel_angels].stack_size = 50
 data_item[fusion_fuel_angels].fuel_categories = {transport_fuel}
 data_item[fusion_fuel_angels].fuel_value = 3932800 .. kJ
 data_item[fusion_fuel_angels].fuel_top_speed_multiplier = 1.25
+data_recipe[fusion_fuel_angels].categories = {advanced_crafting}
 data_recipe[fusion_fuel_angels].icons = THREE_I(rocket_fuel, muon_fusion_catalyst, fusion_fuel_angels)
 data_recipe[fusion_fuel_angels].order = g
 data_recipe[fusion_fuel_angels].energy_required = 128

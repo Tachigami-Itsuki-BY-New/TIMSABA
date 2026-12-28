@@ -14,7 +14,6 @@ TIMSABA.functions.create_subgroups(ig_casting, {{name = is_thorium_casting, orde
 -- ITEM
 thorium_processed = "thorium-processed"
 thorium_pellet = "thorium-pellet"
-thorium_oxide_IV = "thorium-oxide-IV"
 thorium_hydroxide_IV = "thorium-hydroxide-IV"
 thorium_fluoride_IV = "thorium-fluoride-IV"
 TIMSABA.functions.create_items
@@ -35,25 +34,18 @@ TIMSABA.functions.create_items
     },
     -- CHEMISTRY
     {
-        localised_description = show_formula and {chemical_formula, "ThO[font=default-tiny-bold]2[/font]"} or nil,
-        name = thorium_oxide_IV,
-        subgroup = is_thorium_chemistry,
-        icon = graphics_thorium .. thorium_oxide_IV .. ".png",
-        order = a
-    },
-    {
         localised_description = show_formula and {chemical_formula, "Th(OH)[font=default-tiny-bold]4[/font]"} or nil,
         name = thorium_hydroxide_IV,
         subgroup = is_thorium_chemistry,
         icon = graphics_thorium .. thorium_hydroxide_IV .. ".png",
-        order = c
+        order = b
     },
     {
         localised_description = show_formula and {chemical_formula, "ThF[font=default-tiny-bold]4[/font]"} or nil,
         name = thorium_fluoride_IV,
         subgroup = is_thorium_chemistry,
         icon = graphics_thorium .. thorium_fluoride_IV .. ".png",
-        order = d
+        order = c
     }
 })
 
@@ -66,7 +58,7 @@ TIMSABA.functions.create_fluids
         name = thorium_nitrate_IV_solution,
         subgroup = is_thorium_chemistry,
         icon = graphics_thorium .. thorium_nitrate_IV_solution .. ".png",
-        order = b,
+        order = a,
         base_color = TIMSABA.functions.fluid_color("ThN4O12Wp"),
         flow_color = TIMSABA.functions.flow_color("ThN4O12Wp")
     }
@@ -74,8 +66,8 @@ TIMSABA.functions.create_fluids
 TIMSABA.barreling.add_dangerous_fluid(thorium_nitrate_IV_solution)
 
 -- RECIPE
-thorium_oxide_IV_2 = "thorium-oxide-IV-2"
-thorium_oxide_IV_3 = "thorium-oxide-IV-3"
+thorium_oxide_IV_232_2 = "thorium-oxide-IV-2"
+thorium_oxide_IV_232_3 = "thorium-oxide-IV-3"
 TIMSABA.functions.create_recipes
 ({
     -- SMELTING
@@ -101,64 +93,43 @@ TIMSABA.functions.create_recipes
         main_product = thorium_pellet
     },
     {
-        name = thorium_232_bob,
+        name = thorium_oxide_IV_232,
         categories = {angels_blast_smelting_4},
         subgroup = is_thorium,
-        icons = TWO_D_I(thorium_oxide_IV, calcium, thorium_232_bob, calcium_oxide),
+        icons = THREE_I(thorium_ore_bob, oxygen_angels, thorium_oxide_IV_232),
         order = d,
-        allow_quality = true,
-        energy_required = 8, -- ThO₂(s) + 2Ca(s) --> Th-232(s) + 2CaO(s)
-        ingredients =
-        {
-            {type = item, name = thorium_oxide_IV, amount = 16},
-            {type = item, name = calcium, amount = 32}
-        },
-        results =
-        {
-            {type = item, name = thorium_232_bob, amount = 16},
-            {type = item, name = calcium_oxide, amount = 16} -- 32
-        },
-        main_product = thorium_232_bob
-    },
-    -- CHEMISTRY
-    {
-        name = thorium_oxide_IV,
-        categories = {angels_blast_smelting_4},
-        subgroup = is_thorium_chemistry,
-        icons = THREE_I(thorium_ore_bob, oxygen_angels, thorium_oxide_IV),
-        order = a,
         energy_required = 8, -- Th(ore) + O₂(g) --> ThO₂(s)
         ingredients =
         {
             {type = item, name = thorium_ore_bob, amount = 32},
             {type = fluid, name = oxygen_angels, amount = 240}
         },
-        results = {{type = item, name = thorium_oxide_IV, amount = 16}},
-        main_product = thorium_oxide_IV
+        results = {{type = item, name = thorium_oxide_IV_232, amount = 16}},
+        main_product = thorium_oxide_IV_232
     },
     {
-        localised_name = {"item-name." .. thorium_oxide_IV},
-        name = thorium_oxide_IV_2,
+        localised_name = {"item-name." .. thorium_oxide_IV_232},
+        name = thorium_oxide_IV_232_2,
         categories = {angels_blast_smelting_4},
-        subgroup = is_thorium_chemistry,
-        icons = THREE_R_I(thorium_hydroxide_IV, thorium_oxide_IV, steam),
-        order = a_a,
+        subgroup = is_thorium,
+        icons = THREE_R_I(thorium_hydroxide_IV, thorium_oxide_IV_232, steam),
+        order = d_a,
         energy_required = 8,-- Th(OH)₄(s) --> ThO₂(s) + 2H₂O(g)
         ingredients = {{type = item, name = thorium_hydroxide_IV, amount = 16}},
         results =
         {
-            {type = item, name = thorium_oxide_IV, amount = 16},
+            {type = item, name = thorium_oxide_IV_232, amount = 16},
             {type = fluid, name = steam, amount = 240} -- 480
         },
-        main_product = thorium_oxide_IV
+        main_product = thorium_oxide_IV_232
     },
     {
-        localised_name = {"item-name." .. thorium_oxide_IV},
-        name = thorium_oxide_IV_3,
+        localised_name = {"item-name." .. thorium_oxide_IV_232},
+        name = thorium_oxide_IV_232_3,
         categories = {angels_blast_smelting_4},
-        subgroup = is_thorium_chemistry,
-        icons = TWO_D_I(thorium_fluoride_IV, calcium_oxide, thorium_oxide_IV, calcium_fluoride),
-        order = a_b,
+        subgroup = is_thorium,
+        icons = TWO_D_I(thorium_fluoride_IV, calcium_oxide, thorium_oxide_IV_232, calcium_fluoride),
+        order = d_b,
         energy_required = 8, -- ThF₄(s) + 2CaO(s) --> ThO₂(s) + 2CaF₂(s)
         ingredients =
         {
@@ -167,11 +138,12 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = item, name = thorium_oxide_IV, amount = 16},
+            {type = item, name = thorium_oxide_IV_232, amount = 16},
             {type = item, name = calcium_fluoride, amount = 16} -- 32
         },
-        main_product = thorium_oxide_IV
+        main_product = thorium_oxide_IV_232
     },
+    -- CHEMISTRY
     {
         name = thorium_nitrate_IV_solution,
         categories = {angels_chemical_smelting_4},

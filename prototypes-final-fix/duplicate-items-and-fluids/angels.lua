@@ -48,6 +48,8 @@ TIMSABA.functions.delete_duplicated_items(delete_proto)
 local delete_prototypes =
 {
     "angels-plutonium-239",
+    "angels-plutonium-synthesis",
+    "angels-plutonium-breeding",
     "angels-thorium-232",
     "angels-thorium-processing",
 
