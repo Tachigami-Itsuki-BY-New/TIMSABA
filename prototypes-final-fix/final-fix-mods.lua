@@ -293,11 +293,7 @@ else
     }
 end
 
-data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
-
 -- SPACE AGE
-table.insert(data_technology[rocket_silo].prerequisites, tech_aluminium_lithium_smelting)
-
 data_recipe[lithium_plate].categories = {chemistry}
 data_technology[tech_lithium_processing_aquilo].prerequisites = {planet_discovery_aquilo}
 
@@ -1091,11 +1087,7 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = rocket_fuel}
     }
 
-    data_technology[rocket_silo].prerequisites =
-    {
-        rocket_fuel, low_density_structure,
-        "bob-heat-shield", tech_robots_4, tech_advanced_material_processing_4, tech_multi_purpose_furnace_2
-    }
+    data_technology[rocket_silo].prerequisites = {rocket_fuel, tech_heat_shield, tech_robots_4, tech_advanced_material_processing_4, tech_multi_purpose_furnace_2, tech_aluminium_lithium_smelting, tech_copper_tungsten_processing}
 
     data_technology[tech_space_platform_thruster].prerequisites = {rocket_silo}
 

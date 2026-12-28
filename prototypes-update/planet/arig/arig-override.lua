@@ -173,13 +173,13 @@ if mods[arig_mods] then
     data_recipe[advanced_heavy_oil_cracking].ingredients =
     {
         {type = fluid, name = heavy_oil_timsaba, amount = 240},
-        {type = fluid, name = steam, amount = 60}
+        {type = fluid, name = steam, amount = 240}
     }
     data_recipe[advanced_heavy_oil_cracking].results =
     {
         {type = fluid, name = crude_oil, amount = 240},
         {type = fluid, name = raw_gas_angels, amount = 240},
-        {type = fluid, name = steam, amount = 30} -- 60
+        {type = fluid, name = steam, amount = 120} -- 240
     }
     data_recipe[advanced_heavy_oil_cracking].surface_conditions = {{property = pressure, min = 600, max = 600}}
 

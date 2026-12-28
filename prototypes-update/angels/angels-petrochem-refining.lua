@@ -963,16 +963,6 @@ data_recipe[acid_gas_separation].results =
 data_fluid[hydrogen_sulfide_angels].order = b
 TIMSABA.barreling.add_gas(hydrogen_sulfide_angels)
 
-data_fluid[enriched_hydrogen_sulfide_angels].localised_description = show_formula and {chemical_formula, "Enriched H[font=default-tiny-bold]2[/font]S"} or nil
-data_fluid[enriched_hydrogen_sulfide_angels].order = c
-data_recipe[enriched_hydrogen_sulfide_angels].icons = TWO_D_I(hydrogen_sulfide_angels, steam, enriched_hydrogen_sulfide_angels, water_purified_angels)
-data_recipe[enriched_hydrogen_sulfide_angels].order = c
-data_recipe[enriched_hydrogen_sulfide_angels].energy_required = 8
-data_recipe[enriched_hydrogen_sulfide_angels].ingredients[1].amount = 240
-data_recipe[enriched_hydrogen_sulfide_angels].ingredients[2].amount = 240
-data_recipe[enriched_hydrogen_sulfide_angels].results[1].amount = 240
-data_recipe[enriched_hydrogen_sulfide_angels].results[2].amount = 240
-
 data_fluid[sulfur_dioxide_angels].subgroup = is_sulfur_fluids
 data_fluid[sulfur_dioxide_angels].order = d
 TIMSABA.barreling.add_gas(sulfur_dioxide_angels)
