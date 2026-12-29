@@ -1594,8 +1594,8 @@ data_technology[tech_silicon_smelting_2].effects =
     {type = unlock_recipe, recipe = silicon_oxide_IV_from_silicon_chloride_IV_liquid},
     {type = unlock_recipe, recipe = silicon_chloride_IV_liquid},
     {type = unlock_recipe, recipe = orthosilicic_acid},
-    {type = unlock_recipe, recipe = silica_gel},
-    {type = unlock_recipe, recipe = silica_gel_from_moist_silica_gel}
+    {type = unlock_recipe, recipe = moist_silica_gel},
+    {type = unlock_recipe, recipe = silica_gel}
 }
 
 data_technology[tech_silicon_smelting_3].prerequisites = {tech_ore_processing_3, tech_silicon_smelting_2, tech_bio_fermentation, tech_aluminium_smelting_2}
