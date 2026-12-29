@@ -1334,7 +1334,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = sodium_sulfate_solution, amount = 60}},
         main_product = sodium_sulfate_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2SO4Wp", "Na2SO4", "WpWpWp"})
     },
     {
         localised_name = {"fluid-name." .. sodium_sulfate_solution},

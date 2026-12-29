@@ -305,11 +305,11 @@ data_item[ammonium_nitrate_angels].localised_description = show_formula and {che
 data_item[ammonium_nitrate_angels].order = a
 data_recipe[ammonium_nitrate_angels].icons = THREE_I(ammonia_angels, nitric_acid_angels, ammonium_nitrate_angels)
 data_recipe[ammonium_nitrate_angels].order = a
-data_recipe[ammonium_nitrate_angels].energy_required = 4-- NH₃(g) + NHO₃(l) --> NH₄NO₃(s)
+data_recipe[ammonium_nitrate_angels].energy_required = 4-- NH₃(g) + HNO₃(l) --> NH₄NO₃(s)
 data_recipe[ammonium_nitrate_angels].ingredients[1].amount = 60
 data_recipe[ammonium_nitrate_angels].ingredients[2].amount = 60
 data_recipe[ammonium_nitrate_angels].results[1].amount = 4
-data_recipe[ammonium_nitrate_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
+data_recipe[ammonium_nitrate_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH4NO3", "NH3", "HNO3"})
 
 data_item[ammonium_perchlorate_angels].localised_description = show_formula and {chemical_formula, "NH[font=default-tiny-bold]4[/font]ClO[font=default-tiny-bold]4[/font]"} or nil
 data_item[ammonium_perchlorate_angels].order = b
@@ -319,7 +319,7 @@ data_recipe[ammonium_perchlorate_angels].energy_required = 4 -- NH₃(g) + HClO�
 data_recipe[ammonium_perchlorate_angels].ingredients[1].amount = 60
 data_recipe[ammonium_perchlorate_angels].ingredients[2].amount = 60
 data_recipe[ammonium_perchlorate_angels].results = {{type = item, name = ammonium_perchlorate_angels, amount = 4}}
-data_recipe[ammonium_perchlorate_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
+data_recipe[ammonium_perchlorate_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH4ClO4", "NH3", "HClO4"})
 
 data_item[rocket_booster_angels].subgroup = is_nitrogen
 data_item[rocket_booster_angels].order = z
@@ -358,7 +358,7 @@ data_recipe[air_separation].energy_required = 4
 data_recipe[air_separation].ingredients[1].amount = 60
 data_recipe[air_separation].results[1].amount = 60
 data_recipe[air_separation].results[2].amount = 30
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
+data_recipe[air_separation].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NNN", compressed_air, nil, "OOO"})
 
 data_fluid[ammonia_angels].order = b
 TIMSABA.barreling.add_gas(ammonia_angels)
@@ -498,7 +498,7 @@ data_recipe[monochloramine_angels].results =
     {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30} -- 60
 }
 data_recipe[monochloramine_angels].main_product = monochloramine_angels
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
+data_recipe[monochloramine_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH2Cl", "NaClOWp", "NH3", "NaOHWp"})
 
 data_fluid[hydrazine_angels].localised_name = {"fluid-name.hydrazine-liquid"}
 data_fluid[hydrazine_angels].order = j
@@ -519,7 +519,7 @@ data_recipe[hydrazine_angels].results =
     {type = fluid, name = hydrogen_chloride_angels, amount = 30}, -- 60
     {type = item, name = polyvinyl_acetate, amount = 2} -- 4
 }
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2H4", "NH2Cl", "NH3", "HCl"})
+data_recipe[hydrazine_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"N2H4", "NH2Cl", "NH3", "HCl"})
 
 data_fluid[dinitrogen_tetroxide_angels].order = k
 TIMSABA.barreling.add_gas(dinitrogen_tetroxide_angels)
@@ -927,7 +927,7 @@ data_recipe[sulfur_angels].results =
     {type = item, name = sulfur, amount = 4},
     {type = fluid, name = steam, amount = 60}
 }
-data_recipe[sulfur_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"})
+data_recipe[sulfur_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SSS", "H2S", "OOO", "StStSt"})
 
 -- SULFUR FLUIDS
 data_item_subgroup[is_sulfur_fluids].order = f_a
@@ -2147,7 +2147,7 @@ data_recipe[liquid_rubber_angels].ingredients =
     {type = fluid, name = ethylene_angels, amount = 60}
 }
 data_recipe[liquid_rubber_angels].results[1].amount = 30
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_rubber_angels, "C4H6O2", "C2H4"})
+data_recipe[liquid_rubber_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_rubber_angels, "C4H6O2", "C2H4"})
 
 data_item[rubber_bob].subgroup = is_rubber
 data_item[rubber_bob].order = b
