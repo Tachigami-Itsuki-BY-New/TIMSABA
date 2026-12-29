@@ -811,7 +811,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = moist_silica_gel,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2Wp", "H4SiO4", nil, "StStSt"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2Wp", "StStSt", "H4SiO4", "H4SiO4"})
     },
     {
         name = silica_gel,
@@ -827,7 +827,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = silica_gel,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2", "SiO2Wp", nil, "StStSt"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2", "StStSt", "SiO2Wp", "SiO2Wp"})
     }
 })
 

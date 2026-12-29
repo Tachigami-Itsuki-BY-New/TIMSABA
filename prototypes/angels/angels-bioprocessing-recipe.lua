@@ -13,8 +13,7 @@ TIMSABA.functions.create_recipes
         order = e,
         ingredients = {{type = item, name = algae_brown, amount = 16}},
         results = {{type = fluid, name = iodine_gas, amount = 60}},
-        main_product = iodine_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"III", tint_brown})
+        main_product = iodine_gas
     },
     {
         localised_name = {"fluid-name." .. iodine_gas},
@@ -37,7 +36,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30} -- 60
         },
         main_product = iodine_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"III", "NaIWp", "KMnO4KOH", "K2MnO4NaOHWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"III", "K2MnO4NaOHWp", "NaI", "KMnO4KOH"})
     },
     {
         name = hydrogen_iodide_gas,
@@ -45,18 +44,18 @@ TIMSABA.functions.create_recipes
         subgroup = is_bio_processing_brown,
         icons = THREE_I(iodine_gas, hydrogen_angels, hydrogen_iodide_gas),
         order = f,
-        -- I₂(g) + H₂(g) --> 2HI(g)
+        -- H₂(g) + I₂(g) --> 2HI(g)
         ingredients =
         {
-            {type = fluid, name = iodine_gas, amount = 60},
-            {type = fluid, name = hydrogen_angels, amount = 60}
+            {type = fluid, name = hydrogen_angels, amount = 60},
+            {type = fluid, name = iodine_gas, amount = 60}
         },
         results =
         {
             {type = fluid, name = hydrogen_iodide_gas, amount = 120}
         },
         main_product = hydrogen_iodide_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HI", "III", "HHH"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HI", "HI", "HHH", "III"})
     },
     -- RED
     {
@@ -86,7 +85,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = item, name = fertilizer_angels, amount = 2}},
         main_product = fertilizer_angels,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({nil, tint_brown, "K2SO4Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer, tint_fertilizer, tint_compost, "K2SO4Wp"})
     }
 })
 
@@ -118,7 +117,7 @@ TIMSABA.functions.create_recipes
             {type = item, name = salt_angels, amount = 2} -- 4
         },
         main_product = acetic_anhydride,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H6O3", "C2H3O2Na", "C2H3ClO", "NaCl"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C4H6O3", "NaCl", "NaC2H3O2", "C2H3ClO"})
     },
     {
         localised_name = {"fluid-name." .. acetic_anhydride},
@@ -166,7 +165,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = diethyl_ether, amount = 30} -- 60
         },
         main_product = ethanol_angels,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6O", "LiAlC8H20O4De", "WpWpWp", "LiOHAlO3H3C4H10O"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6O", "LiOHAlO3H3C4H10O", "LiAlC8H20O4De", "WpWpWp"})
     },
     {
         localised_name = {"fluid-name." .. ethanol_angels},
@@ -188,7 +187,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_chloride_solution, amount = 30} -- 60
         },
         main_product = ethanol_angels,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H6O", "C2H5Cl", "NaOHWp", "NaClWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H5O", "NaClWp", "C2H5Cl", "NaOHWp"})
     },
     {
         type = recipe,
@@ -210,7 +209,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sulfur_dioxide_angels, amount = 30} -- 60
         },
         main_product = acetyl_chloride_liquid,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H3ClO", "C2H3O2Na", "SOCl2", "NaClSO2"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C2H3ClO", "NaClSO2", "NaC2H3O2", "SOCl2"})
     },
     {
         name = cellulose_triacetate,
@@ -233,7 +232,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = acetic_acid, amount = 120} -- 240
         },
         main_product = cellulose_triacetate,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C12H16O8", "C6H10O5C4H6O3"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C12H16O8", "C12H16O8", tint_brown, "C4H6O3"})
     },
     {
         name = cellulose_diacetate,
@@ -253,7 +252,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = acetic_acid, amount = 30}, -- 60
         },
         main_product = cellulose_diacetate,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C10H14O7", "C12H16O8", "WpWpWp", "C2H4O2"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C10H14O7", "C2H4O2", "C12H16O8", "WpWpWp"})
     },
     {
         localised_name = {"fluid-name." .. propionic_acid},
@@ -317,8 +316,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_for_fish, amount = 60}
         },
         results = {{type = fluid, name = polluted_water_for_fish, amount = 60}},
-        main_product = polluted_water_for_fish,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({polluted_water_for_fish, nil, water_for_fish})
+        main_product = polluted_water_for_fish
     },
     {
         name = crystal_splinter_blue_cut,

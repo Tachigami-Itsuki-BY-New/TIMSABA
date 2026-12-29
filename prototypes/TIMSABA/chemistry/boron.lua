@@ -107,7 +107,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_boron_fluid,
         icons = TWO_D_I(borax, sulfuric_acid_angels, boric_acid_solution, sodium_sulfate_solution),
         order = a,
-        -- (Na₂B₄O₇ * 10H₂O)(s) + H₂SO₄(l) --> 4H₃BO₃(aq) + Na₂SO₄(aq)
+        -- Na₂B₄O₇*10H₂O(s) + H₂SO₄(l) --> 4H₃BO₃(aq) + Na₂SO₄(aq)
         ingredients =
         {
             {type = item, name = borax, amount = 4},
@@ -119,7 +119,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = sodium_sulfate_solution, amount = 60}
         },
         main_product = boric_acid_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3BO3Wp", "Na2B4O7Wp", "H2SO4", "Na2SO4Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3BO3Wp", "Na2SO4Wp", "Na2B4O7Wp", "H2SO4"})
     },
     {
         name = boric_acid_from_hydrochloric_acid,
@@ -127,7 +127,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_boron_fluid,
         icons = THREE_D_I(borax, water_purified_angels, hydrochloric_acid_angels, boric_acid_solution, nil, sodium_chloride_solution),
         order = a_a,
-        -- (Na₂B₄O₇ * 10H₂O)(s) + 2HCl(g) + H₂O(l) --> 4H₃BO₃(aq) + 2NaCl(aq)
+        -- Na₂B₄O₇*10H₂O(s) + 2HCl(g) + H₂O(l) --> 4H₃BO₃(aq) + 2NaCl(aq)
         ingredients =
         {
             {type = item, name = borax, amount = 4},
@@ -139,7 +139,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = boric_acid_solution, amount = 240},
             {type = fluid, name = sodium_chloride_solution, amount = 120}
         },
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3BO3Wp", "Na2B4O7Wp", "HClWp", "NaClWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3BO3Wp", "NaClWp", "Na2B4O7Wp", "HClWp"})
     },
     {
         name = diborane_gas,
@@ -160,7 +160,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = magnesium_chloride_solution, amount = 120} -- 180
         },
         main_product = diborane_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"B2H6", "Mg3B2", "HClWp", "MgCl2Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"B2H6", "MgCl2Wp", "Mg3B2", "HClWp"})
     },
     {
         name = pentaborane_liquid,
@@ -176,6 +176,6 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_angels, amount = 120} -- 180
         },
         main_product = pentaborane_liquid,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"B5H9", "B2H6", nil, "HHH"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"B5H9", "HHH", "B2H6", "B2H6"})
     }
 })

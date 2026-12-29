@@ -466,7 +466,7 @@ if mods[bobwarfare] then
         {type = fluid, name = steam, amount = 480}
     }
     data_recipe[petroleum_jelly].main_product = petroleum_jelly
-    data_recipe[petroleum_jelly].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C32H66", "HHH", "CO", "StStSt"})
+    data_recipe[petroleum_jelly].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C32H66", "C32H66", "HHH", "CO"})
 
     data_item[gun_cotton].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]6[/font]H[font=default-tiny-bold]7[/font]N[font=default-tiny-bold]3[/font]O[font=default-tiny-bold]11[/font]"} or nil
     data_recipe[gun_cotton].categories = {chemistry}
@@ -481,7 +481,7 @@ if mods[bobwarfare] then
         {type = fluid, name = sulfuric_acid_angels, amount = 30} -- 60
     }
     data_recipe[gun_cotton].main_product = gun_cotton
-    data_recipe[gun_cotton].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C6H7N3O11", tint_brown, "HNO3", "WpWpWp"})
+    data_recipe[gun_cotton].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C6H7N3O11", "WpWpWp", tint_brown, "HNO3"})
 
     data_recipe[cordite].categories = {chemistry}
     data_recipe[cordite].icons = THREE_D_I(gun_cotton, petroleum_jelly, nitroglycerin_bob, cordite)
@@ -500,7 +500,7 @@ if mods[bobwarfare] then
         {type = fluid, name = acetone_angels, amount = 30}
     }
     data_recipe[cordite].main_product = cordite
-    data_recipe[cordite].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_orange, "C9H12N6O20", "C32H66"})
+    data_recipe[cordite].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_orange, tint_orange, "C9H12N6O20", "C32H66"})
 
     table.insert(data_recipe[rocket_engine].ingredients, {type = item, name = engine_unit, amount = 1})
 

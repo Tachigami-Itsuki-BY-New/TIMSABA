@@ -150,7 +150,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = item, name = phosphorus_chloride_V, amount = 4}},
         main_product = phosphorus_chloride_V,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PCl5", "PCl3", "ClClCl"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PCl5", "PCl5", "PCl3", "ClClCl"})
     },
     -- FLUID
     {
@@ -173,7 +173,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = carbon_monoxide_angels, amount = 300}
         },
         main_product = white_phosphorus_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PPP", "Ca3P2O8", "SiO2C", "CaSiO3CO"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, "CaSiO3CO", "Ca3P2O8", "SiO2C"})
     },
     {
         name = phosphorus_chloride_III_liquid,
@@ -189,7 +189,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = phosphorus_chloride_III_liquid, amount = 60}},
         main_product = phosphorus_chloride_III_liquid,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PCl3", "PPP", "ClClCl"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PCl3", "PCl3", tint_white, "ClClCl"})
     },
     {
         name = phosphorus_fluoride_V_gas,
@@ -209,7 +209,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_chloride_angels, amount = 180} -- 300
         },
         main_product = phosphorus_fluoride_V_gas,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PF5", "PCl5", "HF", "HCl"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PF5", "HCl", "PCl5", "HF"})
     },
     {
         name = orthophosphoric_acid,
@@ -229,7 +229,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_chloride_angels, amount = 120} -- 180
         },
         main_product = orthophosphoric_acid,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3PO4Wp", "POCl3", "WpWpWp", "HCl"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"H3PO4Wp", "HCl", "POCl3", "WpWpWp"})
     },
     {
         name = hexafluorophosphoric_acid,
@@ -245,6 +245,6 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = hexafluorophosphoric_acid, amount = 60}},
         main_product = hexafluorophosphoric_acid,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HPF6", "PF5", "HFWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HPF6Wp", "HPF6Wp", "PF5", "HFWp"})
     }
 })

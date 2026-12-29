@@ -598,7 +598,7 @@ data_recipe[advanced_uranium_reprocessing].results =
     {type = item, name = neptunium_239, amount = 1, independent_probability = 0.5},
     {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 8,} -- 240
 }
-data_recipe[advanced_uranium_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NpNpNp", "UUU"})
+data_recipe[advanced_uranium_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NpNpNp", "NpNpNp", "UUU", "UUU"})
 
 data_item[MOX_fuel_cell].subgroup = is_MOX_cell
 data_item[MOX_fuel_cell].order = a
@@ -662,7 +662,7 @@ data_recipe[advanced_MOX_reprocessing].results =
     {type = item, name = americium_241_angels, amount = 1, independent_probability = 0.125},
     {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 120} -- 240
 }
-data_recipe[advanced_MOX_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"PuPuPu", "ThThTh", nil, "AmAmAm"})
+data_recipe[advanced_MOX_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"AmAmAm", "AmAmAm", "PuPuPu", "PuPuPu"})
 
 data_item[thorium_fuel_cell].subgroup = is_thorium_cell
 data_item[thorium_fuel_cell].order = a
@@ -728,6 +728,7 @@ data_recipe[advanced_thorium_fuel_cell_reprocessing].results =
     {type = item, name = neptunium_239, amount = 4, independent_probability = 0.125},
     {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 120}
 }
+data_recipe[advanced_thorium_fuel_cell_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"UUU", "NpNpNp", "ThThTh", "ThThTh"})
 
 data_item[deuterium_fuel_cell].subgroup = is_deuterium_cell
 data_item[deuterium_fuel_cell].order = a

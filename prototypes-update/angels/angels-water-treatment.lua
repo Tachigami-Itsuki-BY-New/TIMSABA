@@ -23,7 +23,7 @@ data_recipe[water_synthesis].ingredients =
     {type = fluid, name = oxygen_angels, amount = 30}
 }
 data_recipe[water_synthesis].results[1].amount = 60
-data_recipe[water_synthesis].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"WpWpWp", "HHH", "OOO"})
+data_recipe[water_synthesis].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"WpWpWp", "WpWpWp", "HHH", "OOO"})
 
 local coolant_cool_steam = "angels-coolant-cool-steam"
 data_recipe[coolant_cool_steam].subgroup = is_water_treatment_fluid
@@ -355,7 +355,7 @@ data_recipe[enriched_hydrogen_sulfide_angels].ingredients[1].amount = 60
 data_recipe[enriched_hydrogen_sulfide_angels].ingredients[2].amount = 60
 data_recipe[enriched_hydrogen_sulfide_angels].results[1].amount = 60
 data_recipe[enriched_hydrogen_sulfide_angels].results[2].amount = 60
-data_recipe[enriched_hydrogen_sulfide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"HDS", "H2S", "StStSt", "WpWpWp"})
+data_recipe[enriched_hydrogen_sulfide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SWpWp", "SWpWp", "H2S", "H2S"})
 
 data_fluid[water_semiheavy_1].localised_description = show_formula and {chemical_formula, "HDO"} or nil
 data_fluid[water_semiheavy_1].order = b
@@ -373,7 +373,7 @@ data_recipe[water_semiheavy_1].results =
     {type = fluid, name = water_semiheavy_1, amount = 60, temperature = 100},
     {type = fluid, name = hydrogen_sulfide_angels, amount = 30} -- 60
 }
-data_recipe[water_semiheavy_1].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({water_semiheavy_1, "WpWpWp", "HDS", "H2S"})
+data_recipe[water_semiheavy_1].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({water_semiheavy_1, "H2S", "WpWpWp", "SWpWp"})
 
 local water_enriched_cooling_1 = "angels-water-enriched-cooling-1"
 data_recipe[water_enriched_cooling_1].icons = CORNER_I(water_semiheavy_1, nil, water_purified_angels, cooling_png, steam, number_1)
@@ -400,7 +400,7 @@ data_recipe[water_semiheavy_2].results =
     {type = fluid, name = water_semiheavy_2, amount = 60, temperature = 100},
     {type = fluid, name = hydrogen_sulfide_angels, amount = 30} -- 60
 }
-data_recipe[water_semiheavy_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({water_semiheavy_2, water_semiheavy_1, "HDS", "H2S"})
+data_recipe[water_semiheavy_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({water_semiheavy_2, "H2S", water_semiheavy_1, "SWpWp"})
 
 local water_enriched_cooling_2 = "angels-water-enriched-cooling-2"
 data_recipe[water_enriched_cooling_2].icons = CORNER_I(water_semiheavy_2, nil, water_purified_angels, cooling_png, steam, number_2)
@@ -427,7 +427,7 @@ data_recipe[water_semiheavy_3].results =
     {type = fluid, name = water_semiheavy_3, amount = 60, temperature = 100},
     {type = fluid, name = hydrogen_sulfide_angels, amount = 30} -- 60
 }
-data_recipe[water_semiheavy_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({water_semiheavy_3, water_semiheavy_2, "HDS", "H2S"})
+data_recipe[water_semiheavy_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({water_semiheavy_3, "H2S", water_semiheavy_2, "SWpWp"})
 
 local water_enriched_cooling_3 = "angels-water-enriched-cooling-3"
 data_recipe[water_enriched_cooling_3].icons = CORNER_I(water_semiheavy_3, nil, water_purified_angels, cooling_png, steam, number_3)

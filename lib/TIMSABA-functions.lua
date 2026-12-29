@@ -394,7 +394,7 @@ function TIMSABA.functions.create_fluid_tech_icon(tints)
 end
 
 local DEFAULT_ALPHA = 185 / 255
-local LAYER_KEYS = { "primary", "secondary", "tertiary", "quaternary" }
+local LAYER_KEYS = {"primary", "secondary", "tertiary", "quaternary"}
 
 local function get_molecule_average_tint(formula)
     if type(formula) ~= "string" or formula == "" then return nil end
@@ -513,12 +513,7 @@ end
 crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("element_symbol") for Ore Processing
 crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint("fluid_molten") for Ore Processing, Induction Smelting, Strand Casting
 
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Electrolyser, Gas Refining, Separation
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1"}) for Air Filtering
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_2", "ingredient_1", "result_2"}) for Liquifying
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"}) for Chemistry
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient", "result_2", "result_3"}) for Advanced Chemistry
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_2", "ingredient_2", "result_1", "ingredient_1"}) for Steam Cracking
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "result_2", "ingredient_1", "ingredient_2"}) for Chemistry
 ]]
 -- CREATE PROTOTYPES
 function TIMSABA.functions.create_subgroups(group_var, list)

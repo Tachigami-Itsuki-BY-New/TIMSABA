@@ -46,7 +46,7 @@ data_recipe[methanol_from_wood].order = b_a
 data_recipe[methanol_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n(s) --> CH₄O(l)
 data_recipe[methanol_from_wood].ingredients[1].amount = 16
 data_recipe[methanol_from_wood].results[1].amount = 60
-data_recipe[methanol_from_wood].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4O", nil, tint_brown})
+data_recipe[methanol_from_wood].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CH4O", "CH4O", tint_brown, tint_brown})
 
 data_item[paste_cellulose].order = c
 data_recipe[paste_cellulose].categories = {chemistry}
@@ -57,7 +57,7 @@ data_recipe[paste_cellulose].ingredients[1].amount = 4
 data_recipe[paste_cellulose].ingredients[2].amount = 4
 data_recipe[paste_cellulose].ingredients[3].amount = 15
 data_recipe[paste_cellulose].results[1].amount = 8
-data_recipe[paste_cellulose].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({nil, tint_brown, "NaOHCH3Cl"})
+data_recipe[paste_cellulose].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown, "NaOHCH3Cl", tint_brown})
 
 -- BROWN
 data_item[algae_brown].order = a
@@ -113,7 +113,7 @@ data_recipe[alginic_acid].results =
     {type = fluid, name = hydrochloric_acid_angels, amount = 30}
 }
 data_recipe[alginic_acid].main_product = alginic_acid
-data_recipe[alginic_acid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown})
+data_recipe[alginic_acid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown, tint_brown, tint_brown})
 
 -- RED
 data_item[algae_red].order = a
@@ -172,7 +172,7 @@ data_recipe[ammonia_from_cellulose_fiber_blue].icons = TWO_I(cellulose_fiber_blu
 data_recipe[ammonia_from_cellulose_fiber_blue].energy_required = 4
 data_recipe[ammonia_from_cellulose_fiber_blue].ingredients[1].amount = 16
 data_recipe[ammonia_from_cellulose_fiber_blue].results[1].amount = 60
-data_recipe[ammonia_from_cellulose_fiber_blue].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", tint_blue})
+data_recipe[ammonia_from_cellulose_fiber_blue].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", "NH3", tint_blue, tint_blue})
 
 -- OTHERS
 data_item_subgroup["angels-bio-wood"].order = e
@@ -187,7 +187,7 @@ data_recipe[fertilizer_angels].energy_required = 4
 data_recipe[fertilizer_angels].ingredients[1].amount = 4
 data_recipe[fertilizer_angels].ingredients[2].amount = 60
 data_recipe[fertilizer_angels].results[1].amount = 2
-data_recipe[fertilizer_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer, tint_compost, "N2H4COWp"})
+data_recipe[fertilizer_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer, tint_fertilizer, tint_compost, "N2H4COWp"})
 
 data_item[fertilizer_alienated].order = c
 data_recipe[fertilizer_alienated].categories = {chemistry}
@@ -197,7 +197,7 @@ data_recipe[fertilizer_alienated].energy_required = 4
 data_recipe[fertilizer_alienated].ingredients[1].amount = 2
 data_recipe[fertilizer_alienated].ingredients[2].amount = 60
 data_recipe[fertilizer_alienated].results[1].amount = 2
-data_recipe[fertilizer_alienated].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer_alien, tint_fertilizer, alien_goo})
+data_recipe[fertilizer_alienated].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_fertilizer_alien, tint_fertilizer_alien, tint_fertilizer, alien_goo})
 
 data_item[soil_angels].order = d
 data_recipe[soil_angels].icons = THREE_I(mud_angels, compost_angels, soil_angels)
@@ -307,7 +307,7 @@ data_recipe[carbon_dioxide_from_wood].icons = TWO_I(wood_pellets, carbon_dioxide
 data_recipe[carbon_dioxide_from_wood].order = c_a
 data_recipe[carbon_dioxide_from_wood].energy_required = 4 -- (C₆H₁₀O₅)n(s) --> 4CO₂(g)
 data_recipe[carbon_dioxide_from_wood].results[1].amount = 60
-data_recipe[carbon_dioxide_from_wood].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO2", nil, tint_brown})
+data_recipe[carbon_dioxide_from_wood].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CO2", "CO2", tint_brown, tint_brown})
 
 local wood_bricks = "angels-wood-bricks"
 data_item[wood_bricks].localised_description = show_formula and {chemical_formula, _C6H10O5n_} or nil
@@ -342,7 +342,7 @@ data_recipe[carbon_from_charcoal].energy_required = 4
 data_recipe[carbon_from_charcoal].ingredients[1].amount = 4
 data_recipe[carbon_from_charcoal].ingredients[2].amount = 60
 data_recipe[carbon_from_charcoal].results[1].amount = 4
-data_recipe[carbon_from_charcoal].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CCC", "CCC", "OOO"})
+data_recipe[carbon_from_charcoal].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CCC", "CCC", "CCC", "OOO"})
 
 -- SEED and TREE
 local is_bio_arboretum = "angels-bio-arboretum"
@@ -790,7 +790,7 @@ data_recipe[brown_liquor_recovery].order = b_a
 data_recipe[brown_liquor_recovery].ingredients[1].amount = 60
 data_recipe[brown_liquor_recovery].results[2].name = nitrogen_angels
 data_recipe[brown_liquor_recovery].results[2].amount = 60
-data_recipe[brown_liquor_recovery].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2SO4", "NaOH", tint_brown, "NNN"})
+data_recipe[brown_liquor_recovery].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2SO4", "NNN", "NaOH", tint_brown})
 
 local white_liquor = "angels-liquid-white-liquor"
 data_fluid[white_liquor].order = c
@@ -801,7 +801,7 @@ data_recipe[white_liquor].ingredients[1].amount = 4
 data_recipe[white_liquor].ingredients[2].amount = 4
 data_recipe[white_liquor].ingredients[3].amount = 60
 data_recipe[white_liquor].results[1].amount = 60
-data_recipe[white_liquor].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, "NaOHNa2SO4", water})
+data_recipe[white_liquor].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_white, water, "NaOHNa2SO4"})
 
 local black_liquor = "angels-liquid-black-liquor"
 data_fluid[black_liquor].order = d
@@ -812,7 +812,7 @@ data_recipe[green_liquor].icons = TWO_I(black_liquor, green_liquor)
 data_recipe[green_liquor].order = e
 data_recipe[green_liquor].ingredients[1].amount = 60
 data_recipe[green_liquor].results[1].amount = 30 -- 60
-data_recipe[green_liquor].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, nil, tint_black})
+data_recipe[green_liquor].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, tint_green, tint_black, tint_black})
 
 local kraft_process = "angels-kraft-causting"
 data_recipe[kraft_process].icons = THREE_D_I(green_liquor, lime_angels, water, white_liquor, nil, limestone_angels)
@@ -820,7 +820,7 @@ data_recipe[kraft_process].order = e_a
 data_recipe[kraft_process].energy_required = 4
 data_recipe[kraft_process].results[1].amount = 60
 data_recipe[kraft_process].results[2].amount = 2 -- 4
-data_recipe[kraft_process].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_turquoise, "CaO", "CaCO3"})
+data_recipe[kraft_process].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, "CaCO3", tint_turquoise, "CaO"})
 
 -- CELLULOSE PULP and PAPER
 data_recipe[cellulose_pulp].categories = {chemistry}
@@ -830,7 +830,7 @@ data_recipe[cellulose_pulp].ingredients[1].amount = 8
 data_recipe[cellulose_pulp].ingredients[2].amount = 2
 data_recipe[cellulose_pulp].ingredients[3].amount = 30
 data_recipe[cellulose_pulp].results[1].amount = 4
-data_recipe[cellulose_pulp].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown, water})
+data_recipe[cellulose_pulp].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown, tint_brown, water})
 
 local cellulose_pulp_2 = "angels-sulfite-pulping"
 data_recipe[cellulose_pulp_2].icons = FOUR_THREE_I(cellulose_fiber_angels, pulping_liquor, ammonia_angels, water, cellulose_pulp, nil, brown_liquor, number_2)
@@ -841,7 +841,7 @@ data_recipe[cellulose_pulp_2].ingredients[3].amount = 120
 data_recipe[cellulose_pulp_2].ingredients[4].amount = 240
 data_recipe[cellulose_pulp_2].results[1].amount = 16
 data_recipe[cellulose_pulp_2].results[2].amount = 240
-data_recipe[cellulose_pulp_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_orange, tint_brown})
+data_recipe[cellulose_pulp_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_brown, tint_brown, tint_orange})
 
 local cellulose_pulp_3 = "angels-kraft-cooking-washing"
 data_recipe[cellulose_pulp_3].categories = {chemistry}
@@ -851,7 +851,7 @@ data_recipe[cellulose_pulp_3].ingredients[1].amount = 4
 data_recipe[cellulose_pulp_3].ingredients[2].amount = 60
 data_recipe[cellulose_pulp_3].results[1].amount = 8
 data_recipe[cellulose_pulp_3].results[2].amount = 60
-data_recipe[cellulose_pulp_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_black, tint_white, tint_brown, tint_brown})
+data_recipe[cellulose_pulp_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_brown, tint_black, tint_brown, tint_white})
 
 data_recipe[paper].categories = {chemistry}
 data_recipe[paper].icons = TWO_I(cellulose_pulp, paper, number_1)
@@ -867,7 +867,7 @@ data_recipe[paper].results =
     {type = fluid, name = steam, amount = 30}
 }
 data_recipe[paper].main_product = paper
-data_recipe[paper].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown, "StStSt", "StStSt"})
+data_recipe[paper].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_white, tint_brown, tint_brown})
 
 local paper_2 = "angels-solid-paper-2"
 data_recipe[paper_2].categories = {chemistry}
@@ -885,7 +885,7 @@ data_recipe[paper_2].results =
     {type = fluid, name = sodium_hydroxide_solution_angels, amount = 30}, -- 60
     {type = fluid, name = chlorine_angels, amount = 30} -- 60
 }
-data_recipe[paper_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown, "NaOHWpCl2", "NaOHWpCl2"})
+data_recipe[paper_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_white, tint_brown, tint_brown})
 
 local paper_3 = "angels-solid-paper-3"
 data_recipe[paper_3].icons = TWO_I(cellulose_pulp, paper, number_3)
@@ -902,7 +902,7 @@ data_recipe[paper_3].results =
     {type = fluid, name = sodium_sulfate_solution, amount = 30}, -- 60
     {type = fluid, name = sulfur_dioxide_angels, amount = 30} -- 60
 }
-data_recipe[paper_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_brown, "Na2SO4WpSO2", "Na2SO4WpSO2"})
+data_recipe[paper_3].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_white, tint_white, tint_brown, tint_brown})
 
 -- ALIEN ARTIFACTS
 data_item_subgroup[is_bio_processing_paste].group = ig_bio_processing_nauvis
@@ -1193,7 +1193,7 @@ if data_item[alien_artifact] then
     data_recipe[yellow_fluid].ingredients[2].amount = 2
     data_recipe[yellow_fluid].ingredients[3].amount = 2
     data_recipe[yellow_fluid].results[1].amount = 60
-    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_yellow, tint_yellow, "СS"})
+    data_recipe[yellow_fluid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_yellow, tint_yellow, "CCC", "SSS"})
 
     data_fluid[purple_fluid].order = d
     data_recipe[purple_fluid].icons = TWO_D_I(alien_artifact_magenta, sulfuric_acid_angels, purple_fluid)
@@ -1201,7 +1201,7 @@ if data_item[alien_artifact] then
     data_recipe[purple_fluid].energy_required = 4
     data_recipe[purple_fluid].ingredients[2].amount = 60
     data_recipe[purple_fluid].results[1].amount = 60
-    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_purple, tint_purple, "H2SO4"})
+    data_recipe[purple_fluid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_purple, tint_purple, "H2SO4", "H2SO4"})
 
     data_fluid[green_fluid].order = e
     data_recipe[green_fluid].icons = TWO_D_I(alien_artifact_green, hydrochloric_acid_angels, green_fluid)
@@ -1213,7 +1213,7 @@ if data_item[alien_artifact] then
         {type = fluid, name = hydrochloric_acid_angels, amount = 60}
     }
     data_recipe[green_fluid].results[1].amount = 60
-    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, tint_green, "HClWp"})
+    data_recipe[green_fluid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, tint_green, "HClWp", "HClWp"})
 
     data_fluid[red_fluid].order = f
     data_recipe[red_fluid].icons = THREE_D_I(alien_artifact_red, naphtha_angels, fuel_oil_angels, red_fluid)
@@ -1226,5 +1226,5 @@ if data_item[alien_artifact] then
         {type = fluid, name = fuel_oil_angels, amount = 30}
     }
     data_recipe[red_fluid].results[1].amount = 60
-    crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_red, tint_red, tint_orange})
+    data_recipe[red_fluid].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_red, tint_red, naphtha_angels, fuel_oil_angels})
 end

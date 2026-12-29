@@ -44,7 +44,7 @@ if mods[bobwarfare] then
                 {type = item, name = s_steel_catalyst_carrier, amount = 1}
             },
             main_product = petroleum_jelly,
-            crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C32H66", "HHH", "CO", "StStSt"})
+            crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C32H66", "C32H66", "HHH", "CO"})
         }
     })
 end

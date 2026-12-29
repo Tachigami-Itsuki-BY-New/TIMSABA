@@ -174,8 +174,7 @@ TIMSABA.functions.create_recipes
             {type = item, name = graphite_electrode, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
             {type = item, name = graphite_chips, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
-        main_product = potassium_hydroxide,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KOH", "KClWp", "H2Cl2"})
+        main_product = potassium_hydroxide
     },
     {
         name = potassium_chlorate,
@@ -195,7 +194,7 @@ TIMSABA.functions.create_recipes
             {type = item, name = moist_silica_gel, amount = 2} -- 4
         },
         main_product = potassium_chlorate,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO3", "KClO3Wp", "SiO2", "SiO2Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO", "SiO2Wp", "KClO3Wp", "SiO2"})
     },
     {
         name = potassium,
@@ -239,7 +238,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = ammonia_angels, amount = 30} -- 60
         },
         main_product = potassium_peroxide,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"K2O2", "KKK", "OOO"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"K2O2", "K2O2", "KKK", "OOO"})
     },
     {
         name = potassium_oxide,
@@ -274,7 +273,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = hydrogen_angels, amount = 15} -- 30
         },
         main_product = potassium_iodide,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KI", "KKK", "HI", "HHH"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KI", "HHH", "KKK", "HI"})
     },
     -- FLUID
     {
@@ -283,7 +282,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_potassium_fluid,
         icons = TWO_D_I(carnallite, water_purified_angels, potassium_chloride_solution, magnesium_chloride_solution),
         order = a,
-        -- (KCl * MgCl₂)(s) + 2H₂O(l) --> KCl(aq) + MgCl₂(aq)
+        -- KCl*MgCl₂(s) + 2H₂O(l) --> KCl(aq) + MgCl₂(aq)
         ingredients =
         {
             {type = item, name = carnallite, amount = 4},
@@ -295,7 +294,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = magnesium_chloride_solution, amount = 60}
         },
         main_product = potassium_chloride_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClWp", "KClMgCl2", "WpWpWp", "MgCl2Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClWp", "MgCl2Wp", "KClMgCl2", "WpWpWp"})
     },
     {
         name = potassium_chloride_solution,
@@ -310,8 +309,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = potassium_chloride_solution, amount = 60}},
-        main_product = potassium_chloride_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClWp", "WpWpWp", "KCl"})
+        main_product = potassium_chloride_solution
     },
     {
         name = potassium_hydroxide_solution,
@@ -326,8 +324,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = potassium_hydroxide_solution, amount = 60}},
-        main_product = potassium_hydroxide_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KOHWp", "WpWpWp", "KOH"})
+        main_product = potassium_hydroxide_solution
     },
     {
         name = potassium_hypochlorite_solution,
@@ -348,7 +345,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60} -- 120
         },
         main_product = potassium_hypochlorite_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClOWp", "KOHWpCl2", "KClWp", "WpWpWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClOWp", "KClWp", "KOHWp", "ClClCl"})
     },
     {
         name = potassium_chlorate_solution,
@@ -364,6 +361,6 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = potassium_chloride_solution, amount = 30} -- 60
         },
         main_product = potassium_chlorate_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO3Wp", "KClOWp", nil, "KClWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"KClO3Wp", "KClWp", "KClOWp", "KClOWp"})
     }
 })

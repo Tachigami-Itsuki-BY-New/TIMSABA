@@ -282,7 +282,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = item, name = powdered_chlorine_bleach, amount = 4}},
         main_product = powdered_chlorine_bleach,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2O2CaCl2CaO2H2Wp", "CaO2H2", "CaCl2WpCaCl2O2Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_green, tint_green, "CaO2H2", "Ca2Cl4O2Wp2"})
     },
     {
         name = powdered_oxygen_bleach,
@@ -298,7 +298,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = item, name = powdered_oxygen_bleach, amount = 4}},
         main_product = powdered_oxygen_bleach,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"Na2CO3H2O2", "Na2CO3", "H2O2"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_red, tint_red, "Na2CO3", "H2O2"})
     },
     {
         name = liquid_chlorine_bleach,
@@ -315,7 +315,7 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = liquid_chlorine_bleach, amount = 60}},
         main_product = liquid_chlorine_bleach,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOClNaOHC14H31NOWp", "NaOH", "NaOClC14H31NOWp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_chlorine_bleach, liquid_chlorine_bleach, "Na2O2HCl", "C14H31NOWp"})
     },
     {
         localised_name = {"fluid-name." .. liquid_chlorine_bleach},
@@ -333,6 +333,6 @@ TIMSABA.functions.create_recipes
         },
         results = {{type = fluid, name = liquid_chlorine_bleach, amount = 240}},
         main_product = liquid_chlorine_bleach,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOClNaOHNaC12H25SO4Wp", "NaOH", "NaOClNaC12H25SO4Wp"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({liquid_chlorine_bleach, liquid_chlorine_bleach, "Na2O2HCl", "NaC12H25SO4Wp"})
     }
 })
