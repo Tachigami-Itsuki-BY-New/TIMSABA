@@ -1594,6 +1594,45 @@ data_item[uranium_238].localised_description = show_formula and {chemical_formul
 data_item[uranium_238].subgroup = is_uranium
 data_item[uranium_238].order = f
 
+data_item[neptunium_239].localised_description = show_formula and {chemical_formula, "Np-239"} or nil
+data_item[neptunium_239].subgroup = is_uranium
+data_item[neptunium_239].order = g
+data_item[neptunium_239].spoil_ticks = (2 * 24 * 60 * 60 * 60)
+data_item[neptunium_239].spoil_result = plutonium_239_bob
+
+data_item[plutonium_239_bob].localised_description = show_formula and {chemical_formula, "Pu-239"} or nil
+data_item[plutonium_239_bob].subgroup = is_uranium
+data_item[plutonium_239_bob].order = h
+data_item[plutonium_239_bob].stack_size = 200
+
+data_item[americium_241_angels].localised_description = show_formula and {chemical_formula, "Am-241"} or nil
+data_item[americium_241_angels].subgroup = is_uranium
+data_item[americium_241_angels].order = i
+data_item[americium_241_angels].stack_size = 200
+
+data_item[curium_245_angels].localised_description = show_formula and {chemical_formula, "Cm-245"} or nil
+data_item[curium_245_angels].subgroup = is_uranium
+data_item[curium_245_angels].order = j
+data_item[curium_245_angels].stack_size = 200
+
+data_item[muon_fusion_catalyst].subgroup = is_uranium
+data_item[muon_fusion_catalyst].order = z
+
+-- URANIUM CHEMISTRY
+data_recipe[uranium_processing].subgroup = is_uranium_chemistry
+data_recipe[uranium_processing].icons = FOUR_R_I(uranium_fluoride_VI_gas, uranium_234, uranium_235, uranium_238)
+data_recipe[uranium_processing].order = g
+data_recipe[uranium_processing].energy_required = 4 -- UF₆(g) --> UF₆-234(g) + UF₆-235(g) + UF₆-238(g)
+data_recipe[uranium_processing].allow_productivity = false
+data_recipe[uranium_processing].allow_quality = false
+data_recipe[uranium_processing].ingredients = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 60}}
+data_recipe[uranium_processing].results =
+{
+    {type = fluid, name = uranium_fluoride_VI_234_gas, amount = 60, shared_probability = {min = 0.000000, max = 0.000055}},
+    {type = fluid, name = uranium_fluoride_VI_235_gas, amount = 60, shared_probability = {min = 0.000055, max = 0.007255}},
+    {type = fluid, name = uranium_fluoride_VI_238_gas, amount = 60, shared_probability = {min = 0.007255, max = 1.000000}}
+}
+
 -- THORIUM
 data_item[thorium_ore_bob].localised_description = show_formula and {chemical_formula, "Th"} or nil
 data_item[thorium_ore_bob].subgroup = is_thorium

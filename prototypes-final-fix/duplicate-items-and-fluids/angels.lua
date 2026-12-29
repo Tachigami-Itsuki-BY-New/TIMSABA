@@ -50,6 +50,7 @@ local delete_prototypes =
     "angels-plutonium-239",
     "angels-plutonium-synthesis",
     "angels-plutonium-breeding",
+    "angels-americium-regeneration",
     "angels-thorium-232",
     "angels-thorium-processing",
 

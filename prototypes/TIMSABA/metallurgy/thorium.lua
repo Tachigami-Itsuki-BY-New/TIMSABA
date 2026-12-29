@@ -19,14 +19,14 @@ thorium_fluoride_IV = "thorium-fluoride-IV"
 TIMSABA.functions.create_items
 ({
     {
-        localised_description = show_formula and {chemical_formula, "U"} or nil,
+        localised_description = show_formula and {chemical_formula, "Th-232"} or nil,
         name = thorium_processed,
         subgroup = is_thorium,
         icon = graphics_thorium .. thorium_processed .. ".png",
         order = b
     },
     {
-        localised_description = show_formula and {chemical_formula, "U"} or nil,
+        localised_description = show_formula and {chemical_formula, "Th-232"} or nil,
         name = thorium_pellet,
         subgroup = is_thorium,
         icon = graphics_thorium .. thorium_pellet .. ".png",
@@ -34,14 +34,14 @@ TIMSABA.functions.create_items
     },
     -- CHEMISTRY
     {
-        localised_description = show_formula and {chemical_formula, "Th(OH)[font=default-tiny-bold]4[/font]"} or nil,
+        localised_description = show_formula and {chemical_formula, "Th(OH)[font=default-tiny-bold]4[/font]-232"} or nil,
         name = thorium_hydroxide_IV,
         subgroup = is_thorium_chemistry,
         icon = graphics_thorium .. thorium_hydroxide_IV .. ".png",
         order = b
     },
     {
-        localised_description = show_formula and {chemical_formula, "ThF[font=default-tiny-bold]4[/font]"} or nil,
+        localised_description = show_formula and {chemical_formula, "ThF[font=default-tiny-bold]4[/font]-232"} or nil,
         name = thorium_fluoride_IV,
         subgroup = is_thorium_chemistry,
         icon = graphics_thorium .. thorium_fluoride_IV .. ".png",
@@ -54,7 +54,7 @@ thorium_nitrate_IV_solution = "thorium-nitrate-IV-solution"
 TIMSABA.functions.create_fluids
 ({
     {
-        localised_description = show_formula and {chemical_formula, "Th(NO[font=default-tiny-bold]3[/font])[font=default-tiny-bold]4(aq)[/font]"} or nil,
+        localised_description = show_formula and {chemical_formula, "Th(NO[font=default-tiny-bold]3[/font])[font=default-tiny-bold]4(aq)[/font]-232"} or nil,
         name = thorium_nitrate_IV_solution,
         subgroup = is_thorium_chemistry,
         icon = graphics_thorium .. thorium_nitrate_IV_solution .. ".png",
@@ -150,7 +150,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_thorium_chemistry,
         icons = THREE_D_I(thorium_processed, oxygen_angels, nitric_acid_angels, thorium_nitrate_IV_solution, nil, water_purified_angels),
         order = b,
-        energy_required = 8, -- Th(processed) + O₂(g) + 4HNO₃(l) --> Th(NO₃)₄(aq) + H₂O(l)
+        energy_required = 8, -- Th(s) + O₂(g) + 4HNO₃(l) --> Th(NO₃)₄(aq) + H₂O(l)
         ingredients =
         {
             {type = item, name = thorium_processed, amount = 16},
@@ -190,7 +190,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_thorium_chemistry,
         icons = TWO_D_I(thorium_pellet, hydrogen_fluoride_angels, thorium_fluoride_IV, hydrogen_angels),
         order = d,
-        energy_required = 8, -- Th(pellet) + 4HF(g) --> ThF₄(s) + 2H₂(g)
+        energy_required = 8, -- Th(s) + 4HF(g) --> ThF₄(s) + 2H₂(g)
         ingredients =
         {
             {type = item, name = thorium_pellet, amount = 8},

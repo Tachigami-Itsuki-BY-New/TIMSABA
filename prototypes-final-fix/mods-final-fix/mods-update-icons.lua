@@ -326,8 +326,10 @@ for _, centrifuge in ipairs(centrifuges) do
     centrifuge.fluid_boxes =
     {
         fluid_box(input, defines.direction.north, {-1, -1}),
+        fluid_box(input, defines.direction.north, {0, -1}),
         fluid_box(input, defines.direction.north, {1, -1}),
         fluid_box(output, defines.direction.south, {-1, 1}),
+        fluid_box(output, defines.direction.south, {0, 1}),
         fluid_box(output, defines.direction.south, {1, 1})
     }
 

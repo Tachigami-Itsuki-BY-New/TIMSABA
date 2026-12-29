@@ -462,6 +462,24 @@ TIMSABA.functions.create_recipes
     }
 })
 
+-- SALT
+TIMSABA.functions.create_recipes
+({
+    {
+        name = molten_salt,
+        categories = {angels_induction_smelting_3},
+        subgroup = is_salt_casting,
+        icons = TWO_I(salt_angels, molten_salt),
+        order = a,
+        energy_required = 8,
+        ingredients = {{type = item, name = salt_angels, amount = 16}},
+        results = {{type = fluid, name = molten_salt, amount = 240}},
+        main_product = molten_salt,
+        hide_from_signal_gui = true,
+        crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint(molten_salt)
+    }
+})
+
 -- STONE
 hazard_concrete_processing = "hazard-concrete-processing"
 reinforced_hazard_concrete_processing = "reinforced-hazard-concrete-processing"

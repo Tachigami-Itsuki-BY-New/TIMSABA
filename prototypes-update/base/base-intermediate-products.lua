@@ -354,7 +354,7 @@ data_recipe[rtg].ingredients =
     {type = item, name = lead_plate_bob, amount = 2},
     {type = item, name = uranium_238_plate, amount = 2},
     {type = item, name = plastic, amount = 2},
-    {type = item, name = plutonium_239_bob, amount = 1}
+    {type = item, name = americium_oxide_IV_241, amount = 1}
 }
 
 data_recipe[resistor].energy_required = 4
@@ -518,64 +518,6 @@ data_recipe[advanced_processing_unit].ingredients =
     {type = item, name = transistor, amount = 8},
     {type = item, name = integrated_circuit, amount = 8},
     {type = item, name = solder, amount = 8}
-}
-
--- NUCLEAR ITEM
-data_item[neptunium_239].localised_description = show_formula and {chemical_formula, "Np-239"} or nil
-data_item[neptunium_239].subgroup = is_nuclear_item
-data_item[neptunium_239].order = a
-data_item[neptunium_239].spoil_ticks = (2 * 24 * 60 * 60 * 60)
-data_item[neptunium_239].spoil_result = plutonium_239_bob
-
-data_item[plutonium_239_bob].localised_description = show_formula and {chemical_formula, "Pu-239"} or nil
-data_item[plutonium_239_bob].subgroup = is_nuclear_item
-data_item[plutonium_239_bob].order = b
-data_item[plutonium_239_bob].stack_size = 200
-
-data_item[americium_241_angels].localised_description = show_formula and {chemical_formula, "Am-241"} or nil
-data_item[americium_241_angels].subgroup = is_nuclear_item
-data_item[americium_241_angels].order = c
-data_item[americium_241_angels].stack_size = 200
-
-data_item[curium_245_angels].localised_description = show_formula and {chemical_formula, "Cm-245"} or nil
-data_item[curium_245_angels].subgroup = is_nuclear_item
-data_item[curium_245_angels].order = d
-data_item[curium_245_angels].stack_size = 200
-
-data_item[muon_fusion_catalyst].subgroup = is_nuclear_item
-data_item[muon_fusion_catalyst].order = e
-
--- NUCLEAR RECIPE
-data_recipe[uranium_processing].subgroup = is_nuclear_recipe
-data_recipe[uranium_processing].icons = FOUR_R_I(uranium_fluoride_VI_gas, uranium_234, uranium_235, uranium_238)
-data_recipe[uranium_processing].order = a
-data_recipe[uranium_processing].energy_required = 4 -- UF₆(g)(234/235/238) --> U-234 + U-235 + U-238 + 3F₂(g)
-data_recipe[uranium_processing].allow_productivity = false
-data_recipe[uranium_processing].ingredients = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 60}}
-data_recipe[uranium_processing].results =
-{
-    {type = item, name = uranium_234, amount = 4, shared_probability = {min = 0.0, max = 0.0055}},
-    {type = item, name = uranium_235, amount = 4, shared_probability = {min = 0.0055, max = 0.0125}},
-    {type = item, name = uranium_238, amount = 4, shared_probability = {min = 0.0125, max = 0.9875}},
-    {type = fluid, name = fluorine, amount = 180}
-}
-
-data_recipe[plutonium_recovery].subgroup = is_nuclear_recipe
-data_recipe[plutonium_recovery].icons = STONKS_I(stonks_png, plutonium_239_bob)
-data_recipe[plutonium_recovery].order = b
-data_recipe[plutonium_recovery].allow_productivity = true
-data_recipe[plutonium_recovery].allow_quality = true
-data_recipe[plutonium_recovery].energy_required = 256
-data_recipe[plutonium_recovery].ingredients =
-{
-    {type = item, name = plutonium_239_bob, amount = 1},
-    {type = item, name = americium_241_angels, amount = 4},
-    {type = item, name = uranium_238, amount = 64}
-}
-data_recipe[plutonium_recovery].results =
-{
-    {type = item, name = plutonium_239_bob, amount = 5, ignored_by_productivity = 1},
-    {type = item, name = uranium_238, amount = 32, ignored_by_productivity = 32, affected_by_quality = false}
 }
 
 data_item[uranium_234_fuel_cell].subgroup = is_uranium_cell

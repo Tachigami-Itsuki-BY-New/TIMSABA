@@ -215,7 +215,7 @@ if mods[lignumis_mods] then
             subgroup = is_tantalum_chemistry,
             icons = FOUR_THREE_I(tantalum_processed, potassium_chloride, hydrogen_fluoride_angels, hydrofluoric_acid_angels, potassium_heptafluorotantalate, hydrogen_angels, hydrochloric_acid_angels),
             order = d,
-            energy_required = 8, -- 2Ta(processed) + 4KCl(s) + 10HF(g) + 4HF(aq) --> 2K₂TaF₇(s) + 5H₂(g) + 4HCl(aq)
+            energy_required = 8, -- 2Ta(s) + 4KCl(s) + 10HF(g) + 4HF(aq) --> 2K₂TaF₇(s) + 5H₂(g) + 4HCl(aq)
             ingredients =
             {
                 {type = item, name = tantalum_processed, amount = 16},
@@ -237,7 +237,7 @@ if mods[lignumis_mods] then
             subgroup = is_tantalum_chemistry,
             icons = THREE_I(tantalum_pellet, chlorine_angels, tantalum_chloride_V_gas),
             order = e,
-            energy_required = 8, -- 2Ta(pellet) + 5Cl₂(g) --> 2TaCl₅(g)
+            energy_required = 8, -- 2Ta(s) + 5Cl₂(g) --> 2TaCl₅(g)
             ingredients =
             {
                 {type = item, name = tantalum_pellet, amount = 8},

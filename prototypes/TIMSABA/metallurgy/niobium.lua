@@ -372,7 +372,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_niobium_chemistry,
         icons = THREE_D_I(niobium_pellet, nitric_acid_angels, hydrofluoric_acid_angels, heptafluoroniobic_acid, nitrogen_oxide_II_angels, water_purified_angels),
         order = c,
-        energy_required = 8, -- Nb(pellet) + 2HNO₃(l) + 7HF(aq) --> HNbF₇(aq) + 2NO(g) + 4H₂O(l) + 6H₂O(l)
+        energy_required = 8, -- Nb(s) + 2HNO₃(l) + 7HF(aq) --> HNbF₇(aq) + 2NO(g) + 4H₂O(l) + 6H₂O(l)
         ingredients =
         {
             {type = item, name = niobium_pellet, amount = 8},

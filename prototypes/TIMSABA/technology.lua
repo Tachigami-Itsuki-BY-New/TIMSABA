@@ -362,6 +362,8 @@ data:extend
             {type = unlock_recipe, recipe = uranium_fluoride_IV},
             {type = unlock_recipe, recipe = uranium_fluoride_VI_gas},
             {type = unlock_recipe, recipe = uranium_processing},
+            {type = unlock_recipe, recipe = uranium_fluoride_IV_238},
+            {type = unlock_recipe, recipe = uranium_238},
             {type = unlock_recipe, recipe = uranium_238_molten},
             {type = unlock_recipe, recipe = uranium_238_plate}
         },
@@ -381,7 +383,7 @@ data:extend
             {type = unlock_recipe, recipe = uranyl_sulfate_solution},
             {type = unlock_recipe, recipe = ammonium_diuranate},
             {type = unlock_recipe, recipe = uranium_oxide_VI},
-            {type = unlock_recipe, recipe = uranium_fluoride_VI_gas_2},
+            {type = unlock_recipe, recipe = uranium_fluoride_IV_2},
             {type = unlock_recipe, recipe = calcium_sulfate_from_ammonium_sulfate_solution}
         },
         unit =
@@ -432,7 +434,7 @@ data:extend
         effects =
         {
             {type = unlock_recipe, recipe = uranium_pellet},
-            {type = unlock_recipe, recipe = uranium_fluoride_VI_gas_3}
+            {type = unlock_recipe, recipe = uranium_fluoride_IV_3}
         },
         unit =
         {

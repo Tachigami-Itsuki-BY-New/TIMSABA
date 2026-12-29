@@ -378,10 +378,9 @@ data_recipe[artillery_shell].icons = R_P_I(artillery_shell, nil, tungsten_plate_
 data_recipe[artillery_shell].energy_required = 16
 data_recipe[artillery_shell].ingredients =
 {
-    {type = item, name = explosive_cannon_shell, amount = 4},
-    {type = item, name = tungsten_plate_bob, amount = 4},
-    {type = item, name = explosives, amount = 8},
-    {type = item, name = limestone_angels, amount = 4}
+    {type = item, name = explosive_cannon_shell, amount = 8},
+    {type = item, name = tungsten_plate_bob, amount = 8},
+    {type = item, name = explosives, amount = 8}
 }
 
 if mods[bobwarfare] then
@@ -405,6 +404,11 @@ if mods[bobwarfare] then
     -- Слот 18: Спавн тлеющих углей на земле
     if effects[18] and effects[18].action then effects[18].action.radius = 32 end
 
+    if mods[shattered_mods] then
+        data_ammo[atomic_artillery_shell].icons = R_P_I(atomic_artillery_shell, nil, plutonium_239_shattered)
+    else
+        data_ammo[atomic_artillery_shell].icons = R_P_I(atomic_artillery_shell, nil, plutonium_239_bob)
+    end
     data_ammo[atomic_artillery_shell].stack_size = 32
     data_ammo[atomic_artillery_shell].weight = 31250
     if mods[shattered_mods] then
@@ -416,10 +420,10 @@ if mods[bobwarfare] then
     data_recipe[atomic_artillery_shell].ingredients =
     {
         {type = item, name = artillery_shell, amount = 1},
-        {type = item, name = plutonium_239_bob, amount = 16},
-        {type = item, name = uranium_238_plate, amount = 32},
-        {type = item, name = tungsten_carbide_bob, amount = 4},
-        {type = item, name = limestone_angels, amount = 4}
+        {type = item, name = plutonium_239_bob, amount = 8},
+        {type = item, name = uranium_238_plate, amount = 8},
+        {type = item, name = tungsten_carbide_bob, amount = 8},
+        {type = item, name = explosives, amount = 8}
     }
 end
 

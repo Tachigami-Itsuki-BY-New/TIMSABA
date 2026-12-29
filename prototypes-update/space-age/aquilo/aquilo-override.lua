@@ -320,9 +320,9 @@ if mods[bobequipment] then
     {
         {type = item, name = fission_reactor_eq_4, amount = 1},
         {type = item, name = niobium_tungsten_molybdenum_plate, amount = 64},
-        {type = item, name = niobium_titanium_cable, amount = 128},
-        {type = item, name = lead_plate_bob, amount = 128},
-        {type = item, name = uranium_238_plate, amount = 128},
+        {type = item, name = niobium_titanium_cable, amount = 256},
+        {type = item, name = stainless_steel_plate, amount = 64},
+        {type = item, name = uranium_238_plate, amount = 64},
         {type = item, name = quantum_processor, amount = 64},
         {type = item, name = superconductor, amount = 32},
         {type = item, name = semiconductor, amount = 32},

@@ -1,0 +1,7 @@
+{
+    "recipe":
+    [
+        ["uranium-fluoride-VI-gas-2", "uranium-fluoride-IV-2"],
+        ["uranium-fluoride-VI-gas-3", "uranium-fluoride-IV-3"]
+    ]
+}

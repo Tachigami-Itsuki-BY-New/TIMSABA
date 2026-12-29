@@ -1,5 +1,4 @@
 -- INTERMEDIATE PRODUCTS
-plutonium_recovery = "angels-americium-regeneration"
 advanced_uranium_reprocessing = "angels-advanced-uranium-reprocessing"
 MOX_reprocessing = "angels-mixed-oxide-reprocessing"
 advanced_MOX_reprocessing = "angels-advanced-mixed-oxide-reprocessing"
