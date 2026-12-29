@@ -1,6 +1,13 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.0.22
-Date: ??.01.2027
+Date: 01.01.2027
+  Features:
+    - [All] Added new items, fluids and recipes.
+
+  Balancing:
+    - [All] Balanced from the branch "Nuclear" recipes.
+    - [All] Balanced the some recipes.
+
   Graphics:
     - [All] Moved to a separate mod the all of the mod graphics.
 ---------------------------------------------------------------------------------------------------
