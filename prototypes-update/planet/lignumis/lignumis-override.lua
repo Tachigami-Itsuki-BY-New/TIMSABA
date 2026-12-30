@@ -510,12 +510,12 @@ if mods[lignumis_mods] then
     data_recipe[lumber_mill_lignumis].ingredients =
     {
         {type = item, name = electronic_circuit, amount = 16},
-        {type = item, name = steel_gear_wheel, amount = 64},
+        {type = item, name = steel_gear_wheel, amount = 32},
         {type = item, name = lumber, amount = 64},
         {type = item, name = clay_brick, amount = 64},
-        {type = item, name = steel_plate, amount = 64},
-        {type = item, name = bronze_plate_bob, amount = 64},
-        {type = item, name = assembling_machine_1, amount = 2}
+        {type = item, name = steel_plate, amount = 32},
+        {type = item, name = bronze_plate_bob, amount = 32},
+        {type = item, name = saw, amount = 32}
     }
     data_assembling[lumber_mill_lignumis].subgroup = is_bio_arboretum
     data_assembling[lumber_mill_lignumis].order = e
@@ -856,7 +856,7 @@ if mods[lignumis_mods] then
         {electromagnetic_science_pack, 1}
     }
 
-    data_technology[lumber_mill_lignumis].prerequisites = {logistic_science_pack, tech_bronze_processing}
+    data_technology[lumber_mill_lignumis].prerequisites = {logistic_science_pack, tech_bronze_processing, bio_arboretum_1}
     data_technology[lumber_mill_lignumis].unit.ingredients =
     {
         {automation_science_pack, 1},

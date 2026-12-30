@@ -2510,6 +2510,9 @@ data_technology[tech_lithium_processing].effects =
 
 data_technology[plutonium_fuel_angels].prerequisites = {tech_deuterium_power, rocket_fuel}
 
+data_technology[lubricant].icon = nil
+data_technology[lubricant].icons = TIMSABA.functions.create_fluid_tech_icon({{067, 167, 038}, {028, 117, 010}, {018, 097, 005}})
+
 data_technology[tech_plastic_1].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
 data_technology[tech_plastic_2].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
 data_technology[tech_plastic_3].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
