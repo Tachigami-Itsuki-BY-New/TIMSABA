@@ -1584,35 +1584,35 @@ data_item[uranium_ore].order = a
 
 data_item[uranium_234].localised_description = show_formula and {chemical_formula, "U-234"} or nil
 data_item[uranium_234].subgroup = is_uranium
-data_item[uranium_234].order = d
+data_item[uranium_234].order = e
 
 data_item[uranium_235].localised_description = show_formula and {chemical_formula, "U-235"} or nil
 data_item[uranium_235].subgroup = is_uranium
-data_item[uranium_235].order = e
+data_item[uranium_235].order = f
 
 data_item[uranium_238].localised_description = show_formula and {chemical_formula, "U-238"} or nil
 data_item[uranium_238].subgroup = is_uranium
-data_item[uranium_238].order = f
+data_item[uranium_238].order = g
 
 data_item[neptunium_239].localised_description = show_formula and {chemical_formula, "Np-239"} or nil
 data_item[neptunium_239].subgroup = is_uranium
-data_item[neptunium_239].order = g
+data_item[neptunium_239].order = h
 data_item[neptunium_239].spoil_ticks = (2 * 24 * 60 * 60 * 60)
 data_item[neptunium_239].spoil_result = plutonium_239_bob
 
 data_item[plutonium_239_bob].localised_description = show_formula and {chemical_formula, "Pu-239"} or nil
 data_item[plutonium_239_bob].subgroup = is_uranium
-data_item[plutonium_239_bob].order = h
+data_item[plutonium_239_bob].order = i
 data_item[plutonium_239_bob].stack_size = 200
 
 data_item[americium_241_angels].localised_description = show_formula and {chemical_formula, "Am-241"} or nil
 data_item[americium_241_angels].subgroup = is_uranium
-data_item[americium_241_angels].order = i
+data_item[americium_241_angels].order = j
 data_item[americium_241_angels].stack_size = 200
 
 data_item[curium_245_angels].localised_description = show_formula and {chemical_formula, "Cm-245"} or nil
 data_item[curium_245_angels].subgroup = is_uranium
-data_item[curium_245_angels].order = j
+data_item[curium_245_angels].order = k
 data_item[curium_245_angels].stack_size = 200
 
 data_item[muon_fusion_catalyst].subgroup = is_uranium

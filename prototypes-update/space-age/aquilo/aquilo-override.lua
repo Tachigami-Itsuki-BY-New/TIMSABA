@@ -421,6 +421,7 @@ table.insert(data_technology[fusion_reactor].prerequisites, tech_tritium_power)
 data_technology[fusion_reactor].effects =
 {
     {type = unlock_recipe, recipe = electrorefining_thorium_reprocessing},
+    {type = unlock_recipe, recipe = electrorefining_uranium_thorium_reprocessing},
     {type = unlock_recipe, recipe = fusion_reactor},
     {type = unlock_recipe, recipe = fusion_generator},
     {type = unlock_recipe, recipe = fusion_power_cell}

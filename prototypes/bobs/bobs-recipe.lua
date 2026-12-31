@@ -4,6 +4,10 @@ pyrochemical_MOX_reprocessing = "pyrochemical-mixed-oxide-reprocessing"
 electrorefining_MOX_reprocessing = "electrorefining-mixed-oxide-reprocessing"
 pyrochemical_thorium_reprocessing = "pyrochemical-thorium-reprocessing"
 electrorefining_thorium_reprocessing = "electrorefining-thorium-reprocessing"
+uranium_thorium_reprocessing = "uranium-thorium-reprocessing"
+advanced_uranium_thorium_reprocessing = "advanced-uranium-thorium-reprocessing"
+pyrochemical_uranium_thorium_reprocessing = "pyrochemical-uranium-thorium-reprocessing"
+electrorefining_uranium_thorium_reprocessing = "electrorefining-uranium-thorium-reprocessing"
 tritium_reprocessing = "tritium-fuel-cell-reprocessing"
 TIMSABA.functions.create_recipes
 ({
@@ -295,7 +299,7 @@ TIMSABA.functions.create_recipes
             {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
             {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
             {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.125},
-            --{type = item, name = uranium_233, amount = 1, independent_probability = 0.25}
+            {type = item, name = uranium_233, amount = 1, independent_probability = 0.25},
             {type = item, name = neptunium_239, amount = 4, independent_probability = 0.25},
             {type = fluid, name = molten_salt, amount = 120, ignored_by_productivity = 120} -- 240
         }
@@ -320,8 +324,117 @@ TIMSABA.functions.create_recipes
             {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
             {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
             {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.25},
-            --{type = item, name = uranium_233, amount = 1, independent_probability = 0.5}
+            {type = item, name = uranium_233, amount = 1, independent_probability = 0.5},
             {type = item, name = neptunium_239, amount = 4, independent_probability = 0.5},
+            {type = fluid, name = molten_salt, amount = 120, ignored_by_productivity = 120} -- 240
+        }
+    },
+    -- URANIUM-THORIUM
+    {
+        name = uranium_thorium_fuel_cell,
+        categories = {advanced_crafting},
+        subgroup = is_U_Th_cell,
+        order = a,
+        allow_quality = true,
+        energy_required = 16,
+        ingredients =
+        {
+            {type = item, name = thorium_oxide_IV_232, amount = 32},
+            {type = item, name = uranium_oxide_IV_233, amount = 1},
+            {type = item, name = stainless_steel_plate, amount = 16},
+            {type = item, name = uranium_238_plate, amount = 16}
+        },
+        results = {{type = item, name = uranium_thorium_fuel_cell, amount = 16}},
+        main_product = uranium_thorium_fuel_cell
+    },
+    {
+        name = uranium_thorium_reprocessing,
+        categories = {advanced_crafting},
+        subgroup = is_U_Th_cell,
+        icons = RECYCLING_I(recycling_png, depleted_uranium_thorium_fuel_cell, number_1),
+        order = c_a,
+        allow_productivity = true,
+        allow_quality = true,
+        energy_required = 16,
+        ingredients = {{type = item, name = depleted_uranium_thorium_fuel_cell, amount = 16}},
+        results =
+        {
+            {type = item, name = thorium_oxide_IV_232, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+            {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.5}
+        }
+    },
+    {
+        name = advanced_uranium_thorium_reprocessing,
+        categories = {chemistry},
+        subgroup = is_U_Th_cell,
+        icons = RECYCLING_I(recycling_png, depleted_uranium_thorium_fuel_cell, number_2),
+        order = c_b,
+        allow_productivity = true,
+        allow_quality = true,
+        energy_required = 16,
+        ingredients =
+        {
+            {type = item, name = depleted_uranium_thorium_fuel_cell, amount = 16},
+            {type = fluid, name = hydrofluoric_acid_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = thorium_oxide_IV_232, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+            {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.625},
+            {type = item, name = uranium_233, amount = 1, independent_probability = 0.625},
+            {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 120} -- 240
+        },
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"UUU", "UUU", "UUU", "ThThTh"})
+    },
+    {
+        name = pyrochemical_uranium_thorium_reprocessing,
+        categories = {angels_advanced_chemistry},
+        subgroup = is_U_Th_cell,
+        icons = RECYCLING_I(recycling_png, depleted_uranium_thorium_fuel_cell, number_3),
+        order = c_c,
+        allow_productivity = true,
+        allow_quality = true,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = item, name = depleted_uranium_thorium_fuel_cell, amount = 16},
+            {type = fluid, name = molten_salt, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = thorium_oxide_IV_232, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+            {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = uranium_233, amount = 1, independent_probability = 0.75},
+            {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.75},
+            {type = fluid, name = molten_salt, amount = 120, ignored_by_productivity = 120} -- 240
+        }
+    },
+    {
+        name = electrorefining_uranium_thorium_reprocessing,
+        categories = {angels_electrolysis},
+        subgroup = is_U_Th_cell,
+        icons = RECYCLING_I(recycling_png, depleted_uranium_thorium_fuel_cell, number_4),
+        order = c_d,
+        allow_productivity = true,
+        allow_quality = true,
+        energy_required = 8,
+        ingredients =
+        {
+            {type = item, name = depleted_uranium_thorium_fuel_cell, amount = 16},
+            {type = fluid, name = molten_salt, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = thorium_oxide_IV_232, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+            {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+            {type = item, name = uranium_233, amount = 1, independent_probability = 0.875},
+            {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.875},
             {type = fluid, name = molten_salt, amount = 120, ignored_by_productivity = 120} -- 240
         }
     },

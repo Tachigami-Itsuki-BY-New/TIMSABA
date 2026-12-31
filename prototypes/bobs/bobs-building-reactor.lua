@@ -180,7 +180,7 @@ data:extend
         burner =
         {
             type = burner,
-            fuel_categories = {nuclear_fuel_T1, nuclear_fuel_T2, nuclear_fuel_T3, nuclear_fuel_T4},
+            fuel_categories = {nuclear_fuel_T1, nuclear_fuel_T2},
             effectivity = 1,
             fuel_inventory_size = 1,
             burnt_inventory_size = 1,

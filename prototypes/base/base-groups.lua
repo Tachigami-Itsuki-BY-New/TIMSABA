@@ -61,6 +61,7 @@ is_nuclear_recipe = "is-nuclear-recipe"
 is_uranium_cell = "is-uranium-cell"
 is_MOX_cell = "is-mixed-oxide-cell"
 is_thorium_cell = "is-thorium-cell"
+is_U_Th_cell = "is-uranium-thorium-cell"
 is_deuterium_cell = "is-deuterium-cell"
 is_tritium_cell = "is-tritium-cell"
 TIMSABA.functions.create_subgroups("intermediate-products",
@@ -73,8 +74,9 @@ TIMSABA.functions.create_subgroups("intermediate-products",
     {name = is_uranium_cell,       order = e_d},
     {name = is_MOX_cell,           order = e_e},
     {name = is_thorium_cell,       order = e_f},
-    {name = is_deuterium_cell,     order = e_g},
-    {name = is_tritium_cell,       order = e_h}
+    {name = is_U_Th_cell,          order = e_g},
+    {name = is_deuterium_cell,     order = e_h},
+    {name = is_tritium_cell,       order = e_i}
 })
 
 -- COMBAT

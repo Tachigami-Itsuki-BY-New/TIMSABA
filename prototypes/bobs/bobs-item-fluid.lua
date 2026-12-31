@@ -9,6 +9,8 @@ brass_bearing = "brass-bearing"
 tungsten_bearing = "tungsten-bearing"
 copper_tungsten_bearing = "copper-tungsten-bearing"
 battery_graphene = "graphene-battery"
+uranium_thorium_fuel_cell = "uranium-thorium-fuel-cell"
+depleted_uranium_thorium_fuel_cell = "depleted-uranium-thorium-fuel-cell"
 tritium_fuel_cell = "tritium-fuel-cell"
 depleted_tritium_fuel_cell = "depleted-tritium-fuel-cell"
 TIMSABA.functions.create_items
@@ -117,6 +119,32 @@ TIMSABA.functions.create_items
     },
     -- FUEL CELL
     {
+        name = uranium_thorium_fuel_cell,
+        subgroup = is_U_Th_cell,
+        icon = graphics_bobs .. uranium_thorium_fuel_cell .. ".png",
+        order = a,
+        stack_size = 64,
+        weight = 15625,
+        drop_sound = data_item[uranium_235_fuel_cell].drop_sound,
+        inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound,
+        pick_sound = data_item[uranium_235_fuel_cell].pick_sound,
+        fuel_categories = {nuclear_fuel_T2},
+        fuel_value = (1024 * 1024 * 0.9375) .. kJ,
+        consumption_glow_alternative_tint = {r = 0.15, g = 0.95, b = 0.60, a = 1.0},
+        fuel_glow_color = {r = 0.08, g = 0.82, b = 0.48, a = 1.0}
+    },
+    {
+        name = depleted_uranium_thorium_fuel_cell,
+        subgroup = is_U_Th_cell,
+        icon = graphics_bobs .. depleted_uranium_thorium_fuel_cell .. ".png",
+        order = b,
+        stack_size = 64,
+        weight = 15625,
+        drop_sound = data_item[uranium_235_fuel_cell].drop_sound,
+        inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound,
+        pick_sound = data_item[uranium_235_fuel_cell].pick_sound
+    },
+    {
         name = tritium_fuel_cell,
         subgroup = is_tritium_cell,
         icon = graphics_bobs .. tritium_fuel_cell .. ".png",
@@ -144,4 +172,5 @@ TIMSABA.functions.create_items
     }
 })
 
+data_item[uranium_thorium_fuel_cell].burnt_result = depleted_uranium_thorium_fuel_cell
 data_item[tritium_fuel_cell].burnt_result = depleted_tritium_fuel_cell

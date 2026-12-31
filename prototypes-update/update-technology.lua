@@ -796,6 +796,10 @@ data_technology[tech_deuterium_power].effects =
     {type = unlock_recipe, recipe = electrorefining_uranium_reprocessing},
     {type = unlock_recipe, recipe = pyrochemical_MOX_reprocessing},
     {type = unlock_recipe, recipe = advanced_thorium_fuel_cell_reprocessing},
+    {type = unlock_recipe, recipe = uranium_oxide_IV_233},
+    {type = unlock_recipe, recipe = uranium_thorium_fuel_cell},
+    {type = unlock_recipe, recipe = uranium_thorium_reprocessing},
+    {type = unlock_recipe, recipe = advanced_uranium_thorium_reprocessing},
     {type = unlock_recipe, recipe = deuterium_reactor},
     {type = unlock_recipe, recipe = deuterium_fuel_cell},
     {type = unlock_recipe, recipe = deuterium_fuel_cell_reprocessing}

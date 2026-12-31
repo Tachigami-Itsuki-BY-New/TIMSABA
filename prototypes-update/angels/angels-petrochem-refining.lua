@@ -195,7 +195,7 @@ data_item[coal_crushed_angels].fuel_value = 3840 .. kJ
 data_recipe[coal_crushed_angels].icons = TWO_I(coal, coal_crushed_angels)
 data_recipe[coal_crushed_angels].order = b
 data_recipe[coal_crushed_angels].energy_required = 4
-data_recipe[coal_crushed_angels].ingredients[1].amount = 4
+data_recipe[coal_crushed_angels].ingredients[1].amount = 2
 data_recipe[coal_crushed_angels].results[1].amount = 4
 
 data_item[coke_angels].localised_description = show_formula and {chemical_formula, "C"} or nil
@@ -1751,7 +1751,7 @@ data_item[nuclear_fuel].fuel_emissions_multiplier = nil
 data_recipe[nuclear_fuel].categories = {advanced_crafting}
 data_recipe[nuclear_fuel].icons = THREE_I(rocket_fuel, uranium_235, nuclear_fuel)
 data_recipe[nuclear_fuel].order = f
-data_recipe[nuclear_fuel].energy_required = 32
+data_recipe[nuclear_fuel].energy_required = 16
 data_recipe[nuclear_fuel].ingredients[1].name = rocket_fuel
 data_recipe[nuclear_fuel].ingredients[2].name = uranium_235
 
@@ -1767,7 +1767,7 @@ else
     data_recipe[plutonium_fuel_angels].icons = THREE_I(rocket_fuel, plutonium_239_bob, plutonium_fuel_angels)
 end
 data_recipe[plutonium_fuel_angels].order = g
-data_recipe[plutonium_fuel_angels].energy_required = 32
+data_recipe[plutonium_fuel_angels].energy_required = 16
 data_recipe[plutonium_fuel_angels].ingredients[1].name = rocket_fuel
 data_recipe[plutonium_fuel_angels].ingredients[2].name = plutonium_239_bob
 
@@ -1779,7 +1779,7 @@ data_item[fusion_fuel_angels].fuel_top_speed_multiplier = 1.25
 data_recipe[fusion_fuel_angels].categories = {advanced_crafting}
 data_recipe[fusion_fuel_angels].icons = THREE_I(rocket_fuel, muon_fusion_catalyst, fusion_fuel_angels)
 data_recipe[fusion_fuel_angels].order = g
-data_recipe[fusion_fuel_angels].energy_required = 128
+data_recipe[fusion_fuel_angels].energy_required = 64
 data_recipe[fusion_fuel_angels].ingredients =
 {
     {type = item, name = rocket_fuel, amount = 4},

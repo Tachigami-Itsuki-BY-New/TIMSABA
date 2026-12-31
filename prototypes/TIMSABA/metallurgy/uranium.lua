@@ -17,6 +17,7 @@ TIMSABA.functions.create_subgroups(ig_casting, {{name = is_uranium_casting, orde
 -- ITEM
 uranium_processed = "uranium-processed"
 uranium_pellet = "uranium-pellet"
+uranium_233 = "uranium-233"
 uranium_oxide_IV = "uranium-oxide-IV"
 uranium_fluoride_IV = "uranium-fluoride-IV"
 ammonium_diuranate = "ammonium-diuranate"
@@ -24,6 +25,7 @@ uranium_oxide_VI = "uranium-oxide-VI"
 uranium_fluoride_IV_234 = "uranium-fluoride-IV-234"
 uranium_fluoride_IV_235 = "uranium-fluoride-IV-235"
 uranium_fluoride_IV_238 = "uranium-fluoride-IV-238"
+uranium_oxide_IV_233 = "uranium-oxide-IV-233"
 uranium_oxide_IV_234 = "uranium-oxide-IV-234"
 uranium_oxide_IV_235 = "uranium-oxide-IV-235"
 uranium_oxide_IV_238 = "uranium-oxide-IV-238"
@@ -45,6 +47,16 @@ TIMSABA.functions.create_items
         subgroup = is_uranium,
         icon = graphics_uranium .. uranium_pellet .. ".png",
         order = c
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "U-233"} or nil,
+        name = uranium_233,
+        subgroup = is_uranium,
+        icon = graphics_uranium .. uranium_233 .. ".png",
+        order = d,
+        drop_sound = data_item[uranium_235].drop_sound,
+        inventory_move_sound = data_item[uranium_235].inventory_move_sound,
+        pick_sound = data_item[uranium_235].pick_sound
     },
     -- CHEMISTRY
     {
@@ -81,63 +93,70 @@ TIMSABA.functions.create_items
         name = uranium_fluoride_IV_234,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_fluoride_IV_234 .. ".png",
-        order = d
+        order = b_b
     },
     {
         localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]2[/font]-235"} or nil,
         name = uranium_fluoride_IV_235,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_fluoride_IV_235 .. ".png",
-        order = e
+        order = b_c
     },
     {
         localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]4[/font]-238"} or nil,
         name = uranium_fluoride_IV_238,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_fluoride_IV_238 .. ".png",
-        order = f
+        order = b_d
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-233"} or nil,
+        name = uranium_oxide_IV_233,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_oxide_IV_233 .. ".png",
+        order = c_a
     },
     {
         localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-234"} or nil,
         name = uranium_oxide_IV_234,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_oxide_IV_234 .. ".png",
-        order = g
+        order = c_b
     },
     {
         localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-235"} or nil,
         name = uranium_oxide_IV_235,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_oxide_IV_235 .. ".png",
-        order = h
+        order = c_c
     },
     {
         localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-238"} or nil,
         name = uranium_oxide_IV_238,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_oxide_IV_238 .. ".png",
-        order = i
+        order = c_d
     },
     {
         localised_description = show_formula and {chemical_formula, "PuO[font=default-tiny-bold]2[/font]-239"} or nil,
         name = plutonium_oxide_IV_239,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. plutonium_oxide_IV_239 .. ".png",
-        order = k
+        order = d_b
     },
     {
         localised_description = show_formula and {chemical_formula, "AmO[font=default-tiny-bold]2[/font]-241"} or nil,
         name = americium_oxide_IV_241,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. americium_oxide_IV_241 .. ".png",
-        order = l
+        order = d_c
     },
     {
         localised_description = show_formula and {chemical_formula, "CmO[font=default-tiny-bold]2[/font]-245"} or nil,
         name = curium_oxide_IV_245,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. curium_oxide_IV_245 .. ".png",
-        order = m
+        order = d_d
     },
     -- CASTING
     {
@@ -189,7 +208,7 @@ TIMSABA.functions.create_fluids
         name = uranium_fluoride_VI_234_gas,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_fluoride_VI_234_gas .. ".png",
-        order = a,
+        order = a_b,
         base_color = TIMSABA.functions.fluid_color("UF6"),
         flow_color = TIMSABA.functions.flow_color("UF6")
     },
@@ -198,7 +217,7 @@ TIMSABA.functions.create_fluids
         name = uranium_fluoride_VI_235_gas,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_fluoride_VI_235_gas .. ".png",
-        order = b,
+        order = a_c,
         base_color = TIMSABA.functions.fluid_color("UF6"),
         flow_color = TIMSABA.functions.flow_color("UF6")
     },
@@ -207,7 +226,7 @@ TIMSABA.functions.create_fluids
         name = uranium_fluoride_VI_238_gas,
         subgroup = is_uranium_isotopes,
         icon = graphics_uranium_isotopes .. uranium_fluoride_VI_238_gas .. ".png",
-        order = c,
+        order = a_d,
         base_color = TIMSABA.functions.fluid_color("UF6"),
         flow_color = TIMSABA.functions.flow_color("UF6")
     },
@@ -259,7 +278,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_blast_smelting_4},
         subgroup = is_uranium,
         icons = TWO_D_I(uranium_fluoride_IV_235, magnesium_powder, uranium_235, magnesium_fluoride),
-        order = e,
+        order = f,
         allow_quality = true,
         energy_required = 8, -- UF₄-235(s) + 2Mg(s) --> U-235(s) + 2MgF₂(g)
         ingredients =
@@ -279,7 +298,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_blast_smelting_4},
         subgroup = is_uranium,
         icons = TWO_D_I(uranium_fluoride_IV_238, magnesium_powder, uranium_238, magnesium_fluoride),
-        order = f,
+        order = g,
         allow_quality = true,
         energy_required = 8, -- UF₄-238(s) + 2Mg(s) --> U-238(s) + 2MgF₂(g)
         ingredients =
@@ -527,7 +546,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_isotopes,
         icons = TWO_D_I(uranium_fluoride_VI_234_gas, hydrogen_angels, uranium_fluoride_IV_234, hydrogen_fluoride_angels),
-        order = d,
+        order = b_b,
         allow_quality = true,
         energy_required = 8, -- UF₆-234(g) + H₂(g) --> UF₄-234(s) + 2HF(g)
         ingredients =
@@ -547,7 +566,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_isotopes,
         icons = TWO_D_I(uranium_fluoride_VI_235_gas, hydrogen_angels, uranium_fluoride_IV_235, hydrogen_fluoride_angels),
-        order = e,
+        order = b_c,
         allow_quality = true,
         energy_required = 8, -- UF₆-235(g) + H₂(g) --> UF₄-235(s) + 2HF(g)
         ingredients =
@@ -567,7 +586,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_isotopes,
         icons = TWO_D_I(uranium_fluoride_VI_238_gas, hydrogen_angels, uranium_fluoride_IV_238, hydrogen_fluoride_angels),
-        order = f,
+        order = b_d,
         allow_quality = true,
         energy_required = 8, -- UF₆-238(g) + H₂(g) --> UF₄-238(s) + 2HF(g)
         ingredients =
@@ -583,11 +602,27 @@ TIMSABA.functions.create_recipes
         main_product = uranium_fluoride_IV_238
     },
     {
+        name = uranium_oxide_IV_233,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium_isotopes,
+        icons = THREE_I(uranium_233, oxygen_angels, uranium_oxide_IV_233),
+        order = c_a,
+        allow_quality = true,
+        energy_required = 8, -- U-233(s) + O₂(g) --> UO₂-233(s)
+        ingredients =
+        {
+            {type = item, name = uranium_233, amount = 16},
+            {type = fluid, name = oxygen_angels, amount = 480}
+        },
+        results = {{type = item, name = uranium_oxide_IV_233, amount = 16}},
+        main_product = uranium_oxide_IV_233
+    },
+    {
         name = uranium_oxide_IV_234,
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_isotopes,
         icons = TWO_D_I(uranium_fluoride_IV_234, steam, uranium_oxide_IV_234, hydrogen_fluoride_angels),
-        order = g,
+        order = c_b,
         allow_quality = true,
         energy_required = 8, -- UF₄-234(s) + 2H₂O(g) --> UO₂-234(s) + 4HF(g)
         ingredients =
@@ -607,7 +642,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_isotopes,
         icons = TWO_D_I(uranium_fluoride_IV_235, steam, uranium_oxide_IV_235, hydrogen_fluoride_angels),
-        order = h,
+        order = c_c,
         allow_quality = true,
         energy_required = 8, -- UF₄-235(s) + 2H₂O(g) --> UO₂-235(s) + 4HF(g)
         ingredients =
@@ -627,7 +662,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_isotopes,
         icons = TWO_D_I(uranium_fluoride_IV_238, steam, uranium_oxide_IV_238, hydrogen_fluoride_angels),
-        order = i,
+        order = c_d,
         allow_quality = true,
         energy_required = 8, -- UF₄-238(s) + 2H₂O(g) --> UO₂-238(s) + 4HF(g)
         ingredients =
@@ -647,7 +682,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_blast_smelting_4},
         subgroup = is_uranium_isotopes,
         icons = THREE_I(plutonium_239_bob, oxygen_angels, plutonium_oxide_IV_239),
-        order = k,
+        order = d_b,
         allow_quality = true,
         energy_required = 8, -- Pu-239(s) + O₂(g) --> PuO₂-239(s)
         ingredients =
@@ -663,7 +698,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_blast_smelting_4},
         subgroup = is_uranium_isotopes,
         icons = THREE_I(americium_241_angels, oxygen_angels, americium_oxide_IV_241),
-        order = l,
+        order = d_c,
         allow_quality = true,
         energy_required = 8, -- Am-241(s) + O₂(g) --> AmO₂-241(s)
         ingredients =
@@ -679,7 +714,7 @@ TIMSABA.functions.create_recipes
         categories = {angels_blast_smelting_4},
         subgroup = is_uranium_isotopes,
         icons = THREE_I(curium_245_angels, oxygen_angels, curium_oxide_IV_245),
-        order = m,
+        order = d_d,
         allow_quality = true,
         energy_required = 8, -- Cm-245(s) + O₂(g) --> CmO₂-245(s)
         ingredients =

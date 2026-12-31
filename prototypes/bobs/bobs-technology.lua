@@ -218,6 +218,7 @@ data:extend
         {
             {type = unlock_recipe, recipe = electrorefining_MOX_reprocessing},
             {type = unlock_recipe, recipe = pyrochemical_thorium_reprocessing},
+            {type = unlock_recipe, recipe = pyrochemical_uranium_thorium_reprocessing},
             {type = unlock_recipe, recipe = tritium_reactor},
             {type = unlock_recipe, recipe = tritium_fuel_cell},
             {type = unlock_recipe, recipe = tritium_reprocessing}
