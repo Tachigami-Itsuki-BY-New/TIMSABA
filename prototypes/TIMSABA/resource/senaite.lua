@@ -1,4 +1,4 @@
-local graphics_senaite = "__TIMSABA__/graphics/icons/angels/resource/senaite-ore/"
+local graphics_senaite = "__TIMSABA-graphics__/graphics/icons/angels/resource/senaite-ore/"
 local graphics_crushed = "__angelsrefininggraphics__/graphics/icons/crushed/"
 local tint = {r = 206 / 255, g = 095 / 255, b = 000 / 255}
 

@@ -1,4 +1,4 @@
-local graphics_gallium = "__TIMSABA__/graphics/icons/space-age/aquilo/gallium/"
+local graphics_gallium = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/gallium/"
 
 -- GROUPS
 is_gallium = "is-gallium"

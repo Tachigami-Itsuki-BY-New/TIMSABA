@@ -2,7 +2,7 @@ data_fluid[water].heat_capacity = (200 / 0.9375) .. "J"
 
 data_resource[ore_saphirite].icon = data_item[ore_saphirite].icon
 
-local graphics_bobs = "__TIMSABA__/graphics/icons/bobs/"
+local graphics_bobs = "__TIMSABA-graphics__/graphics/icons/bobs/"
 
 data_fluid[liquid_fuel_bob].icons = nil
 data_fluid[liquid_fuel_bob].icon = graphics_bobs .. liquid_fuel_bob .. ".png"
@@ -17,13 +17,13 @@ if mods[bobwarfare] then
 end
 
 if mods[bobmodules] then
-    local graphics_agricultural_module = "__TIMSABA__/graphics/icons/bobs/modules/agricultural/agricultural"
+    local graphics_agricultural_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/agricultural/agricultural"
 
     data_module[agricultural_module_1].icon = graphics_agricultural_module .. "-1.png"
     data_module[agricultural_module_2].icon = graphics_agricultural_module .. "-2.png"
     data_module[agricultural_module_3].icon = graphics_agricultural_module .. "-3.png"
 
-    local graphics_agricultural_module_tech = "__TIMSABA__/graphics/icons/bobs/modules/technology/agricultural/agricultural"
+    local graphics_agricultural_module_tech = "__TIMSABA-graphics__/graphics/icons/bobs/modules/technology/agricultural/agricultural"
 
     data_technology[agricultural_module_1].icon = graphics_agricultural_module_tech .. "-1.png"
     data_technology[agricultural_module_2].icon = graphics_agricultural_module_tech .. "-2.png"

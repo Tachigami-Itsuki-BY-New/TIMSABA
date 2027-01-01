@@ -282,7 +282,7 @@ data_recipe[battery_lithium_ion].ingredients =
     {type = item, name = lithium_cobaltate_III_bob, amount = 1},
     {type = item, name = carbon_angels, amount = 1},
     {type = item, name = plastic, amount = 2},
-    {type = fluid, name = ethylene_carbonate, amount = 30},
+    {type = fluid, name = ethylene_carbonate_liquid, amount = 30},
     {type = fluid, name = dimethyl_carbonate, amount = 30}
 }
 
@@ -354,7 +354,7 @@ data_recipe[rtg].ingredients =
     {type = item, name = lead_plate_bob, amount = 2},
     {type = item, name = uranium_238_plate, amount = 2},
     {type = item, name = plastic, amount = 2},
-    {type = item, name = plutonium_239_bob, amount = 1}
+    {type = item, name = americium_oxide_IV_241, amount = 1}
 }
 
 data_recipe[resistor].energy_required = 4
@@ -520,123 +520,6 @@ data_recipe[advanced_processing_unit].ingredients =
     {type = item, name = solder, amount = 8}
 }
 
--- URANIUM ITEM
-data_item[neptunium_240].localised_description = show_formula and {chemical_formula, "Np-240"} or nil
-data_item[neptunium_240].subgroup = is_nuclear_item
-data_item[neptunium_240].order = a
-
-data_item[plutonium_239_bob].localised_description = show_formula and {chemical_formula, "Pu-239"} or nil
-data_item[plutonium_239_bob].subgroup = is_nuclear_item
-data_item[plutonium_239_bob].order = b
-data_item[plutonium_239_bob].stack_size = 200
-
-data_item[americium_241_angels].localised_description = show_formula and {chemical_formula, "Am-241"} or nil
-data_item[americium_241_angels].subgroup = is_nuclear_item
-data_item[americium_241_angels].order = c
-data_item[americium_241_angels].stack_size = 200
-
-data_item[curium_245_angels].localised_description = show_formula and {chemical_formula, "Cm-245"} or nil
-data_item[curium_245_angels].subgroup = is_nuclear_item
-data_item[curium_245_angels].order = d
-data_item[curium_245_angels].stack_size = 200
-
-data_item[muon_fusion_catalyst].subgroup = is_nuclear_item
-data_item[muon_fusion_catalyst].order = e
-
-local plutonium_synthesis = "angels-plutonium-synthesis"
-data_recipe[plutonium_synthesis].subgroup = is_nuclear_recipe
-if mods[shattered_mods] then
-    data_recipe[plutonium_synthesis].icons = TWO_I(neptunium_240, plutonium_239_shattered)
-else
-    data_recipe[plutonium_synthesis].icons = TWO_I(neptunium_240, plutonium_239_bob)
-end
-data_recipe[plutonium_synthesis].order = a
-data_recipe[plutonium_synthesis].energy_required = 128
-data_recipe[plutonium_synthesis].results[1].amount = 4
-
-local plutonium_recovery = "angels-americium-regeneration"
-data_recipe[plutonium_recovery].subgroup = is_nuclear_recipe
-if mods[shattered_mods] then
-    data_recipe[plutonium_recovery].icons = THREE_I(plutonium_239_shattered, americium_241_shattered, plutonium_239_shattered)
-else
-    data_recipe[plutonium_recovery].icons = THREE_I(plutonium_239_bob, americium_241_angels, plutonium_239_bob)
-end
-data_recipe[plutonium_recovery].order = b
-data_recipe[plutonium_recovery].energy_required = 128
-data_recipe[plutonium_recovery].ingredients =
-{
-    {type = item, name = americium_241_angels, amount = 4},
-    {type = item, name = plutonium_239_bob, amount = 1},
-    {type = item, name = uranium_238, amount = 64}
-}
-data_recipe[plutonium_recovery].results =
-{
-    {type = item, name = plutonium_239_bob, amount = 5},
-    {type = item, name = uranium_238, amount = 16}
-}
-
-local enrichment_process = "bobingabout-enrichment-process"
-data_recipe[enrichment_process].subgroup = is_nuclear_recipe
-if mods[shattered_mods] then
-    data_recipe[enrichment_process].icons = TWO_D_I(plutonium_239_shattered, uranium_238, plutonium_239_shattered, uranium_238)
-else
-    data_recipe[enrichment_process].icons = TWO_D_I(plutonium_239_bob, uranium_238, plutonium_239_bob, uranium_238)
-end
-data_recipe[enrichment_process].order = c
-data_recipe[enrichment_process].energy_required = 64
-data_recipe[enrichment_process].ingredients =
-{
-    {type = item, name = uranium_238, amount = 4},
-    {type = item, name = plutonium_239_bob, amount = 32}
-}
-data_recipe[enrichment_process].results =
-{
-    {type = item, name = uranium_238, amount = 2},
-    {type = item, name = plutonium_239_bob, amount = 33}
-}
-
-local plutonium_nucleosynthesis = "bob-plutonium-nucleosynthesis"
-data_recipe[plutonium_nucleosynthesis].subgroup = is_nuclear_recipe
-if mods[shattered_mods] then
-    data_recipe[plutonium_nucleosynthesis].icons = THREE_R_I(uranium_235, plutonium_239_shattered, uranium_235)
-else
-    data_recipe[plutonium_nucleosynthesis].icons = THREE_R_I(uranium_235, plutonium_239_bob, uranium_235)
-end
-data_recipe[plutonium_nucleosynthesis].order = d
-data_recipe[plutonium_nucleosynthesis].energy_required = 64
-data_recipe[plutonium_nucleosynthesis].ingredients =
-{
-    {type = item, name = uranium_235, amount = 8},
-    {type = item, name = uranium_238, amount = 16}
-}
-data_recipe[plutonium_nucleosynthesis].results =
-{
-    {type = item, name = uranium_235, amount = 4},
-    {type = item, name = uranium_238, amount = 8},
-    {type = item, name = plutonium_239_bob, amount = 1}
-}
-
-data_recipe[plutonium_breeding].categories = {angels_centrifuging_2}
-data_recipe[plutonium_breeding].subgroup = is_nuclear_recipe
-if mods[shattered_mods] then
-    data_recipe[plutonium_breeding].icons = THREE_R_I(neptunium_240, plutonium_239_shattered, uranium_235)
-else
-    data_recipe[plutonium_breeding].icons = THREE_R_I(neptunium_240, plutonium_239_bob, uranium_235)
-end
-data_recipe[plutonium_breeding].order = e
-data_recipe[plutonium_breeding].energy_required = 32
-data_recipe[plutonium_breeding].ingredients =
-{
-    {type = item, name = neptunium_240, amount = 4},
-    {type = item, name = uranium_238, amount = 64}
-}
-data_recipe[plutonium_breeding].results =
-{
-    {type = item, name = uranium_235, amount = 1},
-    {type = item, name = plutonium_239_bob, amount = 16},
-    {type = item, name = uranium_238, amount = 32}
-}
-
 data_item[uranium_234_fuel_cell].subgroup = is_uranium_cell
 data_item[uranium_234_fuel_cell].order = a
 data_item[uranium_234_fuel_cell].drop_sound = data_item[uranium_235_fuel_cell].drop_sound
@@ -644,13 +527,15 @@ data_item[uranium_234_fuel_cell].inventory_move_sound = data_item[uranium_235_fu
 data_item[uranium_234_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
 data_item[uranium_234_fuel_cell].fuel_value = (256 * 512 * 0.9375) .. kJ
 data_item[uranium_234_fuel_cell].fuel_categories = {nuclear_fuel_T1}
+data_recipe[uranium_234_fuel_cell].categories = {advanced_crafting}
 data_recipe[uranium_234_fuel_cell].subgroup = is_uranium_cell
 data_recipe[uranium_234_fuel_cell].order = a
+data_recipe[uranium_234_fuel_cell].allow_productivity = false
 data_recipe[uranium_234_fuel_cell].energy_required = 64
 data_recipe[uranium_234_fuel_cell].ingredients =
 {
-    {type = item, name = uranium_234, amount = 1},
-    {type = item, name = uranium_238, amount = 128},
+    {type = item, name = uranium_oxide_IV_234, amount = 1},
+    {type = item, name = uranium_oxide_IV_238, amount = 128},
     {type = item, name = lead_plate_bob, amount = 64},
     {type = item, name = uranium_238_plate, amount = 64}
 }
@@ -660,110 +545,124 @@ data_item[uranium_235_fuel_cell].subgroup = is_uranium_cell
 data_item[uranium_235_fuel_cell].order = b
 data_item[uranium_235_fuel_cell].fuel_value = (512 * 512 * 0.9375) .. kJ
 data_item[uranium_235_fuel_cell].fuel_categories = {nuclear_fuel_T1}
+data_recipe[uranium_235_fuel_cell].categories = {advanced_crafting}
 data_recipe[uranium_235_fuel_cell].subgroup = is_uranium_cell
 data_recipe[uranium_235_fuel_cell].icons = R_P_I(uranium_235_fuel_cell, nil, nil, number_1)
 data_recipe[uranium_235_fuel_cell].order = b
-data_recipe[uranium_235_fuel_cell].energy_required = 64
+data_recipe[uranium_235_fuel_cell].allow_productivity = false
+data_recipe[uranium_235_fuel_cell].energy_required = 16
 data_recipe[uranium_235_fuel_cell].ingredients =
 {
-    {type = item, name = uranium_235, amount = 1},
-    {type = item, name = uranium_238, amount = 32},
+    {type = item, name = uranium_oxide_IV_235, amount = 1},
+    {type = item, name = uranium_oxide_IV_238, amount = 32},
     {type = item, name = lead_plate_bob, amount = 16},
     {type = item, name = uranium_238_plate, amount = 16}
 }
 data_recipe[uranium_235_fuel_cell].results[1].amount = 16
-data_recipe[uranium_235_fuel_cell].allow_productivity = true
 
-local depleted_uranium_fuel_cell = "depleted-uranium-fuel-cell"
 data_item[depleted_uranium_fuel_cell].subgroup = is_uranium_cell
 data_item[depleted_uranium_fuel_cell].order = c
 
-local nuclear_fuel_cell_reprocessing = "nuclear-fuel-reprocessing"
-data_recipe[nuclear_fuel_cell_reprocessing].categories = {chemistry}
-data_recipe[nuclear_fuel_cell_reprocessing].subgroup = is_uranium_cell
-data_recipe[nuclear_fuel_cell_reprocessing].icons = TWO_I(depleted_uranium_fuel_cell, uranium_238)
-data_recipe[nuclear_fuel_cell_reprocessing].order = c_a
-data_recipe[nuclear_fuel_cell_reprocessing].energy_required = 64
-data_recipe[nuclear_fuel_cell_reprocessing].ingredients[1].amount = 4
-data_recipe[nuclear_fuel_cell_reprocessing].results = {{type = item, name = uranium_238, amount = 4}}
-
-local advanced_nuclear_fuel_cell_reprocessing = "angels-advanced-uranium-reprocessing"
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].categories = {angels_advanced_chemistry}
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].subgroup = is_uranium_cell
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].icons = THREE_D_I(depleted_uranium_fuel_cell, nil, hydrofluoric_acid_angels, uranium_238, neptunium_240, water_greenyellow_waste)
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].order = c_b
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].energy_required = 64
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].ingredients[1].amount = 4
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].results =
+local uranium_reprocessing = "nuclear-fuel-reprocessing"
+data_recipe[uranium_reprocessing].categories = {advanced_crafting}
+data_recipe[uranium_reprocessing].subgroup = is_uranium_cell
+data_recipe[uranium_reprocessing].icons = RECYCLING_I(recycling_png, depleted_uranium_fuel_cell, number_1)
+data_recipe[uranium_reprocessing].order = c_a
+data_recipe[uranium_reprocessing].allow_productivity = false
+data_recipe[uranium_reprocessing].allow_quality = false
+data_recipe[uranium_reprocessing].energy_required = 16
+data_recipe[uranium_reprocessing].ingredients[1].amount = 16
+data_recipe[uranium_reprocessing].results =
 {
-    {type = item, name = uranium_238, amount = 4},
-    {type = item, name = neptunium_240, amount = 1, independent_probability = 0.5},
-    {type = fluid, name = water_greenyellow_waste, amount = 60}
+    {type = item, name = uranium_oxide_IV_238, amount = 16},
+    {type = item, name = lead_plate_bob, amount = 8},
+    {type = item, name = uranium_238_plate, amount = 8}
 }
-data_recipe[advanced_nuclear_fuel_cell_reprocessing].allow_productivity = true
 
-data_item[mixed_oxide_fuel_cell].subgroup = is_mixed_oxide_cell
-data_item[mixed_oxide_fuel_cell].order = a
-data_item[mixed_oxide_fuel_cell].drop_sound = data_item[uranium_235_fuel_cell].drop_sound
-data_item[mixed_oxide_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound
-data_item[mixed_oxide_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
-data_item[mixed_oxide_fuel_cell].fuel_value = (1024 * 512 * 0.9375) .. kJ
-data_item[mixed_oxide_fuel_cell].fuel_categories = {nuclear_fuel_T1}
-data_recipe[mixed_oxide_fuel_cell].subgroup = is_mixed_oxide_cell
-data_recipe[mixed_oxide_fuel_cell].order = a
-data_recipe[mixed_oxide_fuel_cell].energy_required = 64
-data_recipe[mixed_oxide_fuel_cell].ingredients =
+data_recipe[advanced_uranium_reprocessing].categories = {chemistry}
+data_recipe[advanced_uranium_reprocessing].subgroup = is_uranium_cell
+data_recipe[advanced_uranium_reprocessing].icons = RECYCLING_I(recycling_png, depleted_uranium_fuel_cell, number_2)
+data_recipe[advanced_uranium_reprocessing].order = c_b
+data_recipe[advanced_uranium_reprocessing].allow_productivity = true
+data_recipe[advanced_uranium_reprocessing].energy_required = 16
+data_recipe[advanced_uranium_reprocessing].ingredients =
 {
-    {type = item, name = plutonium_239_bob, amount = 1},
-    {type = item, name = uranium_238, amount = 32},
-    {type = item, name = lead_plate_bob, amount = 16},
+    {type = item, name = depleted_uranium_fuel_cell, amount = 16},
+    {type = fluid, name = hydrofluoric_acid_angels, amount = 240}
+}
+data_recipe[advanced_uranium_reprocessing].results =
+{
+    {type = item, name = uranium_oxide_IV_238, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+    {type = item, name = lead_plate_bob, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+    {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+    {type = item, name = neptunium_239, amount = 1, independent_probability = 0.5},
+    {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 8,} -- 240
+}
+data_recipe[advanced_uranium_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NpNpNp", "PuPuPu", "UUU", "UUU"})
+
+data_item[MOX_fuel_cell].subgroup = is_MOX_cell
+data_item[MOX_fuel_cell].order = a
+data_item[MOX_fuel_cell].drop_sound = data_item[uranium_235_fuel_cell].drop_sound
+data_item[MOX_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound
+data_item[MOX_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
+data_item[MOX_fuel_cell].fuel_value = (1024 * 512 * 0.9375) .. kJ
+data_item[MOX_fuel_cell].fuel_categories = {nuclear_fuel_T1}
+data_recipe[MOX_fuel_cell].categories = {advanced_crafting}
+data_recipe[MOX_fuel_cell].subgroup = is_MOX_cell
+data_recipe[MOX_fuel_cell].order = a
+data_recipe[MOX_fuel_cell].allow_productivity = false
+data_recipe[MOX_fuel_cell].energy_required = 16
+data_recipe[MOX_fuel_cell].ingredients =
+{
+    {type = item, name = plutonium_oxide_IV_239, amount = 1},
+    {type = item, name = uranium_oxide_IV_238, amount = 32},
+    {type = item, name = stainless_steel_plate, amount = 16},
     {type = item, name = uranium_238_plate, amount = 16}
 }
-data_recipe[mixed_oxide_fuel_cell].results[1].amount = 16
+data_recipe[MOX_fuel_cell].results[1].amount = 16
 
-local depleted_mixed_oxide_fuel_cell = "angels-depleted-mixed-oxide-cell"
-data_item[depleted_mixed_oxide_fuel_cell].subgroup = is_mixed_oxide_cell
-data_item[depleted_mixed_oxide_fuel_cell].order = b
-data_item[depleted_mixed_oxide_fuel_cell].drop_sound = data_item[uranium_235_fuel_cell].drop_sound
-data_item[depleted_mixed_oxide_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound
-data_item[depleted_mixed_oxide_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
+data_item[depleted_MOX_fuel_cell].subgroup = is_MOX_cell
+data_item[depleted_MOX_fuel_cell].order = b
+data_item[depleted_MOX_fuel_cell].drop_sound = data_item[uranium_235_fuel_cell].drop_sound
+data_item[depleted_MOX_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound
+data_item[depleted_MOX_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
 
-local mixed_oxide_reprocessing = "angels-mixed-oxide-reprocessing"
-data_recipe[mixed_oxide_reprocessing].categories = {chemistry}
-data_recipe[mixed_oxide_reprocessing].subgroup = is_mixed_oxide_cell
-if mods[shattered_mods] then
-    data_recipe[mixed_oxide_reprocessing].icons = THREE_D_I(depleted_mixed_oxide_fuel_cell, nil, nil, americium_241_shattered, curium_245_shattered, uranium_238)
-else
-    data_recipe[mixed_oxide_reprocessing].icons = THREE_D_I(depleted_mixed_oxide_fuel_cell, nil, nil, americium_241_angels, curium_245_angels, uranium_238)
-end
-data_recipe[mixed_oxide_reprocessing].order = b_a
-data_recipe[mixed_oxide_reprocessing].energy_required = 64
-data_recipe[mixed_oxide_reprocessing].ingredients[1].amount = 4
-data_recipe[mixed_oxide_reprocessing].results =
+data_recipe[MOX_reprocessing].categories = {advanced_crafting}
+data_recipe[MOX_reprocessing].subgroup = is_MOX_cell
+data_recipe[MOX_reprocessing].icons = RECYCLING_I(recycling_png, depleted_MOX_fuel_cell, number_1)
+data_recipe[MOX_reprocessing].order = b_a
+data_recipe[MOX_reprocessing].allow_productivity = false
+data_recipe[MOX_reprocessing].allow_quality = false
+data_recipe[MOX_reprocessing].energy_required = 16
+data_recipe[MOX_reprocessing].ingredients[1].amount = 16
+data_recipe[MOX_reprocessing].results =
 {
-    {type = item, name = americium_241_angels, amount = 2},
-    {type = item, name = curium_245_angels, amount = 1, independent_probability = 0.05},
-    {type = item, name = uranium_238, amount = 4}
+    {type = item, name = uranium_oxide_IV_238, amount = 16},
+    {type = item, name = stainless_steel_plate, amount = 8},
+    {type = item, name = uranium_238_plate, amount = 8}
 }
-data_recipe[mixed_oxide_reprocessing].allow_productivity = true
 
-data_recipe[advanced_mixed_oxide_reprocessing].categories = {angels_advanced_chemistry}
-data_recipe[advanced_mixed_oxide_reprocessing].subgroup = is_mixed_oxide_cell
-if mods[shattered_mods] then
-    data_recipe[advanced_mixed_oxide_reprocessing].icons = THREE_D_I(depleted_mixed_oxide_fuel_cell, nil, hydrofluoric_acid_angels, plutonium_239_shattered, curium_245_shattered, water_greenyellow_waste)
-else
-    data_recipe[advanced_mixed_oxide_reprocessing].icons = THREE_D_I(depleted_mixed_oxide_fuel_cell, nil, hydrofluoric_acid_angels, plutonium_239_bob, curium_245_angels, water_greenyellow_waste)
-end
-data_recipe[advanced_mixed_oxide_reprocessing].order = b_b
-data_recipe[advanced_mixed_oxide_reprocessing].energy_required = 64
-data_recipe[advanced_mixed_oxide_reprocessing].ingredients[1].amount = 8
-data_recipe[advanced_mixed_oxide_reprocessing].results =
+data_recipe[advanced_MOX_reprocessing].categories = {chemistry}
+data_recipe[advanced_MOX_reprocessing].subgroup = is_MOX_cell
+data_recipe[advanced_MOX_reprocessing].icons = RECYCLING_I(recycling_png, depleted_MOX_fuel_cell, number_2)
+data_recipe[advanced_MOX_reprocessing].order = b_b
+data_recipe[advanced_MOX_reprocessing].allow_productivity = true
+data_recipe[advanced_MOX_reprocessing].energy_required = 16
+data_recipe[advanced_MOX_reprocessing].ingredients =
 {
-    {type = item, name = plutonium_239_bob, amount = 2},
-    {type = item, name = curium_245_angels, amount = 4, independent_probability = 0.5},
-    {type = fluid, name = water_greenyellow_waste, amount = 60}
+    {type = item, name = depleted_MOX_fuel_cell, amount = 16},
+    {type = fluid, name = hydrofluoric_acid_angels, amount = 240}
 }
-data_recipe[advanced_mixed_oxide_reprocessing].allow_productivity = true
+data_recipe[advanced_MOX_reprocessing].results =
+{
+    {type = item, name = plutonium_oxide_IV_239, amount = 1, independent_probability = 0.0625},
+    {type = item, name = uranium_oxide_IV_238, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+    {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+    {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+    {type = item, name = americium_241_angels, amount = 1, independent_probability = 0.125},
+    {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 120} -- 240
+}
+data_recipe[advanced_MOX_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"AmAmAm", "CmCmCm", "UUU", "PuPuPu"})
 
 data_item[thorium_fuel_cell].subgroup = is_thorium_cell
 data_item[thorium_fuel_cell].order = a
@@ -772,59 +671,64 @@ data_item[thorium_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_c
 data_item[thorium_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
 data_item[thorium_fuel_cell].fuel_value = (512 * 1024 * 0.9375) .. kJ
 data_item[thorium_fuel_cell].fuel_categories = {nuclear_fuel_T2}
+data_recipe[thorium_fuel_cell].categories = {advanced_crafting}
 data_recipe[thorium_fuel_cell].subgroup = is_thorium_cell
 data_recipe[thorium_fuel_cell].order = a
-data_recipe[thorium_fuel_cell].energy_required = 64
+data_recipe[thorium_fuel_cell].allow_productivity = false
+data_recipe[thorium_fuel_cell].energy_required = 16
 data_recipe[thorium_fuel_cell].ingredients =
 {
-    {type = item, name = thorium_232_bob, amount = 32},
-    {type = item, name = plutonium_239_bob, amount = 8},
-    {type = item, name = curium_245_angels, amount = 1},
-    {type = item, name = lead_plate_bob, amount = 16},
+    {type = item, name = thorium_oxide_IV_232, amount = 32},
+    {type = item, name = plutonium_oxide_IV_239, amount = 8},
+    {type = item, name = curium_oxide_IV_245, amount = 1},
+    {type = item, name = stainless_steel_plate, amount = 16},
     {type = item, name = uranium_238_plate, amount = 16}
 }
 data_recipe[thorium_fuel_cell].results[1].amount = 16
 
-local depleted_thorium_fuel_cell = "angels-depleted-thorium-fuel-cell"
 data_item[depleted_thorium_fuel_cell].subgroup = is_thorium_cell
 data_item[depleted_thorium_fuel_cell].order = b
 data_item[depleted_thorium_fuel_cell].drop_sound = data_item[uranium_235_fuel_cell].drop_sound
 data_item[depleted_thorium_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound
 data_item[depleted_thorium_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
 
-data_recipe[thorium_fuel_cell_reprocessing].categories = {chemistry}
+data_recipe[thorium_fuel_cell_reprocessing].categories = {advanced_crafting}
 data_recipe[thorium_fuel_cell_reprocessing].subgroup = is_thorium_cell
-if mods[shattered_mods] then
-    data_recipe[thorium_fuel_cell_reprocessing].icons = FOUR_D_I(depleted_thorium_fuel_cell, nil, nil, nil, neptunium_240, thorium_shattered, uranium_234, curium_245_shattered)
-else
-    data_recipe[thorium_fuel_cell_reprocessing].icons = FOUR_D_I(depleted_thorium_fuel_cell, nil, nil, nil, neptunium_240, thorium_232_bob, uranium_234, curium_245_angels)
-end
+data_recipe[thorium_fuel_cell_reprocessing].icons = RECYCLING_I(recycling_png, depleted_thorium_fuel_cell, number_1)
 data_recipe[thorium_fuel_cell_reprocessing].order = b_a
-data_recipe[thorium_fuel_cell_reprocessing].energy_required = 64
-data_recipe[thorium_fuel_cell_reprocessing].ingredients[1].amount = 4
+data_recipe[thorium_fuel_cell_reprocessing].allow_productivity = false
+data_recipe[thorium_fuel_cell_reprocessing].allow_quality = false
+data_recipe[thorium_fuel_cell_reprocessing].energy_required = 16
+data_recipe[thorium_fuel_cell_reprocessing].ingredients[1].amount = 16
 data_recipe[thorium_fuel_cell_reprocessing].results =
 {
-    {type = item, name = neptunium_240, amount = 1},
-    {type = item, name = thorium_232_bob, amount = 4},
-    {type = item, name = uranium_234, amount = 1, independent_probability = 0.25},
-    {type = item, name = curium_245_angels, amount = 1, independent_probability = 0.25}
+    {type = item, name = thorium_oxide_IV_232, amount = 16},
+    {type = item, name = stainless_steel_plate, amount = 8},
+    {type = item, name = uranium_238_plate, amount = 8}
 }
-data_recipe[thorium_fuel_cell_reprocessing].allow_productivity = true
 
-data_recipe[advanced_thorium_fuel_cell_reprocessing].categories = {angels_advanced_chemistry}
+data_recipe[advanced_thorium_fuel_cell_reprocessing].categories = {chemistry}
 data_recipe[advanced_thorium_fuel_cell_reprocessing].subgroup = is_thorium_cell
-data_recipe[advanced_thorium_fuel_cell_reprocessing].icons = FOUR_THREE_R_I(depleted_thorium_fuel_cell, nil, hydrofluoric_acid_angels, neptunium_240, uranium_234, muon_fusion_catalyst, water_greenyellow_waste)
+data_recipe[advanced_thorium_fuel_cell_reprocessing].icons = RECYCLING_I(recycling_png, depleted_thorium_fuel_cell, number_2)
 data_recipe[advanced_thorium_fuel_cell_reprocessing].order = b_b
-data_recipe[advanced_thorium_fuel_cell_reprocessing].energy_required = 64
-data_recipe[advanced_thorium_fuel_cell_reprocessing].ingredients[1].amount = 4
+data_recipe[advanced_thorium_fuel_cell_reprocessing].allow_productivity = false
+data_recipe[advanced_thorium_fuel_cell_reprocessing].energy_required = 16
+data_recipe[advanced_thorium_fuel_cell_reprocessing].ingredients =
+{
+    {type = item, name = depleted_thorium_fuel_cell, amount = 16},
+    {type = fluid, name = hydrofluoric_acid_angels, amount = 240}
+}
 data_recipe[advanced_thorium_fuel_cell_reprocessing].results =
 {
-    {type = item, name = neptunium_240, amount = 2},
-    {type = item, name = uranium_234, amount = 2, independent_probability = 0.25},
-    {type = item, name = muon_fusion_catalyst, amount = 1, independent_probability = 0.25},
-    {type = fluid, name = water_greenyellow_waste, amount = 60}
+    {type = item, name = thorium_oxide_IV_232, amount = 16, ignored_by_productivity = 16, affected_by_quality = false},
+    {type = item, name = stainless_steel_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+    {type = item, name = uranium_238_plate, amount = 8, ignored_by_productivity = 8, affected_by_quality = false},
+    {type = item, name = muon_fusion_catalyst, amount = 4, independent_probability = 0.0625},
+    {type = item, name = uranium_233, amount = 1, independent_probability = 0.125},
+    {type = item, name = neptunium_239, amount = 4, independent_probability = 0.125},
+    {type = fluid, name = hydrofluoric_acid_angels, amount = 120, ignored_by_productivity = 120}
 }
-data_recipe[advanced_thorium_fuel_cell_reprocessing].allow_productivity = true
+data_recipe[advanced_thorium_fuel_cell_reprocessing].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"UUU", "NpNpNp", "ThThTh", "PuPuPu"})
 
 data_item[deuterium_fuel_cell].subgroup = is_deuterium_cell
 data_item[deuterium_fuel_cell].order = a
@@ -833,17 +737,19 @@ data_item[deuterium_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel
 data_item[deuterium_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
 data_item[deuterium_fuel_cell].fuel_value = (512 * 1536 * 0.9375) .. kJ
 data_item[deuterium_fuel_cell].fuel_categories = {nuclear_fuel_T3}
+data_recipe[deuterium_fuel_cell].categories = {advanced_crafting}
 data_recipe[deuterium_fuel_cell].subgroup = is_deuterium_cell
 data_recipe[deuterium_fuel_cell].order = a
+data_recipe[deuterium_fuel_cell].allow_productivity = false
 data_recipe[deuterium_fuel_cell].energy_required = 4
 data_recipe[deuterium_fuel_cell].ingredients =
 {
     {type = item, name = muon_fusion_catalyst, amount = 1},
-    {type = item, name = lead_plate_bob, amount = 32},
-    {type = item, name = uranium_238_plate, amount = 32},
-    {type = fluid, name = deuterium_angels, amount = 480}
+    {type = item, name = stainless_steel_plate, amount = 4},
+    {type = item, name = uranium_238_plate, amount = 4},
+    {type = fluid, name = deuterium_angels, amount = 60}
 }
-data_recipe[deuterium_fuel_cell].allow_productivity = true
+data_recipe[deuterium_fuel_cell].results[1].amount = 4
 
 data_item[depleted_deuterium_fuel_cell].subgroup = is_deuterium_cell
 data_item[depleted_deuterium_fuel_cell].order = b
@@ -851,18 +757,20 @@ data_item[depleted_deuterium_fuel_cell].drop_sound = data_item[uranium_235_fuel_
 data_item[depleted_deuterium_fuel_cell].inventory_move_sound = data_item[uranium_235_fuel_cell].inventory_move_sound
 data_item[depleted_deuterium_fuel_cell].pick_sound = data_item[uranium_235_fuel_cell].pick_sound
 
-data_recipe[deuterium_fuel_cell_reprocessing].categories = {chemistry}
+data_recipe[deuterium_fuel_cell_reprocessing].categories = {advanced_crafting}
 data_recipe[deuterium_fuel_cell_reprocessing].subgroup = is_deuterium_cell
-data_recipe[deuterium_fuel_cell_reprocessing].icons = THREE_D_I(depleted_deuterium_fuel_cell, nil, muon_fusion_catalyst, deuterium_angels)
+data_recipe[deuterium_fuel_cell_reprocessing].icons = RECYCLING_I(recycling_png, depleted_deuterium_fuel_cell)
 data_recipe[deuterium_fuel_cell_reprocessing].order = b_a
-data_recipe[deuterium_fuel_cell_reprocessing].energy_required = 64
+data_recipe[deuterium_fuel_cell_reprocessing].allow_productivity = true
+data_recipe[deuterium_fuel_cell_reprocessing].allow_quality = false
+data_recipe[deuterium_fuel_cell_reprocessing].energy_required = 4
 data_recipe[deuterium_fuel_cell_reprocessing].ingredients[1].amount = 4
 data_recipe[deuterium_fuel_cell_reprocessing].results =
 {
-    {type = item, name = muon_fusion_catalyst, amount = 4},
-    {type = fluid, name = deuterium_angels, amount = 960}
+    {type = item, name = muon_fusion_catalyst, amount = 1, independent_probability = 0.875},
+    {type = item, name = stainless_steel_plate, amount = 2, ignored_by_productivity = 2, affected_by_quality = false},
+    {type = item, name = uranium_238_plate, amount = 2, ignored_by_productivity = 2, affected_by_quality = false}
 }
-data_recipe[deuterium_fuel_cell_reprocessing].allow_productivity = true
 
 local intermediate_products = "intermediate-products"
 local is_gems_ore = "bob-gems-ore"
@@ -1181,7 +1089,7 @@ local materials =
     uranium_234,
     uranium_235,
     uranium_238,
-    neptunium_240,
+    neptunium_239,
     ruby_bob,
     sapphire_bob,
     emerald_bob,
@@ -1217,8 +1125,8 @@ local nuclear_cells =
     uranium_234_fuel_cell,
     uranium_235_fuel_cell,
     depleted_uranium_fuel_cell,
-    mixed_oxide_fuel_cell,
-    depleted_mixed_oxide_fuel_cell,
+    MOX_fuel_cell,
+    depleted_MOX_fuel_cell,
     thorium_fuel_cell,
     depleted_thorium_fuel_cell,
     deuterium_fuel_cell,

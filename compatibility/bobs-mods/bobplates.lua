@@ -10,13 +10,13 @@ TIMSABA.functions.create_items
     {
         name = tungsten_carbide_bob,
         subgroup = is_tungsten_chemistry,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png",
         order = g
     },
     {
         name = lithium_bob,
         subgroup = is_lithium,
-        icon = "__TIMSABA__/graphics/icons/angels/petrochem/lithium/" .. lithium_bob .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/lithium/" .. lithium_bob .. ".png",
         order = c
     }
 })

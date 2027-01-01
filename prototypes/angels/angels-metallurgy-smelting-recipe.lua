@@ -582,7 +582,6 @@ silane_gas_from_magnesium_silicide = "silane-gas-from-magnesium-silicide"
 hexafluorosilicic_acid_from_silicon_fluoride_IV_gas = "hexafluorosilicic-acid-from-silicon-fluoride-IV-gas"
 orthosilicic_acid_2 = orthosilicic_acid .. "-2"
 orthosilicic_acid_3 = orthosilicic_acid .. "-3"
-silica_gel_from_moist_silica_gel = silica_gel .. "-from-" .. moist_silica_gel
 TIMSABA.functions.create_recipes
 ({
      {
@@ -812,7 +811,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = moist_silica_gel,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2Wp", "H4SiO4", nil, "StStSt"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2Wp", "StStSt", "H4SiO4", "H4SiO4"})
     },
     {
         name = silica_gel,
@@ -828,7 +827,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = steam, amount = 30} -- 60
         },
         main_product = silica_gel,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2", "SiO2Wp", nil, "StStSt"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"SiO2", "StStSt", "SiO2Wp", "SiO2Wp"})
     }
 })
 

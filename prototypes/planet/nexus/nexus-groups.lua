@@ -7,7 +7,7 @@ if mods[nexus_mods] then
             type = item_group,
             name = nexus,
             order = y,
-            icon = "__TIMSABA__/graphics/icons/nexus/nexus-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/nexus/nexus-planet.png",
             icon_size = 128,
         },
         {

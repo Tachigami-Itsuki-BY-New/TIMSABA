@@ -1,5 +1,5 @@
 if mods[muria_mods] then
-    local graphics_muria = "__TIMSABA__/graphics/icons/muria/"
+    local graphics_muria = "__TIMSABA-graphics__/graphics/icons/muria/"
     -- MRUIA AIR
     muria_air = "muria-air"
     TIMSABA.functions.create_fluids

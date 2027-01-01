@@ -23,6 +23,7 @@ is_extraction_machine_mining = "is-extraction-machine-mining"
 is_extraction_machine_muluna = "is-extraction-machine-muluna"
 is_extraction_machine_maraxsis = "is-extraction-machine-maraxsis"
 is_extraction_machine_pumpjack = "is-extraction-machine-pumpjack"
+is_energy_reactor = "angels-power-nuclear-reactor-b"
 is_energy_steam_turbine = "is-energy-steam-turbine"
 is_electronics_machine = "is-electronics-machine"
 is_lab = "is-lab"
@@ -58,22 +59,24 @@ data_item_subgroup["bob-electronic-boards"].order = d_c
 is_nuclear_item = "is-nuclear-item"
 is_nuclear_recipe = "is-nuclear-recipe"
 is_uranium_cell = "is-uranium-cell"
-is_mixed_oxide_cell = "is-mixed-oxide-cell"
+is_MOX_cell = "is-mixed-oxide-cell"
 is_thorium_cell = "is-thorium-cell"
+is_U_Th_cell = "is-uranium-thorium-cell"
 is_deuterium_cell = "is-deuterium-cell"
 is_tritium_cell = "is-tritium-cell"
 TIMSABA.functions.create_subgroups("intermediate-products",
 {
-    {name = is_alien_science_pack,    order = a_a},
-    {name = is_bearing,               order = b_c},
-    {name = is_circuit_boards,        order = d_b},
-    {name = is_nuclear_item,          order = e},
-    {name = is_nuclear_recipe,        order = e_a},
-    {name = is_uranium_cell,          order = e_d},
-    {name = is_mixed_oxide_cell,      order = e_e},
-    {name = is_thorium_cell,          order = e_f},
-    {name = is_deuterium_cell,        order = e_g},
-    {name = is_tritium_cell,          order = e_h}
+    {name = is_alien_science_pack, order = a_a},
+    {name = is_bearing,            order = b_c},
+    {name = is_circuit_boards,     order = d_b},
+    {name = is_nuclear_item,       order = e},
+    {name = is_nuclear_recipe,     order = e_a},
+    {name = is_uranium_cell,       order = e_d},
+    {name = is_MOX_cell,           order = e_e},
+    {name = is_thorium_cell,       order = e_f},
+    {name = is_U_Th_cell,          order = e_g},
+    {name = is_deuterium_cell,     order = e_h},
+    {name = is_tritium_cell,       order = e_i}
 })
 
 -- COMBAT
@@ -82,6 +85,7 @@ is_shotgun = "is-shotgun"
 is_laser = "is-laser"
 is_rocket = "is-rocket"
 is_flame = "is-flame"
+is_ammo_parts = "bob-ammo-parts"
 is_bullet_projectile = "is-bullet-projectile"
 is_bullet = "is-bullet"
 is_ammo_magazine = "is-ammo-magazine"

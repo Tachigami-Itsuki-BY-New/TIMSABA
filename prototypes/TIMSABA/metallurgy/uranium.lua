@@ -1,15 +1,15 @@
-local graphics_uranium = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/"
-local graphics_uranium_enrichment = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/enrichment/"
+local graphics_uranium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/uranium/"
+local graphics_uranium_isotopes = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/uranium/isotopes/"
 
 -- GROUPS
 is_uranium = "is-uranium"
-local is_uranium_chemistry = "is-uranium-chemistry"
-local is_uranium_235 = "is-uranium-235"
+is_uranium_chemistry = "is-uranium-chemistry"
+local is_uranium_isotopes = "is-uranium-isotopes"
 TIMSABA.functions.create_subgroups(ig_smelting,
 {
     {name = is_uranium,            order = o},
     {name = is_uranium_chemistry,  order = o_a},
-    {name = is_uranium_235,        order = o_b}
+    {name = is_uranium_isotopes,   order = o_b}
 })
 local is_uranium_casting = "is-uranium-casting"
 TIMSABA.functions.create_subgroups(ig_casting, {{name = is_uranium_casting, order = o}})
@@ -17,11 +17,21 @@ TIMSABA.functions.create_subgroups(ig_casting, {{name = is_uranium_casting, orde
 -- ITEM
 uranium_processed = "uranium-processed"
 uranium_pellet = "uranium-pellet"
+uranium_233 = "uranium-233"
 uranium_oxide_IV = "uranium-oxide-IV"
 uranium_fluoride_IV = "uranium-fluoride-IV"
 ammonium_diuranate = "ammonium-diuranate"
 uranium_oxide_VI = "uranium-oxide-VI"
+uranium_fluoride_IV_234 = "uranium-fluoride-IV-234"
+uranium_fluoride_IV_235 = "uranium-fluoride-IV-235"
 uranium_fluoride_IV_238 = "uranium-fluoride-IV-238"
+uranium_oxide_IV_233 = "uranium-oxide-IV-233"
+uranium_oxide_IV_234 = "uranium-oxide-IV-234"
+uranium_oxide_IV_235 = "uranium-oxide-IV-235"
+uranium_oxide_IV_238 = "uranium-oxide-IV-238"
+plutonium_oxide_IV_239 = "plutonium-oxide-IV-239"
+americium_oxide_IV_241 = "americium-oxide-IV-241"
+curium_oxide_IV_245 = "curium-oxide-IV-245"
 TIMSABA.functions.create_items
 ({
     {
@@ -37,6 +47,16 @@ TIMSABA.functions.create_items
         subgroup = is_uranium,
         icon = graphics_uranium .. uranium_pellet .. ".png",
         order = c
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "U-233"} or nil,
+        name = uranium_233,
+        subgroup = is_uranium,
+        icon = graphics_uranium .. uranium_233 .. ".png",
+        order = d,
+        drop_sound = data_item[uranium_235].drop_sound,
+        inventory_move_sound = data_item[uranium_235].inventory_move_sound,
+        pick_sound = data_item[uranium_235].pick_sound
     },
     -- CHEMISTRY
     {
@@ -67,13 +87,76 @@ TIMSABA.functions.create_items
         icon = graphics_uranium .. uranium_oxide_VI .. ".png",
         order = f
     },
-    -- URANIUM 235
+    -- URANIUM ISOTOPES
+    {
+        localised_description = show_formula and {chemical_formula, "UА[font=default-tiny-bold]4[/font]-234"} or nil,
+        name = uranium_fluoride_IV_234,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_fluoride_IV_234 .. ".png",
+        order = b_b
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]2[/font]-235"} or nil,
+        name = uranium_fluoride_IV_235,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_fluoride_IV_235 .. ".png",
+        order = b_c
+    },
     {
         localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]4[/font]-238"} or nil,
         name = uranium_fluoride_IV_238,
-        subgroup = is_uranium_235,
-        icon = graphics_uranium_enrichment .. uranium_fluoride_IV_238 .. ".png",
-        order = i
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_fluoride_IV_238 .. ".png",
+        order = b_d
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-233"} or nil,
+        name = uranium_oxide_IV_233,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_oxide_IV_233 .. ".png",
+        order = c_a
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-234"} or nil,
+        name = uranium_oxide_IV_234,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_oxide_IV_234 .. ".png",
+        order = c_b
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-235"} or nil,
+        name = uranium_oxide_IV_235,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_oxide_IV_235 .. ".png",
+        order = c_c
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UO[font=default-tiny-bold]2[/font]-238"} or nil,
+        name = uranium_oxide_IV_238,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_oxide_IV_238 .. ".png",
+        order = c_d
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "PuO[font=default-tiny-bold]2[/font]-239"} or nil,
+        name = plutonium_oxide_IV_239,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. plutonium_oxide_IV_239 .. ".png",
+        order = d_b
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "AmO[font=default-tiny-bold]2[/font]-241"} or nil,
+        name = americium_oxide_IV_241,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. americium_oxide_IV_241 .. ".png",
+        order = d_c
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "CmO[font=default-tiny-bold]2[/font]-245"} or nil,
+        name = curium_oxide_IV_245,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. curium_oxide_IV_245 .. ".png",
+        order = d_d
     },
     -- CASTING
     {
@@ -95,6 +178,9 @@ TIMSABA.functions.create_items
 -- FLUID
 uranium_fluoride_VI_gas = "uranium-fluoride-VI-gas"
 uranyl_sulfate_solution = "uranyl-sulfate-solution"
+uranium_fluoride_VI_234_gas = "uranium-fluoride-VI-234-gas"
+uranium_fluoride_VI_235_gas = "uranium-fluoride-VI-235-gas"
+uranium_fluoride_VI_238_gas = "uranium-fluoride-VI-238-gas"
 uranium_238_molten = "uranium-238-molten"
 TIMSABA.functions.create_fluids
 ({
@@ -116,6 +202,34 @@ TIMSABA.functions.create_fluids
         base_color = TIMSABA.functions.fluid_color("UO2SO4Wp"),
         flow_color = TIMSABA.functions.flow_color("UO2SO4Wp")
     },
+    -- ISOTOPES
+    {
+        localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]6[/font]-234"} or nil,
+        name = uranium_fluoride_VI_234_gas,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_fluoride_VI_234_gas .. ".png",
+        order = a_b,
+        base_color = TIMSABA.functions.fluid_color("UF6"),
+        flow_color = TIMSABA.functions.flow_color("UF6")
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]6[/font]-235"} or nil,
+        name = uranium_fluoride_VI_235_gas,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_fluoride_VI_235_gas .. ".png",
+        order = a_c,
+        base_color = TIMSABA.functions.fluid_color("UF6"),
+        flow_color = TIMSABA.functions.flow_color("UF6")
+    },
+    {
+        localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]6[/font]-238"} or nil,
+        name = uranium_fluoride_VI_238_gas,
+        subgroup = is_uranium_isotopes,
+        icon = graphics_uranium_isotopes .. uranium_fluoride_VI_238_gas .. ".png",
+        order = a_d,
+        base_color = TIMSABA.functions.fluid_color("UF6"),
+        flow_color = TIMSABA.functions.flow_color("UF6")
+    },
     -- CASTING
     {
         localised_description = show_formula and {chemical_formula, "U-238"} or nil,
@@ -131,8 +245,8 @@ TIMSABA.barreling.add_gas(uranium_fluoride_VI_gas)
 TIMSABA.barreling.add_dangerous_fluid(uranyl_sulfate_solution)
 
 -- RECIPE
-uranium_fluoride_VI_gas_2 = uranium_fluoride_VI_gas .. "-2"
-uranium_fluoride_VI_gas_3 = uranium_fluoride_VI_gas .. "-3"
+uranium_fluoride_IV_2 = uranium_fluoride_IV .. "-2"
+uranium_fluoride_IV_3 = uranium_fluoride_IV .. "-3"
 uranium_238_roll_2 = uranium_238_roll .. "-2"
 uranium_238_plate_2 = uranium_238_plate .. "-2"
 TIMSABA.functions.create_recipes
@@ -158,6 +272,46 @@ TIMSABA.functions.create_recipes
         ingredients = {{type = item, name = uranium_processed, amount = 4}},
         results = {{type = item, name = uranium_pellet, amount = 4}},
         main_product = uranium_pellet
+    },
+    {
+        name = uranium_235,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium,
+        icons = TWO_D_I(uranium_fluoride_IV_235, magnesium_powder, uranium_235, magnesium_fluoride),
+        order = f,
+        allow_quality = true,
+        energy_required = 8, -- UF₄-235(s) + 2Mg(s) --> U-235(s) + 2MgF₂(g)
+        ingredients =
+        {
+            {type = item, name = uranium_fluoride_IV_235, amount = 16},
+            {type = item, name = magnesium_powder, amount = 32}
+        },
+        results =
+        {
+            {type = item, name = uranium_235, amount = 16},
+            {type = item, name = magnesium_fluoride, amount = 16} -- 32
+        },
+        main_product = uranium_235
+    },
+    {
+        name = uranium_238,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium,
+        icons = TWO_D_I(uranium_fluoride_IV_238, magnesium_powder, uranium_238, magnesium_fluoride),
+        order = g,
+        allow_quality = true,
+        energy_required = 8, -- UF₄-238(s) + 2Mg(s) --> U-238(s) + 2MgF₂(g)
+        ingredients =
+        {
+            {type = item, name = uranium_fluoride_IV_238, amount = 16},
+            {type = item, name = magnesium_powder, amount = 32}
+        },
+        results =
+        {
+            {type = item, name = uranium_238, amount = 16},
+            {type = item, name = magnesium_fluoride, amount = 16} -- 32
+        },
+        main_product = uranium_238
     },
     -- CHEMISTRY
     {
@@ -195,12 +349,53 @@ TIMSABA.functions.create_recipes
         main_product = uranium_fluoride_IV
     },
     {
+        localised_name = {"item-name." .. uranium_fluoride_IV},
+        name = uranium_fluoride_IV_2,
+        categories = {angels_chemical_smelting_3},
+        subgroup = is_uranium_chemistry,
+        icons = THREE_D_I(uranium_oxide_VI, hydrogen_angels, hydrogen_fluoride_angels, uranium_fluoride_VI_gas, nil, steam),
+        order = b_a,
+        energy_required = 8, -- UO₃(s) + H₂(g) + 4HF(g) --> UF₄(s) + 3H₂O(g)
+        ingredients =
+        {
+            {type = item, name = uranium_oxide_VI, amount = 16},
+            {type = fluid, name = hydrogen_angels, amount = 240},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 960}
+        },
+        results =
+        {
+            {type = item, name = uranium_fluoride_IV, amount = 16},
+            {type = fluid, name = steam, amount = 480} -- 720
+        },
+        main_product = uranium_fluoride_IV
+    },
+    {
+        localised_name = {"item-name." .. uranium_fluoride_IV},
+        name = uranium_fluoride_IV_3,
+        categories = {angels_chemical_smelting_4},
+        subgroup = is_uranium_chemistry,
+        icons = TWO_D_I(uranium_pellet, hydrogen_fluoride_angels, uranium_fluoride_IV, steam),
+        order = b_b,
+        energy_required = 8, -- U(s) + 4HF(g) --> UF₆(g) + 2H₂O(g)
+        ingredients =
+        {
+            {type = item, name = uranium_pellet, amount = 8},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 720}
+        },
+        results =
+        {
+            {type = item, name = uranium_fluoride_IV, amount = 16},
+            {type = fluid, name = steam, amount = 240} -- 480
+        },
+        main_product = uranium_fluoride_IV
+    },
+    {
         name = uranium_fluoride_VI_gas,
         categories = {angels_chemical_smelting_2},
         subgroup = is_uranium_chemistry,
         icons = TWO_D_I(uranium_fluoride_IV, hydrogen_fluoride_angels, uranium_fluoride_VI_gas, hydrogen_angels),
         order = c,
-        energy_required = 8, -- UF₄(s) + 2HF(g) --> UF₆(g)(234/235/238) + H₂(g)
+        energy_required = 8, -- UF₄(s) + 2HF(g) --> UF₆(g) + H₂(g)
         ingredients =
         {
             {type = item, name = uranium_fluoride_IV, amount = 16},
@@ -214,48 +409,12 @@ TIMSABA.functions.create_recipes
         main_product = uranium_fluoride_VI_gas
     },
     {
-        localised_name = {"fluid-name." .. uranium_fluoride_VI_gas},
-        name = uranium_fluoride_VI_gas_2,
-        categories = {angels_chemical_smelting_3},
-        subgroup = is_uranium_chemistry,
-        icons = TWO_D_I(uranium_oxide_VI, hydrogen_fluoride_angels, uranium_fluoride_VI_gas, water_purified_angels),
-        order = c_a,
-        energy_required = 8, -- UO₃(s) + 6HF(g) --> UF₆(g)(234/235/238) + 3H₂O(l)
-        ingredients =
-        {
-            {type = item, name = uranium_oxide_VI, amount = 16},
-            {type = fluid, name = hydrogen_fluoride_angels, amount = 1440}
-        },
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_gas, amount = 240},
-            {type = fluid, name = water_purified_angels, amount = 480} -- 720
-        },
-        main_product = uranium_fluoride_VI_gas
-    },
-    {
-        localised_name = {"fluid-name." .. uranium_fluoride_VI_gas},
-        name = uranium_fluoride_VI_gas_3,
-        categories = {angels_chemical_smelting_4},
-        subgroup = is_uranium_chemistry,
-        icons = THREE_I(uranium_pellet, fluorine, uranium_fluoride_VI_gas),
-        order = c_b,
-        energy_required = 8, -- U(pellet) + 3F₂(g) --> UF₆(g)(234/235/238)
-        ingredients =
-        {
-            {type = item, name = uranium_pellet, amount = 8},
-            {type = fluid, name = fluorine, amount = 720}
-        },
-        results = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 240}},
-        main_product = uranium_fluoride_VI_gas
-    },
-    {
         name = uranyl_sulfate_solution,
         categories = {angels_chemical_smelting_3},
         subgroup = is_uranium_chemistry,
         icons = THREE_D_I(uranium_processed, oxygen_angels, sulfuric_acid_angels, uranyl_sulfate_solution),
         order = d,
-        energy_required = 8, -- 2U(processed) + 3O₂(g) + 2H₂SO₄(l) --> 2UO₂SO₄(aq)
+        energy_required = 8, -- 2U(s) + 3O₂(g) + 2H₂SO₄(l) --> 2UO₂SO₄(aq)
         ingredients =
         {
             {type = item, name = uranium_processed, amount = 16},
@@ -287,7 +446,7 @@ TIMSABA.functions.create_recipes
     },
     {
         name = uranium_oxide_VI,
-        categories = {angels_chemical_smelting_3},
+        categories = {angels_blast_smelting_4},
         subgroup = is_uranium_chemistry,
         icons = THREE_D_I(ammonium_diuranate, nil, nil, uranium_oxide_VI, ammonia_angels, steam),
         order = f,
@@ -348,7 +507,7 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = item, name = uranium_238_roll, amount = 16},
-            {type = fluid, name = coolant_used, amount = 120} -- 240
+            {type = fluid, name = coolant_hot, amount = 120} -- 240
         },
         main_product = uranium_238_roll
     },
@@ -379,199 +538,191 @@ TIMSABA.functions.create_recipes
     }
 })
 
--- URANIUM 235
-local uranium_fluoride_VI_235_gas_ = "uranium-fluoride-VI-235-gas-"
-uranium_fluoride_VI_235_gas_20pc = uranium_fluoride_VI_235_gas_ .. "20pc"
-uranium_fluoride_VI_235_gas_35pc = uranium_fluoride_VI_235_gas_ .. "35pc"
-uranium_fluoride_VI_235_gas_45pc = uranium_fluoride_VI_235_gas_ .. "45pc"
-uranium_fluoride_VI_235_gas_55pc = uranium_fluoride_VI_235_gas_ .. "55pc"
-uranium_fluoride_VI_235_gas_65pc = uranium_fluoride_VI_235_gas_ .. "65pc"
-uranium_fluoride_VI_235_gas_70pc = uranium_fluoride_VI_235_gas_ .. "70pc"
-uranium_fluoride_VI_235_gas_75pc = uranium_fluoride_VI_235_gas_ .. "75pc"
-uranium_fluoride_VI_235_gas_80pc = uranium_fluoride_VI_235_gas_ .. "80pc"
-local function create_fluid_uranium_fluoride_VI_235_gas(percent, order)
-    TIMSABA.functions.create_fluids
-    ({
-        {
-            localised_description = show_formula and {chemical_formula, "UF[font=default-tiny-bold]6[/font]-235"} or nil,
-            name = uranium_fluoride_VI_235_gas_ .. percent .. "pc",
-            subgroup = is_uranium_235,
-            icon = graphics_uranium_enrichment .. uranium_fluoride_VI_235_gas_ .. percent .. "pc.png",
-            order = order,
-            base_color = TIMSABA.functions.fluid_color("UF6"),
-            flow_color = TIMSABA.functions.flow_color("UF6")
-        }
-    })
-end
-create_fluid_uranium_fluoride_VI_235_gas("20", a)
-create_fluid_uranium_fluoride_VI_235_gas("35", b)
-create_fluid_uranium_fluoride_VI_235_gas("45", c)
-create_fluid_uranium_fluoride_VI_235_gas("55", d)
-create_fluid_uranium_fluoride_VI_235_gas("65", e)
-create_fluid_uranium_fluoride_VI_235_gas("70", f)
-create_fluid_uranium_fluoride_VI_235_gas("75", g)
-create_fluid_uranium_fluoride_VI_235_gas("80", h)
-
+-- URANIUM ISOTOPES
 TIMSABA.functions.create_recipes
 ({
     {
-        name = uranium_fluoride_VI_235_gas_20pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = a,
-        energy_required = 32, -- UF₆(g)(234/235/238) --> UF₆-235(g)(20%) + UF₄-238(s) + F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_gas, amount = 960}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_20pc, amount = 240, shared_probability = {min = 0.000, max = 0.448}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.448, max = 1.000}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.448, max = 1.000}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_20pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_35pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = b,
-        energy_required = 32, -- 8UF₆-235(g)(20%) --> 4-5UF₆-235(g)(35%) + 3-4UF₄-238(s) + 3-4F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_20pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_35pc, amount = 240, shared_probability = {min = 0.000, max = 0.571428571}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.571428571, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.571428571, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_35pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_45pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = c,
-        energy_required = 32, -- 8UF₆-235(g)(35%) --> 6UF₆-235(g)(45%) + 2UF₄-238(s) + 2F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_35pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_45pc, amount = 240, shared_probability = {min = 0.000, max = 0.777777778}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.777777778, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.777777778, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_45pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_55pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = d,
-        energy_required = 32, -- 8UF₆-235(g)(45%) --> 6-7UF₆-235(g)(55%) + 1-2UF₄-238(s) + 1-2F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_45pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_55pc, amount = 240, shared_probability = {min = 0.000, max = 0.818181818}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.818181818, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.818181818, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_55pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_65pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = e,
-        energy_required = 32, -- 8UF₆-235(g)(55%) --> 6-7UF₆-235(g)(65%) + 1-2UF₄-238(s) + 1-2F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_55pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_65pc, amount = 240, shared_probability = {min = 0.000, max = 0.846153846}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.846153846, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.846153846, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_65pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_70pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = f,
-        energy_required = 32, -- 8UF₆-235(g)(65%) --> 7-8UF₆-235(g)(70%) + 0-1UF₄-238(s) + 0-1F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_65pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_70pc, amount = 240, shared_probability = {min = 0.000, max = 0.928571429}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.928571429, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.928571429, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_70pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_75pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = g,
-        energy_required = 32, -- 8UF₆-235(g)(70%) --> 7-8UF₆-235(g)(75%) + 0-1UF₄-238(s) + 0-1F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_70pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_75pc, amount = 240, shared_probability = {min = 0.000, max = 0.933333333}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.933333333, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.933333333, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_75pc
-    },
-    {
-        name = uranium_fluoride_VI_235_gas_80pc,
-        categories = {angels_centrifuging_3},
-        subgroup = is_uranium_235,
-        order = h,
-        energy_required = 32, -- 8UF₆-235(g)(75%) --> 7-8UF₆-235(g)(80%) + 0-1UF₄-238(s) + 0-1F₂(g)
-        ingredients = {{type = fluid, name = uranium_fluoride_VI_235_gas_75pc, amount = 240}},
-        results =
-        {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_80pc, amount = 240, shared_probability = {min = 0.000, max = 0.937500000}},
-            {type = item, name = uranium_fluoride_IV_238, amount = 16, shared_probability = {min = 0.937500000, max = 1.0}},
-            {type = fluid, name = fluorine, amount = 240, shared_probability = {min = 0.937500000, max = 1.0}}
-        },
-        main_product = uranium_fluoride_VI_235_gas_80pc
-    },
-    {
-        name = uranium_235,
-        categories = {angels_chemical_smelting_4},
-        subgroup = is_uranium,
-        icons = TWO_D_I(uranium_fluoride_VI_235_gas_80pc, magnesium_powder, uranium_235, magnesium_fluoride),
-        order = e,
+        name = uranium_fluoride_IV_234,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_uranium_isotopes,
+        icons = TWO_D_I(uranium_fluoride_VI_234_gas, hydrogen_angels, uranium_fluoride_IV_234, hydrogen_fluoride_angels),
+        order = b_b,
         allow_quality = true,
-        energy_required = 8, -- UF₆-235(g)(80%) + 3Mg(s) --> U-235(s) + 3MgF₂(g)
+        energy_required = 8, -- UF₆-234(g) + H₂(g) --> UF₄-234(s) + 2HF(g)
         ingredients =
         {
-            {type = fluid, name = uranium_fluoride_VI_235_gas_80pc, amount = 240},
-            {type = item, name = magnesium_powder, amount = 48}
+            {type = fluid, name = uranium_fluoride_VI_234_gas, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240}
         },
         results =
         {
-            {type = item, name = uranium_235, amount = 16},
-            {type = item, name = magnesium_fluoride, amount = 32} -- 48
+            {type = item, name = uranium_fluoride_IV_234, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 240} -- 480
         },
-        main_product = uranium_235
+        main_product = uranium_fluoride_IV_234
     },
     {
-        name = uranium_238,
-        categories = {angels_chemical_smelting_4},
-        subgroup = is_uranium,
-        icons = TWO_D_I(uranium_fluoride_IV_238, magnesium_powder, uranium_238, magnesium_fluoride),
-        order = f,
+        name = uranium_fluoride_IV_235,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_uranium_isotopes,
+        icons = TWO_D_I(uranium_fluoride_VI_235_gas, hydrogen_angels, uranium_fluoride_IV_235, hydrogen_fluoride_angels),
+        order = b_c,
         allow_quality = true,
-        energy_required = 8, -- UF₄-238(s) + 2Mg(s) --> U-238(s) + 2MgF₂(g)
+        energy_required = 8, -- UF₆-235(g) + H₂(g) --> UF₄-235(s) + 2HF(g)
+        ingredients =
+        {
+            {type = fluid, name = uranium_fluoride_VI_235_gas, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = uranium_fluoride_IV_235, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 240} -- 480
+        },
+        main_product = uranium_fluoride_IV_235
+    },
+    {
+        name = uranium_fluoride_IV_238,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_uranium_isotopes,
+        icons = TWO_D_I(uranium_fluoride_VI_238_gas, hydrogen_angels, uranium_fluoride_IV_238, hydrogen_fluoride_angels),
+        order = b_d,
+        allow_quality = true,
+        energy_required = 8, -- UF₆-238(g) + H₂(g) --> UF₄-238(s) + 2HF(g)
+        ingredients =
+        {
+            {type = fluid, name = uranium_fluoride_VI_238_gas, amount = 240},
+            {type = fluid, name = hydrogen_angels, amount = 240}
+        },
+        results =
+        {
+            {type = item, name = uranium_fluoride_IV_238, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 240} -- 480
+        },
+        main_product = uranium_fluoride_IV_238
+    },
+    {
+        name = uranium_oxide_IV_233,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium_isotopes,
+        icons = THREE_I(uranium_233, oxygen_angels, uranium_oxide_IV_233),
+        order = c_a,
+        allow_quality = true,
+        energy_required = 8, -- U-233(s) + O₂(g) --> UO₂-233(s)
+        ingredients =
+        {
+            {type = item, name = uranium_233, amount = 16},
+            {type = fluid, name = oxygen_angels, amount = 480}
+        },
+        results = {{type = item, name = uranium_oxide_IV_233, amount = 16}},
+        main_product = uranium_oxide_IV_233
+    },
+    {
+        name = uranium_oxide_IV_234,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_uranium_isotopes,
+        icons = TWO_D_I(uranium_fluoride_IV_234, steam, uranium_oxide_IV_234, hydrogen_fluoride_angels),
+        order = c_b,
+        allow_quality = true,
+        energy_required = 8, -- UF₄-234(s) + 2H₂O(g) --> UO₂-234(s) + 4HF(g)
+        ingredients =
+        {
+            {type = item, name = uranium_fluoride_IV_234, amount = 16},
+            {type = fluid, name = steam, amount = 480}
+        },
+        results =
+        {
+            {type = item, name = uranium_oxide_IV_234, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 480} -- 960
+        },
+        main_product = uranium_oxide_IV_234
+    },
+    {
+        name = uranium_oxide_IV_235,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_uranium_isotopes,
+        icons = TWO_D_I(uranium_fluoride_IV_235, steam, uranium_oxide_IV_235, hydrogen_fluoride_angels),
+        order = c_c,
+        allow_quality = true,
+        energy_required = 8, -- UF₄-235(s) + 2H₂O(g) --> UO₂-235(s) + 4HF(g)
+        ingredients =
+        {
+            {type = item, name = uranium_fluoride_IV_235, amount = 16},
+            {type = fluid, name = steam, amount = 480}
+        },
+        results =
+        {
+            {type = item, name = uranium_oxide_IV_235, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 480} -- 960
+        },
+        main_product = uranium_oxide_IV_235
+    },
+    {
+        name = uranium_oxide_IV_238,
+        categories = {angels_chemical_smelting_2},
+        subgroup = is_uranium_isotopes,
+        icons = TWO_D_I(uranium_fluoride_IV_238, steam, uranium_oxide_IV_238, hydrogen_fluoride_angels),
+        order = c_d,
+        allow_quality = true,
+        energy_required = 8, -- UF₄-238(s) + 2H₂O(g) --> UO₂-238(s) + 4HF(g)
         ingredients =
         {
             {type = item, name = uranium_fluoride_IV_238, amount = 16},
-            {type = item, name = magnesium_powder, amount = 32}
+            {type = fluid, name = steam, amount = 480}
         },
         results =
         {
-            {type = item, name = uranium_238, amount = 16},
-            {type = item, name = magnesium_fluoride, amount = 16} -- 32
+            {type = item, name = uranium_oxide_IV_238, amount = 16},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 480} -- 960
         },
-        main_product = uranium_238
+        main_product = uranium_oxide_IV_238
+    },
+    {
+        name = plutonium_oxide_IV_239,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium_isotopes,
+        icons = THREE_I(plutonium_239_bob, oxygen_angels, plutonium_oxide_IV_239),
+        order = d_b,
+        allow_quality = true,
+        energy_required = 8, -- Pu-239(s) + O₂(g) --> PuO₂-239(s)
+        ingredients =
+        {
+            {type = item, name = plutonium_239_bob, amount = 16},
+            {type = fluid, name = oxygen_angels, amount = 240}
+        },
+        results = {{type = item, name = plutonium_oxide_IV_239, amount = 16}},
+        main_product = plutonium_oxide_IV_239
+    },
+    {
+        name = americium_oxide_IV_241,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium_isotopes,
+        icons = THREE_I(americium_241_angels, oxygen_angels, americium_oxide_IV_241),
+        order = d_c,
+        allow_quality = true,
+        energy_required = 8, -- Am-241(s) + O₂(g) --> AmO₂-241(s)
+        ingredients =
+        {
+            {type = item, name = americium_241_angels, amount = 16},
+            {type = fluid, name = oxygen_angels, amount = 240}
+        },
+        results = {{type = item, name = americium_oxide_IV_241, amount = 16}},
+        main_product = americium_oxide_IV_241
+    },
+    {
+        name = curium_oxide_IV_245,
+        categories = {angels_blast_smelting_4},
+        subgroup = is_uranium_isotopes,
+        icons = THREE_I(curium_245_angels, oxygen_angels, curium_oxide_IV_245),
+        order = d_d,
+        allow_quality = true,
+        energy_required = 8, -- Cm-245(s) + O₂(g) --> CmO₂-245(s)
+        ingredients =
+        {
+            {type = item, name = curium_245_angels, amount = 16},
+            {type = fluid, name = oxygen_angels, amount = 240}
+        },
+        results = {{type = item, name = curium_oxide_IV_245, amount = 16}},
+        main_product = curium_oxide_IV_245
     }
 })

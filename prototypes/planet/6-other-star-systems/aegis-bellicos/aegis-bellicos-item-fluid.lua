@@ -1,5 +1,5 @@
 if mods[aegis_bellicos_mods] then
-    local graphics_beryllium = "__TIMSABA__/graphics/icons/aegis-and-bellicos/beryllium/"
+    local graphics_beryllium = "__TIMSABA-graphics__/graphics/icons/aegis-and-bellicos/beryllium/"
 
     -- BERYLLIUM ITEM
     beryllium_processed = "beryllium-processed"
@@ -156,7 +156,7 @@ if mods[aegis_bellicos_mods] then
     })
     TIMSABA.barreling.add_dangerous_fluid(beryllium_sulfate_solution)
 
-    local graphics_aegis_and_bellicos = "__TIMSABA__/graphics/icons/aegis-and-bellicos/"
+    local graphics_aegis_and_bellicos = "__TIMSABA-graphics__/graphics/icons/aegis-and-bellicos/"
 
     -- OTHER CHEMISTRY ITEM
     ammonium_hydrofluoride = "ammonium-hydrofluoride"
@@ -210,7 +210,7 @@ if mods[aegis_bellicos_mods] then
         }
     })
 
-    local graphics_vesta = "__TIMSABA__/graphics/icons/vesta/"
+    local graphics_vesta = "__TIMSABA-graphics__/graphics/icons/vesta/"
     -- HELIUM
     helium_3_gas = "helium-3-gas"
     helium_4_gas = "helium-4-gas"

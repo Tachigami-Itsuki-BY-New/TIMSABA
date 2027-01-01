@@ -258,13 +258,15 @@ data_ammo[atomic_rocket].ammo_type.action.action_delivery =
     range_deviation = 0,
     source_effects = {type = "create-explosion", entity_name = "artillery-cannon-muzzle-flash"}
 }
-data_recipe[atomic_rocket].energy_required = 64
+data_recipe[atomic_rocket].categories = {advanced_crafting}
+data_recipe[atomic_rocket].energy_required = 16
 data_recipe[atomic_rocket].icons = R_P_I(atomic_rocket, uranium_235, nil, number_1)
 data_recipe[atomic_rocket].ingredients =
 {
-    {type = item, name = advanced_processing_unit, amount = 8},
-    {type = item, name = uranium_235, amount = 32},
-    {type = item, name = uranium_238_plate, amount = 32},
+    {type = item, name = advanced_processing_unit, amount = 4},
+    {type = item, name = uranium_235, amount = 16},
+    {type = item, name = lead_plate_bob, amount = 8},
+    {type = item, name = uranium_238_plate, amount = 8},
     {type = item, name = rocket_booster_angels, amount = 1},
     {type = item, name = explosives, amount = 8}
 }
@@ -277,15 +279,17 @@ data_projectile[atomic_bomb_ground_zero].action[1].radius = 4
 data_projectile[atomic_bomb_ground_zero].action[1].action_delivery.target_effects.upper_distance_threshold = 64
 
 atomic_rocket_2 = "angels-atomic-bomb"
+data_recipe[atomic_rocket_2].categories = {advanced_crafting}
 data_recipe[atomic_rocket_2].order = d_a
-data_recipe[atomic_rocket_2].energy_required = 32
+data_recipe[atomic_rocket_2].energy_required = 16
 if mods[shattered_mods] then
     data_recipe[atomic_rocket_2].icons = R_P_I(atomic_rocket, plutonium_239_shattered, nil, number_2)
     data_recipe[atomic_rocket_2].ingredients =
     {
-        {type = item, name = advanced_processing_unit, amount = 8},
-        {type = item, name = plutonium_239_shattered, amount = 16},
-        {type = item, name = uranium_238_plate, amount = 32},
+        {type = item, name = advanced_processing_unit, amount = 4},
+        {type = item, name = plutonium_239_shattered, amount = 8},
+        {type = item, name = lead_plate_bob, amount = 8},
+        {type = item, name = uranium_238_plate, amount = 8},
         {type = item, name = rocket_booster_angels, amount = 1},
         {type = item, name = explosives, amount = 8}
     }
@@ -293,27 +297,30 @@ else
     data_recipe[atomic_rocket_2].icons = R_P_I(atomic_rocket, plutonium_239_bob, nil, number_2)
     data_recipe[atomic_rocket_2].ingredients =
     {
-        {type = item, name = advanced_processing_unit, amount = 8},
-        {type = item, name = plutonium_239_bob, amount = 16},
-        {type = item, name = uranium_238_plate, amount = 32},
+        {type = item, name = advanced_processing_unit, amount = 4},
+        {type = item, name = plutonium_239_bob, amount = 8},
+        {type = item, name = lead_plate_bob, amount = 8},
+        {type = item, name = uranium_238_plate, amount = 8},
         {type = item, name = rocket_booster_angels, amount = 1},
         {type = item, name = explosives, amount = 8}
     }
 end
 
 atomic_rocket_3 = "angels-atomic-bomb-2"
+data_recipe[atomic_rocket_3].categories = {advanced_crafting}
 data_recipe[atomic_rocket_3].order = d_b
-data_recipe[atomic_rocket_3].energy_required = 32
+data_recipe[atomic_rocket_3].energy_required = 16
 data_recipe[atomic_rocket_3].icons = R_P_I(atomic_rocket, muon_fusion_catalyst, nil, number_3)
 data_recipe[atomic_rocket_3].ingredients =
 {
-    {type = item, name = advanced_processing_unit, amount = 16},
+    {type = item, name = advanced_processing_unit, amount = 4},
     {type = item, name = muon_fusion_catalyst, amount = 1},
-    {type = item, name = uranium_238_plate, amount = 32},
-    {type = item, name = rocket_booster_angels, amount = 2},
-    {type = item, name = explosives, amount = 16},
-    {type = fluid, name = deuterium_angels, amount = 960}
+    {type = item, name = lead_plate_bob, amount = 8},
+    {type = item, name = uranium_238_plate, amount = 8},
+    {type = item, name = rocket_booster_angels, amount = 1},
+    {type = item, name = explosives, amount = 8}
 }
+data_recipe[atomic_rocket_3].results[1].amount = 1
 
 local flamethrower = "flamethrower"
 data_gun[flamethrower].subgroup = is_flame
@@ -371,10 +378,9 @@ data_recipe[artillery_shell].icons = R_P_I(artillery_shell, nil, tungsten_plate_
 data_recipe[artillery_shell].energy_required = 16
 data_recipe[artillery_shell].ingredients =
 {
-    {type = item, name = explosive_cannon_shell, amount = 4},
-    {type = item, name = tungsten_plate_bob, amount = 4},
-    {type = item, name = explosives, amount = 8},
-    {type = item, name = limestone_angels, amount = 4}
+    {type = item, name = explosive_cannon_shell, amount = 8},
+    {type = item, name = tungsten_plate_bob, amount = 8},
+    {type = item, name = explosives, amount = 8}
 }
 
 if mods[bobwarfare] then
@@ -398,6 +404,11 @@ if mods[bobwarfare] then
     -- Слот 18: Спавн тлеющих углей на земле
     if effects[18] and effects[18].action then effects[18].action.radius = 32 end
 
+    if mods[shattered_mods] then
+        data_ammo[atomic_artillery_shell].icons = R_P_I(atomic_artillery_shell, nil, plutonium_239_shattered)
+    else
+        data_ammo[atomic_artillery_shell].icons = R_P_I(atomic_artillery_shell, nil, plutonium_239_bob)
+    end
     data_ammo[atomic_artillery_shell].stack_size = 32
     data_ammo[atomic_artillery_shell].weight = 31250
     if mods[shattered_mods] then
@@ -409,14 +420,13 @@ if mods[bobwarfare] then
     data_recipe[atomic_artillery_shell].ingredients =
     {
         {type = item, name = artillery_shell, amount = 1},
-        {type = item, name = plutonium_239_bob, amount = 16},
-        {type = item, name = uranium_238_plate, amount = 32},
-        {type = item, name = tungsten_carbide_bob, amount = 4},
-        {type = item, name = limestone_angels, amount = 4}
+        {type = item, name = plutonium_239_bob, amount = 8},
+        {type = item, name = uranium_238_plate, amount = 8},
+        {type = item, name = tungsten_carbide_bob, amount = 8},
+        {type = item, name = explosives, amount = 8}
     }
 end
 
-local is_ammo_parts = "bob-ammo-parts"
 if mods[bobwarfare] then
     data_item_subgroup[is_ammo_parts].group = "combat"
     data_item_subgroup[is_ammo_parts].order = b_a
@@ -456,7 +466,7 @@ if mods[bobwarfare] then
         {type = fluid, name = steam, amount = 480}
     }
     data_recipe[petroleum_jelly].main_product = petroleum_jelly
-    data_recipe[petroleum_jelly].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C32H66", "HHH", "CO", "StStSt"})
+    data_recipe[petroleum_jelly].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C32H66", "C32H66", "HHH", "CO"})
 
     data_item[gun_cotton].localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]6[/font]H[font=default-tiny-bold]7[/font]N[font=default-tiny-bold]3[/font]O[font=default-tiny-bold]11[/font]"} or nil
     data_recipe[gun_cotton].categories = {chemistry}
@@ -471,7 +481,7 @@ if mods[bobwarfare] then
         {type = fluid, name = sulfuric_acid_angels, amount = 30} -- 60
     }
     data_recipe[gun_cotton].main_product = gun_cotton
-    data_recipe[gun_cotton].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C6H7N3O11", tint_brown, "HNO3", "WpWpWp"})
+    data_recipe[gun_cotton].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"C6H7N3O11", "WpWpWp", tint_brown, "HNO3"})
 
     data_recipe[cordite].categories = {chemistry}
     data_recipe[cordite].icons = THREE_D_I(gun_cotton, petroleum_jelly, nitroglycerin_bob, cordite)
@@ -490,7 +500,7 @@ if mods[bobwarfare] then
         {type = fluid, name = acetone_angels, amount = 30}
     }
     data_recipe[cordite].main_product = cordite
-    data_recipe[cordite].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_orange, "C9H12N6O20", "C32H66"})
+    data_recipe[cordite].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({tint_orange, tint_orange, "C9H12N6O20", "C32H66"})
 
     table.insert(data_recipe[rocket_engine].ingredients, {type = item, name = engine_unit, amount = 1})
 
@@ -1105,11 +1115,11 @@ if mods[bobequipment] then
         data_recipe[fission_reactor_eq_2].ingredients =
         {
             {type = item, name = processing_unit, amount = 128},
-            {type = item, name = mixed_oxide_fuel_cell, amount = 16},
+            {type = item, name = MOX_fuel_cell, amount = 16},
             {type = item, name = fission_reactor_eq_1, amount = 1},
             {type = item, name = alien_artifact, amount = 64},
             {type = item, name = tungsten_plate_bob, amount = 256},
-            {type = item, name = lead_plate_bob, amount = 128},
+            {type = item, name = stainless_steel_plate, amount = 128},
             {type = item, name = uranium_238_plate, amount = 128},
             {type = item, name = speed_module_3, amount = 1},
             {type = item, name = efficiency_module_3, amount = 1}
@@ -1122,7 +1132,7 @@ if mods[bobequipment] then
                 {type = item, name = fission_reactor_eq_2, amount = 1},
                 {type = item, name = lithium_bob, amount = 32},
                 {type = item, name = tungsten_carbide_bob, amount = 64},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = alien_artifact_yellow, amount = 64},
                 {type = item, name = alien_artifact_green, amount = 64},
@@ -1135,7 +1145,7 @@ if mods[bobequipment] then
                 {type = item, name = deuterium_fuel_cell, amount = 16},
                 {type = item, name = fission_reactor_eq_3, amount = 1},
                 {type = item, name = blue_alloy, amount = 64},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = speed_module_5, amount = 1},
                 {type = item, name = efficiency_module_5, amount = 1},
@@ -1149,7 +1159,7 @@ if mods[bobequipment] then
                 {type = item, name = fission_reactor_eq_2, amount = 1},
                 {type = item, name = lithium_bob, amount = 32},
                 {type = item, name = tungsten_carbide_bob, amount = 64},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = alien_artifact_yellow, amount = 64},
                 {type = item, name = alien_artifact_green, amount = 64},
@@ -1162,7 +1172,7 @@ if mods[bobequipment] then
                 {type = item, name = deuterium_fuel_cell, amount = 16},
                 {type = item, name = fission_reactor_eq_3, amount = 1},
                 {type = item, name = blue_alloy, amount = 64},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = speed_module_3, amount = 1},
                 {type = item, name = efficiency_module_3, amount = 1},
@@ -1173,10 +1183,10 @@ if mods[bobequipment] then
         data_recipe[fission_reactor_eq_2].ingredients =
         {
             {type = item, name = processing_unit, amount = 128},
-            {type = item, name = mixed_oxide_fuel_cell, amount = 16},
+            {type = item, name = MOX_fuel_cell, amount = 16},
             {type = item, name = fission_reactor_eq_1, amount = 1},
             {type = item, name = tungsten_plate_bob, amount = 256},
-            {type = item, name = lead_plate_bob, amount = 128},
+            {type = item, name = stainless_steel_plate, amount = 128},
             {type = item, name = uranium_238_plate, amount = 128},
             {type = item, name = speed_module_3, amount = 1},
             {type = item, name = efficiency_module_3, amount = 1}
@@ -1189,7 +1199,7 @@ if mods[bobequipment] then
                 {type = item, name = fission_reactor_eq_2, amount = 1},
                 {type = item, name = lithium_bob, amount = 32},
                 {type = item, name = tungsten_carbide_bob, amount = 64},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = speed_module_4, amount = 1},
                 {type = item, name = efficiency_module_4, amount = 1}
@@ -1199,7 +1209,7 @@ if mods[bobequipment] then
                 {type = item, name = advanced_processing_unit, amount = 128},
                 {type = item, name = deuterium_fuel_cell, amount = 16},
                 {type = item, name = fission_reactor_eq_3, amount = 1},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = speed_module_5, amount = 1},
                 {type = item, name = efficiency_module_5, amount = 1}
@@ -1212,7 +1222,7 @@ if mods[bobequipment] then
                 {type = item, name = fission_reactor_eq_2, amount = 1},
                 {type = item, name = lithium_bob, amount = 32},
                 {type = item, name = tungsten_carbide_bob, amount = 64},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = speed_module_3, amount = 1},
                 {type = item, name = efficiency_module_3, amount = 1}
@@ -1222,7 +1232,7 @@ if mods[bobequipment] then
                 {type = item, name = advanced_processing_unit, amount = 128},
                 {type = item, name = deuterium_fuel_cell, amount = 16},
                 {type = item, name = fission_reactor_eq_3, amount = 1},
-                {type = item, name = lead_plate_bob, amount = 128},
+                {type = item, name = stainless_steel_plate, amount = 128},
                 {type = item, name = uranium_238_plate, amount = 128},
                 {type = item, name = speed_module_3, amount = 1},
                 {type = item, name = efficiency_module_3, amount = 1}

@@ -2,7 +2,7 @@ planet_discovery_fulgora = "planet-discovery-fulgora"
 tech_recycling = "recycling"
 
 -- BRANNERITE
-local graphics_brannerite_tech = "__TIMSABA__/graphics/icons/space-age/fulgora/technology/brannerite-processing.png"
+local graphics_brannerite_tech = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/technology/brannerite-processing.png"
 tech_brannerite_processing_1 = "brannerite-processing-1"
 tech_brannerite_processing_2 = "brannerite-processing-2"
 tech_brannerite_processing_3 = "brannerite-processing-3"
@@ -120,7 +120,7 @@ data:extend
 })
 
 -- RHENIITE
-local graphics_rheniite_tech = "__TIMSABA__/graphics/icons/space-age/fulgora/technology/rheniite-processing.png"
+local graphics_rheniite_tech = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/technology/rheniite-processing.png"
 tech_rheniite_processing_1 = "rheniite-processing-1"
 tech_rheniite_processing_2 = "rheniite-processing-2"
 tech_rheniite_processing_3 = "rheniite-processing-3"
@@ -330,7 +330,7 @@ data:extend
 })
 
 -- OTHERS
-local graphics_fulgora_tech = "__TIMSABA__/graphics/icons/space-age/fulgora/technology/"
+local graphics_fulgora_tech = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/technology/"
 tech_advanced_processing_unit = "advanced-processing-unit"
 data:extend
 ({

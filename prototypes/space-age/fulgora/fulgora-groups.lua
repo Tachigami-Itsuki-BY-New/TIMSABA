@@ -5,7 +5,7 @@ data:extend
         type = item_group,
         name = ig_fulgora,
         order = data_planet[planet_fulgora].order,
-        icon = "__TIMSABA__/graphics/icons/space-age/fulgora/fulgora-planet.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/fulgora-planet.png",
         icon_size = 128,
     }
 })

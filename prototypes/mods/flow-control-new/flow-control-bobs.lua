@@ -8,7 +8,7 @@ if settings.startup[setting_flow_control_new].value then
 
         item.name = full_name
         item.subgroup = settings.subgroup
-        item.icon = "__TIMSABA__/graphics/icons/flow-control/" .. full_name .. ".png"
+        item.icon = "__TIMSABA-graphics__/graphics/icons/flow-control/" .. full_name .. ".png"
         item.icon_size = 64
         item.order = settings.order
         item.place_result = full_name
@@ -26,7 +26,7 @@ if settings.startup[setting_flow_control_new].value then
 
         recipe.name = full_name
         recipe.subgroup = settings.subgroup
-        recipe.icon = "__TIMSABA__/graphics/icons/flow-control/" .. full_name .. ".png"
+        recipe.icon = "__TIMSABA-graphics__/graphics/icons/flow-control/" .. full_name .. ".png"
         recipe.icon_size = 64
         recipe.order = settings.order
         recipe.allow_productivity = false
@@ -49,7 +49,7 @@ if settings.startup[setting_flow_control_new].value then
 
         entity.name = full_name
         entity.subgroup = settings.subgroup
-        entity.icon = "__TIMSABA__/graphics/icons/flow-control/" .. full_name .. ".png"
+        entity.icon = "__TIMSABA-graphics__/graphics/icons/flow-control/" .. full_name .. ".png"
         entity.icon_size = 64
         entity.order = settings.order
         entity.minable = {mining_time = 0.5, result = pipe_base_name}
@@ -224,15 +224,15 @@ if settings.startup[setting_flow_control_new].value then
             local full_name = pipe.base_name .. suffix
 
             data_item[full_name].icon = nil
-            data_item[full_name].icons = {{icon = "__TIMSABA__/graphics/icons/flow-control/" .. full_name .. ".png", icon_size = 64}}
+            data_item[full_name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/flow-control/" .. full_name .. ".png", icon_size = 64}}
             reskins.lib.tiers.add_tier_labels_to_prototype_by_name(pipe.tier, full_name, item)
 
             data_recipe[full_name].icon = nil
-            data_recipe[full_name].icons = {{icon = "__TIMSABA__/graphics/icons/flow-control/" .. full_name .. ".png", icon_size = 64}}
+            data_recipe[full_name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/flow-control/" .. full_name .. ".png", icon_size = 64}}
             reskins.lib.tiers.add_tier_labels_to_prototype_by_name(pipe.tier, full_name, recipe)
 
             data_storage_tank[full_name].icon = nil
-            data_storage_tank[full_name].icons = {{icon = "__TIMSABA__/graphics/icons/flow-control/" .. full_name .. ".png", icon_size = 64}}
+            data_storage_tank[full_name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/flow-control/" .. full_name .. ".png", icon_size = 64}}
             reskins.lib.tiers.add_tier_labels_to_prototype_by_name(pipe.tier, full_name, storage_tank)
         end
     end

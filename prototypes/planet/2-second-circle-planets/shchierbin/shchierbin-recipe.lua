@@ -99,7 +99,7 @@ if mods[shchierbin_mods] then
             subgroup = is_shchierbin_vanadium_chemistry,
             icons = THREE_D_I(vanadium_processed, nil, nitric_acid_angels, dioxovanadium_nitrate_V, nitrogen_oxide_IV_angels, oxygen_angels),
             order = b,
-            energy_required = 8, -- V(processed) + 6HNO₃(l) --> VO₂NO₃(s) + 5NO₂(g) + O₂(g)
+            energy_required = 8, -- V(s) + 6HNO₃(l) --> VO₂NO₃(s) + 5NO₂(g) + O₂(g)
             ingredients =
             {
                 {type = item, name = vanadium_processed, amount = 16},
@@ -119,7 +119,7 @@ if mods[shchierbin_mods] then
             subgroup = is_shchierbin_vanadium_chemistry,
             icons = THREE_D_I(vanadium_pellet, nil, sulfuric_acid_angels, vanadium_sulfate_IV_solution, sulfur_dioxide_angels, water_purified_angels),
             order = c,
-            energy_required = 8, -- V(pellet) + 3H₂SO₄(l) --> VOSO₄(aq) + 2SO₂(g) + 2H₂O(l)
+            energy_required = 8, -- V(s) + 3H₂SO₄(l) --> VOSO₄(aq) + 2SO₂(g) + 2H₂O(l)
             ingredients =
             {
                 {type = item, name = vanadium_pellet, amount = 8},

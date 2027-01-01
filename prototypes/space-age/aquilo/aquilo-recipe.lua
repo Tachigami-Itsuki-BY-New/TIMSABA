@@ -20,13 +20,13 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = FOUR_R_I(aquilo_air, nitrogen_angels, ammonia_angels, tetrafluorohydrazine_gas),
         order = a_a,
-        energy_required = 2,
-        ingredients = {{type = fluid, name = aquilo_air, amount = 120}},
+        energy_required = 8,
+        ingredients = {{type = fluid, name = aquilo_air, amount = 240}},
         results =
         {
-            {type = fluid, name = nitrogen_angels, amount = 60},
-            {type = fluid, name = ammonia_angels, amount = 30},
-            {type = fluid, name = tetrafluorohydrazine_gas, amount = 30}
+            {type = fluid, name = nitrogen_angels, amount = 240},
+            {type = fluid, name = ammonia_angels, amount = 120},
+            {type = fluid, name = tetrafluorohydrazine_gas, amount = 120}
         },
         main_product = nitrogen_angels
     },
@@ -36,7 +36,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = THREE_R_I(tetrafluorohydrazine_gas, nitrogen_trifluoride_gas, nitrogen_angels),
         order = c,
-        energy_required = 2, -- 3N₂F₄ --> 4NF₃(g) + N₂
+        -- 3N₂F₄(g) --> 4NF₃(g) + N₂(g)
         ingredients = {{type = fluid, name = tetrafluorohydrazine_gas, amount = 45}},
         results =
         {
@@ -51,16 +51,16 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = TWO_I(nitrogen_trifluoride_gas, nitrogen_trifluoride_liquefied),
         order = d,
-        -- NF₃(g) -H₂O-> NF₃(l)
+        energy_required = 8, -- NF₃(g) -Coolant-> NF₃(l)
         ingredients =
         {
-            {type = fluid, name = nitrogen_trifluoride_gas, amount = 60},
-            {type = item, name = ice, amount = 8}
+            {type = fluid, name = nitrogen_trifluoride_gas, amount = 240},
+            {type = fluid, name = coolant, amount = 240}
         },
         results =
         {
-            {type = fluid, name = nitrogen_trifluoride_liquefied, amount = 60},
-            {type = fluid, name = steam, amount = 120, temperature = 915}
+            {type = fluid, name = nitrogen_trifluoride_liquefied, amount = 240},
+            {type = fluid, name = coolant_hot, amount = 120} -- 240
         },
         main_product = nitrogen_trifluoride_liquefied
     },
@@ -89,6 +89,7 @@ TIMSABA.functions.create_recipes
 
 -- FLUORINE
 hydrogen_fluoride_gas = "hydrogen-fluoride-gas"
+fluoroketone_2 = fluoroketone .. "-2"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -98,7 +99,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = THREE_I(fluorine, hydrogen_angels, hydrogen_fluoride_angels),
         order = b_a,
-        energy_required = 2, -- H₂ + F₂ --> 2HF
+        -- H₂(g) + F₂(g) --> 2HF(g)
         ingredients =
         {
             {type = fluid, name = fluorine, amount = 60},
@@ -113,7 +114,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_fluorine,
         icons = TWO_D_I(methane_angels, chlorine_angels, chloroform_liquid, hydrogen_chloride_angels),
         order = c,
-        energy_required = 2, -- CH₄ + 3Cl₂ --> CHCl₃ + 3HCl
+        -- CH₄(g) + 3Cl₂(g) --> CHCl₃(l) + 3HCl(g)
         ingredients =
         {
             {type = fluid, name = methane_angels, amount = 60},
@@ -122,34 +123,34 @@ TIMSABA.functions.create_recipes
         results =
         {
             {type = fluid, name = chloroform_liquid, amount = 60},
-            {type = fluid, name = hydrogen_chloride_angels, amount = 60} -- 180
+            {type = fluid, name = hydrogen_chloride_angels, amount = 120} -- 180
         },
         main_product = chloroform_liquid
     },
     {
         name = difluorochloromethane_gas,
-        categories = {cryogenics},
+        categories = {angels_advanced_chemistry},
         subgroup = is_aquilo_fluorine,
         icons = TWO_D_I(chloroform_liquid, hydrogen_fluoride_angels, difluorochloromethane_gas, hydrogen_chloride_angels),
         order = d,
-        -- CHCl₃(l) + 2HF(g) -SbCl₅(l)-> CHClF₂(g) + 2HCl(g)
+        energy_required = 8, -- CHCl₃(l) + 2HF(g) -SbCl₅(l)-> CHClF₂(g) + 2HCl(g)
         ingredients =
         {
-            {type = fluid, name = chloroform_liquid, amount = 60},
-            {type = fluid, name = hydrogen_fluoride_angels, amount = 120},
-            {type = fluid, name = antimony_chloride_V_liquid, amount = 60}
+            {type = fluid, name = chloroform_liquid, amount = 240},
+            {type = fluid, name = hydrogen_fluoride_angels, amount = 480},
+            {type = fluid, name = antimony_chloride_V_liquid, amount = 240}
         },
         results =
         {
-            {type = fluid, name = difluorochloromethane_gas, amount = 60},
-            {type = fluid, name = hydrogen_chloride_angels, amount = 60}, -- 120
-            {type = fluid, name = antimony_chloride_V_liquid, amount = 30}
+            {type = fluid, name = difluorochloromethane_gas, amount = 240},
+            {type = fluid, name = hydrogen_chloride_angels, amount = 240}, -- 480
+            {type = fluid, name = antimony_chloride_V_liquid, amount = 120} -- 240
         },
         main_product = difluorochloromethane_gas
     },
     {
         name = tetrafluoroethylene_gas,
-        categories = {cryogenics},
+        categories = {chemistry},
         subgroup = is_aquilo_fluorine,
         icons = THREE_R_I(difluorochloromethane_gas, tetrafluoroethylene_gas, hydrogen_chloride_angels),
         order = e,
@@ -164,7 +165,7 @@ TIMSABA.functions.create_recipes
     },
     {
         name = hexafluoropropylene_gas,
-        categories = {cryogenics},
+        categories = {chemistry},
         subgroup = is_aquilo_fluorine,
         icons = TWO_I(tetrafluoroethylene_gas, hexafluoropropylene_gas),
         order = f,
@@ -175,58 +176,51 @@ TIMSABA.functions.create_recipes
     },
     {
         name = hexafluoropropylene_oxide_gas,
-        categories = {cryogenics},
+        categories = {chemistry},
         subgroup = is_aquilo_fluorine,
         icons = THREE_I(hexafluoropropylene_gas, oxygen_angels, hexafluoropropylene_oxide_gas),
         order = g,
         -- 2C₃F₆(g) + O₂(g) -cat-> 2C₃F₆O(g)
         ingredients =
         {
-            {type = fluid, name = hexafluoropropylene_gas, amount = 120},
-            {type = fluid, name = oxygen_angels, amount = 60},
+            {type = fluid, name = hexafluoropropylene_gas, amount = 60},
+            {type = fluid, name = oxygen_angels, amount = 30},
             {type = item, name = s_steel_catalyst_silver, amount = 1}
         },
         results =
         {
-            {type = fluid, name = hexafluoropropylene_oxide_gas, amount = 120},
+            {type = fluid, name = hexafluoropropylene_oxide_gas, amount = 60},
             {type = item, name = s_steel_catalyst_silver, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
             {type = item, name = s_steel_catalyst_carrier, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
         },
         main_product = hexafluoropropylene_oxide_gas
     },
     {
-        name = fluoroketone_hot,
-        categories = {cryogenics},
+        name = fluoroketone,
+        categories = {chemistry},
         subgroup = is_aquilo_fluorine,
-        icons = THREE_I(hexafluoropropylene_oxide_gas, hexafluoropropylene_gas, fluoroketone_hot),
+        icons = THREE_I(hexafluoropropylene_oxide_gas, hexafluoropropylene_gas, fluoroketone),
         order = h,
-        energy_required = 8, -- C₃F₆O(g) + C₃F₆(g) --> C₆F₁₂O(l)
+        -- C₃F₆O(g) + C₃F₆(g) --> C₆F₁₂O(l)
         ingredients =
         {
             {type = fluid, name = hexafluoropropylene_oxide_gas, amount = 60},
             {type = fluid, name = hexafluoropropylene_gas, amount = 60}
         },
-        results = {{type = fluid, name = fluoroketone_hot, amount = 60}},
-        main_product = fluoroketone_hot
+        results = {{type = fluid, name = fluoroketone, amount = 60}},
+        main_product = fluoroketone
     },
     {
-        name = fluoroketone_cold,
+        localised_name = {"fluid-name." .. fluoroketone},
+        name = fluoroketone_2,
         categories = {cryogenics},
         subgroup = is_aquilo_fluorine,
-        icons = CORNER_I(C6F12O_png, nil, ice, cooling_png, steam),
-        order = i,
-        -- C₆F₁₂O(hot) -H₂O-> C₆F₁₂O(cold)
-        ingredients =
-        {
-            {type = fluid, name = fluoroketone_hot, amount = 60},
-            {type = item, name = ice, amount = 8}
-        },
-        results =
-        {
-            {type = fluid, name = fluoroketone_cold, amount = 60},
-            {type = fluid, name = steam, amount = 120, temperature = 915}
-        },
-        main_product = fluoroketone_cold
+        icons = TWO_I(fluoroketone_hot, fluoroketone),
+        order = h_b,
+        energy_required = 8, -- C₆F₁₂O(l) --> C₆F₁₂O(l)
+        ingredients = {{type = fluid, name = fluoroketone_hot, amount = 240}},
+        results = {{type = fluid, name = fluoroketone, amount = 240}},
+        main_product = fluoroketone
     }
 })
 

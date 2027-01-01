@@ -3,12 +3,10 @@ data_item[burner_ore_crusher].subgroup = is_ore_crusher
 data_item[burner_ore_crusher].order = a
 data_item[burner_ore_crusher].stack_size = 32
 data_item[burner_ore_crusher].weight = 31250
+data_recipe[burner_ore_crusher].categories = {crafting}
 data_recipe[burner_ore_crusher].subgroup = is_ore_crusher
 data_recipe[burner_ore_crusher].order = a
 data_recipe[burner_ore_crusher].energy_required = 4
-if mods[muluna_mods] and mods[lignumis_mods] then
-    data_recipe[burner_ore_crusher].categories = util.table.deepcopy(data_recipe[small_electric_pole].categories)
-end
 if mods[lignumis_mods] then
     data_recipe[burner_ore_crusher].enabled = false
     data_recipe[burner_ore_crusher].ingredients =
@@ -366,7 +364,7 @@ local function filtration_unit_recipe(name, pipe, circuit, brick, plate, filtrat
         {type = item, name = pipe, amount = 16},
         {type = item, name = circuit, amount = 4},
         {type = item, name = brick, amount = 16},
-        {type = item, name = plate, amount = 8}
+        {type = item, name = plate, amount = 16}
     }
     if filtration_unit then
         table.insert(ingredients, {type = item, name = filtration_unit, amount = 1})
@@ -406,7 +404,7 @@ local function crystallizer_recipe(name, pipe, circuit, brick, plate, crystalliz
         {type = item, name = pipe, amount = 16},
         {type = item, name = circuit, amount = 4},
         {type = item, name = brick, amount = 64},
-        {type = item, name = plate, amount = 32}
+        {type = item, name = plate, amount = 16}
     }
     if crystallizer then
         table.insert(ingredients, {type = item, name = crystallizer, amount = 1})
@@ -577,7 +575,7 @@ local function blast_furnace_recipe(name, circuit, pipe, brick, plate, blast_fur
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 16},
         {type = item, name = brick, amount = 64},
-        {type = item, name = plate, amount = 8}
+        {type = item, name = plate, amount = 16}
     }
     if blast_furnace then
         table.insert(ingredients, {type = item, name = blast_furnace, amount = 1})
@@ -614,7 +612,7 @@ local function chemical_furnace_recipe(name, circuit, pipe, brick, plate, chemic
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 32},
         {type = item, name = brick, amount = 32},
-        {type = item, name = plate, amount = 8}
+        {type = item, name = plate, amount = 32}
     }
     if chemical_furnace then
         table.insert(ingredients, {type = item, name = chemical_furnace, amount = 1})
@@ -651,8 +649,8 @@ local function induction_furnace_recipe(name, gear_wheel, circuit, pipe, brick, 
         {type = item, name = gear_wheel, amount = 8},
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 16},
-        {type = item, name = brick, amount = 16},
-        {type = item, name = plate, amount = 16}
+        {type = item, name = brick, amount = 32},
+        {type = item, name = plate, amount = 8}
     }
     if induction_furnace then
         table.insert(ingredients, {type = item, name = induction_furnace, amount = 1})
@@ -688,8 +686,8 @@ local function casting_machine_recipe(name, gear_wheel, circuit, pipe, brick, pl
         {type = item, name = gear_wheel, amount = 4},
         {type = item, name = circuit, amount = 1},
         {type = item, name = pipe, amount = 8},
-        {type = item, name = brick, amount = 4},
-        {type = item, name = plate, amount = 8}
+        {type = item, name = brick, amount = 8},
+        {type = item, name = plate, amount = 4}
     }
     if casting_machine then
         table.insert(ingredients, {type = item, name = casting_machine, amount = 1})
@@ -725,8 +723,8 @@ local function strand_casting_machine_recipe(name, gear_wheel, circuit, pipe, br
         {type = item, name = gear_wheel, amount = 16},
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 16},
-        {type = item, name = brick, amount = 16},
-        {type = item, name = plate, amount = 16}
+        {type = item, name = brick, amount = 32},
+        {type = item, name = plate, amount = 32}
     }
     if strand_casting_machine then
         table.insert(ingredients, {type = item, name = strand_casting_machine, amount = 1})
@@ -853,7 +851,7 @@ local function hydro_plant_recipe(name, circuit, pipe, plate, brick, hydro_plant
     {
         {type = item, name = circuit, amount = 8},
         {type = item, name = pipe, amount = 32},
-        {type = item, name = plate, amount = 16},
+        {type = item, name = plate, amount = 32},
         {type = item, name = brick, amount = 64}
     }
     if hydro_plant then
@@ -888,8 +886,8 @@ local function washing_plant_recipe(name, circuit, pipe, plate, brick, washing_p
     local ingredients =
     {
         {type = item, name = circuit, amount = 4},
-        {type = item, name = pipe, amount = 32},
-        {type = item, name = plate, amount = 8},
+        {type = item, name = pipe, amount = 16},
+        {type = item, name = plate, amount = 16},
         {type = item, name = brick, amount = 16}
     }
     if washing_plant then
@@ -926,7 +924,7 @@ local function salination_plant_recipe(name, circuit, pipe, plate, brick, salina
     local ingredients =
     {
         {type = item, name = circuit, amount = 8},
-        {type = item, name = pipe, amount = 16},
+        {type = item, name = pipe, amount = 64},
         {type = item, name = plate, amount = 64},
         {type = item, name = brick, amount = 64}
     }
@@ -965,9 +963,9 @@ local function electric_boiler_recipe(name, circuit, pipe, plate, brick, electri
     local ingredients =
     {
         {type = item, name = circuit, amount = 2},
-        {type = item, name = pipe, amount = 16},
-        {type = item, name = plate, amount = 4},
-        {type = item, name = brick, amount = 4}
+        {type = item, name = pipe, amount = 8},
+        {type = item, name = plate, amount = 8},
+        {type = item, name = brick, amount = 8}
     }
     if electric_boiler then
         table.insert(ingredients, {type = item, name = electric_boiler, amount = 1})
@@ -1012,7 +1010,7 @@ data_recipe[clarifier].ingredients =
 {
     {type = item, name = basic_circuit_board, amount = 4},
     {type = item, name = iron_pipe, amount = 32},
-    {type = item, name = iron_plate, amount = 8},
+    {type = item, name = iron_plate, amount = 32},
     {type = item, name = stone_brick, amount = 32}
 }
 data_furnace[clarifier].subgroup = is_others_WT_building
@@ -1088,9 +1086,9 @@ local function electrolyser_recipe(name, circuit, pipe, plate, brick, electrolys
     local ingredients =
     {
         {type = item, name = circuit, amount = 4},
-        {type = item, name = pipe, amount = 32},
+        {type = item, name = pipe, amount = 16},
         {type = item, name = plate, amount = 16},
-        {type = item, name = brick, amount = 16}
+        {type = item, name = brick, amount = 32}
     }
     if electrolyser then
         table.insert(ingredients, {type = item, name = electrolyser, amount = 1})
@@ -1211,13 +1209,14 @@ for _, BUILD in pairs(chemical_plants) do
     data_assembling[BUILD.name].energy_source.drain = (BUILD.crafting_speed * drain) .. kW
     data_assembling[BUILD.name].heating_energy = data_assembling[assembling_machine_1].heating_energy
 end
-local function chemical_plant_recipe(name, circuit, pipe, plate, gear, chemical_plant)
+local function chemical_plant_recipe(name, gear, circuit, pipe, plate, brick, chemical_plant)
     local ingredients =
     {
+        {type = item, name = gear, amount = 4},
         {type = item, name = circuit, amount = 1},
         {type = item, name = pipe, amount = 8},
-        {type = item, name = plate, amount = 8},
-        {type = item, name = gear, amount = 4}
+        {type = item, name = plate, amount = 4},
+        {type = item, name = brick, amount = 8}
     }
     if chemical_plant then
         table.insert(ingredients, {type = item, name = chemical_plant, amount = 1})
@@ -1225,13 +1224,13 @@ local function chemical_plant_recipe(name, circuit, pipe, plate, gear, chemical_
     data_recipe[name].ingredients = ingredients
 end
 if mods[lignumis_mods] then
-    chemical_plant_recipe(chemical_plant_1, basic_circuit_board, iron_pipe, iron_plate, iron_gear_wheel, burner_chemical_plant)
+    chemical_plant_recipe(chemical_plant_1, iron_gear_wheel, basic_circuit_board, iron_pipe, iron_plate, stone_brick, burner_chemical_plant)
 else
-    chemical_plant_recipe(chemical_plant_1, basic_circuit_board, iron_pipe, iron_plate, iron_gear_wheel)
+    chemical_plant_recipe(chemical_plant_1, iron_gear_wheel, basic_circuit_board, iron_pipe, iron_plate, stone_brick)
 end
-chemical_plant_recipe(chemical_plant_2, electronic_circuit, bronze_pipe, bronze_plate_bob, steel_gear_wheel, chemical_plant_1)
-chemical_plant_recipe(chemical_plant_3, advanced_circuit, brass_pipe, aluminium_plate_bob, brass_gear_wheel, chemical_plant_2)
-chemical_plant_recipe(chemical_plant_4, processing_unit, titanium_pipe, titanium_plate_bob, titanium_gear_wheel, chemical_plant_3)
+chemical_plant_recipe(chemical_plant_2, steel_gear_wheel, electronic_circuit, bronze_pipe, bronze_plate_bob, clay_brick, chemical_plant_1)
+chemical_plant_recipe(chemical_plant_3, brass_gear_wheel, advanced_circuit, brass_pipe, brass_plate_bob, concrete_brick, chemical_plant_2)
+chemical_plant_recipe(chemical_plant_4, titanium_gear_wheel, processing_unit, titanium_pipe, titanium_plate_bob, reinforced_concrete_brick, chemical_plant_3)
 
 local advanced_chemical_plants =
 {
@@ -1261,7 +1260,7 @@ local function advanced_chemical_plant_recipe(name, circuit, pipe, plate, brick,
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 16},
         {type = item, name = plate, amount = 16},
-        {type = item, name = brick, amount = 8}
+        {type = item, name = brick, amount = 16}
     }
     if advanced_chemical_plant then
         table.insert(ingredients, {type = item, name = advanced_chemical_plant, amount = 1})
@@ -1269,7 +1268,7 @@ local function advanced_chemical_plant_recipe(name, circuit, pipe, plate, brick,
     data_recipe[name].ingredients = ingredients
 end
 advanced_chemical_plant_recipe(advanced_chemical_plant_1, electronic_circuit, bronze_pipe, bronze_plate_bob, clay_brick)
-advanced_chemical_plant_recipe(advanced_chemical_plant_2,   advanced_circuit,  brass_pipe,  brass_plate_bob, concrete_brick, advanced_chemical_plant_1)
+advanced_chemical_plant_recipe(advanced_chemical_plant_2, advanced_circuit, brass_pipe, aluminium_plate_bob, concrete_brick, advanced_chemical_plant_1)
 
 data_item_subgroup[is_buildings_gas_refinery].order = z_e
 
@@ -1302,7 +1301,7 @@ local function gas_refinery_recipe(name, circuit, pipe, plate, brick, gas_refine
     {
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 32},
-        {type = item, name = plate, amount = 8},
+        {type = item, name = plate, amount = 32},
         {type = item, name = brick, amount = 16}
     }
     if gas_refinery then
@@ -1344,7 +1343,7 @@ local function advanced_gas_refinery_recipe(name, circuit, pipe, plate, brick, a
     {
         {type = item, name = circuit, amount = 8},
         {type = item, name = pipe, amount = 64},
-        {type = item, name = plate, amount = 16},
+        {type = item, name = plate, amount = 64},
         {type = item, name = brick, amount = 32}
     }
     if advanced_gas_refinery then
@@ -1383,23 +1382,24 @@ for _, BUILD in pairs(oil_refinerys) do
     data_assembling[BUILD.name].energy_source.drain = (BUILD.crafting_speed * drain) .. kW
     data_assembling[BUILD.name].heating_energy = data_assembling[assembling_machine_1].heating_energy
 end
-local function oil_refinery_recipe(name, circuit, pipe, plate, gear, oil_refinery)
+local function oil_refinery_recipe(name, circuit, pipe, plate, gear, brick, oil_refinery)
     local ingredients =
     {
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 32},
-        {type = item, name = plate, amount = 8},
-        {type = item, name = gear, amount = 8}
+        {type = item, name = plate, amount = 16},
+        {type = item, name = gear, amount = 16},
+        {type = item, name = brick, amount = 16}
     }
     if oil_refinery then
         table.insert(ingredients, {type = item, name = oil_refinery, amount = 1})
     end
     data_recipe[name].ingredients = ingredients
 end
-oil_refinery_recipe(oil_refinery_1, electronic_circuit, steel_pipe, steel_plate, steel_gear_wheel)
-oil_refinery_recipe(oil_refinery_2, advanced_circuit, brass_pipe, aluminium_plate_bob, brass_gear_wheel, oil_refinery_1)
-oil_refinery_recipe(oil_refinery_3, processing_unit, titanium_pipe, titanium_plate_bob, titanium_gear_wheel, oil_refinery_2)
-oil_refinery_recipe(oil_refinery_4, advanced_processing_unit, copper_tungsten_pipe, copper_tungsten_plate_bob, copper_tungsten_gear_wheel, oil_refinery_3)
+oil_refinery_recipe(oil_refinery_1, electronic_circuit, steel_pipe, steel_plate, steel_gear_wheel, clay_brick)
+oil_refinery_recipe(oil_refinery_2, advanced_circuit, brass_pipe, aluminium_plate_bob, brass_gear_wheel, concrete_brick, oil_refinery_1)
+oil_refinery_recipe(oil_refinery_3, processing_unit, titanium_pipe, titanium_plate_bob, titanium_gear_wheel, reinforced_concrete_brick, oil_refinery_2)
+oil_refinery_recipe(oil_refinery_4, advanced_processing_unit, copper_tungsten_pipe, copper_tungsten_plate_bob, reinforced_titanium_concrete_brick, copper_tungsten_gear_wheel, oil_refinery_3)
 
 local separators =
 {
@@ -1430,7 +1430,7 @@ local function separator_recipe(name, circuit, pipe, plate, brick, separator)
     {
         {type = item, name = circuit, amount = 4},
         {type = item, name = pipe, amount = 32},
-        {type = item, name = plate, amount = 8},
+        {type = item, name = plate, amount = 32},
         {type = item, name = brick, amount = 16}
     }
     if separator then
@@ -1506,8 +1506,8 @@ local function steam_cracker_recipe(name, circuit, pipe, plate, brick, steam_cra
     local ingredients =
     {
         {type = item, name = circuit, amount = 4},
-        {type = item, name = pipe, amount = 32},
-        {type = item, name = plate, amount = 8},
+        {type = item, name = pipe, amount = 16},
+        {type = item, name = plate, amount = 16},
         {type = item, name = brick, amount = 16}
     }
     if steam_cracker then

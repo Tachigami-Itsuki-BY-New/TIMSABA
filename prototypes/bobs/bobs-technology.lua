@@ -213,13 +213,15 @@ data:extend
         name = tech_tritium_power,
         icon = "__base__/graphics/technology/nuclear-power.png",
         icon_size = 256,
-        prerequisites = {tech_deuterium_power, steam_turbine_4, heat_exchanger_4},
+        prerequisites = {tech_deuterium_power, steam_turbine_4, heat_exchanger_4, tech_water_chemistry_3},
         effects =
         {
+            {type = unlock_recipe, recipe = electrorefining_MOX_reprocessing},
+            {type = unlock_recipe, recipe = pyrochemical_thorium_reprocessing},
+            {type = unlock_recipe, recipe = pyrochemical_uranium_thorium_reprocessing},
             {type = unlock_recipe, recipe = tritium_reactor},
-            {type = unlock_recipe, recipe = advanced_deuterium_fuel_cell_reprocessing},
             {type = unlock_recipe, recipe = tritium_fuel_cell},
-            {type = unlock_recipe, recipe = tritium_fuel_cell_reprocessing}
+            {type = unlock_recipe, recipe = tritium_reprocessing}
         },
         unit =
         {

@@ -14,7 +14,7 @@ data:extend
         type = pipe,
         name = molybdenum_rhenium_pipe,
         subgroup = is_pipe,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe .. ".png",
         icon_size = 64,
         order = l,
         flags = {flag_placeable_neutral, flag_player_creation},
@@ -52,7 +52,7 @@ data:extend
         type = pipe_to_ground,
         name = molybdenum_rhenium_pipe_to_ground,
         subgroup = is_pipe_to_ground,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe_to_ground .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_pipe_to_ground .. ".png",
         icon_size = 64,
         order = l,
         flags = {flag_placeable_neutral, flag_player_creation},
@@ -126,7 +126,7 @@ local icons_pipe =
 }
 for _, info in ipairs(icons_pipe) do
     data.raw[info.type][info.name].icon = nil
-    data.raw[info.type][info.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. info.name .. ".png", icon_size = 64}}
+    data.raw[info.type][info.name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. info.name .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(6, info.name, info.type)
     if info.type == pipe or info.type == pipe_to_ground then
         reskins.lib.create_particle(info.name, info.type, reskins.lib.particle_index[medium], 1, util.color("#6a57ab"))

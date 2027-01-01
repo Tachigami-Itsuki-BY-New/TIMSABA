@@ -144,6 +144,7 @@ is_alloys_casting_5 = "is-alloys-casting-5"
 is_alloys_casting_6 = "is-alloys-casting-6"
 is_alloys_casting_7 = "is-alloys-casting-7"
 is_alloys_casting_8 = "is-alloys-casting-8"
+is_salt_casting = "is-salt-casting"
 is_stone_casting = "angels-stone-casting"
 is_bricks_casting = "is-bricks-casting"
 is_sintering_oven = "angels-sintering-oven"
@@ -156,6 +157,7 @@ TIMSABA.functions.create_subgroups(ig_casting,
     {name = is_alloys_casting_6, order = u_f},
     {name = is_alloys_casting_7, order = u_g},
     {name = is_alloys_casting_8, order = u_h},
+    {name = is_salt_casting,     order = w_a},
     {name = is_bricks_casting,   order = x_a},
 })
 
@@ -164,6 +166,7 @@ is_water_treatment = "angels-water-treatment-fluid"
 is_water_salination = "angels-water-salination"
 is_water_cleaning_fluid = "angels-water-cleaning-fluid"
 is_water_cleaning = "angels-water-cleaning"
+is_water_enrichment = "angels-water-enrichment"
 is_water_treatment_building = "angels-water-treatment-building"
 is_washing_building = "angels-washing-building"
 is_hydro_building = "is-hydro-building"

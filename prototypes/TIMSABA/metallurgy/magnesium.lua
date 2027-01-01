@@ -1,4 +1,4 @@
-local graphics_magnesium = "__TIMSABA__/graphics/icons/angels/metallurgy/magnesium/"
+local graphics_magnesium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/magnesium/"
 
 -- GROUPS
 is_magnesium = "is-magnesium"

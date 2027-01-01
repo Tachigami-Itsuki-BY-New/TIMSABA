@@ -116,7 +116,7 @@ if mods [shattered_mods] then
 
     local quantum_processor_shattered  = "ske_quantum_processor"
     data_recipe[quantum_processor_shattered].subgroup = is_shattered_alt_recipe
-    data_recipe[quantum_processor_shattered].icons = TWO_FIVE_I(processing_unit, lithium_bob, tungsten_plate_bob, superconductor, carbon_fiber, fluoroketone_cold, quantum_processor, nil, fluoroketone_hot)
+    data_recipe[quantum_processor_shattered].icons = TWO_FIVE_I(processing_unit, lithium_bob, tungsten_plate_bob, superconductor, carbon_fiber, fluoroketone, quantum_processor, nil, fluoroketone_hot)
     data_recipe[quantum_processor_shattered].order = a_j
 
     data_item[graphite_shattered].localised_description = show_formula and {chemical_formula, "C"} or nil

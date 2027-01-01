@@ -1,4 +1,4 @@
-local graphics_iron = "__TIMSABA__/graphics/icons/angels/metallurgy/iron/"
+local graphics_iron = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/iron/"
 -- IRON and STEEL ITEM
 iron_sulfate_II = "iron-sulfate-II"
 iron_sulfate_II_solution = "iron-sulfate-II-solution"
@@ -77,7 +77,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(iron_sulfate_II_solution)
 
-local graphics_copper = "__TIMSABA__/graphics/icons/angels/metallurgy/copper/"
+local graphics_copper = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/copper/"
 -- COPPER ITEM
 copper_hydroxide_II = "copper-hydroxide-II"
 copper_sulfate_II = "copper-sulfate-II"
@@ -153,7 +153,7 @@ TIMSABA.barreling.add_dangerous_fluid(copper_sulfate_II_solution)
 TIMSABA.barreling.add_dangerous_fluid(ammonium_dichlorocuprate_I_solution)
 TIMSABA.barreling.add_dangerous_fluid(copper_nitrate_II_solution)
 
-local graphics_lead = "__TIMSABA__/graphics/icons/angels/metallurgy/lead/"
+local graphics_lead = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/lead/"
 -- LEAD ITEM
 lead_oxide_IV = "lead-oxide-IV"
 lead_sponge = "lead-sponge"
@@ -192,7 +192,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(hexafluorosilicate_lead_II_solution)
 
-local graphics_tin = "__TIMSABA__/graphics/icons/angels/metallurgy/tin/"
+local graphics_tin = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tin/"
 -- TIN ITEM
 tin_cathode = "tin-cathode"
 TIMSABA.functions.create_items
@@ -234,7 +234,7 @@ TIMSABA.functions.create_fluids
 TIMSABA.barreling.add_dangerous_fluid(tin_chloride_IV)
 TIMSABA.barreling.add_dangerous_fluid(hexafluorosilicate_tin_II_solution)
 
-local graphics_manganese = "__TIMSABA__/graphics/icons/angels/metallurgy/manganese/"
+local graphics_manganese = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/manganese/"
 -- MANGANESE ITEM
 manganese_oxide_IV = "manganese-oxide-IV"
 manganese_sulfate_II = "manganese-sulfate-II"
@@ -288,7 +288,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(manganese_sulfate_II_solution)
 
-local graphics_silicon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/"
+local graphics_silicon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silicon/"
 -- SILICON ITEM
 silicon_oxide_IV = "silicon-oxide-IV"
 calcium_silicate = "calcium-silicate"
@@ -378,7 +378,7 @@ TIMSABA.functions.create_fluids
 TIMSABA.barreling.add_dangerous_fluid(silicon_chloride_IV_liquid)
 TIMSABA.barreling.add_gas(silicon_fluoride_IV_gas)
 
-local graphics_nickel = "__TIMSABA__/graphics/icons/angels/metallurgy/nickel/"
+local graphics_nickel = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/nickel/"
 -- NICKEL ITEM
 nickel_hydroxide_II = "nickel-hydroxide-II"
 nickel_oxide_II = "nickel-oxide-II"
@@ -438,7 +438,7 @@ TIMSABA.barreling.add_dangerous_fluid(nickel_chloride_II_solution)
 TIMSABA.barreling.add_dangerous_fluid(tetracarbonyl_nickel)
 TIMSABA.barreling.add_dangerous_fluid(nickel_sulfate_II_solution)
 
-local graphics_aluminium = "__TIMSABA__/graphics/icons/angels/metallurgy/aluminium/"
+local graphics_aluminium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/aluminium/"
 -- ALUMINIUM ITEM
 calcium_aluminate = "calcium-aluminate"
 aluminium_carbide = "aluminium-carbide"
@@ -577,7 +577,7 @@ TIMSABA.barreling.add_dangerous_fluid(aluminium_chloride_solution_ether)
 TIMSABA.barreling.add_dangerous_fluid(lithium_aluminium_hydride_solution_ether)
 TIMSABA.barreling.add_dangerous_fluid(lithium_tetraethoxy_aluminate_solution_ether)
 
-local graphics_zinc = "__TIMSABA__/graphics/icons/angels/metallurgy/zinc/"
+local graphics_zinc = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/zinc/"
 -- ZINC ITEM
 zinc_chloride = "zinc-chloride"
 zinc_hydroxide = "zinc-hydroxide"
@@ -654,7 +654,7 @@ TIMSABA.functions.create_fluids
         type = fluid,
         name = sodium_dicyanoargentate_I_solution,
         subgroup = is_silver_chemistry,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/silver/sodium-dicyanoargentate-I-solution.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silver/sodium-dicyanoargentate-I-solution.png",
         order = c,
         default_temperature = 0,
         heat_capacity = "0.1kJ",
@@ -666,7 +666,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(sodium_dicyanoargentate_I_solution)
 
-local graphics_titanium = "__TIMSABA__/graphics/icons/angels/metallurgy/titanium/"
+local graphics_titanium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/titanium/"
 -- TITANIUM ITEM
 titanium_oxide_IV = "titanium-oxide-IV"
 titanium_carbide = "titanium-carbide"
@@ -712,7 +712,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_gas(titanium_iodide_IV_gas)
 
-local graphics_gold = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/"
+local graphics_gold = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/gold/"
 -- GOLD ITEM
 gold_chloride_dimer_III = "gold-chloride-dimer-III"
 TIMSABA.functions.create_items
@@ -750,7 +750,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "CoCl[font=default-tiny-bold]2(aq)[/font]"} or nil,
         name = cobalt_chloride_II_solution,
         subgroup = is_cobalt_chemistry,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/cobalt/cobalt-chloride-II-solution.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/cobalt/cobalt-chloride-II-solution.png",
         order = b,
         base_color = TIMSABA.functions.fluid_color("CoCl2Wp"),
         flow_color = TIMSABA.functions.flow_color("CoCl2Wp")
@@ -758,7 +758,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(cobalt_chloride_II_solution)
 
-local graphics_chromium = "__TIMSABA__/graphics/icons/angels/metallurgy/chromium/"
+local graphics_chromium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/chromium/"
 -- CHROMIUM ITEM
 chromium_oxide_VI = "chromium-oxide-VI"
 chromium_cathode = "chromium-cathode"
@@ -830,7 +830,7 @@ TIMSABA.barreling.add_dangerous_fluid(potassium_chromate_solution)
 TIMSABA.barreling.add_dangerous_fluid(potassium_dichromate_solution)
 TIMSABA.barreling.add_dangerous_fluid(chromic_acid)
 
-local graphics_tungsten = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/"
+local graphics_tungsten = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/"
 -- TUNGSTEN ITEM
 copper_tungsten_powder = "copper-tungsten-powder"
 tungstic_acid = "tungstic-acid"
@@ -868,7 +868,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(peroxo_tungstic_acid)
 
-local graphics_platinum = "__TIMSABA__/graphics/icons/angels/metallurgy/platinum/"
+local graphics_platinum = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/platinum/"
 -- PLATINUM ITEM
 platinum_chloride_II = "platinum-chloride-II"
 platinum_fluoride_IV = "platinum-fluoride-IV"

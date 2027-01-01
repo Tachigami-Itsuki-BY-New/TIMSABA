@@ -48,9 +48,9 @@ end
 function api_timsaba.get_transport_belt_frozen_patch(belt_sprites)
 	local frozen_sprite_filenames =
     {
-		[1] = "__TIMSABA__/graphics/entity/standard/transport-belt-1-frozen.png",
-		[2] = "__TIMSABA__/graphics/entity/standard/transport-belt-2-frozen.png",
-		[3] = "__TIMSABA__/graphics/entity/standard/transport-belt-3-frozen.png",
+		[1] = "__TIMSABA-graphics__/graphics/entity/standard/transport-belt-1-frozen.png",
+		[2] = "__TIMSABA-graphics__/graphics/entity/standard/transport-belt-2-frozen.png",
+		[3] = "__TIMSABA-graphics__/graphics/entity/standard/transport-belt-3-frozen.png",
 	}
 
 	---@type data.RotatedSprite
@@ -108,7 +108,7 @@ local function get_corpse_animation(filename)
 end
 
 ---@type data.FileName
-local path = "__TIMSABA__/graphics/entity/space-age/turbo-transport-belt/remnants/turbo-transport-belt-remnants.png"
+local path = "__TIMSABA-graphics__/graphics/entity/space-age/turbo-transport-belt/remnants/turbo-transport-belt-remnants.png"
 ---@type { [TIMSABA.Api.Defines.BeltPresets] : TIMSABA.BeltSpritePreset}
 local presets =
 {
@@ -119,7 +119,7 @@ local presets =
 			alternate = true,
 			animation_set =
             {
-				filename = "__TIMSABA__/graphics/entity/space-age/turbo-transport-belt/turbo-transport-belt.png",
+				filename = "__TIMSABA-graphics__/graphics/entity/space-age/turbo-transport-belt/turbo-transport-belt.png",
 				priority = extra_high,
 				width = 128,
 				height = 128,
@@ -132,12 +132,12 @@ local presets =
 		remnants_animation = get_corpse_animation(path),
 		icon =
         {
-			icon = "__TIMSABA__/graphics/icons/space-age/turbo-transport-belt.png",
+			icon = "__TIMSABA-graphics__/graphics/icons/space-age/turbo-transport-belt.png",
 			icon_size = 64
 		},
 		technology_icon =
         {
-			icon = "__TIMSABA__/graphics/technology/space-age/turbo-transport-belt.png",
+			icon = "__TIMSABA-graphics__/graphics/technology/space-age/turbo-transport-belt.png",
 			icon_size = 256,
 		},
 		tint = sprite_utils.colors.from_argb("ff94cc33")

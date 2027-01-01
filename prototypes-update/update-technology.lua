@@ -697,7 +697,7 @@ data_technology[battery_lithium_ion].effects =
     {type = unlock_recipe, recipe = phosgene_gas},
     {type = unlock_recipe, recipe = dimethyl_carbonate},
     {type = unlock_recipe, recipe = ethylene_oxide_gas},
-    {type = unlock_recipe, recipe = ethylene_carbonate},
+    {type = unlock_recipe, recipe = ethylene_carbonate_liquid},
     {type = unlock_recipe, recipe = lithium_cobaltate_III_bob},
     {type = unlock_recipe, recipe = battery_lithium_ion},
     {type = unlock_recipe, recipe = acetic_anhydride_3}
@@ -713,27 +713,24 @@ data_technology[battery_silver_zinc].unit.ingredients =
     {production_science_pack, 1}
 }
 
-data_technology[tech_uranium_power_1].prerequisites = {tech_uranium_smelting_1, tech_heat_exchanger_1, tech_steam_turbine_1}
+data_technology[tech_uranium_power_1].prerequisites = {tech_uranium_processing, tech_heat_exchanger_1, tech_steam_turbine_1}
 data_technology[tech_uranium_power_1].effects =
 {
+    {type = unlock_recipe, recipe = uranium_oxide_IV_234},
+    {type = unlock_recipe, recipe = uranium_oxide_IV_235},
+    {type = unlock_recipe, recipe = uranium_oxide_IV_238},
     {type = unlock_recipe, recipe = uranium_reactor},
-    {type = unlock_recipe, recipe = uranium_235_fuel_cell},
-    {type = unlock_recipe, recipe = uranium_234_fuel_cell}
+    {type = unlock_recipe, recipe = uranium_234_fuel_cell},
+    {type = unlock_recipe, recipe = uranium_235_fuel_cell}
 }
+data_technology[tech_uranium_power_1].unit.count = 1024
 
-data_technology[tech_uranium_processing].prerequisites = {centrifuge_3, tech_uranium_smelting_3, tech_magnesium_smelting_2}
+data_technology[tech_uranium_processing].prerequisites = {tech_uranium_smelting_1, tech_magnesium_smelting_2}
 data_technology[tech_uranium_processing].effects =
 {
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_20pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_35pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_45pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_55pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_65pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_70pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_75pc},
-    {type = unlock_recipe, recipe = uranium_fluoride_VI_235_gas_80pc},
+    {type = unlock_recipe, recipe = uranium_fluoride_IV_234},
+    {type = unlock_recipe, recipe = uranium_fluoride_IV_235},
     {type = unlock_recipe, recipe = uranium_235},
-    {type = unlock_recipe, recipe = uranium_238},
     {type = unlock_recipe, recipe = magnesium_ingot_2}
 }
 data_technology[tech_uranium_processing].unit =
@@ -743,15 +740,20 @@ data_technology[tech_uranium_processing].unit =
     {
         {automation_science_pack, 1},
         {logistic_science_pack, 1},
-        {chemical_science_pack, 1},
-        {production_science_pack, 1},
-        {utility_science_pack, 1}
+        {chemical_science_pack, 1}
     },
     time = 30
 }
 data_technology[tech_uranium_processing].research_trigger = nil
 
-data_technology[tech_plutonium_based_power_systems].prerequisites = {"nuclear-fuel-reprocessing", centrifuge_2}
+data_technology[tech_plutonium_based_power_systems].prerequisites = {"nuclear-fuel-reprocessing", centrifuge_2, tech_stainless_steel_smelting}
+data_technology[tech_plutonium_based_power_systems].effects =
+{
+    {type = unlock_recipe, recipe = advanced_uranium_reprocessing},
+    {type = unlock_recipe, recipe = plutonium_oxide_IV_239},
+    {type = unlock_recipe, recipe = MOX_fuel_cell},
+    {type = unlock_recipe, recipe = MOX_reprocessing}
+}
 data_technology[tech_plutonium_based_power_systems].unit.ingredients =
 {
     {automation_science_pack, 1},
@@ -763,12 +765,13 @@ data_technology[tech_plutonium_based_power_systems].unit.ingredients =
 data_technology[tech_thorium_power].prerequisites = {heat_exchanger_2, steam_turbine_2, tech_plutonium_based_power_systems, tech_thorium_smelting_1}
 data_technology[tech_thorium_power].effects =
 {
+    {type = unlock_recipe, recipe = molten_salt},
+    {type = unlock_recipe, recipe = pyrochemical_uranium_reprocessing},
+    {type = unlock_recipe, recipe = advanced_MOX_reprocessing},
+    {type = unlock_recipe, recipe = curium_oxide_IV_245},
     {type = unlock_recipe, recipe = thorium_reactor},
-    {type = unlock_recipe, recipe = thorium_processing},
-    {type = unlock_recipe, recipe = advanced_mixed_oxide_reprocessing},
     {type = unlock_recipe, recipe = thorium_fuel_cell},
-    {type = unlock_recipe, recipe = thorium_fuel_cell_reprocessing},
-    {type = unlock_recipe, recipe = plutonium_breeding}
+    {type = unlock_recipe, recipe = thorium_fuel_cell_reprocessing}
 }
 data_technology[tech_thorium_power].unit.ingredients =
 {
@@ -778,18 +781,40 @@ data_technology[tech_thorium_power].unit.ingredients =
     {production_science_pack, 1}
 }
 
+data_technology[rtg].effects =
+{
+    {type = unlock_recipe, recipe = sodium_cobaltate_III_bob},
+    {type = unlock_recipe, recipe = americium_oxide_IV_241},
+    {type = unlock_recipe, recipe = rtg}
+}
+
 data_technology[tech_deuterium_power].localised_name = {"technology-name.deuterium-power"}
 data_technology[tech_deuterium_power].localised_description = {"technology-description.deuterium-power"}
 data_technology[tech_deuterium_power].prerequisites = {centrifuge_3, tech_thorium_power, heat_exchanger_3, steam_turbine_3, "angels-water-chemistry-2"}
 data_technology[tech_deuterium_power].effects =
 {
-    {type = unlock_recipe, recipe = deuterium_reactor},
+    {type = unlock_recipe, recipe = electrorefining_uranium_reprocessing},
+    {type = unlock_recipe, recipe = pyrochemical_MOX_reprocessing},
     {type = unlock_recipe, recipe = advanced_thorium_fuel_cell_reprocessing},
+    {type = unlock_recipe, recipe = uranium_oxide_IV_233},
+    {type = unlock_recipe, recipe = uranium_thorium_fuel_cell},
+    {type = unlock_recipe, recipe = uranium_thorium_reprocessing},
+    {type = unlock_recipe, recipe = advanced_uranium_thorium_reprocessing},
+    {type = unlock_recipe, recipe = deuterium_reactor},
     {type = unlock_recipe, recipe = deuterium_fuel_cell},
     {type = unlock_recipe, recipe = deuterium_fuel_cell_reprocessing}
 }
 
 -- COMBAT
+data_technology[nitroglycerin_bob .. _processing].prerequisites = {tech_explosives_2, tech_nitrogen_processing_2}
+
+data_technology[cordite .. _processing].prerequisites = {nitroglycerin_bob .. _processing, tech_advanced_chemistry_3}
+table.insert(data_technology[cordite .. _processing].unit.ingredients, {chemical_science_pack, 1})
+
+table.insert(data_technology[bullet .. "s"].unit.ingredients, {chemical_science_pack, 1})
+
+table.insert(data_technology["bob-" .. shotgun_shell .. "s"].unit.ingredients, {chemical_science_pack, 1})
+
 data_technology[tech_military_3].prerequisites = {chemical_science_pack, military_science_pack, tech_gunmetal_smelting_1, "flammables", tech_glass_smelting_1, tech_brass_processing, tech_aluminium_smelting_1}
 
 data_technology[tech_uranium_ammo].prerequisites = {tank_1, tech_military_4, tech_uranium_smelting_1}
@@ -1573,8 +1598,8 @@ data_technology[tech_silicon_smelting_2].effects =
     {type = unlock_recipe, recipe = silicon_oxide_IV_from_silicon_chloride_IV_liquid},
     {type = unlock_recipe, recipe = silicon_chloride_IV_liquid},
     {type = unlock_recipe, recipe = orthosilicic_acid},
-    {type = unlock_recipe, recipe = silica_gel},
-    {type = unlock_recipe, recipe = silica_gel_from_moist_silica_gel}
+    {type = unlock_recipe, recipe = moist_silica_gel},
+    {type = unlock_recipe, recipe = silica_gel}
 }
 
 data_technology[tech_silicon_smelting_3].prerequisites = {tech_ore_processing_3, tech_silicon_smelting_2, tech_bio_fermentation, tech_aluminium_smelting_2}
@@ -2094,8 +2119,6 @@ data_technology[tech_ore_processing_2].effects =
     {type = unlock_recipe, recipe = pellet_press_1}
 }
 
-data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
-
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_molybdenum_processing)
 table.insert(data_technology[tech_ore_processing_5].prerequisites, tech_stone_smelting_5)
 
@@ -2178,7 +2201,7 @@ data_technology[tech_coolant_1].effects =
 {
     {type = unlock_recipe, recipe = cooling_tower_2},
     {type = unlock_recipe, recipe = coolant},
-    {type = unlock_recipe, recipe = coolant_used_filtration_1},
+    {type = unlock_recipe, recipe = coolant_hot_filtration_1},
     {type = unlock_recipe, recipe = coolant_cool_100},
     {type = unlock_recipe, recipe = coolant_cool_200},
     {type = unlock_recipe, recipe = coolant_cool_300}
@@ -2188,7 +2211,7 @@ table.insert(data_technology[tech_coolant_2].prerequisites, tech_tungsten_proces
 data_technology[tech_coolant_2].effects =
 {
     {type = unlock_recipe, recipe = cooling_tower_3},
-    {type = unlock_recipe, recipe = coolant_used_filtration_2}
+    {type = unlock_recipe, recipe = coolant_hot_filtration_2}
 }
 
 -- ANGELS PETROCHEM REFINING
@@ -2441,6 +2464,7 @@ data_technology[tech_advanced_chemistry_5].effects =
     {type = unlock_recipe, recipe = benzene_angels},
     {type = unlock_recipe, recipe = nitrogen_oxide_I_gas},
     {type = unlock_recipe, recipe = phenol},
+    {type = unlock_recipe, recipe = bisphenol_a},
     {type = unlock_recipe, recipe = acetone_angels},
     {type = unlock_recipe, recipe = calcium_sulfate_angels},
     {type = unlock_recipe, recipe = calcium_oxide_from_calcium_hydroxide},
@@ -2489,6 +2513,9 @@ data_technology[tech_lithium_processing].effects =
 }
 
 data_technology[plutonium_fuel_angels].prerequisites = {tech_deuterium_power, rocket_fuel}
+
+data_technology[lubricant].icon = nil
+data_technology[lubricant].icons = TIMSABA.functions.create_fluid_tech_icon({{067, 167, 038}, {028, 117, 010}, {018, 097, 005}})
 
 data_technology[tech_plastic_1].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})
 data_technology[tech_plastic_2].icons = TIMSABA.functions.create_fluid_tech_icon({{255, 255, 255}, {230, 230, 230}, {200, 200, 200}})

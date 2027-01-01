@@ -1,4 +1,4 @@
-local graphics_molybdenite = "__TIMSABA__/graphics/icons/angels/resource/molybdenite-ore/"
+local graphics_molybdenite = "__TIMSABA-graphics__/graphics/icons/angels/resource/molybdenite-ore/"
 
 molybdenite_ore = "molybdenite-ore"
 molybdenite_crushed = "molybdenite-crushed"

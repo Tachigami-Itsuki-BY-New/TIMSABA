@@ -1,4 +1,4 @@
-local graphics_antimonite = "__TIMSABA__/graphics/icons/space-age/aquilo/antimonite/"
+local graphics_antimonite = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/antimonite/"
 
 antimonite_ore = "antimonite-ore"
 antimonite_crushed = "antimonite-crushed"

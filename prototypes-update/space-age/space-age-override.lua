@@ -320,7 +320,7 @@ if mods[asteroid_collector_mods] then
         {type = item, name = niobium_tungsten_molybdenum_plate, amount = 16},
         {type = item, name = niobium_titanium_plate, amount = 8},
         {type = item, name = niobium_iron_plate, amount = 8},
-        {type = fluid, name = fluoroketone_cold, amount = 60}
+        {type = fluid, name = fluoroketone, amount = 60}
     }
     data_recipe[asteroid_collector_2].results =
     {

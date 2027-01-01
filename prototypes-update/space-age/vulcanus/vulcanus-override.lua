@@ -251,7 +251,7 @@ data_recipe[foundation].ingredients =
     {type = item, name = niobium_tungsten_molybdenum_plate, amount = 4},
     {type = item, name = molybdenum_rhenium_plate, amount = 4},
     {type = item, name = carbon_fiber, amount = 4},
-    {type = fluid, name = fluoroketone_cold, amount = 30}
+    {type = fluid, name = fluoroketone, amount = 30}
 }
 data_tile[foundation].subgroup = is_vulcanus_tungsten
 data_tile[foundation].order = e
@@ -264,8 +264,8 @@ data_recipe[vulcanus_transport_belt].localised_name = {"entity-name.vulcanus-tra
 data_recipe[vulcanus_transport_belt].subgroup = is_vulcanus_logistic
 data_recipe[vulcanus_transport_belt].ingredients =
 {
-    {type = item, name = molybdenum_gear_wheel, amount = 4},
-    {type = item, name = rhenium_bearing, amount = 2},
+    {type = item, name = molybdenum_gear_wheel, amount = 2},
+    {type = item, name = rhenium_bearing, amount = 1},
     {type = item, name = T5_transport_belt, amount = 2},
     {type = item, name = molybdenum_rhenium_plate, amount = 4}
 }
@@ -413,7 +413,7 @@ data_technology[planet_discovery_vulcanus].unit.ingredients =
     {space_science_pack, 1}
 }
 
-data_technology[tungsten_carbide].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png"
+data_technology[tungsten_carbide].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/" .. tungsten_carbide_bob .. ".png"
 data_technology[tungsten_carbide].icon_size = 64
 data_technology[tungsten_carbide].prerequisites = {tech_wolframite_processing_1}
 data_technology[tungsten_carbide].effects =

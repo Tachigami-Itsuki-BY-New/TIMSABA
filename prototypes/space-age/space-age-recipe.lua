@@ -286,11 +286,11 @@ TIMSABA.functions.create_recipes
         main_product = oxygen_fluoride_gas
     },
     {
-        localised_name = {"fluid-name." .. fluoroketone_hot},
+        localised_name = {"fluid-name." .. fluoroketone},
         name = fluoroketone_liquid,
-        categories = {cryogenics},
+        categories = {chemistry},
         subgroup = is_aquilo_fluorine,
-        icons = THREE_I(hexafluoropropylene_gas, oxygen_fluoride_gas, C6F12O_png),
+        icons = TWO_D_I(hexafluoropropylene_gas, oxygen_fluoride_gas, fluoroketone, fluorine),
         order = h_a,
         -- 2C₃F₆(g) + OF₂(g) --> C₆F₁₂O(l) + F₂(g)
         ingredients =
@@ -300,10 +300,10 @@ TIMSABA.functions.create_recipes
         },
         results =
         {
-            {type = fluid, name = fluoroketone_hot, amount = 60},
+            {type = fluid, name = fluoroketone, amount = 60},
             {type = fluid, name = fluorine, amount = 30} -- 60
         },
-        main_product = fluoroketone_hot
+        main_product = fluoroketone
     },
     {
         localised_name = {"fluid-name." .. thruster_fuel},

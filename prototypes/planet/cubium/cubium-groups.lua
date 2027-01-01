@@ -5,7 +5,7 @@ if mods[cubium_mods] then
             type = "item-group",
             name = "cubium",
             order = z,
-            icon = "__TIMSABA__/graphics/icons/cubium/cubium-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/cubium/cubium-planet.png",
             icon_size = 128,
         },
         {

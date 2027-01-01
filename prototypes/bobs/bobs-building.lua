@@ -547,13 +547,12 @@ if settings.startup[setting_bobmods_mining_pumpjacks].value then
 end
 
 -- REACTOR
-local is_reactor = "angels-power-nuclear-reactor-b"
 data:extend
 ({
     {
         type = item,
         name = tritium_reactor,
-        subgroup = is_reactor,
+        subgroup = is_energy_reactor,
         icon = "__base__/graphics/icons/nuclear-reactor.png",
         order = d,
         place_result = tritium_reactor,
@@ -564,7 +563,7 @@ data:extend
         type = recipe,
         name = tritium_reactor,
         categories = {crafting},
-        subgroup = is_reactor,
+        subgroup = is_energy_reactor,
         icon = "__base__/graphics/icons/nuclear-reactor.png",
         order = d,
         enabled = false,
@@ -575,11 +574,11 @@ data:extend
         energy_required = 64,
         ingredients =
         {
-            {type = item, name = advanced_processing_unit, amount = 512},
+            {type = item, name = advanced_processing_unit, amount = 256},
             {type = item, name = heat_pipe_4, amount = 32},
-            {type = item, name = lead_plate_bob, amount = 256},
             {type = item, name = uranium_238_plate, amount = 256},
             {type = item, name = molybdenum_rhenium_plate, amount = 256},
+            {type = item, name = stainless_steel_plate, amount = 256},
             {type = item, name = carbon_concrete_brick, amount = 512},
             {type = item, name = deuterium_reactor, amount = 1}
         },
@@ -592,7 +591,7 @@ data:extend
         {
             localised_description = {"entity-description.tritium-reactor"},
             name = tritium_reactor,
-            subgroup = is_reactor,
+            subgroup = is_energy_reactor,
             icon = "__base__/graphics/icons/nuclear-reactor.png",
             icon_size = 64,
             order = d,
@@ -613,6 +612,8 @@ data:extend
 })
 data_reactor[deuterium_reactor].next_upgrade = tritium_reactor
 data_reactor[tritium_reactor].next_upgrade = nil
+
+require("prototypes.bobs.bobs-building-reactor")
 
 -- STEAM TURBINE
 if settings.startup[setting_bobmods_power_steam].value then

@@ -348,9 +348,9 @@ local function bio_generator_recipe(name, circuit, pipe, plate, brick, tree)
     data_recipe[name].ingredients =
     {
         {type = item, name = circuit, amount = 4},
-        {type = item, name = pipe, amount = 8},
+        {type = item, name = pipe, amount = 4},
         {type = item, name = plate, amount = 4},
-        {type = item, name = brick, amount = 4},
+        {type = item, name = brick, amount = 8},
         {type = item, name = tree, amount = 1}
     }
 end
@@ -392,7 +392,7 @@ data_recipe[basic_farm_1].energy_required = 4
 data_recipe[basic_farm_1].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = steel_pipe, amount = 8},
+    {type = item, name = steel_pipe, amount = 16},
     {type = item, name = steel_plate, amount = 16},
     {type = item, name = clay_brick, amount = 32}
 }
@@ -415,7 +415,7 @@ data_recipe[temperate_farm_1].energy_required = 4
 data_recipe[temperate_farm_1].ingredients =
 {
     {type = item, name = advanced_circuit, amount = 4},
-    {type = item, name = brass_pipe, amount = 8},
+    {type = item, name = brass_pipe, amount = 16},
     {type = item, name = aluminium_plate_bob, amount = 16},
     {type = item, name = concrete_brick, amount = 32},
     {type = item, name = temperate_upgrade, amount = 1},
@@ -440,7 +440,7 @@ data_recipe[swamp_farm_1].energy_required = 4
 data_recipe[swamp_farm_1].ingredients =
 {
     {type = item, name = advanced_circuit, amount = 4},
-    {type = item, name = brass_pipe, amount = 8},
+    {type = item, name = brass_pipe, amount = 16},
     {type = item, name = aluminium_plate_bob, amount = 16},
     {type = item, name = concrete_brick, amount = 32},
     {type = item, name = swamp_upgrade, amount = 1},
@@ -465,7 +465,7 @@ data_recipe[desert_farm_1].energy_required = 4
 data_recipe[desert_farm_1].ingredients =
 {
     {type = item, name = advanced_circuit, amount = 4},
-    {type = item, name = brass_pipe, amount = 8},
+    {type = item, name = brass_pipe, amount = 16},
     {type = item, name = aluminium_plate_bob, amount = 16},
     {type = item, name = concrete_brick, amount = 32},
     {type = item, name = desert_upgrade, amount = 1},
@@ -490,7 +490,7 @@ data_recipe[seed_extractor_1].energy_required = 4
 data_recipe[seed_extractor_1].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = steel_gear_wheel, amount = 8},
+    {type = item, name = steel_gear_wheel, amount = 4},
     {type = item, name = steel_plate, amount = 4},
     {type = item, name = clay_brick, amount = 4}
 }
@@ -516,7 +516,7 @@ data_recipe[composter_1].energy_required = 4
 data_recipe[composter_1].ingredients =
 {
     {type = item, name = basic_circuit_board, amount = 4},
-    {type = item, name = iron_gear_wheel, amount = 8},
+    {type = item, name = iron_gear_wheel, amount = 4},
     {type = item, name = iron_plate, amount = 4},
     {type = item, name = stone_brick, amount = 8},
     {type = item, name = wooden_chest, amount = 1}
@@ -563,7 +563,7 @@ data_recipe[bio_press_1].energy_required = 4
 data_recipe[bio_press_1].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = steel_gear_wheel, amount = 8},
+    {type = item, name = steel_gear_wheel, amount = 4},
     {type = item, name = steel_pipe, amount = 4},
     {type = item, name = steel_plate, amount = 8},
     {type = item, name = clay_brick, amount = 8}
@@ -587,7 +587,7 @@ data_recipe[nutrient_extractor_1].energy_required = 4
 data_recipe[nutrient_extractor_1].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = steel_gear_wheel, amount = 8},
+    {type = item, name = steel_gear_wheel, amount = 4},
     {type = item, name = steel_pipe, amount = 8},
     {type = item, name = steel_plate, amount = 4},
     {type = item, name = clay_brick, amount = 8}
@@ -612,10 +612,10 @@ data_recipe[fish_refugium_1].energy_required = 4
 data_recipe[fish_refugium_1].ingredients =
 {
     {type = item, name = electronic_circuit, amount = 4},
-    {type = item, name = bronze_pipe, amount = 64},
+    {type = item, name = bronze_pipe, amount = 32},
     {type = item, name = glass_bob, amount = 32},
     {type = item, name = clay_brick, amount = 16},
-    {type = item, name = bronze_plate_bob, amount = 4}
+    {type = item, name = bronze_plate_bob, amount = 32}
 }
 data_assembling[fish_refugium_1].subgroup = is_fish_refugium
 data_assembling[fish_refugium_1].order = a
@@ -638,14 +638,14 @@ data_recipe[butchery_1].ingredients =
     {type = item, name = steel_gear_wheel, amount = 4},
     {type = item, name = electronic_circuit, amount = 1},
     {type = item, name = clay_brick, amount = 8},
-    {type = item, name = bronze_plate_bob, amount = 8}
+    {type = item, name = bronze_plate_bob, amount = 4}
 }
 data_furnace[butchery_1].subgroup = is_butchery
 data_furnace[butchery_1].order = a
 data_furnace[butchery_1].crafting_speed = 1
 data_furnace[butchery_1].module_slots = 1
 data_furnace[butchery_1].energy_usage = (120 - drain) .. kW
-data_furnace[butchery_1].energy_source.emissions_per_minute.pollution = -1
+data_furnace[butchery_1].energy_source.emissions_per_minute.pollution = 0
 data_furnace[butchery_1].energy_source.drain = drain .. kW
 data_furnace[butchery_1].heating_energy = data_assembling[assembling_machine_1].heating_energy
 
@@ -668,7 +668,7 @@ data_furnace[hatchery_1].order = a
 data_furnace[hatchery_1].crafting_speed = 1
 data_furnace[hatchery_1].module_slots = 1
 data_furnace[hatchery_1].energy_usage = (120 - drain) .. kW
-data_furnace[hatchery_1].energy_source.emissions_per_minute.pollution = -1
+data_furnace[hatchery_1].energy_source.emissions_per_minute.pollution = 0
 data_furnace[hatchery_1].energy_source.drain = drain .. kW
 data_furnace[hatchery_1].heating_energy = data_assembling[assembling_machine_1].heating_energy
 
@@ -683,9 +683,9 @@ data_recipe[puffer_refugium_1].ingredients =
 {
     {type = item, name = advanced_circuit, amount = 4},
     {type = item, name = brass_pipe, amount = 32},
-    {type = item, name = aluminium_plate_bob, amount = 16},
+    {type = item, name = aluminium_plate_bob, amount = 32},
     {type = item, name = glass_bob, amount = 16},
-    {type = item, name = concrete_brick, amount = 16}
+    {type = item, name = concrete_brick, amount = 32}
 }
 data_assembling[puffer_refugium_1].subgroup = is_puffer_refugium
 data_assembling[puffer_refugium_1].order = a

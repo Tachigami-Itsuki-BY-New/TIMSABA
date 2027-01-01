@@ -1,6 +1,6 @@
 -- ANGELS RESOURCE REFINING
 -- POWELLITE
-local graphics_powellite_tech = "__TIMSABA__/graphics/icons/angels/resource/powellite-ore/technology/powellite-processing.png"
+local graphics_powellite_tech = "__TIMSABA-graphics__/graphics/icons/angels/resource/powellite-ore/technology/powellite-processing.png"
 tech_powellite_processing_1 = "powellite-processing-1"
 tech_powellite_processing_2 = "powellite-processing-2"
 tech_powellite_processing_3 = "powellite-processing-3"
@@ -116,7 +116,7 @@ data:extend
 })
 
 -- MOLYBDENITE
-local graphics_molybdenite_tech = "__TIMSABA__/graphics/icons/angels/resource/molybdenite-ore/technology/molybdenite-processing.png"
+local graphics_molybdenite_tech = "__TIMSABA-graphics__/graphics/icons/angels/resource/molybdenite-ore/technology/molybdenite-processing.png"
 tech_molybdenite_processing_1 = "molybdenite-processing-1"
 tech_molybdenite_processing_2 = "molybdenite-processing-2"
 tech_molybdenite_processing_3 = "molybdenite-processing-3"
@@ -233,7 +233,7 @@ data:extend
 
 -- ANGELS METALLURGY SMELTING and CASTING
 -- MAGNESIUM
-local graphics_magnesium_smelting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/magnesium/technology/smelting-magnesium-tech.png"
+local graphics_magnesium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/magnesium/technology/smelting-magnesium-tech.png"
 tech_magnesium_smelting_1 = "magnesium-smelting-1"
 tech_magnesium_smelting_2 = "magnesium-smelting-2"
 tech_magnesium_smelting_3 = "magnesium-smelting-3"
@@ -339,8 +339,8 @@ copy_tech_cobalt_casting_3.prerequisites = {tech_strand_casting_4, tech_cobalt_s
 data:extend({copy_tech_cobalt_casting_3})
 
 -- URANIUM
-local graphics_uranium_smelting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/technology/smelting-uranium-tech.png"
-local graphics_uranium_casting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/uranium/technology/casting-uranium-238-tech.png"
+local graphics_uranium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/uranium/technology/smelting-uranium-tech.png"
+local graphics_uranium_casting_tech = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/uranium/technology/casting-uranium-238-tech.png"
 tech_uranium_smelting_1 = "uranium-smelting-1"
 tech_uranium_smelting_2 = "uranium-smelting-2"
 tech_uranium_casting_2 = "uranium-casting-2"
@@ -362,6 +362,8 @@ data:extend
             {type = unlock_recipe, recipe = uranium_fluoride_IV},
             {type = unlock_recipe, recipe = uranium_fluoride_VI_gas},
             {type = unlock_recipe, recipe = uranium_processing},
+            {type = unlock_recipe, recipe = uranium_fluoride_IV_238},
+            {type = unlock_recipe, recipe = uranium_238},
             {type = unlock_recipe, recipe = uranium_238_molten},
             {type = unlock_recipe, recipe = uranium_238_plate}
         },
@@ -381,7 +383,7 @@ data:extend
             {type = unlock_recipe, recipe = uranyl_sulfate_solution},
             {type = unlock_recipe, recipe = ammonium_diuranate},
             {type = unlock_recipe, recipe = uranium_oxide_VI},
-            {type = unlock_recipe, recipe = uranium_fluoride_VI_gas_2},
+            {type = unlock_recipe, recipe = uranium_fluoride_IV_2},
             {type = unlock_recipe, recipe = calcium_sulfate_from_ammonium_sulfate_solution}
         },
         unit =
@@ -432,7 +434,7 @@ data:extend
         effects =
         {
             {type = unlock_recipe, recipe = uranium_pellet},
-            {type = unlock_recipe, recipe = uranium_fluoride_VI_gas_3}
+            {type = unlock_recipe, recipe = uranium_fluoride_IV_3}
         },
         unit =
         {
@@ -472,7 +474,7 @@ data:extend
 })
 
 -- THORIUM
-local graphics_thorium_smelting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/thorium/technology/smelting-thorium-tech.png"
+local graphics_thorium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/thorium/technology/smelting-thorium-tech.png"
 tech_thorium_smelting_1 = "thorium-smelting-1"
 tech_thorium_smelting_2 = "thorium-smelting-2"
 tech_thorium_smelting_3 = "thorium-smelting-3"
@@ -490,8 +492,7 @@ data:extend
         {
             {type = unlock_recipe, recipe = calcium_chloride_solution_from_calcium_oxide},
             {type = unlock_recipe, recipe = calcium},
-            {type = unlock_recipe, recipe = thorium_oxide_IV},
-            {type = unlock_recipe, recipe = thorium_232_bob}
+            {type = unlock_recipe, recipe = thorium_oxide_IV_232}
         },
         research_trigger = {type = craft_item, item = thorium_ore_bob}
     },
@@ -508,7 +509,7 @@ data:extend
             {type = unlock_recipe, recipe = thorium_processed},
             {type = unlock_recipe, recipe = thorium_nitrate_IV_solution},
             {type = unlock_recipe, recipe = thorium_hydroxide_IV},
-            {type = unlock_recipe, recipe = thorium_oxide_IV_2},
+            {type = unlock_recipe, recipe = thorium_oxide_IV_232_2},
             {type = unlock_recipe, recipe = ammonium_nitrate_2},
             {type = unlock_recipe, recipe = gaseous_nitric_acid}
         },
@@ -538,7 +539,7 @@ data:extend
         {
             {type = unlock_recipe, recipe = thorium_pellet},
             {type = unlock_recipe, recipe = thorium_fluoride_IV},
-            {type = unlock_recipe, recipe = thorium_oxide_IV_3}
+            {type = unlock_recipe, recipe = thorium_oxide_IV_232_3}
         },
         unit =
         {
@@ -558,7 +559,7 @@ data:extend
 })
 
 -- MOLYBDENUM
-local graphics_molybdenum_smelting_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum/technology/smelting-molybdenum-technology.png"
+local graphics_molybdenum_smelting_tech = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum/technology/smelting-molybdenum-technology.png"
 tech_molybdenum_smelting_1 = "timsaba-molybdenum-smelting-1"
 tech_molybdenum_smelting_2 = "timsaba-molybdenum-smelting-2"
 tech_molybdenum_smelting_3 = "timsaba-molybdenum-smelting-3"
@@ -658,8 +659,8 @@ data:extend
     {
         type = technology,
         name = tech_molybdenum_processing,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum/" .. molybdenum_plate .. ".png",
-        --icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum/technology/" .. tech_molybdenum_processing .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum/" .. molybdenum_plate .. ".png",
+        --icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum/technology/" .. tech_molybdenum_processing .. ".png",
         icon_size = 64,
         --icon_size = 256,
         prerequisites = {tech_molybdenum_smelting_1},
@@ -669,7 +670,7 @@ data:extend
 })
 
 -- RHENIUM
-local graphics_rhenium_tech = "__TIMSABA__/graphics/icons/angels/metallurgy/rhenium/technology/smelting-rhenium-technology.png"
+local graphics_rhenium_tech = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/rhenium/technology/smelting-rhenium-technology.png"
 tech_rhenium_smelting_1 = "rhenium-smelting-1"
 tech_rhenium_smelting_2 = "rhenium-smelting-2"
 tech_rhenium_smelting_3 = "rhenium-smelting-3"
@@ -772,8 +773,8 @@ data:extend
     {
         type = technology,
         name = tech_rhenium_processing,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/rhenium/" .. rhenium_plate .. ".png",
-        --icon = "__TIMSABA__/graphics/icons/angels/metallurgy/rhenium/technology/rhenium-processing.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/rhenium/" .. rhenium_plate .. ".png",
+        --icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/rhenium/technology/rhenium-processing.png",
         icon_size = 64,
         --icon_size = 256,
         prerequisites = {tech_rhenium_smelting_1},
@@ -793,8 +794,8 @@ data:extend
     {
         type = technology,
         name = tech_molybdenum_rhenium_processing,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_plate .. ".png",
-        --icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/technology/molybdenum-rhenium-processing.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/" .. molybdenum_rhenium_plate .. ".png",
+        --icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/technology/molybdenum-rhenium-processing.png",
         icon_size = 64,
         --icon_size = 256,
         prerequisites = {tech_molybdenum_smelting_1, tech_rhenium_smelting_1, tech_powder_metallurgy_5},

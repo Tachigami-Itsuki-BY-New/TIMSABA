@@ -1,7 +1,7 @@
 if mods[castra_mods] then
     planet_discovery_castra = "planet-discovery-castra"
 
-    local graphics_millerite_tech = "__TIMSABA__/graphics/icons/castra/technology/millerite-processing.png"
+    local graphics_millerite_tech = "__TIMSABA-graphics__/graphics/icons/castra/technology/millerite-processing.png"
     tech_millerite_processing_1 = "millerite-processing-1"
     tech_millerite_processing_2 = "millerite-processing-2"
     tech_millerite_processing_3 = "millerite-processing-3"

@@ -1,6 +1,6 @@
-local graphics_molybdenum = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum/"
-local graphics_rhenium = "__TIMSABA__/graphics/icons/angels/metallurgy/rhenium/"
-local graphics_molybdenum_rhenium = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/"
+local graphics_molybdenum = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum/"
+local graphics_rhenium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/rhenium/"
+local graphics_molybdenum_rhenium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/"
 
 -- GROUPS
 local is_molybdenum_rhenium = "is-molybdenum-rhenium"
@@ -265,7 +265,7 @@ TIMSABA.functions.create_recipes
         name = molybdenum_rhenium_pipe,
         categories = {crafting},
         subgroup = is_pipe,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/molybdenum-rhenium-pipe.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/molybdenum-rhenium-pipe.png",
         order = m,
         allow_productivity = true,
         allow_quality = true,
@@ -278,7 +278,7 @@ TIMSABA.functions.create_recipes
         name = molybdenum_rhenium_pipe_to_ground,
         categories = {crafting},
         subgroup = is_pipe_to_ground,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum-rhenium/molybdenum-rhenium-pipe-to-ground.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum-rhenium/molybdenum-rhenium-pipe-to-ground.png",
         order = m,
         allow_productivity = true,
         allow_quality = true,

@@ -1,6 +1,6 @@
 if mods[lignumis_mods] then
     if mods[muluna_mods] then
-        local lumber_mill_png = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png"
+        local lumber_mill_png = "__TIMSABA-graphics__/graphics/icons/muluna/lumber-mill.png"
 
         local lignumis_png = "__lignumis-assets__/graphics/icons/lignumis.png"
         data_item[lumber_mill_lignumis].icon = nil
@@ -67,7 +67,7 @@ if mods[lignumis_mods] then
             layers =
             {
                 {
-                    filename = "__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-shadow.png",
+                    filename = "__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-shadow.png",
                     priority = high,
                     width = 660,
                     height = 700,
@@ -78,7 +78,7 @@ if mods[lignumis_mods] then
                     draw_as_shadow = false
                 },
                 {
-                    filenames = {"__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-animation-1.png", "__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-animation-2.png"},
+                    filenames = {"__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-animation-1.png", "__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-animation-2.png"},
                     priority = high,
                     width = 525,
                     height = 557,
@@ -89,7 +89,7 @@ if mods[lignumis_mods] then
                     scale = 0.3125
                 },
                 {
-                    filenames = {"__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-emission-1.png", "__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-emission-2.png"},
+                    filenames = {"__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-emission-1.png", "__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-emission-2.png"},
                     priority = high,
                     width = 525,
                     height = 557,

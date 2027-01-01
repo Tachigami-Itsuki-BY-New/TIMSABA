@@ -1,4 +1,4 @@
-local graphics_molybdenum = "__TIMSABA__/graphics/icons/angels/metallurgy/molybdenum/"
+local graphics_molybdenum = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/molybdenum/"
 
 -- GROUPS
 is_molybdenum = "is-molybdenum"

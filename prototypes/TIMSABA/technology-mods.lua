@@ -5,7 +5,7 @@ local function create_tech(name, count)
             localised_description = {"technology-description.angels-advanced-ore-refining"},
             type = technology,
             name = name,
-            icon = "__TIMSABA__/graphics/icons/technology/synthesis/" .. name .. ".png",
+            icon = "__TIMSABA-graphics__/graphics/icons/technology/synthesis/" .. name .. ".png",
             icon_size = 256,
             prerequisites = {},
             effects = {},

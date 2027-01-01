@@ -1,11 +1,11 @@
 -- BASE
-data_fluid[water].icon = "__TIMSABA__/graphics/icons/base/water.png"
+data_fluid[water].icon = "__TIMSABA-graphics__/graphics/icons/base/water.png"
 data_fluid[water].base_color = {r = 076 / 255, g = 177 / 255, b = 205 / 255}
 data_fluid[water].flow_color = {r = 100 / 255, g = 192 / 255, b = 218 / 255}
 data_fluid[water].default_temperature = 15
 data_fluid[water].max_temperature = 100
 
-data_fluid[steam].icon = "__TIMSABA__/graphics/icons/base/steam.png"
+data_fluid[steam].icon = "__TIMSABA-graphics__/graphics/icons/base/steam.png"
 data_fluid[steam].base_color = TIMSABA.functions.fluid_color("StStSt")
 data_fluid[steam].flow_color = TIMSABA.functions.flow_color("StStSt")
 data_fluid[steam].default_temperature = 15
@@ -13,46 +13,46 @@ data_fluid[steam].max_temperature = 5000
 data_fluid[steam].heat_capacity = (200 / 0.9375) .. "J"
 
 data_fluid[crude_oil].icons = nil
-data_fluid[crude_oil].icon = "__TIMSABA__/graphics/icons/base/crude-oil.png"
+data_fluid[crude_oil].icon = "__TIMSABA-graphics__/graphics/icons/base/crude-oil.png"
 data_fluid[crude_oil].base_color = TIMSABA.functions.fluid_color("CCC")
 data_fluid[crude_oil].flow_color = TIMSABA.functions.flow_color("CCC")
 
 data_fluid[lubricant].icons = nil
-data_fluid[lubricant].icon = "__TIMSABA__/graphics/icons/base/lubricant.png"
+data_fluid[lubricant].icon = "__TIMSABA-graphics__/graphics/icons/base/lubricant.png"
 data_fluid[lubricant].base_color = {r = 038 / 255, g = 127 / 255, b = 018 / 255}
 data_fluid[lubricant].flow_color = {r = 050 / 255, g = 130 / 255, b = 032 / 255}
 
 -- SPACE AGE
-data_fluid[thruster_fuel].icon = "__TIMSABA__/graphics/icons/space-age/thruster-fuel.png"
+data_fluid[thruster_fuel].icon = "__TIMSABA-graphics__/graphics/icons/space-age/" .. thruster_fuel .. ".png"
 data_fluid[thruster_fuel].base_color = {r = 255 / 255, g = 159 / 255, b = 038 / 255}
 data_fluid[thruster_fuel].flow_color = {r = 255 / 255, g = 164 / 255, b = 049 / 255}
 
-data_fluid[thruster_oxidizer].icon = "__TIMSABA__/graphics/icons/space-age/thruster-oxidizer.png"
+data_fluid[thruster_oxidizer].icon = "__TIMSABA-graphics__/graphics/icons/space-age/" .. thruster_oxidizer .. ".png"
 data_fluid[thruster_oxidizer].base_color = {r = 038 / 255, g = 211 / 255, b = 253 / 255}
 data_fluid[thruster_oxidizer].flow_color = {r = 049 / 255, g = 213 / 255, b = 253 / 255}
 
-data_fluid[fluorine].icon = "__TIMSABA__/graphics/icons/space-age/aquilo/fluorine.png"
+data_fluid[fluorine].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. fluorine .. ".png"
 data_fluid[fluorine].base_color = TIMSABA.functions.fluid_color("FFF")
 data_fluid[fluorine].flow_color = TIMSABA.functions.flow_color("FFF")
 
-data_fluid[ammonia_solution].icon = "__TIMSABA__/graphics/icons/space-age/aquilo/ammoniacal-solution.png"
+data_fluid[ammonia_solution].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. ammonia_solution .. ".png"
 data_fluid[ammonia_solution].base_color = TIMSABA.functions.fluid_color("NH3Wp")
 data_fluid[ammonia_solution].flow_color = TIMSABA.functions.flow_color("NH3Wp")
 
-data_fluid[fluoroketone_cold].icon = "__TIMSABA__/graphics/icons/space-age/aquilo/fluoroketone-cold.png"
-data_fluid[fluoroketone_cold].base_color = TIMSABA.functions.fluid_color("C6F12O")
-data_fluid[fluoroketone_cold].flow_color = TIMSABA.functions.flow_color("C6F12O")
+data_fluid[fluoroketone].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. fluoroketone .. ".png"
+data_fluid[fluoroketone].base_color = TIMSABA.functions.fluid_color("C6F12O")
+data_fluid[fluoroketone].flow_color = TIMSABA.functions.flow_color("C6F12O")
 
-data_fluid[fluoroketone_hot].icon = "__TIMSABA__/graphics/icons/space-age/aquilo/fluoroketone-hot.png"
+data_fluid[fluoroketone_hot].icon = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/" .. fluoroketone_hot .. ".png"
 data_fluid[fluoroketone_hot].base_color = TIMSABA.functions.fluid_color("C6F12O")
 data_fluid[fluoroketone_hot].flow_color = TIMSABA.functions.flow_color("C6F12O")
 
-data_fluid[electrolyte].icon = "__TIMSABA__/graphics/icons/space-age/fulgora/electrolyte.png"
+data_fluid[electrolyte].icon = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/electrolyte.png"
 
-data_fluid[lava].icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/lava.png"
+data_fluid[lava].icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/lava.png"
 
 -- ANGELS RESOURCE REFINING
-local graphics_resource = "__TIMSABA__/graphics/icons/angels/resource/"
+local graphics_resource = "__TIMSABA-graphics__/graphics/icons/angels/resource/"
 
 local resource_fluids =
 {
@@ -87,60 +87,60 @@ end
 
 -- ANGELS METALLURGY SMELTING
 data_fluid[hexafluorosilicic_acid].icons = nil
-data_fluid[hexafluorosilicic_acid].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/hexafluorosilicic-acid-liquid.png"
+data_fluid[hexafluorosilicic_acid].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silicon/hexafluorosilicic-acid-liquid.png"
 data_fluid[hexafluorosilicic_acid].base_color = TIMSABA.functions.fluid_color("H2SiF6Wp")
 data_fluid[hexafluorosilicic_acid].flow_color = TIMSABA.functions.flow_color("H2SiF6Wp")
 
 data_fluid[trichlorosilane].icons = nil
-data_fluid[trichlorosilane].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/trichlorosilane-liquid.png"
+data_fluid[trichlorosilane].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silicon/trichlorosilane-liquid.png"
 data_fluid[trichlorosilane].base_color = TIMSABA.functions.fluid_color("HSiCl3")
 data_fluid[trichlorosilane].flow_color = TIMSABA.functions.flow_color("HSiCl3")
 
 data_fluid[silane_gas].icons = nil
-data_fluid[silane_gas].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/silane-gas.png"
+data_fluid[silane_gas].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silicon/silane-gas.png"
 data_fluid[silane_gas].base_color = TIMSABA.functions.fluid_color("SiH4")
 data_fluid[silane_gas].flow_color = TIMSABA.functions.flow_color("SiH4")
 
 data_fluid[chlorauric_acid].icons = nil
-data_fluid[chlorauric_acid].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/chlorauric-acid-liquid.png"
+data_fluid[chlorauric_acid].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/gold/chlorauric-acid-liquid.png"
 data_fluid[chlorauric_acid].base_color = TIMSABA.functions.fluid_color("HAuCl4Wp")
 data_fluid[chlorauric_acid].flow_color = TIMSABA.functions.flow_color("HAuCl4Wp")
 
 data_fluid[titanium_chloride_IV].icons = nil
-data_fluid[titanium_chloride_IV].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/titanium/titanium-chloride-IV-liquid.png"
+data_fluid[titanium_chloride_IV].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/titanium/titanium-chloride-IV-liquid.png"
 data_fluid[titanium_chloride_IV].base_color = TIMSABA.functions.fluid_color("TiCl4")
 data_fluid[titanium_chloride_IV].flow_color = TIMSABA.functions.flow_color("TiCl4")
 
 data_fluid[ammonium_tungstate_solution].icons = nil
-data_fluid[ammonium_tungstate_solution].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/ammonium-tungstate-solution.png"
+data_fluid[ammonium_tungstate_solution].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/ammonium-tungstate-solution.png"
 data_fluid[ammonium_tungstate_solution].base_color = TIMSABA.functions.fluid_color("N2H8WO4Wp")
 data_fluid[ammonium_tungstate_solution].flow_color = TIMSABA.functions.flow_color("N2H8WO4Wp")
 
 data_fluid[tungsten_fluoride_VI_gas].icons = nil
-data_fluid[tungsten_fluoride_VI_gas].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/tungsten-fluoride-VI-gas.png"
+data_fluid[tungsten_fluoride_VI_gas].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/tungsten-fluoride-VI-gas.png"
 data_fluid[tungsten_fluoride_VI_gas].base_color = TIMSABA.functions.fluid_color("WF6")
 data_fluid[tungsten_fluoride_VI_gas].flow_color = TIMSABA.functions.flow_color("WF6")
 
 data_fluid[hexachloroplatinic_acid].icons = nil
-data_fluid[hexachloroplatinic_acid].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/platinum/hexachloroplatinic-acid-liquid.png"
+data_fluid[hexachloroplatinic_acid].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/platinum/hexachloroplatinic-acid-liquid.png"
 data_fluid[hexachloroplatinic_acid].base_color = TIMSABA.functions.fluid_color("H2PtCl6Wp")
 data_fluid[hexachloroplatinic_acid].flow_color = TIMSABA.functions.flow_color("H2PtCl6Wp")
 
 -- BOB
 if mods[bobwarfare] then
     data_fluid[nitroglycerin_bob].icons = nil
-    data_fluid[nitroglycerin_bob].icon = "__TIMSABA__/graphics/icons/bobs/bob-nitroglycerin.png"
+    data_fluid[nitroglycerin_bob].icon = "__TIMSABA-graphics__/graphics/icons/bobs/bob-nitroglycerin.png"
     data_fluid[nitroglycerin_bob].base_color = TIMSABA.functions.fluid_color("C3H5N3O9")
     data_fluid[nitroglycerin_bob].flow_color = TIMSABA.functions.flow_color("C3H5N3O9")
 end
 
 data_fluid[liquid_fuel_bob].icons = nil
-data_fluid[liquid_fuel_bob].icon = "__TIMSABA__/graphics/icons/bobs/bob-liquid-fuel.png"
+data_fluid[liquid_fuel_bob].icon = "__TIMSABA-graphics__/graphics/icons/bobs/bob-liquid-fuel.png"
 data_fluid[liquid_fuel_bob].base_color = {r = 255 / 255, g = 220 / 255, b = 078 / 255}
 data_fluid[liquid_fuel_bob].flow_color = {r = 255 / 255, g = 222 / 255, b = 087 / 255}
 
 -- ANGELS WATER TREATMENT
-local graphics_water = "__TIMSABA__/graphics/icons/angels/water/"
+local graphics_water = "__TIMSABA-graphics__/graphics/icons/angels/water/"
 
 local water_fluids =
 {
@@ -151,7 +151,7 @@ local water_fluids =
     [water_purified_angels] = "WpWpWp",
     [water_mineralized_angels] = {base = {095, 089, 085}, flow = {103, 097, 094}},
     [coolant] = "C2H6O2",
-    [coolant_used] = "C2H6O2",
+    [coolant_hot] = "C2H6O2",
     [water_yellow_waste] = "WpSSWp",
     [water_red_waste] = "WpNOWp",
     [water_green_waste] = "WpClClWp",
@@ -164,7 +164,7 @@ local water_fluids =
     [water_saline_angels] = {base = {098, 143, 204}, flow = {106, 149, 207}}
 }
 for fluid_name, info in pairs(water_fluids) do
-    if fluid_name == coolant or fluid_name == coolant_used then
+    if fluid_name == coolant or fluid_name == coolant_hot then
         data_fluid[fluid_name].icon_size = nil
     else
         data_fluid[fluid_name].icons = nil
@@ -183,7 +183,7 @@ end
 
 -- ANGELS PETROCHEM REFINING
 -- BASICS
-local graphics_petrochem_basics = "__TIMSABA__/graphics/icons/angels/petrochem/basics/"
+local graphics_petrochem_basics = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/basics/"
 
 local basic_fluids =
 {
@@ -218,7 +218,7 @@ data_fluid[carbon_dioxide_angels].max_temperature = 5000
 data_fluid[carbon_dioxide_angels].heat_capacity = "200J"
 
 -- CHLORINE
-local graphics_petrochem_chlorine = "__TIMSABA__/graphics/icons/angels/petrochem/chlorine/"
+local graphics_petrochem_chlorine = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/chlorine/"
 
 local chlorine_fluids =
 {
@@ -244,7 +244,7 @@ for fluid_name, info in pairs(chlorine_fluids) do
 end
 
 -- NITROGEN
-local graphics_petrochem_nitrogen = "__TIMSABA__/graphics/icons/angels/petrochem/nitrogen/"
+local graphics_petrochem_nitrogen = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/nitrogen/"
 
 local nitrogen_fluids =
 {
@@ -277,7 +277,7 @@ for fluid_name, info in pairs(nitrogen_fluids) do
 end
 
 -- SULFUR
-local graphics_petrochem_sulfur = "__TIMSABA__/graphics/icons/angels/petrochem/sulfur/"
+local graphics_petrochem_sulfur = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/sulfur/"
 
 local sulfur_fluids =
 {
@@ -299,7 +299,7 @@ for fluid_name, info in pairs(sulfur_fluids) do
 end
 
 -- RAWS
-local graphics_petrochem_raws = "__TIMSABA__/graphics/icons/angels/petrochem/raws/"
+local graphics_petrochem_raws = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/raws/"
 
 local raw_fluids =
 {
@@ -325,7 +325,7 @@ for fluid_name, info in pairs(raw_fluids) do
 end
 
 -- CARBONS
-local graphics_petrochem_carbons = "__TIMSABA__/graphics/icons/angels/petrochem/carbons/"
+local graphics_petrochem_carbons = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/carbons/"
 
 local carbon_fluids =
 {
@@ -362,7 +362,7 @@ for fluid_name, info in pairs(carbon_fluids) do
 end
 
 -- SOLIDS
-local graphics_petrochem_solids = "__TIMSABA__/graphics/icons/angels/petrochem/solids/"
+local graphics_petrochem_solids = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/solids/"
 
 local solid_fluids =
 {
@@ -385,7 +385,7 @@ for fluid_name, info in pairs(solid_fluids) do
 end
 
 -- ANGELS BIOPROCESSING
-local graphics_bioprocessing = "__TIMSABA__/graphics/icons/angels/bioprocessing/"
+local graphics_bioprocessing = "__TIMSABA-graphics__/graphics/icons/angels/bioprocessing/"
 
 local bioprocessing_fluids =
 {
@@ -418,7 +418,7 @@ end
 
 -- MULUNA
 if mods[muluna_mods] then
-    local graphics_muluna = "__TIMSABA__/graphics/icons/muluna/"
+    local graphics_muluna = "__TIMSABA-graphics__/graphics/icons/muluna/"
 
     data_fluid[tar_mods].icon = graphics_muluna .. tar_mods .. ".png"
 
@@ -430,12 +430,12 @@ end
 
 -- PANGLIA
 if mods[panglia_mods] then
-    data_fluid[branbalite_slurry].icon = "__TIMSABA__/graphics/icons/panglia/panglia_branbalite_slurry.png"
+    data_fluid[branbalite_slurry].icon = "__TIMSABA-graphics__/graphics/icons/panglia/panglia_branbalite_slurry.png"
 end
 
 -- ARIG
 if mods[arig_mods] then
-    local graphics_arig = "__TIMSABA__/graphics/icons/arig/"
+    local graphics_arig = "__TIMSABA-graphics__/graphics/icons/arig/"
 
     data_fluid[sand_arig].icon = graphics_arig .. sand_arig .. ".png"
 
@@ -444,12 +444,12 @@ end
 
 -- HYARION
 if mods[hyarion_mods] then
-    data_fluid[polishing_compound_hyarion].icon = "__TIMSABA__/graphics/icons/hyarion/polishing-compound.png"
+    data_fluid[polishing_compound_hyarion].icon = "__TIMSABA-graphics__/graphics/icons/hyarion/polishing-compound.png"
 end
 
 -- TELLUS
 if mods[tellus_mods] then
-    local graphics_tellus = "__TIMSABA__/graphics/icons/tellus/"
+    local graphics_tellus = "__TIMSABA-graphics__/graphics/icons/tellus/"
 
     data_fluid[bacteriochlorophyll].icon = graphics_tellus .. bacteriochlorophyll .. ".png"
 
@@ -464,7 +464,7 @@ end
 
 -- TERRAPALUS
 if mods[terrapalus_mods] then
-    data_fluid[ultravium].icon = "__TIMSABA__/graphics/icons/terrapalus/ultravium.png"
+    data_fluid[ultravium].icon = "__TIMSABA-graphics__/graphics/icons/terrapalus/ultravium.png"
 end
 
 -- PARACELSIN
@@ -478,14 +478,14 @@ end
 
 -- SHCHIERBIN
 if mods[shchierbin_mods] then
-    data_fluid[vinylchloride_mods].icon = "__TIMSABA__/graphics/icons/shchierbin/vinylchloride.png"
+    data_fluid[vinylchloride_mods].icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vinylchloride.png"
     data_fluid[vinylchloride_mods].base_color = TIMSABA.functions.fluid_color("C2H3Cl")
     data_fluid[vinylchloride_mods].flow_color = TIMSABA.functions.flow_color("C2H3Cl")
 end
 
 -- MARAXSIS
 if mods[maraxsis_mods] then
-    local graphics_maraxsis = "__TIMSABA__/graphics/icons/maraxsis/"
+    local graphics_maraxsis = "__TIMSABA-graphics__/graphics/icons/maraxsis/"
 
     data_fluid[maraxsis_air].icon = graphics_maraxsis .. maraxsis_air .. ".png"
 
@@ -495,7 +495,7 @@ if mods[maraxsis_mods] then
 end
 
 -- VESTA
-local graphics_vesta = "__TIMSABA__/graphics/icons/vesta/"
+local graphics_vesta = "__TIMSABA-graphics__/graphics/icons/vesta/"
 if mods[vesta_mods] then
     local vesta_fluids =
     {
@@ -523,77 +523,77 @@ end
 
 -- SHATTERED
 if mods[shattered_mods] then
-    data_fluid[slurry_metallic_shattered].icon = "__TIMSABA__/graphics/icons/shattered/slurry_metallic.png"
+    data_fluid[slurry_metallic_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/slurry_metallic.png"
 
-    data_fluid[slurry_carbonic_shattered].icon = "__TIMSABA__/graphics/icons/shattered/slurry_carbonic.png"
+    data_fluid[slurry_carbonic_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/slurry_carbonic.png"
 
-    data_fluid[slurry_oxide_shattered].icon = "__TIMSABA__/graphics/icons/shattered/slurry_oxide.png"
+    data_fluid[slurry_oxide_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/slurry_oxide.png"
 
-    data_fluid[slurry_promethium_shattered].icon = "__TIMSABA__/graphics/icons/shattered/slurry_promethium.png"
+    data_fluid[slurry_promethium_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/slurry_promethium.png"
     data_fluid[slurry_promethium_shattered].base_color = TIMSABA.functions.fluid_color("PmPmPm")
     data_fluid[slurry_promethium_shattered].flow_color = TIMSABA.functions.flow_color("PmPmPm")
 
-    data_fluid[neon_mods].icon = "__TIMSABA__/graphics/icons/shattered/gas_neon.png"
+    data_fluid[neon_mods].icon = "__TIMSABA-graphics__/graphics/icons/shattered/gas_neon.png"
     data_fluid[neon_mods].base_color = TIMSABA.functions.fluid_color("NeNeNe")
     data_fluid[neon_mods].flow_color = TIMSABA.functions.flow_color("NeNeNe")
 
-    data_fluid[krypton_mods].icon = "__TIMSABA__/graphics/icons/shattered/gas_krypton.png"
+    data_fluid[krypton_mods].icon = "__TIMSABA-graphics__/graphics/icons/shattered/gas_krypton.png"
     data_fluid[krypton_mods].base_color = TIMSABA.functions.fluid_color("KrKrKr")
     data_fluid[krypton_mods].flow_color = TIMSABA.functions.flow_color("KrKrKr")
 
-    data_fluid[xenon_mods].icon = "__TIMSABA__/graphics/icons/shattered/gas_xenon.png"
+    data_fluid[xenon_mods].icon = "__TIMSABA-graphics__/graphics/icons/shattered/gas_xenon.png"
     data_fluid[xenon_mods].base_color = TIMSABA.functions.fluid_color("XeXeXe")
     data_fluid[xenon_mods].flow_color = TIMSABA.functions.flow_color("XeXeXe")
 
-    data_fluid[brine_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_brine.png"
+    data_fluid[brine_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_brine.png"
 
-    data_fluid[uranium_233_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_uranium_233.png"
+    data_fluid[uranium_233_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_uranium_233.png"
 
-    data_fluid[uranium_235_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_uranium_235.png"
+    data_fluid[uranium_235_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_uranium_235.png"
 
-    data_fluid[uranium_238_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_uranium_238.png"
+    data_fluid[uranium_238_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_uranium_238.png"
 
-    data_fluid[neptunium_236_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_neptunium_236.png"
+    data_fluid[neptunium_236_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_neptunium_236.png"
 
-    data_fluid[neptunium_237_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_neptunium_237.png"
+    data_fluid[neptunium_237_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_neptunium_237.png"
 
-    data_fluid[plutonium_238_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_plutonium_238.png"
+    data_fluid[plutonium_238_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_plutonium_238.png"
 
-    data_fluid[plutonium_239_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_plutonium_239.png"
+    data_fluid[plutonium_239_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_plutonium_239.png"
 
-    data_fluid[plutonium_241_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_plutonium_241.png"
+    data_fluid[plutonium_241_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_plutonium_241.png"
 
-    data_fluid[plutonium_242_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_plutonium_242.png"
+    data_fluid[plutonium_242_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_plutonium_242.png"
 
-    data_fluid[americium_241_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_americium_241.png"
+    data_fluid[americium_241_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_americium_241.png"
 
-    data_fluid[americium_242_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_americium_242.png"
+    data_fluid[americium_242_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_americium_242.png"
 
-    data_fluid[americium_243_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_americium_243.png"
+    data_fluid[americium_243_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_americium_243.png"
 
-    data_fluid[curium_245_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_curium_245.png"
+    data_fluid[curium_245_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_curium_245.png"
 
-    data_fluid[curium_246_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_curium_246.png"
+    data_fluid[curium_246_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_curium_246.png"
 
-    data_fluid[curium_247_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_curium_247.png"
+    data_fluid[curium_247_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_curium_247.png"
 
-    data_fluid[berkelium_247_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_berkelium_247.png"
+    data_fluid[berkelium_247_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_berkelium_247.png"
 
-    data_fluid[berkelium_248_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_berkelium_248.png"
+    data_fluid[berkelium_248_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_berkelium_248.png"
 
-    data_fluid[californium_249_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_californium_249.png"
+    data_fluid[californium_249_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_californium_249.png"
 
-    data_fluid[californium_250_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_californium_250.png"
+    data_fluid[californium_250_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_californium_250.png"
 
-    data_fluid[californium_251_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_californium_251.png"
+    data_fluid[californium_251_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_californium_251.png"
 
-    data_fluid[californium_252_shattered].icon = "__TIMSABA__/graphics/icons/shattered/fluid_californium_252.png"
+    data_fluid[californium_252_shattered].icon = "__TIMSABA-graphics__/graphics/icons/shattered/fluid_californium_252.png"
 
 end
 
 -- MURIA
 if mods[muria_mods] then
-    local graphics_muria = "__TIMSABA__/graphics/icons/muria/"
+    local graphics_muria = "__TIMSABA-graphics__/graphics/icons/muria/"
 
     data_fluid[muriatic_solution].icon = graphics_muria .. muriatic_solution .. ".png"
     data_fluid[muriatic_solution].base_color = {r = 081 / 255, g = 179 / 255, b = 055 / 255}
@@ -606,7 +606,7 @@ end
 
 -- PELAGOS
 if mods[pelagos_mods] then
-    local graphics_pelagos = "__TIMSABA__/graphics/icons/pelagos/"
+    local graphics_pelagos = "__TIMSABA-graphics__/graphics/icons/pelagos/"
 
     data_fluid[coconut_oil].icon = graphics_pelagos .. coconut_oil .. ".png"
 
@@ -617,7 +617,7 @@ end
 
 -- APIA and CARNOVA
 if mods[apia_carnova_mods] then
-    local graphics_apia_and_carnova = "__TIMSABA__/graphics/icons/apia-and-carnova/"
+    local graphics_apia_and_carnova = "__TIMSABA-graphics__/graphics/icons/apia-and-carnova/"
 
     data_fluid[royal_jelly].icon = graphics_apia_and_carnova .. royal_jelly .. ".png"
 
@@ -630,7 +630,7 @@ end
 
 -- LIGNUMIS
 if mods[lignumis_mods] then
-    data_fluid[wood_pulp].icon = "__TIMSABA__/graphics/icons/lignumis/wood-pulp.png"
+    data_fluid[wood_pulp].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/wood-pulp.png"
 end
 
 -- AEGIS BELLICOS

@@ -5,7 +5,7 @@ data:extend
     {
         type = technology,
         name = tech_gleba_biology,
-        icon = "__TIMSABA__/graphics/icons/space-age/gleba/gleba-biology.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/gleba/gleba-biology.png",
         icon_size = 256,
         prerequisites = {agricultural_science_pack},
         effects = {},

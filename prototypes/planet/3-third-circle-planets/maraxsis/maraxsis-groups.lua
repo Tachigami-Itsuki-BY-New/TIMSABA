@@ -6,7 +6,7 @@ if mods[maraxsis_mods] then
             type = item_group,
             name = ig_maraxsis,
             order = data_planet[planet_maraxsis].order,
-            icon = "__TIMSABA__/graphics/icons/maraxsis/maraxsis-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/maraxsis/maraxsis-planet.png",
             icon_size = 128,
         }
     })

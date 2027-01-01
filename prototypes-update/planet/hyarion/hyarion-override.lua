@@ -865,7 +865,7 @@ if mods[hyarion_mods] then
 
     rocket_part_hyarion = "planetaris-hyarion-rocket-part"
     if mods[aegis_bellicos_mods] then
-        data_technology[tech_beryllium_processing].icon = "__TIMSABA__/graphics/icons/aegis-and-bellicos/beryllium/beryllium-plate.png"
+        data_technology[tech_beryllium_processing].icon = "__TIMSABA-graphics__/graphics/icons/aegis-and-bellicos/beryllium/beryllium-plate.png"
         data_technology[tech_beryllium_processing].icon_size = 64
     end
     table.insert(data_technology[tech_beryllium_processing].effects, {type = unlock_recipe, recipe = carbon_nanotube_hyarion})

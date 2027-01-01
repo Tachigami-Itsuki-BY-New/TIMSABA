@@ -1,4 +1,4 @@
-local icon_tungsten_ore = "__TIMSABA__/graphics/icons/angels/metallurgy/tungsten/bob-tungsten-ore"
+local icon_tungsten_ore = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tungsten/bob-tungsten-ore"
 TIMSABA.functions.create_items
 ({
     {

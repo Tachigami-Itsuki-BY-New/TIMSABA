@@ -53,7 +53,7 @@ if mods[bobmodules] then
         speed = -1 * bobmods.modules.SpeedPenalty, -- -25%
         consumption = bobmods.modules.ConsumptionPenalty, -- 25%
         productivity = bobmods.modules.ProductivityBonus, -- 5%
-        pollution = bobmods.modules.PollutionPenalty, -- 25%
+        --pollution = bobmods.modules.PollutionPenalty, -- 25%
     }
 
     data_module[productivity_module_2].effect =
@@ -61,7 +61,7 @@ if mods[bobmodules] then
         speed = -1 * bobmods.modules.SpeedPenaltyPerLevel - bobmods.modules.SpeedPenalty, -- -50%
         consumption = bobmods.modules.ConsumptionPenaltyPerLevel + bobmods.modules.ConsumptionPenalty, -- 50%
         productivity = bobmods.modules.ProductivityPerLevel + bobmods.modules.ProductivityBonus, -- 10%
-        pollution = bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 50%
+        --pollution = bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 50%
     }
 
     data_module[productivity_module_3].effect =
@@ -69,7 +69,7 @@ if mods[bobmodules] then
         speed = -2 * bobmods.modules.SpeedPenaltyPerLevel - bobmods.modules.SpeedPenalty, -- -75%
         consumption = 2 * bobmods.modules.ConsumptionPenaltyPerLevel + bobmods.modules.ConsumptionPenalty, -- 75%
         productivity = 2 * bobmods.modules.ProductivityPerLevel + bobmods.modules.ProductivityBonus, -- 15%
-        pollution = 2 * bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 75%
+        --pollution = 2 * bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 75%
     }
 
     data_module[productivity_module_4].effect =
@@ -77,7 +77,7 @@ if mods[bobmodules] then
         speed = -3 * bobmods.modules.SpeedPenaltyPerLevel - bobmods.modules.SpeedPenalty, -- -100%
         consumption = 3 * bobmods.modules.ConsumptionPenaltyPerLevel + bobmods.modules.ConsumptionPenalty, -- 100%
         productivity = 3 * bobmods.modules.ProductivityPerLevel + bobmods.modules.ProductivityBonus, -- 20%
-        pollution = 3 * bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 100%
+        --pollution = 3 * bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 100%
     }
 
     data_module[productivity_module_5].effect =
@@ -85,7 +85,7 @@ if mods[bobmodules] then
         speed = -4 * bobmods.modules.SpeedPenaltyPerLevel - bobmods.modules.SpeedPenalty, -- -125%
         consumption = 4 * bobmods.modules.ConsumptionPenaltyPerLevel + bobmods.modules.ConsumptionPenalty, -- 125%
         productivity = 4 * bobmods.modules.ProductivityPerLevel + bobmods.modules.ProductivityBonus, -- 25%
-        pollution = 4 * bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 125%
+        --pollution = 4 * bobmods.modules.PollutionPenaltyPerLevel + bobmods.modules.PollutionPenalty, -- 125%
     }
 
     -- POLLUTION CLEANING

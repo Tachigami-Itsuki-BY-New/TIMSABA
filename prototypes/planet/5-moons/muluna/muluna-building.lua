@@ -6,9 +6,9 @@ if mods[muluna_mods] then
         {
             type = item,
             name = lumber_mill_muluna,
-            subgroup = is_muluna_recipe_tree,
-            icon = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png",
-            order = z_a,
+            subgroup = is_bio_arboretum,
+            icon = "__TIMSABA-graphics__/graphics/icons/muluna/lumber-mill.png",
+            order = f,
             place_result = lumber_mill_muluna,
             stack_size = 32,
             weight = 31250,
@@ -20,9 +20,9 @@ if mods[muluna_mods] then
             type = recipe,
             name = lumber_mill_muluna,
             categories = {crafting},
-            subgroup = is_muluna_recipe_tree,
-            icon = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png",
-            order = z_a,
+            subgroup = is_bio_arboretum,
+            icon = "__TIMSABA-graphics__/graphics/icons/muluna/lumber-mill.png",
+            order = f,
             enabled = false,
             auto_recycle = true,
             allow_show = true,
@@ -44,9 +44,9 @@ if mods[muluna_mods] then
         {
             type = assembling_machine,
             name = lumber_mill_muluna,
-            subgroup = is_muluna_recipe_tree,
-            icon = "__TIMSABA__/graphics/icons/muluna/lumber-mill.png",
-            order = z_a,
+            subgroup = is_bio_arboretum,
+            icon = "__TIMSABA-graphics__/graphics/icons/muluna/lumber-mill.png",
+            order = f,
             minable = {mining_time = 1, result = lumber_mill_muluna},
             flags = {flag_placeable_neutral, flag_placeable_player, flag_player_creation},
             fast_replaceable_group = lumber_mill_lignumis,
@@ -65,7 +65,7 @@ if mods[muluna_mods] then
                     layers =
                     {
                         {
-                            filename = "__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-shadow.png",
+                            filename = "__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-shadow.png",
                             priority = high,
                             width = 660,
                             height = 700,
@@ -76,7 +76,7 @@ if mods[muluna_mods] then
                             draw_as_shadow = false
                         },
                         {
-                            filenames = {"__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-animation-1.png", "__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-animation-2.png"},
+                            filenames = {"__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-animation-1.png", "__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-animation-2.png"},
                             priority = high,
                             width = 525,
                             height = 557,
@@ -87,7 +87,7 @@ if mods[muluna_mods] then
                             scale = 0.3125
                         },
                         {
-                            filenames = {"__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-emission-1.png", "__TIMSABA__/graphics/entity/lumber-mill/lumber-mill-hr-emission-2.png"},
+                            filenames = {"__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-emission-1.png", "__TIMSABA-graphics__/graphics/entity/lumber-mill/lumber-mill-hr-emission-2.png"},
                             priority = high,
                             width = 525,
                             height = 557,

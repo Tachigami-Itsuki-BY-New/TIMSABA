@@ -6,7 +6,7 @@ if mods[moshine_mods] then
             type = item_group,
             name = ig_moshine,
             order = data_planet[planet_moshine].order,
-            icon = "__TIMSABA__/graphics/icons/moshine/moshine-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/moshine/moshine-planet.png",
             icon_size = 128
         }
     })

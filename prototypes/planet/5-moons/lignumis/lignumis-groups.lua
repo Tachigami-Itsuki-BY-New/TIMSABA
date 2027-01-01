@@ -6,7 +6,7 @@ if mods[lignumis_mods] then
             type = item_group,
             name = ig_lignumis,
             order = data_planet[planet_lignumis].order,
-            icon = "__TIMSABA__/graphics/icons/lignumis/lignumis-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/lignumis/lignumis-planet.png",
             icon_size = 128
         }
     })

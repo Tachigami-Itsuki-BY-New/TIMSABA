@@ -1,5 +1,5 @@
 if mods[shchierbin_mods] then
-    local graphics_vanadinite = "__TIMSABA__/graphics/icons/shchierbin/vanadinite-ore/"
+    local graphics_vanadinite = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadinite-ore/"
 
     vanadinite_crushed = "vanadinite-crushed"
     vanadinite_chunks = "vanadinite-chunks"

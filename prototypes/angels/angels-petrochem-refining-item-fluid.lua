@@ -1,4 +1,4 @@
-local graphics_petrochem_basics = "__TIMSABA__/graphics/icons/angels/petrochem/basics/"
+local graphics_petrochem_basics = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/basics/"
 -- BASIC PETROCHEN FLUIDS
 tritium_gas = "tritium-gas"
 argon_gas = "argon-gas"
@@ -167,7 +167,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(carbonic_acid)
 
-local graphics_petrochem_nitrogen = "__TIMSABA__/graphics/icons/angels/petrochem/nitrogen/"
+local graphics_petrochem_nitrogen = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/nitrogen/"
 -- NITROGEN ITEM
 local is_nitrogen = "angels-petrochem-nitrogen"
 ammonium_sulfate = "ammonium-sulfate"
@@ -429,7 +429,7 @@ TIMSABA.functions.create_fluids
 TIMSABA.barreling.add_gas(hydrogen_fluoride_liquefied)
 TIMSABA.barreling.add_gas(oxygen_fluoride_gas)
 
-local graphics_petrochem_sodium = "__TIMSABA__/graphics/icons/angels/petrochem/sodium/"
+local graphics_petrochem_sodium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/sodium/"
 -- SODIUM ITEM
 sodium_peroxide = "sodium-peroxide"
 sodium_oxide = "sodium-oxide"
@@ -601,7 +601,7 @@ TIMSABA.barreling.add_dangerous_fluid(sodium_cyanide_solution)
 TIMSABA.barreling.add_dangerous_fluid(sodium_iodide_solution)
 TIMSABA.barreling.add_dangerous_fluid(sodium_lauryl_sulfate_solution)
 
-local graphics_petrochem_sulfur = "__TIMSABA__/graphics/icons/angels/petrochem/sulfur/"
+local graphics_petrochem_sulfur = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/sulfur/"
 -- SULFUR ITEM
 peroxydisulfuric_acid = "peroxydisulfuric-acid"
 TIMSABA.functions.create_items
@@ -653,7 +653,7 @@ TIMSABA.barreling.add_gas(sulfur_trioxide_gas)
 TIMSABA.barreling.add_dangerous_fluid(sulfur_dichloride_liquid)
 TIMSABA.barreling.add_dangerous_fluid(thionyl_chloride_liquid)
 
-local graphics_petrochem_chlorine = "__TIMSABA__/graphics/icons/angels/petrochem/chlorine/"
+local graphics_petrochem_chlorine = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/chlorine/"
 -- CHLORINE FLUID
 phosgene_gas = "phosgene-gas"
 chlorine_oxide_I_gas = "chlorine-oxide-I-gas"
@@ -725,7 +725,7 @@ TIMSABA.barreling.add_gas(chloroethane_gas)
 TIMSABA.barreling.add_dangerous_fluid(chlorobutane_liquid)
 TIMSABA.barreling.add_dangerous_fluid(chlorosulfonic_acid)
 
-local graphics_petrochem_calcium = "__TIMSABA__/graphics/icons/angels/petrochem/calcium/"
+local graphics_petrochem_calcium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/calcium/"
 -- CALCIUM ITEM
 calcium = "timsaba-calcium"
 calcium_oxide = "calcium-oxide"
@@ -834,7 +834,7 @@ TIMSABA.barreling.add_dangerous_fluid(calcium_chloride_solution)
 TIMSABA.barreling.add_dangerous_fluid(calcium_hydroxide_solution)
 TIMSABA.barreling.add_dangerous_fluid(calcium_hypochlorite_solution)
 
-local graphics_petrochem_lithium = "__TIMSABA__/graphics/icons/angels/petrochem/lithium/"
+local graphics_petrochem_lithium = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/lithium/"
 -- LITHIUM ITEM
 lithium_hydride = "lithium-hydride"
 lithium_hydroxide = "lithium-hydroxide"
@@ -988,7 +988,7 @@ TIMSABA.barreling.add_gas(hydrogen_cyanide_gas)
 TIMSABA.barreling.add_dangerous_fluid(hydrocyanic_acid)
 TIMSABA.barreling.add_dangerous_fluid(ionic_liquid)
 
-local graphics_petrochem_carbons = "__TIMSABA__/graphics/icons/angels/petrochem/carbons/"
+local graphics_petrochem_carbons = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/carbons/"
 -- METHANE FLUID
 dimethyl_carbonate = "dimethyl-carbonate-liquid"
 TIMSABA.functions.create_fluids
@@ -1020,7 +1020,7 @@ TIMSABA.functions.create_items
 
 -- ETHANE FLUID
 ethylene_oxide_gas = "ethylene-oxide-gas"
-ethylene_carbonate = "ethylene-carbonate-liquid"
+ethylene_carbonate_liquid = "ethylene-carbonate-liquid"
 isoprene_liquid = "isoprene-liquid"
 ethylene_glycol_liquid = "ethylene-glycol-liquid"
 glyoxal_liquid = "glyoxal-liquid"
@@ -1037,9 +1037,9 @@ TIMSABA.functions.create_fluids
     },
     {
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]4[/font]O[font=default-tiny-bold]3[/font]"} or nil,
-        name = ethylene_carbonate,
+        name = ethylene_carbonate_liquid,
         subgroup = is_ethane,
-        icon = graphics_petrochem_carbons .. ethylene_carbonate .. ".png",
+        icon = graphics_petrochem_carbons .. ethylene_carbonate_liquid .. ".png",
         order = f,
         base_color = TIMSABA.functions.fluid_color("C3H4O3"),
         flow_color = TIMSABA.functions.flow_color("C3H4O3")
@@ -1073,7 +1073,7 @@ TIMSABA.functions.create_fluids
     }
 })
 TIMSABA.barreling.add_gas(ethylene_oxide_gas)
-TIMSABA.barreling.add_dangerous_fluid(ethylene_carbonate)
+TIMSABA.barreling.add_dangerous_fluid(ethylene_carbonate_liquid)
 TIMSABA.barreling.add_dangerous_fluid(isoprene_liquid)
 TIMSABA.barreling.add_dangerous_fluid(ethylene_glycol_liquid)
 TIMSABA.barreling.add_dangerous_fluid(glyoxal_liquid)
@@ -1206,7 +1206,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]21[/font]H[font=default-tiny-bold]24[/font]O[font=default-tiny-bold]4[/font]"} or nil,
         name = epoxy_resin_liquid,
         subgroup = is_resin,
-        icon = "__TIMSABA__/graphics/icons/angels/petrochem/solids/epoxy-resine-liquid.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/solids/epoxy-resine-liquid.png",
         order = c,
         base_color = {r = 0.812, g = 0.686, b = 0.635, a = 1.000},
         flow_color = {r = 0.812, g = 0.686, b = 0.635, a = 0.500}
@@ -1222,7 +1222,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "C[font=default-tiny-bold]3[/font]H[font=default-tiny-bold]6[/font]Cl[font=default-tiny-bold]2[/font]O"} or nil,
         name = glycerol_dichlorohydrin,
         subgroup = is_explosives,
-        icon = "__TIMSABA__/graphics/icons/angels/petrochem/explosives/glycerol-dichlorohydrin-liquid.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/explosives/glycerol-dichlorohydrin-liquid.png",
         order = b,
         base_color = TIMSABA.functions.fluid_color("C3H6Cl2O"),
         flow_color = TIMSABA.functions.flow_color("C3H6Cl2O")
@@ -1230,7 +1230,7 @@ TIMSABA.functions.create_fluids
 })
 TIMSABA.barreling.add_dangerous_fluid(glycerol_dichlorohydrin)
 
-local graphics_petrochem_catalyst = "__TIMSABA__/graphics/icons/angels/petrochem/catalyst/"
+local graphics_petrochem_catalyst = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/catalyst/"
 -- CATALYST
 zeolite = "zeolite"
 active_acidic_zeolite = "active-acidic-zeolite"
@@ -1361,8 +1361,13 @@ s_steel_catalyst_carrier = "s-steel-catalyst-carrier"
 s_steel_catalyst_iron = "s-steel-catalyst-iron"
 s_steel_catalyst_nickel = "s-steel-catalyst-nickel"
 s_steel_catalyst_silver = "s-steel-catalyst-silver"
-s_steel_catalyst_platinum = "s-steel-catalyst-platinum"
 s_steel_catalyst_zeolite = "s-steel-catalyst-zeolite"
+s_steel_catalyst_Fe_K_Cu = "s-steel-catalyst-Fe-K-Cu"
+s_steel_catalyst_Cu_Zn_Al = "s-steel-catalyst-Cu-Zn-Al"
+s_steel_catalyst_Sn_zeolite = "s-steel-catalyst-Sn-zeolite"
+s_steel_catalyst_Ni_zeolite = "s-steel-catalyst-Ni-zeolite"
+s_steel_catalyst_Zn_zeolite = "s-steel-catalyst-Zn-zeolite"
+s_steel_catalyst_K_Al = "s-steel-catalyst-K-Al"
 TIMSABA.functions.create_items
 ({
     {
@@ -1394,44 +1399,63 @@ TIMSABA.functions.create_items
         order = h
     },
     {
-        name = s_steel_catalyst_platinum,
-        subgroup = is_buildings_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_platinum .. ".png",
-        icon_size = 32,
-        order = i
-    },
-    {
         name = s_steel_catalyst_zeolite,
         subgroup = is_buildings_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_zeolite .. ".png",
         icon_size = 32,
+        order = i
+    },
+    {
+        name = s_steel_catalyst_Fe_K_Cu,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
+        icon_size = 32,
         order = j
+    },
+    {
+        name = s_steel_catalyst_Cu_Zn_Al,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
+        icon_size = 32,
+        order = k
+    },
+    {
+        name = s_steel_catalyst_Sn_zeolite,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Sn_zeolite .. ".png",
+        icon_size = 32,
+        order = l
+    },
+    {
+        name = s_steel_catalyst_Ni_zeolite,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Ni_zeolite .. ".png",
+        icon_size = 32,
+        order = m
+    },
+    {
+        name = s_steel_catalyst_Zn_zeolite,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Zn_zeolite .. ".png",
+        icon_size = 32,
+        order = n
+    },
+    {
+        name = s_steel_catalyst_K_Al,
+        subgroup = is_buildings_gas_refinery,
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
+        icon_size = 32,
+        order = o
     }
 })
-
-s_steel_catalyst_iridium = "s-steel-catalyst-iridium"
-if mods[vesta_mods] then
-    TIMSABA.functions.create_items
-    ({
-        {
-            name = s_steel_catalyst_iridium,
-            subgroup = is_buildings_gas_refinery,
-            icon = graphics_petrochem_catalyst .. s_steel_catalyst_iridium .. ".png",
-            icon_size = 32,
-            order = z
-        }
-    })
-end
 
 -- Part 2
 s_steel_catalyst_Fe_zeolite = "s-steel-catalyst-Fe-zeolite"
 s_steel_catalyst_Cu_Al = "s-steel-catalyst-Cu-Al"
-s_steel_catalyst_Sn_zeolite = "s-steel-catalyst-Sn-zeolite"
-s_steel_catalyst_Ni_zeolite = "s-steel-catalyst-Ni-zeolite"
-s_steel_catalyst_Zn_zeolite = "s-steel-catalyst-Zn-zeolite"
 s_steel_catalyst_Au_C = "s-steel-catalyst-Au-C"
 s_steel_catalyst_Co_Ni = "s-steel-catalyst-Co-Ni"
-s_steel_catalyst_K_Al = "s-steel-catalyst-K-Al"
+s_steel_catalyst_platinum = "s-steel-catalyst-platinum"
+s_steel_catalyst_Mo_Re_zeolite = "s-steel-catalyst-Mo-Re-zeolite"
 TIMSABA.functions.create_items
 ({
     {
@@ -1449,74 +1473,45 @@ TIMSABA.functions.create_items
         order = f
     },
     {
-        name = s_steel_catalyst_Sn_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Sn_zeolite .. ".png",
-        icon_size = 32,
-        order = g
-    },
-    {
-        name = s_steel_catalyst_Ni_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Ni_zeolite .. ".png",
-        icon_size = 32,
-        order = h
-    },
-    {
-        name = s_steel_catalyst_Zn_zeolite,
-        subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Zn_zeolite .. ".png",
-        icon_size = 32,
-        order = i
-    },
-    {
         name = s_steel_catalyst_Au_C,
         subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Au_C .. ".png",
         icon_size = 32,
-        order = j
+        order = g
     },
     {
         name = s_steel_catalyst_Co_Ni,
         subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Co_Ni .. ".png",
         icon_size = 32,
-        order = k
+        order = h
     },
     {
-        name = s_steel_catalyst_K_Al,
+        name = s_steel_catalyst_platinum,
         subgroup = is_buildings_advanced_gas_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_K_Al .. ".png",
+        icon = graphics_petrochem_catalyst .. s_steel_catalyst_platinum .. ".png",
         icon_size = 32,
-        order = l
-    }
-})
-
--- Part 3
-s_steel_catalyst_Fe_K_Cu = "s-steel-catalyst-Fe-K-Cu"
-s_steel_catalyst_Cu_Zn_Al = "s-steel-catalyst-Cu-Zn-Al"
-s_steel_catalyst_Mo_Re_zeolite = "s-steel-catalyst-Mo-Re-zeolite"
-TIMSABA.functions.create_items
-({
-    {
-        name = s_steel_catalyst_Fe_K_Cu,
-        subgroup = is_buildings_oil_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Fe_K_Cu .. ".png",
-        icon_size = 32,
-        order = e
-    },
-    {
-        name = s_steel_catalyst_Cu_Zn_Al,
-        subgroup = is_buildings_oil_refinery,
-        icon = graphics_petrochem_catalyst .. s_steel_catalyst_Cu_Zn_Al .. ".png",
-        icon_size = 32,
-        order = f
+        order = i
     },
     {
         name = s_steel_catalyst_Mo_Re_zeolite,
-        subgroup = is_buildings_oil_refinery,
+        subgroup = is_buildings_advanced_gas_refinery,
         icon = graphics_petrochem_catalyst .. s_steel_catalyst_Mo_Re_zeolite .. ".png",
         icon_size = 32,
-        order = g
+        order = j
     }
 })
+
+s_steel_catalyst_iridium = "s-steel-catalyst-iridium"
+if mods[vesta_mods] then
+    TIMSABA.functions.create_items
+    ({
+        {
+            name = s_steel_catalyst_iridium,
+            subgroup = is_buildings_advanced_gas_refinery,
+            icon = graphics_petrochem_catalyst .. s_steel_catalyst_iridium .. ".png",
+            icon_size = 32,
+            order = z
+        }
+    })
+end

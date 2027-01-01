@@ -173,13 +173,13 @@ if mods[arig_mods] then
     data_recipe[advanced_heavy_oil_cracking].ingredients =
     {
         {type = fluid, name = heavy_oil_timsaba, amount = 240},
-        {type = fluid, name = steam, amount = 60}
+        {type = fluid, name = steam, amount = 240}
     }
     data_recipe[advanced_heavy_oil_cracking].results =
     {
         {type = fluid, name = crude_oil, amount = 240},
         {type = fluid, name = raw_gas_angels, amount = 240},
-        {type = fluid, name = steam, amount = 30} -- 60
+        {type = fluid, name = steam, amount = 120} -- 240
     }
     data_recipe[advanced_heavy_oil_cracking].surface_conditions = {{property = pressure, min = 600, max = 600}}
 
@@ -440,8 +440,8 @@ if mods[arig_mods] then
     data_recipe[hyper_transport_belt_arig].energy_required = 0.5
     data_recipe[hyper_transport_belt_arig].ingredients =
     {
-        {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 4},
-        {type = item, name = niobium_iron_bearing, amount = 2},
+        {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 2},
+        {type = item, name = niobium_iron_bearing, amount = 1},
         {type = item, name = vulcanus_transport_belt, amount = 2},
         {type = item, name = niobium_titanium_plate, amount = 4}
     }

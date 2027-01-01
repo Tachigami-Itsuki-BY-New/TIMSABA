@@ -1,4 +1,4 @@
-local graphics_bioprocessing = "__TIMSABA__/graphics/icons/angels/bioprocessing/"
+local graphics_bioprocessing = "__TIMSABA-graphics__/graphics/icons/angels/bioprocessing/"
 -- ANGELS BIOPROCESSING NAUVIS
 -- FLUID
 iodine_gas = "iodine-gas"

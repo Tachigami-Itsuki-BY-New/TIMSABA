@@ -1,5 +1,5 @@
 if mods[moshine_mods] then
-    local graphics_moshine = "__TIMSABA__/graphics/icons/moshine/"
+    local graphics_moshine = "__TIMSABA-graphics__/graphics/icons/moshine/"
 
     -- MOSHINE AIR
     moshine_air = "moshine-air"
@@ -16,7 +16,7 @@ if mods[moshine_mods] then
     })
     TIMSABA.barreling.add_gas(moshine_air)
 
-    local graphics_neodymium = "__TIMSABA__/graphics/icons/moshine/neodymium/"
+    local graphics_neodymium = "__TIMSABA-graphics__/graphics/icons/moshine/neodymium/"
 
     -- NEODYMIUM ITEM
     neodymium_ore = "neodymium-ore"

@@ -1,4 +1,4 @@
-local graphics_franckeite = "__TIMSABA__/graphics/icons/angels/resource/franckeite-ore/"
+local graphics_franckeite = "__TIMSABA-graphics__/graphics/icons/angels/resource/franckeite-ore/"
 local graphics_crushed = "__angelsrefininggraphics__/graphics/icons/crushed/"
 local tint = {r = 101 / 255, g = 152 / 255, b = 020 / 255}
 

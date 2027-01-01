@@ -1,4 +1,4 @@
-local graphics_germanium = "__TIMSABA__/graphics/icons/space-age/aquilo/germanium/"
+local graphics_germanium = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/germanium/"
 
 -- GROUPS
 local is_germanium = "is-germanium"

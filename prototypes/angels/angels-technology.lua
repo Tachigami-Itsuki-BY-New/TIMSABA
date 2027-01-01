@@ -64,7 +64,7 @@ data:extend
 })
 
 -- ANGELS METALLURGY CASTING
-local tech_graphics_alloys = "__TIMSABA__/graphics/icons/angels/metallurgy/alloys/technology/"
+local tech_graphics_alloys = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/alloys/technology/"
 tech_stainless_steel_smelting = "stainless-steel-smelting"
 tech_aluminium_lithium_smelting = "aluminium-lithium-smelting"
 data:extend
@@ -486,6 +486,34 @@ data:extend
         }
     },
     -- ANGELS PETROCHEM REFINING
+    -- WATER
+    {
+        localised_description = {"technology-description.angels-water-chemistry"},
+        type = technology,
+        name = tech_water_chemistry_3,
+        icons = TIMSABA.functions.create_gas_tech_icon("OHH"),
+        prerequisites = {tech_water_chemistry_2, space_science_pack},
+        effects =
+        {
+            {type = unlock_recipe, recipe = heavy_water_reactor},
+            {type = unlock_recipe, recipe = heavy_water_generator},
+            {type = unlock_recipe, recipe = water_superheavy_electrolysis},
+            {type = unlock_recipe, recipe = water_superheavy_electrolysis_2}
+        },
+        unit =
+        {
+            count = 150,
+            ingredients =
+            {
+                {automation_science_pack, 1},
+                {logistic_science_pack, 1},
+                {chemical_science_pack, 1},
+                {production_science_pack, 1},
+                {utility_science_pack, 1}
+            },
+            time = 15
+        }
+    },
     -- PLASTIC
     {
         localised_description = {"technology-description.angels-plastic"},

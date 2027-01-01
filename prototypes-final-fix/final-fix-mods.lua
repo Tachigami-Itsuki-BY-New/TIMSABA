@@ -61,8 +61,8 @@ data_assembling[oil_refinery_1].order = a
 
 data_storage_tank[storage_tank_A1].fluid_box.volume = 122880
 data_storage_tank[storage_tank_A2].fluid_box.volume = 122880
-data_storage_tank[storage_tank_A3].fluid_box.volume = 245760
-data_storage_tank[pressure_tank_A1].fluid_box.volume = 491520
+data_storage_tank[storage_tank_A3].fluid_box.volume = 61440
+data_storage_tank[pressure_tank_A1].fluid_box.volume = 245760
 
 data_resource[ore_saphirite].icons = nil
 data_resource[ore_saphirite].icon = data_item[ore_saphirite].icon
@@ -184,40 +184,114 @@ data_technology[tech_cobalt_casting_2].effects =
 
 data_technology[tech_cobalt_casting_3].effects = {{type = unlock_recipe, recipe = cobalt_roll_2}}
 
-data_technology[tech_advanced_chemistry_4].effects =
-{
-    {type = unlock_recipe, recipe = electrolyser_4},
-    {type = unlock_recipe, recipe = air_filter_4},
-    {type = unlock_recipe, recipe = liquifier_4},
-    {type = unlock_recipe, recipe = chemical_plant_4},
-    {type = unlock_recipe, recipe = advanced_chemical_plant_3},
-    {type = unlock_recipe, recipe = gas_refinery_3},
-    {type = unlock_recipe, recipe = advanced_gas_refinery_2},
-    {type = unlock_recipe, recipe = oil_refinery_3},
-    {type = unlock_recipe, recipe = separator_3},
-    {type = unlock_recipe, recipe = steam_cracker_3},
-    {type = unlock_recipe, recipe = nitrous_acid},
-    {type = unlock_recipe, recipe = nitric_acid_3},
-    {type = unlock_recipe, recipe = ammonia_gas_2},
-    {type = unlock_recipe, recipe = nitrogen_monoxide_2},
-    {type = unlock_recipe, recipe = lubricant},
-    {type = unlock_recipe, recipe = lubricant_2},
-    {type = unlock_recipe, recipe = liquid_fuel_2},
-    {type = unlock_recipe, recipe = cumene_process},
-    {type = unlock_recipe, recipe = bisphenol_a},
-    {type = unlock_recipe, recipe = s_steel_catalyst_carrier},
-    {type = unlock_recipe, recipe = s_steel_catalyst_iron},
-    {type = unlock_recipe, recipe = s_steel_catalyst_nickel},
-    {type = unlock_recipe, recipe = s_steel_catalyst_silver},
-    {type = unlock_recipe, recipe = s_steel_catalyst_platinum},
-    {type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Sn_zeolite},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Ni_zeolite},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Zn_zeolite},
-    {type = unlock_recipe, recipe = s_steel_catalyst_K_Al},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
-    {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al}
-}
+if mods[bobwarfare] then
+    data_technology[tech_advanced_chemistry_4].effects =
+    {
+        {type = unlock_recipe, recipe = electrolyser_4},
+        {type = unlock_recipe, recipe = air_filter_4},
+        {type = unlock_recipe, recipe = liquifier_4},
+        {type = unlock_recipe, recipe = chemical_plant_4},
+        {type = unlock_recipe, recipe = advanced_chemical_plant_3},
+        {type = unlock_recipe, recipe = gas_refinery_3},
+        {type = unlock_recipe, recipe = advanced_gas_refinery_2},
+        {type = unlock_recipe, recipe = oil_refinery_3},
+        {type = unlock_recipe, recipe = separator_3},
+        {type = unlock_recipe, recipe = steam_cracker_3},
+        {type = unlock_recipe, recipe = ammonia_gas_2},
+        {type = unlock_recipe, recipe = liquid_fuel_2},
+        {type = unlock_recipe, recipe = methane_from_ethane_2},
+        {type = unlock_recipe, recipe = propionic_acid_2},
+        {type = unlock_recipe, recipe = formaldehyde_gas_2},
+        {type = unlock_recipe, recipe = ethylene_oxide_gas_2},
+        {type = unlock_recipe, recipe = lubricant_2},
+        {type = unlock_recipe, recipe = methane_and_propene_from_butane_2},
+        {type = unlock_recipe, recipe = ethane_and_ethylene_from_butane_2},
+        {type = unlock_recipe, recipe = catalyst_steam_cracking_naphtha_2},
+        {type = unlock_recipe, recipe = ethylbenzene_liquid_2},
+        {type = unlock_recipe, recipe = toluene_from_benzene_2},
+        {type = unlock_recipe, recipe = petroleum_jelly_2},
+        {type = unlock_recipe, recipe = synthesis_gas_methanation_2},
+        {type = unlock_recipe, recipe = naphtha_catalyst_2},
+        {type = unlock_recipe, recipe = synthesis_gas_methanol_2},
+        {type = unlock_recipe, recipe = methanol_liquid_2},
+        {type = unlock_recipe, recipe = propene_gas_2},
+        {type = unlock_recipe, recipe = butene_gas_from_butane_gas_2},
+        {type = unlock_recipe, recipe = steam_cracking_gas_residual_2},
+        {type = unlock_recipe, recipe = butene_gas_2},
+        {type = unlock_recipe, recipe = toluene_liquid_2},
+        {type = unlock_recipe, recipe = ethylene_carbonate_liquid_2},
+        {type = unlock_recipe, recipe = nitrogen_monoxide_2},
+        {type = unlock_recipe, recipe = nitrous_acid},
+        {type = unlock_recipe, recipe = nitric_acid_3},
+        {type = unlock_recipe, recipe = lubricant},
+        {type = unlock_recipe, recipe = cumene_process},
+        {type = unlock_recipe, recipe = s_steel_catalyst_carrier},
+        {type = unlock_recipe, recipe = s_steel_catalyst_iron},
+        {type = unlock_recipe, recipe = s_steel_catalyst_nickel},
+        {type = unlock_recipe, recipe = s_steel_catalyst_silver},
+        {type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Sn_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Ni_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Zn_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_K_Al},
+        {type = unlock_recipe, recipe = s_steel_catalyst_platinum}
+    }
+else
+    data_technology[tech_advanced_chemistry_4].effects =
+    {
+        {type = unlock_recipe, recipe = electrolyser_4},
+        {type = unlock_recipe, recipe = air_filter_4},
+        {type = unlock_recipe, recipe = liquifier_4},
+        {type = unlock_recipe, recipe = chemical_plant_4},
+        {type = unlock_recipe, recipe = advanced_chemical_plant_3},
+        {type = unlock_recipe, recipe = gas_refinery_3},
+        {type = unlock_recipe, recipe = advanced_gas_refinery_2},
+        {type = unlock_recipe, recipe = oil_refinery_3},
+        {type = unlock_recipe, recipe = separator_3},
+        {type = unlock_recipe, recipe = steam_cracker_3},
+        {type = unlock_recipe, recipe = ammonia_gas_2},
+        {type = unlock_recipe, recipe = liquid_fuel_2},
+        {type = unlock_recipe, recipe = methane_from_ethane_2},
+        {type = unlock_recipe, recipe = propionic_acid_2},
+        {type = unlock_recipe, recipe = formaldehyde_gas_2},
+        {type = unlock_recipe, recipe = ethylene_oxide_gas_2},
+        {type = unlock_recipe, recipe = lubricant_2},
+        {type = unlock_recipe, recipe = methane_and_propene_from_butane_2},
+        {type = unlock_recipe, recipe = ethane_and_ethylene_from_butane_2},
+        {type = unlock_recipe, recipe = catalyst_steam_cracking_naphtha_2},
+        {type = unlock_recipe, recipe = ethylbenzene_liquid_2},
+        {type = unlock_recipe, recipe = toluene_from_benzene_2},
+        {type = unlock_recipe, recipe = synthesis_gas_methanation_2},
+        {type = unlock_recipe, recipe = naphtha_catalyst_2},
+        {type = unlock_recipe, recipe = synthesis_gas_methanol_2},
+        {type = unlock_recipe, recipe = methanol_liquid_2},
+        {type = unlock_recipe, recipe = propene_gas_2},
+        {type = unlock_recipe, recipe = butene_gas_from_butane_gas_2},
+        {type = unlock_recipe, recipe = steam_cracking_gas_residual_2},
+        {type = unlock_recipe, recipe = butene_gas_2},
+        {type = unlock_recipe, recipe = toluene_liquid_2},
+        {type = unlock_recipe, recipe = ethylene_carbonate_liquid_2},
+        {type = unlock_recipe, recipe = nitrogen_monoxide_2},
+        {type = unlock_recipe, recipe = nitrous_acid},
+        {type = unlock_recipe, recipe = nitric_acid_3},
+        {type = unlock_recipe, recipe = lubricant},
+        {type = unlock_recipe, recipe = cumene_process},
+        {type = unlock_recipe, recipe = s_steel_catalyst_carrier},
+        {type = unlock_recipe, recipe = s_steel_catalyst_iron},
+        {type = unlock_recipe, recipe = s_steel_catalyst_nickel},
+        {type = unlock_recipe, recipe = s_steel_catalyst_silver},
+        {type = unlock_recipe, recipe = s_steel_catalyst_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Fe_K_Cu},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Cu_Zn_Al},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Sn_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Ni_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_Zn_zeolite},
+        {type = unlock_recipe, recipe = s_steel_catalyst_K_Al},
+        {type = unlock_recipe, recipe = s_steel_catalyst_platinum}
+    }
+end
 
 -- SPACE AGE
 data_recipe[lithium_plate].categories = {chemistry}
@@ -500,7 +574,7 @@ if mods[muluna_mods] then
 
     data_assembling[vacuum_heating_tower].subgroup = is_muluna_heating
     data_assembling[vacuum_heating_tower].icons = nil
-    data_assembling[vacuum_heating_tower].icon = "__TIMSABA__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
+    data_assembling[vacuum_heating_tower].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
     data_assembling[vacuum_heating_tower].order = z
     data_assembling[vacuum_heating_tower].crafting_speed = 64
     data_assembling[vacuum_heating_tower].energy_usage = 14400 .. kW
@@ -512,7 +586,7 @@ if mods[muluna_mods] then
     local vacuum_heating_tower_reactor = "heat-assembling-machine-muluna-vacuum-heating-tower-reactor"
     data_reactor[vacuum_heating_tower_reactor].subgroup = is_muluna_heating
     data_reactor[vacuum_heating_tower_reactor].icons = nil
-    data_reactor[vacuum_heating_tower_reactor].icon = "__TIMSABA__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
+    data_reactor[vacuum_heating_tower_reactor].icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-vacuum-heating-tower.png"
     data_reactor[vacuum_heating_tower_reactor].order = z
     data_reactor[vacuum_heating_tower_reactor].consumption = 86400 .. kW
     data_reactor[vacuum_heating_tower_reactor].heat_buffer.max_temperature = 2000
@@ -1013,11 +1087,8 @@ if mods[lignumis_mods] then
         {type = unlock_recipe, recipe = rocket_fuel}
     }
 
-    data_technology[rocket_silo].prerequisites =
-    {
-        rocket_fuel, low_density_structure,
-        "bob-heat-shield", tech_robots_4, tech_advanced_material_processing_4, tech_multi_purpose_furnace_2
-    }
+    data_technology[tech_aluminium_lithium_smelting].prerequisites = {tech_aluminium_smelting_1, tech_lithium_processing, production_science_pack, utility_science_pack}
+    data_technology[rocket_silo].prerequisites = {rocket_fuel, tech_heat_shield, tech_robots_4, tech_advanced_material_processing_4, tech_multi_purpose_furnace_2, tech_aluminium_lithium_smelting, tech_copper_tungsten_processing}
 
     data_technology[tech_space_platform_thruster].prerequisites = {rocket_silo}
 
@@ -1103,11 +1174,11 @@ if mods[space_age_science_packs] then
     if mods[bobtech] then
         if settings.startup[setting_science_pack_nostalgia].value == false then
             data_technology[transport_science_pack].icons = nil
-            data_technology[transport_science_pack].icon = "__TIMSABA__/graphics/icons/bobs/technology/sasp-transport-science-pack-technology.png"
+            data_technology[transport_science_pack].icon = "__TIMSABA-graphics__/graphics/icons/bobs/technology/sasp-transport-science-pack-technology.png"
             data_technology[transport_science_pack].icon_size = 256
 
             data_technology[tech_alien_research].icons = nil
-            data_technology[tech_alien_research].icon = "__TIMSABA__/graphics/icons/bobs/technology/sasp-gold-science-pack-technology.png"
+            data_technology[tech_alien_research].icon = "__TIMSABA-graphics__/graphics/icons/bobs/technology/sasp-gold-science-pack-technology.png"
             data_technology[tech_alien_research].icon_size = 256
         end
     end
@@ -1115,11 +1186,11 @@ if mods[space_age_science_packs] then
     if mods[lignumis_mods] then
         if settings.startup[setting_science_pack_nostalgia].value == false then
             data_technology[wood_science_pack].icons = nil
-            data_technology[wood_science_pack].icon = "__TIMSABA__/graphics/icons/lignumis/technology/sasp-" .. wood_science_pack .. "-technology.png"
+            data_technology[wood_science_pack].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/technology/sasp-" .. wood_science_pack .. "-technology.png"
             data_technology[wood_science_pack].icon_size = 256
 
             data_technology[steam_science_pack].icons = nil
-            data_technology[steam_science_pack].icon = "__TIMSABA__/graphics/icons/lignumis/technology/sasp-" .. steam_science_pack .. "-technology.png"
+            data_technology[steam_science_pack].icon = "__TIMSABA-graphics__/graphics/icons/lignumis/technology/sasp-" .. steam_science_pack .. "-technology.png"
             data_technology[steam_science_pack].icon_size = 256
         end
     end

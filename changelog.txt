@@ -1,4 +1,20 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.0.22
+Date: 01.01.2027
+  Features:
+    - [All] Added new items, fluids and recipes.
+
+  Bugfixes:
+    - [All] Fixed errors described in the issue #464.
+    - [All] Fixed errors described in the issue #465.
+
+  Balancing:
+    - [All] Balanced from the branch "Nuclear" recipes.
+    - [All] Balanced the some recipes.
+
+  Graphics:
+    - [All] Moved to a separate mod the all of the mod graphics.
+---------------------------------------------------------------------------------------------------
 Version: 2.0.21
 Date: 26.12.2026
   Features:
@@ -149,7 +165,7 @@ Date: 01.12.2026
   Balancing:
     - [All] Recipe Sulfur Air Scrubbing replaced with recipe Methane Gas.
     - [All] Reworked the Argon Gas recipe.
-    - [Mods] Reworked the Lumber Mill (Lignumis).
+    - [Mods] Reworked the Lumber Mill.
     - [All] Reworked the Algaes recipes.
     - [All] Fixed with sulfur shortages described in the issue #415.
     - [All] Balanced the some recipes.

@@ -1,4 +1,4 @@
-local graphics_rhenium = "__TIMSABA__/graphics/icons/angels/metallurgy/rhenium/"
+local graphics_rhenium = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/rhenium/"
 
 -- GROUPS
 local is_rhenium = "is-rhenium"

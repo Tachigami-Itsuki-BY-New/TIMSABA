@@ -1,5 +1,5 @@
 if mods[paracelsin_mods] then
-    local graphics_tetrahedrite = "__TIMSABA__/graphics/icons/paracelsin/tetrahedrite/"
+    local graphics_tetrahedrite = "__TIMSABA-graphics__/graphics/icons/paracelsin/tetrahedrite/"
 
     tetrahedrite_crushed = "tetrahedrite-crushed"
     tetrahedrite_chunks = "tetrahedrite-chunks"

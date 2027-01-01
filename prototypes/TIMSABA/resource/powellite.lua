@@ -1,4 +1,4 @@
-local graphics_powellite = "__TIMSABA__/graphics/icons/angels/resource/powellite-ore/"
+local graphics_powellite = "__TIMSABA-graphics__/graphics/icons/angels/resource/powellite-ore/"
 
 powellite_ore = "powellite-ore"
 powellite_crushed = "powellite-crushed"

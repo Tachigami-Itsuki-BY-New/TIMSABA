@@ -129,7 +129,7 @@ if mods[aegis_bellicos_mods] then
             subgroup = is_beryllium_chemistry,
             icons = THREE_D_I(beryllium_processed, oxygen_angels, sulfuric_acid_angels, beryllium_sulfate_solution),
             order = c,
-            energy_required = 8, -- 2Be(processed) + O₂(g) + 2H₂SO₄(l) --> 2BeSO₄(aq)
+            energy_required = 8, -- 2Be(s) + O₂(g) + 2H₂SO₄(l) --> 2BeSO₄(aq)
             ingredients =
             {
                 {type = item, name = beryllium_processed, amount = 16},
@@ -166,7 +166,7 @@ if mods[aegis_bellicos_mods] then
             subgroup = is_beryllium_chemistry,
             icons = THREE_D_I(beryllium_pellet, ammonium_hydrofluoride, oxygen_angels, ammonium_fluoroberyllate, nil, steam),
             order = e,
-            energy_required = 8, -- 2Be(pellet) + 4NH₄HF₂(s) + O₂(g) --> 2(NH₄)₂BeF₄(s) + 2H₂O(g)
+            energy_required = 8, -- 2Be(s) + 4NH₄HF₂(s) + O₂(g) --> 2(NH₄)₂BeF₄(s) + 2H₂O(g)
             ingredients =
             {
                 {type = item, name = beryllium_pellet, amount = 8},

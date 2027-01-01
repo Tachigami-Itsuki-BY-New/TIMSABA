@@ -6,7 +6,7 @@ if mods[muluna_mods] then
             type = item_group,
             name = ig_muluna,
             order = data_planet[planet_muluna].order,
-            icon = "__TIMSABA__/graphics/icons/muluna/muluna-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/muluna/muluna-planet.png",
             icon_size = 128
         }
     })

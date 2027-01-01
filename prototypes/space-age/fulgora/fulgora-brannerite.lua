@@ -1,4 +1,4 @@
-local graphics_brannerite = "__TIMSABA__/graphics/icons/space-age/fulgora/brannerite/"
+local graphics_brannerite = "__TIMSABA-graphics__/graphics/icons/space-age/fulgora/brannerite/"
 
 brannerite_ore = "brannerite-ore"
 brannerite_crushed = "brannerite-crushed"

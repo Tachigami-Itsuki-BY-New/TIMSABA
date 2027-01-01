@@ -120,10 +120,10 @@ local table_of_chemical_elements =
     Th = {{168, 025, 030}, {139, 021, 023}, {098, 020, 021}}, -- Thorium
     --Pa = {{, , }, {, , }, {, , }}, -- Protactinium
     U  = {{116, 197, 028}, {096, 166, 022}, {089, 154, 015}}, -- Uranium
-    --Np = {{, , }, {, , }, {, , }}, -- Neptunium
-    --Pu = {{, , }, {, , }, {, , }}, -- Plutonium
-    --Am = {{, , }, {, , }, {, , }}, -- Americium
-    --Cm = {{, , }, {, , }, {, , }}, -- Curium
+    Np = {{084, 234, 220}, {078, 213, 200}, {070, 191, 180}}, -- Neptunium
+    Pu = {{245, 169, 029}, {224, 154, 026}, {202, 139, 024}}, -- Plutonium
+    Am = {{201, 197, 134}, {175, 172, 117}, {151, 148, 100}}, -- Americium
+    Cm = {{216, 201, 104}, {194, 181, 094}, {172, 160, 084}}, -- Curium
     --Bk = {{, , }, {, , }, {, , }}, -- Berkelium
     --Cf = {{, , }, {, , }, {, , }}, -- Californium
     --Es = {{, , }, {, , }, {, , }}, -- Einsteinium
@@ -147,6 +147,7 @@ local table_of_chemical_elements =
     --Ts = {{, , }, {, , }, {, , }}, -- Tennessine
     --Og = {{, , }, {, , }, {, , }}, -- Oganesson
     -- OTHERS
+    Ms = {{194, 185, 161}, {171, 163, 142}, {151, 144, 125}}, -- Molten Salt
     Sa = {{255, 220, 189}, {199, 163, 133}, {170, 142, 119}}, -- Sand Fluid
     Sl = {{105, 046, 007}, {086, 037, 004}, {063, 026, 002}}, -- Slurry Slag
     Sd = {{230, 100, 000}, {210, 080, 000}, {190, 060, 000}}, -- Sludge Mineral
@@ -393,7 +394,7 @@ function TIMSABA.functions.create_fluid_tech_icon(tints)
 end
 
 local DEFAULT_ALPHA = 185 / 255
-local LAYER_KEYS = { "primary", "secondary", "tertiary", "quaternary" }
+local LAYER_KEYS = {"primary", "secondary", "tertiary", "quaternary"}
 
 local function get_molecule_average_tint(formula)
     if type(formula) ~= "string" or formula == "" then return nil end
@@ -512,12 +513,7 @@ end
 crafting_machine_tint = TIMSABA.functions.get_element_recipe_tint("element_symbol") for Ore Processing
 crafting_machine_tint = angelsmods.functions.get_fluid_recipe_tint("fluid_molten") for Ore Processing, Induction Smelting, Strand Casting
 
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "result_2"}) for Electrolyser, Gas Refining, Separation
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1"}) for Air Filtering
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_2", "ingredient_1", "result_2"}) for Liquifying
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient_1", "ingredient_2", "result_2"}) for Chemistry
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "ingredient", "result_2", "result_3"}) for Advanced Chemistry
-crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_2", "ingredient_2", "result_1", "ingredient_1"}) for Steam Cracking
+crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"result_1", "result_2", "ingredient_1", "ingredient_2"}) for Chemistry
 ]]
 -- CREATE PROTOTYPES
 function TIMSABA.functions.create_subgroups(group_var, list)
@@ -824,7 +820,7 @@ function TIMSABA.functions.create_resource(resource_parameters, autoplace_parame
         {
             sheet =
             {
-                filename = "__TIMSABA__/graphics/icons/angels/resource/ores/" .. resource_parameters.name .. ".png",
+                filename = "__TIMSABA-graphics__/graphics/icons/angels/resource/ores/" .. resource_parameters.name .. ".png",
                 priority = extra_high,
                 size = 128,
                 frame_count = 8,

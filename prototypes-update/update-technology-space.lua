@@ -1,5 +1,4 @@
 -- SPACE
-table.insert(data_technology[rocket_silo].prerequisites, tech_aluminium_lithium_smelting)
 if mods[rocket_silo_construction_mods] then
     data_technology[rocket_silo].effects =
     {

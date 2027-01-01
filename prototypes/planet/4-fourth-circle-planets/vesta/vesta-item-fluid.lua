@@ -1,5 +1,5 @@
 if mods [vesta_mods] then
-    local graphics_iridium = "__TIMSABA__/graphics/icons/vesta/iridium/"
+    local graphics_iridium = "__TIMSABA-graphics__/graphics/icons/vesta/iridium/"
 
     -- IRIDIUM ITEM
     iridium_ore = "iridium-ore"

@@ -5,15 +5,14 @@ data_fluid[fluorine].subgroup = is_aquilo_fluorine
 data_fluid[fluorine].order = a
 TIMSABA.barreling.add_gas(fluorine)
 
+data_fluid[fluoroketone].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]6[/font]F[font=default-tiny-bold]12[/font]O"} or nil
+data_fluid[fluoroketone].subgroup = is_aquilo_fluorine
+data_fluid[fluoroketone].order = h
+TIMSABA.barreling.add_dangerous_fluid(fluoroketone)
+
 data_fluid[fluoroketone_hot].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]6[/font]F[font=default-tiny-bold]12[/font]O"} or nil
 data_fluid[fluoroketone_hot].subgroup = is_aquilo_fluorine
-data_fluid[fluoroketone_hot].order = h
-TIMSABA.barreling.add_dangerous_fluid(fluoroketone_hot)
-
-data_fluid[fluoroketone_cold].localised_description = show_formula and {chemical_formula, "С[font=default-tiny-bold]6[/font]F[font=default-tiny-bold]12[/font]O"} or nil
-data_fluid[fluoroketone_cold].subgroup = is_aquilo_fluorine
-data_fluid[fluoroketone_cold].order = i
-TIMSABA.barreling.add_dangerous_fluid(fluoroketone_cold)
+data_fluid[fluoroketone_hot].order = i
 
 -- RECIPE
 data_item[ice].localised_description = show_formula and {chemical_formula, "H[font=default-tiny-bold]2[/font]O"} or nil
@@ -120,7 +119,7 @@ data_recipe[cryogenic_science_pack].ingredients =
     {type = item, name = antimony_plate, amount = 8},
     {type = item, name = germanium_plate, amount = 8},
     {type = fluid, name = ammonia_solution, amount = 240},
-    {type = fluid, name = fluoroketone_cold, amount = 60, ignored_by_stats = 30}
+    {type = fluid, name = fluoroketone, amount = 60, ignored_by_stats = 30}
 }
 data_recipe[cryogenic_science_pack].results[2].amount = 30
 data_recipe[cryogenic_science_pack].results[2].ignored_by_stats = 30
@@ -184,9 +183,8 @@ data_recipe[fusion_reactor].order = a
 data_recipe[fusion_reactor].energy_required = 64
 data_recipe[fusion_reactor].ingredients =
 {
+    {type = item, name = niobium_tungsten_molybdenum_plate, amount = 256},
     {type = item, name = niobium_titanium_plate, amount = 256},
-    {type = item, name = niobium_iron_bearing, amount = 256},
-    {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 256},
     {type = item, name = niobium_titanium_cable, amount = 256},
     {type = item, name = quantum_processor, amount = 256},
     {type = item, name = superconductor, amount = 256},
@@ -200,7 +198,6 @@ data_reactor_fusion[fusion_reactor].neighbour_bonus = 1.5
 data_reactor_fusion[fusion_reactor].max_fluid_usage = 30/60
 data_reactor_fusion[fusion_reactor].power_input = 15360 .. kW
 
-local fusion_generator = "fusion-generator"
 data_item[fusion_generator].subgroup = is_aquilo_power
 data_item[fusion_generator].order = b
 data_item[fusion_generator].stack_size = 16
@@ -210,10 +207,10 @@ data_recipe[fusion_generator].order = b
 data_recipe[fusion_generator].energy_required = 32
 data_recipe[fusion_generator].ingredients =
 {
-    {type = item, name = niobium_titanium_plate, amount = 128},
-    {type = item, name = niobium_iron_bearing, amount = 128},
+    {type = item, name = niobium_tungsten_molybdenum_plate, amount = 128},
     {type = item, name = niobium_tungsten_molybdenum_gear_wheel, amount = 128},
-    {type = item, name = niobium_titanium_cable, amount = 128},
+    {type = item, name = niobium_iron_bearing, amount = 128},
+    {type = item, name = niobium_titanium_plate, amount = 128},
     {type = item, name = quantum_processor, amount = 64},
     {type = item, name = superconductor, amount = 128},
     {type = item, name = semiconductor, amount = 128},
@@ -228,27 +225,27 @@ data_generator_fusion[fusion_generator].energy_source.output_flow_limit = (24576
 local fusion_plasma = "fusion-plasma"
 data_fluid[fusion_plasma].subgroup = is_aquilo_power
 data_fluid[fusion_plasma].order = c
-local heat_capacity_fusion_plasma = (245760 / (30 * 1000000))
-data_fluid[fusion_plasma].heat_capacity = heat_capacity_fusion_plasma .. kJ
+data_fluid[fusion_plasma].heat_capacity = (245760 / (30 * 1000000)) .. kJ
 
 data_item[fusion_power_cell].subgroup = is_aquilo_power
 data_item[fusion_power_cell].order = d
 data_item[fusion_power_cell].fuel_value = (245760 * 512 * 0.9375) .. kJ
+data_item[fusion_power_cell].burnt_result = muon_fusion_catalyst
 data_recipe[fusion_power_cell].subgroup = is_aquilo_power
 data_recipe[fusion_power_cell].order = d
 data_recipe[fusion_power_cell].energy_required = 8
 data_recipe[fusion_power_cell].ingredients =
 {
-    {type = item, name = muon_fusion_catalyst, amount = 1},
-    {type = item, name = lithium_bob, amount = 8},
-    {type = item, name = tungsten_plate_bob, amount = 8},
-    {type = item, name = lead_plate_bob, amount = 32},
-    {type = item, name = uranium_238_plate, amount = 32},
-    {type = item, name = holmium_plate, amount = 8},
+    {type = item, name = muon_fusion_catalyst, amount = 4},
+    {type = item, name = lithium_bob, amount = 16},
+    {type = item, name = tungsten_plate_bob, amount = 16},
+    {type = item, name = stainless_steel_plate, amount = 16},
+    {type = item, name = uranium_238_plate, amount = 16},
+    {type = item, name = holmium_plate, amount = 16},
     {type = fluid, name = deuterium_angels, amount = 240},
     {type = fluid, name = tritium_gas, amount = 240}
 }
-data_recipe[fusion_power_cell].results[1].amount = 1
+data_recipe[fusion_power_cell].results[1].amount = 16
 
 -- WAR
 data_gun[railgun].subgroup = is_aquilo_war
@@ -265,7 +262,7 @@ data_recipe[railgun].ingredients =
     {type = item, name = superconductor, amount = 8},
     {type = item, name = niobium_titanium_cable, amount = 4},
     {type = item, name = quantum_processor, amount = 4},
-    {type = fluid, name = fluoroketone_cold, amount = 15}
+    {type = fluid, name = fluoroketone, amount = 15}
 }
 
 
@@ -284,7 +281,7 @@ data_recipe[railgun_turret].ingredients =
     {type = item, name = superconductor, amount = 64},
     {type = item, name = quantum_processor, amount = 16},
     {type = item, name = carbon_fiber, amount = 32},
-    {type = fluid, name = fluoroketone_cold, amount = 120}
+    {type = fluid, name = fluoroketone, amount = 120}
 }
 
 data_ammo_turret[railgun_turret].subgroup = is_aquilo_war
@@ -323,9 +320,9 @@ if mods[bobequipment] then
     {
         {type = item, name = fission_reactor_eq_4, amount = 1},
         {type = item, name = niobium_tungsten_molybdenum_plate, amount = 64},
-        {type = item, name = niobium_titanium_cable, amount = 128},
-        {type = item, name = lead_plate_bob, amount = 128},
-        {type = item, name = uranium_238_plate, amount = 128},
+        {type = item, name = niobium_titanium_cable, amount = 256},
+        {type = item, name = stainless_steel_plate, amount = 64},
+        {type = item, name = uranium_238_plate, amount = 64},
         {type = item, name = quantum_processor, amount = 64},
         {type = item, name = superconductor, amount = 32},
         {type = item, name = semiconductor, amount = 32},
@@ -412,8 +409,8 @@ data_technology[cryogenic_plant].effects =
     {type = unlock_recipe, recipe = tetrafluoroethylene_gas},
     {type = unlock_recipe, recipe = hexafluoropropylene_gas},
     {type = unlock_recipe, recipe = hexafluoropropylene_oxide_gas},
-    {type = unlock_recipe, recipe = fluoroketone_hot},
-    {type = unlock_recipe, recipe = fluoroketone_cold},
+    {type = unlock_recipe, recipe = fluoroketone},
+    {type = unlock_recipe, recipe = fluoroketone_2},
     {type = unlock_recipe, recipe = nitrogen_liquid}
 }
 data_technology[cryogenic_plant].research_trigger = {type = craft_item, item = lithium_bob}
@@ -421,7 +418,14 @@ data_technology[cryogenic_plant].research_trigger = {type = craft_item, item = l
 table.insert(data_technology[cryogenic_science_pack].effects, {type = unlock_recipe, recipe = aquilo_slag_processing})
 
 table.insert(data_technology[fusion_reactor].prerequisites, tech_tritium_power)
-table.insert(data_technology[fusion_reactor].effects, {type = unlock_recipe, recipe = advanced_tritium_fuel_cell_reprocessing})
+data_technology[fusion_reactor].effects =
+{
+    {type = unlock_recipe, recipe = electrorefining_thorium_reprocessing},
+    {type = unlock_recipe, recipe = electrorefining_uranium_thorium_reprocessing},
+    {type = unlock_recipe, recipe = fusion_reactor},
+    {type = unlock_recipe, recipe = fusion_generator},
+    {type = unlock_recipe, recipe = fusion_power_cell}
+}
 
 if mods[bobequipment] then
     data_technology[fusion_reactor_eq].prerequisites = {fusion_reactor, fission_reactor_eq_4}

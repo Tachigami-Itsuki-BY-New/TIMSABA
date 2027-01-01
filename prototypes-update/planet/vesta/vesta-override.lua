@@ -435,7 +435,7 @@ if mods[vesta_mods] then
         data_item[algea_clump_iridium].fuel_categories = {base_fuel}
         data_item[algea_clump_iridium].fuel_value = 3840 .. kJ
         data_recipe[algea_clump_iridium].subgroup = is_vesta_recipe
-        data_recipe[algea_clump_iridium].icons = FOUR_I(algea_clump_iritite, algea_water_vesta, algea_clump_exotic, algea_clump_iridium)
+        data_recipe[algea_clump_iridium].icons = THREE_D_I(algea_water_vesta, algea_clump_iritite, algea_clump_exotic, algea_clump_iridium)
         data_recipe[algea_clump_iridium].order = p
         data_recipe[algea_clump_iridium].energy_required = 4
         data_recipe[algea_clump_iridium].ingredients =

@@ -1,4 +1,4 @@
-local graphics_antimony = "__TIMSABA__/graphics/icons/space-age/aquilo/antimony/"
+local graphics_antimony = "__TIMSABA-graphics__/graphics/icons/space-age/aquilo/antimony/"
 
 -- GROUPS
 local is_antimony = "is-antimony"

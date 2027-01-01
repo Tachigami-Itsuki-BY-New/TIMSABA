@@ -6,7 +6,7 @@ if mods[pelagos_mods] then
             type = item_group,
             name = ig_pelagos,
             order = data_planet[planet_pelagos].order,
-            icon = "__TIMSABA__/graphics/icons/pelagos/pelagos-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/pelagos/pelagos-planet.png",
             icon_size = 128
         }
     })

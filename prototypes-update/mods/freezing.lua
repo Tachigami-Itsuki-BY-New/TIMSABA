@@ -54,7 +54,7 @@ if settings.startup[setting_no_spoilage].value == false then
                     ingredients =
                     {
                         {type = item, name = organic_name, amount = 16},
-                        {type = fluid, name = fluoroketone_cold, amount = 60}
+                        {type = fluid, name = fluoroketone, amount = 60}
                     },
                     results =
                     {

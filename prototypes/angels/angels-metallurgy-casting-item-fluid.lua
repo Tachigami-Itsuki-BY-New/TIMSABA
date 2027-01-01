@@ -5,7 +5,7 @@ TIMSABA.functions.create_items
     {
         name = tin_insulated_cable,
         subgroup = is_tin_casting,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/tin/" .. tin_insulated_cable .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/tin/" .. tin_insulated_cable .. ".png",
         order = f
     }
 })
@@ -17,7 +17,7 @@ TIMSABA.functions.create_items
     {
         name = silver_insulated_cable,
         subgroup = is_silver_casting,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/silver/" .. silver_insulated_cable .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silver/" .. silver_insulated_cable .. ".png",
         order = f
     }
 })
@@ -30,7 +30,7 @@ TIMSABA.functions.create_items
         localised_description = show_formula and {chemical_formula, "Ti"} or nil,
         name = titanium_rod,
         subgroup = is_titanium_casting,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/titanium/titanium-rod.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/titanium/titanium-rod.png",
         order = d
     }
 })
@@ -42,7 +42,7 @@ TIMSABA.functions.create_items
     {
         name = gold_insulated_cable,
         subgroup = is_gold_casting,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/gold/" .. gold_insulated_cable .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/gold/" .. gold_insulated_cable .. ".png",
         order = f
     }
 })
@@ -54,12 +54,12 @@ TIMSABA.functions.create_items
     {
         name = platinum_insulated_cable,
         subgroup = is_platinum_casting,
-        icon = "__TIMSABA__/graphics/icons/angels/metallurgy/platinum/" .. platinum_insulated_cable .. ".png",
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/platinum/" .. platinum_insulated_cable .. ".png",
         order = f
     }
 })
 
-local graphics_stone = "__TIMSABA__/graphics/icons/angels/metallurgy/stone/"
+local graphics_stone = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/stone/"
 -- STONE FLUID
 refined_concrete_liquid = "refined-liquid-concrete"
 TIMSABA.functions.create_fluids
@@ -103,7 +103,7 @@ TIMSABA.functions.create_items
     }
 })
 
-local graphics_alloys = "__TIMSABA__/graphics/icons/angels/metallurgy/alloys/"
+local graphics_alloys = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/alloys/"
 
 -- ALLOYS ITEM
 stainless_steel_plate = "stainless-steel-plate"
@@ -148,5 +148,20 @@ TIMSABA.functions.create_fluids
         order = a,
         base_color = TIMSABA.functions.fluid_color("AlLi"),
         flow_color = TIMSABA.functions.flow_color("AlLi")
+    }
+})
+
+-- SALT
+molten_salt = "molten-salt"
+TIMSABA.functions.create_fluids
+({
+    {
+        localised_description = show_formula and {chemical_formula, "NaCl"} or nil,
+        name = molten_salt,
+        subgroup = is_salt_casting,
+        icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/salt/" .. molten_salt .. ".png",
+        order = a,
+        base_color = TIMSABA.functions.fluid_color("MsMsMs"),
+        flow_color = TIMSABA.functions.flow_color("MsMsMs")
     }
 })

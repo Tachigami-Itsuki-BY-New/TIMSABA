@@ -666,7 +666,6 @@ data_recipe[vegetable_oil_refining].ingredients[1].amount = 120
 data_recipe[vegetable_oil_refining].results[1].amount = 60
 data_recipe[vegetable_oil_refining].results[2].amount = 60
 
-local is_bio_processor_fermentation = "angels-bio-processor-fermentation"
 data_item_subgroup[is_bio_processor_fermentation].order = e_c
 
 data_fluid[fermentation_fluid].order = a
@@ -769,7 +768,7 @@ data_recipe[ethylene_from_ethanol].results =
     {type = fluid, name = sulfuric_acid_angels, amount = 120} -- 240
 }
 
-data_item_subgroup["angels-bio-plastic"].order = e_d
+data_item_subgroup[is_bio_plastic].order = e_d
 
 data_fluid[propionic_acid].order = c
 TIMSABA.barreling.add_dangerous_fluid(propionic_acid)

@@ -1,5 +1,5 @@
 if mods[paracelsin_mods] then
-    local graphics_sphalerite = "__TIMSABA__/graphics/icons/paracelsin/sphalerite/"
+    local graphics_sphalerite = "__TIMSABA-graphics__/graphics/icons/paracelsin/sphalerite/"
 
     sphalerite_crushed = "sphalerite-crushed"
     sphalerite_chunks = "sphalerite-chunks"

@@ -544,7 +544,7 @@ if mods[pelagos_mods] then
         {type = item, name = copper_biter_egg, amount = 8},
         {type = item, name = capture_robot_rocket_pelagos, amount = 1},
         {type = fluid, name = ethanol_angels, amount = 480},
-        {type = fluid, name = fluoroketone_cold, amount = 120}
+        {type = fluid, name = fluoroketone, amount = 120}
     }
     data_assembling[captive_copper_biter_spawner].subgroup = is_pelagos_building
     data_assembling[captive_copper_biter_spawner].order = e
@@ -1012,7 +1012,7 @@ if mods[pelagos_mods] then
 
     local tech_biodiesel = "pelagos-biodiesel"
     data_technology[tech_biodiesel].icons = nil
-    data_technology[tech_biodiesel].icon = "__TIMSABA__/graphics/icons/pelagos/technology/biodiesel-tech.png"
+    data_technology[tech_biodiesel].icon = "__TIMSABA-graphics__/graphics/icons/pelagos/technology/biodiesel-tech.png"
     data_technology[tech_biodiesel].icon_size = 256
     data_technology[tech_biodiesel].unit.ingredients =
     {

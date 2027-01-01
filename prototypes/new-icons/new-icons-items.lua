@@ -2,7 +2,7 @@
 data_item[ore_rubyte].icon = "__angelsrefininggraphics__/graphics/icons/" .. ore_rubyte .. "/" .. ore_rubyte .. ".png"
 data_item[ore_rubyte].icon_size = 32
 
-local graphics_resource = "__TIMSABA__/graphics/icons/angels/resource/"
+local graphics_resource = "__TIMSABA-graphics__/graphics/icons/angels/resource/"
 
 data_item[crushed_ferrium].icon = graphics_resource .. crushed_ferrium .. ".png"
 data_item[powder_ferrium].icon = graphics_resource .. powder_ferrium .. ".png"
@@ -38,7 +38,7 @@ data_item[copper_cable].icons = nil
 data_item[copper_cable].icon = "__base__/graphics/icons/copper-wire.png"
 
 data_item[copper_insulated_cable].icons = nil
-data_item[copper_insulated_cable].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/copper/" .. copper_insulated_cable .. ".png"
+data_item[copper_insulated_cable].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/copper/" .. copper_insulated_cable .. ".png"
 
 data_item[lead_plate_bob].icons = nil
 data_item[lead_plate_bob].icon = "__reskins-angels__/graphics/icons/smelting/plates/angels-plate-lead.png"
@@ -50,7 +50,7 @@ data_item[tin_cable].icon = "__reskins-angels__/graphics/icons/smelting/intermed
 data_item[tin_cable].icon_size = 64
 
 data_item[silicon_carbide_bob].icons = nil
-data_item[silicon_carbide_bob].icon = "__TIMSABA__/graphics/icons/angels/metallurgy/silicon/" .. silicon_carbide_bob .. ".png"
+data_item[silicon_carbide_bob].icon = "__TIMSABA-graphics__/graphics/icons/angels/metallurgy/silicon/" .. silicon_carbide_bob .. ".png"
 
 data_item[nickel_plate_bob].icons = nil
 data_item[nickel_plate_bob].icon = "__reskins-angels__/graphics/icons/smelting/plates/angels-plate-nickel.png"
@@ -98,11 +98,11 @@ data_item[nitinol_plate_bob].icon = "__reskins-angels__/graphics/icons/smelting/
 data_item[nitinol_plate_bob].icon_size = 64
 
 data_item[iron_gear_wheel].icons = nil
-data_item[iron_gear_wheel].icon = "__TIMSABA__/graphics/icons/bobs/iron-gear-wheel.png"
+data_item[iron_gear_wheel].icon = "__TIMSABA-graphics__/graphics/icons/bobs/iron-gear-wheel.png"
 data_item[iron_gear_wheel].pictures = nil
 
 data_item[steel_gear_wheel].icons = nil
-data_item[steel_gear_wheel].icon = "__TIMSABA__/graphics/icons/bobs/steel-gear-wheel.png"
+data_item[steel_gear_wheel].icon = "__TIMSABA-graphics__/graphics/icons/bobs/steel-gear-wheel.png"
 data_item[steel_gear_wheel].pictures = nil
 
 data_item[cobalt_steel_gear_wheel].icons = nil
@@ -116,7 +116,7 @@ data_item[nitinol_gear_wheel].icons = nil
 data_item[nitinol_gear_wheel].icon = "__reskins-angels__/graphics/icons/smelting/gears/bob-nitinol-gear-wheel.png"
 
 data_item[steel_bearing_ball].icons = nil
-data_item[steel_bearing_ball].icon = "__TIMSABA__/graphics/icons/bobs/steel-bearing-ball.png"
+data_item[steel_bearing_ball].icon = "__TIMSABA-graphics__/graphics/icons/bobs/steel-bearing-ball.png"
 data_item[steel_bearing_ball].pictures = nil
 
 data_item[cobalt_steel_bearing_ball].icons = nil
@@ -130,7 +130,7 @@ data_item[nitinol_bearing_ball].icons = nil
 data_item[nitinol_bearing_ball].icon = "__reskins-angels__/graphics/icons/smelting/bearing-balls/bob-nitinol-bearing-ball.png"
 
 data_item[steel_bearing].icons = nil
-data_item[steel_bearing].icon = "__TIMSABA__/graphics/icons/bobs/steel-bearing.png"
+data_item[steel_bearing].icon = "__TIMSABA-graphics__/graphics/icons/bobs/steel-bearing.png"
 data_item[steel_bearing].pictures = nil
 
 data_item[cobalt_steel_bearing].icons = nil
@@ -150,13 +150,13 @@ data_item[lime_angels].icon = "__reskins-angels__/graphics/icons/smelting/interm
 data_item[lime_angels].icon_size = 64
 
 -- ANGELS PETROCHEM REFINING
-data_item[sodium_angels].icon = "__TIMSABA__/graphics/icons/angels/petrochem/sodium/" .. sodium_angels .. ".png"
+data_item[sodium_angels].icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/sodium/" .. sodium_angels .. ".png"
 data_item[sodium_angels].icon_size = 64
 
-data_item[catalyst_carrier].icon = "__TIMSABA__/graphics/icons/angels/petrochem/catalyst/" .. catalyst_carrier .. ".png"
+data_item[catalyst_carrier].icon = "__TIMSABA-graphics__/graphics/icons/angels/petrochem/catalyst/" .. catalyst_carrier .. ".png"
 
 -- ANGELS BIOPROCESSING
-local graphics_bioprocessing = "__TIMSABA__/graphics/icons/angels/bioprocessing/"
+local graphics_bioprocessing = "__TIMSABA-graphics__/graphics/icons/angels/bioprocessing/"
 data_item[crystal_splinter_blue_cut].icon = graphics_bioprocessing .. crystal_splinter_blue_cut .. ".png"
 data_item[crystal_splinter_green_cut].icon = graphics_bioprocessing .. crystal_splinter_green_cut .. ".png"
 data_item[crystal_splinter_red_cut].icon = graphics_bioprocessing .. crystal_splinter_red_cut .. ".png"
@@ -172,7 +172,7 @@ data_item[crystal_full_red_cut].icon = graphics_bioprocessing .. crystal_full_re
 -- MODULES
 if mods[bobmodules] then
     -- SPEED
-    local graphics_speed_module = "__TIMSABA__/graphics/icons/bobs/modules/speed/speed"
+    local graphics_speed_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/speed/speed"
 
     data_module[speed_module_1].icon = graphics_speed_module .. "-1.png"
     data_module[speed_module_2].icon = graphics_speed_module .. "-2.png"
@@ -181,7 +181,7 @@ if mods[bobmodules] then
     data_module[speed_module_5].icon = graphics_speed_module .. "-5.png"
 
     -- EFFICIENCY
-    local graphics_efficiency_module = "__TIMSABA__/graphics/icons/bobs/modules/efficiency/efficiency"
+    local graphics_efficiency_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/efficiency/efficiency"
 
     data_module[efficiency_module_1].icon = graphics_efficiency_module .. "-1.png"
     data_module[efficiency_module_2].icon = graphics_efficiency_module .. "-2.png"
@@ -190,7 +190,7 @@ if mods[bobmodules] then
     data_module[efficiency_module_5].icon = graphics_efficiency_module .. "-5.png"
 
     -- PRODUCTIVITY
-    local graphics_productivity_module = "__TIMSABA__/graphics/icons/bobs/modules/productivity/productivity"
+    local graphics_productivity_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/productivity/productivity"
 
     data_module[productivity_module_1].icon = graphics_productivity_module .. "-1.png"
     data_module[productivity_module_2].icon = graphics_productivity_module .. "-2.png"
@@ -199,7 +199,7 @@ if mods[bobmodules] then
     data_module[productivity_module_5].icon = graphics_productivity_module .. "-5.png"
 
     -- POLLUTION CLEANING
-    local graphics_pollution_clean_module = "__TIMSABA__/graphics/icons/bobs/modules/pollution-clean/pollution-clean"
+    local graphics_pollution_clean_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/pollution-clean/pollution-clean"
 
     data_module[pollution_clean_module_1].icon = graphics_pollution_clean_module .. "-1.png"
     data_module[pollution_clean_module_2].icon = graphics_pollution_clean_module .. "-2.png"
@@ -208,7 +208,7 @@ if mods[bobmodules] then
     data_module[pollution_clean_module_5].icon = graphics_pollution_clean_module .. "-5.png"
 
     -- POLLUTION PRODUCING
-    local graphics_pollution_create_module = "__TIMSABA__/graphics/icons/bobs/modules/pollution-create/pollution-create"
+    local graphics_pollution_create_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/pollution-create/pollution-create"
 
     data_module[pollution_create_module_1].icon = graphics_pollution_create_module .. "-1.png"
     data_module[pollution_create_module_2].icon = graphics_pollution_create_module .. "-2.png"
@@ -217,7 +217,7 @@ if mods[bobmodules] then
     data_module[pollution_create_module_5].icon = graphics_pollution_create_module .. "-5.png"
 
     -- QUALITY
-    local graphics_quality_module = "__TIMSABA__/graphics/icons/bobs/modules/quality/quality"
+    local graphics_quality_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/quality/quality"
 
     if mods[quality_mods] then
         data_module[quality_module_1].icon = graphics_quality_module .. "-1.png"
@@ -228,14 +228,14 @@ if mods[bobmodules] then
     end
 
     -- AGRICULTURAL
-    local graphics_agricultural_module = "__TIMSABA__/graphics/icons/bobs/modules/agricultural/agricultural"
+    local graphics_agricultural_module = "__TIMSABA-graphics__/graphics/icons/bobs/modules/agricultural/agricultural"
 
     data_module[agricultural_module_4].icon = graphics_agricultural_module .. "-4.png"
     data_module[agricultural_module_5].icon = graphics_agricultural_module .. "-5.png"
 end
 
 -- GLEBA
-local graphics_gleba = "__TIMSABA__/graphics/icons/space-age/gleba/"
+local graphics_gleba = "__TIMSABA-graphics__/graphics/icons/space-age/gleba/"
 
 data_item[saphirite_bacteria].icon = graphics_gleba .. saphirite_bacteria .. ".png"
 data_item[saphirite_bacteria].pictures = nil
@@ -245,7 +245,7 @@ data_item[stiratite_bacteria].pictures = nil
 
 -- MULUNA
 if mods[muluna_mods] then
-    local graphics_muluna = "__TIMSABA__/graphics/icons/muluna/"
+    local graphics_muluna = "__TIMSABA-graphics__/graphics/icons/muluna/"
 
     data_item[aluminium_pipe].icons = {{icon = graphics_muluna .. aluminium_pipe .. ".png", icon_size = 64}}
     reskins.lib.tiers.add_tier_labels_to_prototype_by_name(3, aluminium_pipe, item)
@@ -256,7 +256,7 @@ end
 
 -- TELLUS
 if mods[tellus_mods] then
-    local graphics_tellus = "__TIMSABA__/graphics/icons/tellus/"
+    local graphics_tellus = "__TIMSABA-graphics__/graphics/icons/tellus/"
 
     data_item[magnesium_bacteria].icon = graphics_tellus .. magnesium_bacteria .. ".png"
     data_item[magnesium_bacteria].pictures =
@@ -273,7 +273,7 @@ end
 
 -- PARACELSIN
 if mods[paracelsin_mods] then
-    local graphics_paracelsin = "__TIMSABA__/graphics/icons/paracelsin/"
+    local graphics_paracelsin = "__TIMSABA-graphics__/graphics/icons/paracelsin/"
 
     data_item[zinc_rivets].icon = graphics_paracelsin .. zinc_rivets .. ".png"
     data_item[zinc_rivets].pictures =
@@ -302,32 +302,32 @@ end
 
 -- CORRUNDUM
 if mods[corrundum_mods] then
-    data_item[sperrylite_ore].icon = "__TIMSABA__/graphics/icons/corrundum/sperrylite-ore/sperrylite-ore.png"
+    data_item[sperrylite_ore].icon = "__TIMSABA-graphics__/graphics/icons/corrundum/sperrylite-ore/sperrylite-ore.png"
     data_item[sperrylite_ore].icon_size = 64
     data_item[sperrylite_ore].pictures = nil
-    data_resource[sperrylite_ore].icon = "__TIMSABA__/graphics/icons/corrundum/sperrylite-ore/sperrylite-ore.png"
+    data_resource[sperrylite_ore].icon = "__TIMSABA-graphics__/graphics/icons/corrundum/sperrylite-ore/sperrylite-ore.png"
     data_resource[sperrylite_ore].icon_size = 64
-    data_resource[sperrylite_ore].stages.sheet.filename = "__TIMSABA__/graphics/icons/corrundum/sperrylite-ore/sperrylite-ore/sperrylite-ore.png"
+    data_resource[sperrylite_ore].stages.sheet.filename = "__TIMSABA-graphics__/graphics/icons/corrundum/sperrylite-ore/sperrylite-ore/sperrylite-ore.png"
 end
 
 -- TERRAPALUS
 if mods[terrapalus_mods] then
-    data_item[palusium_powder].icon = "__TIMSABA__/graphics/icons/terrapalus/palusium-powder.png"
+    data_item[palusium_powder].icon = "__TIMSABA-graphics__/graphics/icons/terrapalus/palusium-powder.png"
 end
 
 -- SHCHIERBIN
 if mods[shchierbin_mods] then
 
-    data_item[vanadinite_ore].icon = "__TIMSABA__/graphics/icons/shchierbin/vanadinite-ore/vanadinite-ore.png"
+    data_item[vanadinite_ore].icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadinite-ore/vanadinite-ore.png"
     data_item[vanadinite_ore].icon_size = 64
     data_item[vanadinite_ore].pictures = nil
-    data_resource[vanadinite_ore].icon = "__TIMSABA__/graphics/icons/shchierbin/vanadinite-ore/vanadinite-ore.png"
+    data_resource[vanadinite_ore].icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadinite-ore/vanadinite-ore.png"
     data_resource[vanadinite_ore].icon_size = 64
     data_resource[vanadinite_ore].stages =
     {
         sheet =
         {
-            filename = "__TIMSABA__/graphics/icons/shchierbin/vanadinite-ore/vanadinite-ore/vanadinite-ore.png",
+            filename = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadinite-ore/vanadinite-ore/vanadinite-ore.png",
             priority = extra_high,
             size = 128,
             frame_count = 8,
@@ -337,7 +337,7 @@ if mods[shchierbin_mods] then
     }
     data_resource[vanadinite_ore].stages_effect = nil
 
-    data_item[vanadium_plate].icon = "__TIMSABA__/graphics/icons/shchierbin/vanadium/" .. vanadium_plate .. ".png"
+    data_item[vanadium_plate].icon = "__TIMSABA-graphics__/graphics/icons/shchierbin/vanadium/" .. vanadium_plate .. ".png"
     data_item[vanadium_plate].icon_size = 64
 end
 
@@ -348,7 +348,7 @@ end
 
 -- PELAGOS
 if mods[pelagos_mods] then
-    data_item[titanium_dust].icon = "__TIMSABA__/graphics/icons/pelagos/titanium-dust.png"
+    data_item[titanium_dust].icon = "__TIMSABA-graphics__/graphics/icons/pelagos/titanium-dust.png"
 end
 
 -- LIGNUMIS
@@ -365,7 +365,7 @@ end
 
 -- AEGIS BELLICOS
 if mods[aegis_bellicos_mods] then
-    local graphics_beryllium = "__TIMSABA__/graphics/icons/aegis-and-bellicos/beryllium/"
+    local graphics_beryllium = "__TIMSABA-graphics__/graphics/icons/aegis-and-bellicos/beryllium/"
     data_item[beryllium_plate].icon = graphics_beryllium .. beryllium_plate .. ".png"
 
     if mods[hyarion_mods] then

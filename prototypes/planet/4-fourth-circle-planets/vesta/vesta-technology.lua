@@ -2,7 +2,7 @@ if mods[vesta_mods] then
     tech_deuterium = "s1_dueterium"
     tech_gas_manipulation_science_pack = "s1_gas_manipulation_science_pack"
 
-    local graphics_iridium_smelting_tech = "__TIMSABA__/graphics/icons/vesta/iridium/technology/smelting-iridium-tech.png"
+    local graphics_iridium_smelting_tech = "__TIMSABA-graphics__/graphics/icons/vesta/iridium/technology/smelting-iridium-tech.png"
     tech_iridium_smelting_1 = "iridium-smelting-1"
     tech_iridium_smelting_2 = "iridium-smelting-2"
     tech_iridium_smelting_3 = "iridium-smelting-3"

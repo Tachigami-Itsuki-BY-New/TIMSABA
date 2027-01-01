@@ -1070,9 +1070,9 @@ end
 
 -- COOLING TOWER
 do
-    local graphics_cooling_tower = "__TIMSABA__/graphics/entity/cooling-tower/cooling-tower-"
+    local graphics_cooling_tower = "__TIMSABA-graphics__/graphics/entity/cooling-tower/cooling-tower-"
     local cooling_tower_shadow = "__angelssmeltinggraphics__/graphics/entity/cooling-tower/cooling-tower-shadow.png"
-    local graphics_fan_animation = "__TIMSABA__/graphics/entity/cooling-tower/fan-animation-"
+    local graphics_fan_animation = "__TIMSABA-graphics__/graphics/entity/cooling-tower/fan-animation-"
     local vertical_pipe_shadow_patch = "__angelssmeltinggraphics__/graphics/entity/cooling-tower/vertical-pipe-shadow-patch.png"
     local cooling_towers =
     {
@@ -1082,11 +1082,11 @@ do
         {name = cooling_tower_4, tier = 4}
     }
     for _, BUILD in pairs(cooling_towers) do
-        data_item[BUILD.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
+        data_item[BUILD.name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
         reskins.lib.tiers.add_tier_labels_to_prototype_by_name(BUILD.tier, BUILD.name, item)
-        data_recipe[BUILD.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
+        data_recipe[BUILD.name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
         reskins.lib.tiers.add_tier_labels_to_prototype_by_name(BUILD.tier, BUILD.name, recipe)
-        data_assembling[BUILD.name].icons = {{icon = "__TIMSABA__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
+        data_assembling[BUILD.name].icons = {{icon = "__TIMSABA-graphics__/graphics/icons/angels/water/cooling-tower-" .. BUILD.tier .. ".png", icon_size = 64}}
         reskins.lib.tiers.add_tier_labels_to_prototype_by_name(BUILD.tier, BUILD.name, assembling_machine)
 
         data_assembling[BUILD.name].graphics_set =

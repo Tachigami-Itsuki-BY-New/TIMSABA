@@ -1,5 +1,5 @@
 if mods[lignumis_mods] then
-    local graphics_tantalum = "__TIMSABA__/graphics/icons/lignumis/tantalum/"
+    local graphics_tantalum = "__TIMSABA-graphics__/graphics/icons/lignumis/tantalum/"
 
     -- TANTALUM ITEM
     tantalum_ore = "tantalum-ore"
@@ -166,7 +166,7 @@ if mods[lignumis_mods] then
     TIMSABA.barreling.add_dangerous_fluid(hexafluorotantalic_acid_solution)
     TIMSABA.barreling.add_gas(tantalum_chloride_V_gas)
 
-    local graphics_aegis_and_bellicos = "__TIMSABA__/graphics/icons/aegis-and-bellicos/"
+    local graphics_aegis_and_bellicos = "__TIMSABA-graphics__/graphics/icons/aegis-and-bellicos/"
 
     -- OTHER CHEMISTRY ITEM
     calcium_hydride = "calcium-hydride"
@@ -193,7 +193,7 @@ if mods[lignumis_mods] then
             localised_description = show_formula and {chemical_formula, "CaH[font=default-tiny-bold]2[/font]"} or nil,
             name = calcium_hydride,
             subgroup = is_calcium,
-            icon = "__TIMSABA__/graphics/icons/lignumis/" .. calcium_hydride .. ".png",
+            icon = "__TIMSABA-graphics__/graphics/icons/lignumis/" .. calcium_hydride .. ".png",
             order = l
         }
     })

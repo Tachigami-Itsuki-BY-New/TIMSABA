@@ -1,4 +1,4 @@
-local graphics_niobium = "__TIMSABA__/graphics/icons/space-age/vulcanus/niobium/"
+local graphics_niobium = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/niobium/"
 
 -- GROUPS
 local is_niobium = "is-niobium"
@@ -213,7 +213,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "NH[font=default-tiny-bold]4[/font]F[font=default-tiny-bold](aq)[/font]"} or nil,
         name = ammonium_fluoride_solution,
         subgroup = is_nitrogen_fluids,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/ammonium-fluoride-solution.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/ammonium-fluoride-solution.png",
         order = v,
         base_color = TIMSABA.functions.fluid_color("NH4FWp"),
         flow_color = TIMSABA.functions.flow_color("NH4FWp")
@@ -223,7 +223,7 @@ TIMSABA.functions.create_fluids
         localised_description = show_formula and {chemical_formula, "N[font=default-tiny-bold]2[/font]"} or nil,
         name = nitrogen_liquid,
         subgroup = is_aquilo_air,
-        icon = "__TIMSABA__/graphics/icons/space-age/vulcanus/nitrogen-liquid.png",
+        icon = "__TIMSABA-graphics__/graphics/icons/space-age/vulcanus/nitrogen-liquid.png",
         order = e,
         base_color = TIMSABA.functions.fluid_color("NNN"),
         flow_color = TIMSABA.functions.flow_color("NNN"),
@@ -372,7 +372,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_niobium_chemistry,
         icons = THREE_D_I(niobium_pellet, nitric_acid_angels, hydrofluoric_acid_angels, heptafluoroniobic_acid, nitrogen_oxide_II_angels, water_purified_angels),
         order = c,
-        energy_required = 8, -- Nb(pellet) + 2HNO₃(l) + 7HF(aq) --> HNbF₇(aq) + 2NO(g) + 4H₂O(l) + 6H₂O(l)
+        energy_required = 8, -- Nb(s) + 2HNO₃(l) + 7HF(aq) --> HNbF₇(aq) + 2NO(g) + 4H₂O(l) + 6H₂O(l)
         ingredients =
         {
             {type = item, name = niobium_pellet, amount = 8},
@@ -545,15 +545,16 @@ TIMSABA.functions.create_recipes
         subgroup = is_aquilo_air,
         icons = TWO_I(nitrogen_angels, nitrogen_liquid),
         order = e,
+        energy_required = 8, -- N₂(g) -C₆F₁₂O(l)-> N₂(l)
         ingredients =
         {
             {type = fluid, name = nitrogen_angels, amount = 240},
-            {type = fluid, name = fluoroketone_cold, amount = 60}
+            {type = fluid, name = fluoroketone, amount = 240}
         },
         results =
         {
             {type = fluid, name = nitrogen_liquid, amount = 240},
-            {type = fluid, name = fluoroketone_hot, amount = 30} -- 60
+            {type = fluid, name = fluoroketone_hot, amount = 120} -- 240
         },
         main_product = nitrogen_liquid
     },

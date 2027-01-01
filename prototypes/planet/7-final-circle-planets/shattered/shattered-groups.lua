@@ -39,7 +39,7 @@ if mods[shattered_mods] then
             type = item_group,
             name = shattered,
             order = y,
-            icon = "__TIMSABA__/graphics/icons/shattered/shattered-planet.png",
+            icon = "__TIMSABA-graphics__/graphics/icons/shattered/shattered-planet.png",
             icon_size = 128,
         },
         {
