@@ -1077,7 +1077,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_sodium,
         icons = FOUR_R_I(sodium_nitrate_solution, hydrogen_angels, sodium_angels, oxygen_angels),
         order = a_d,
-        -- NaNO₃(aq) --> Na(s) + H₂(g) + O₂(g) + NO₂(g)
+        energy_required = 8, -- NaNO₃(aq) --> Na(s) + H₂(g) + O₂(g) + NO₂(g)
         ingredients =
         {
             {type = fluid, name = sodium_nitrate_solution, amount = 240},
