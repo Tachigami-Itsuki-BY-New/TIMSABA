@@ -993,7 +993,7 @@ TIMSABA.functions.create_recipes
         name = nitrous_acid_decomposition,
         categories = {angels_advanced_chemistry},
         subgroup = is_nitrogen_fluids_2,
-        icons = FIVE_R_I(nitrous_acid, hydrogen_chloride_angels, nitrogen_oxide_II_angels, chlorine_angels, steam),
+        icons = THREE_D_I(nitrous_acid, nil, hydrogen_chloride_angels, nitrogen_oxide_II_angels, chlorine_angels, steam),
         order = f_a,
         energy_required = 8, -- 2HNO₂(l) + 2HCl(g) --> 2NO(g) + Cl₂(g) + 2H₂O(g)
         ingredients =
