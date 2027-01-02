@@ -342,8 +342,10 @@ if mods[shchierbin_mods] then
 end
 
 -- VESTA
-if settings.startup[setting_vesta_legacy_recipes].value then
-    data_item[iridium_plate_mods].icon = "__skewer_planet_vesta_assets__/graphics/icons/iridium_plate.png"
+if mods[vesta_mods] then
+    if settings.startup[setting_vesta_legacy_recipes].value then
+        data_item[iridium_plate_mods].icon = "__skewer_planet_vesta_assets__/graphics/icons/iridium_plate.png"
+    end
 end
 
 -- PELAGOS
