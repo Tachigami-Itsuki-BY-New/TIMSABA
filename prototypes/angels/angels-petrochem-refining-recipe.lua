@@ -1431,7 +1431,7 @@ TIMSABA.functions.create_recipes
     },
     {
         name = sodium_cyanide_solution,
-        categories = {chemistry},
+        categories = {angels_liquifying},
         subgroup = is_sodium_fluid,
         icons = THREE_I(sodium_cyanide_angels, water_purified_angels, sodium_cyanide_solution),
         order = j,
@@ -1442,8 +1442,7 @@ TIMSABA.functions.create_recipes
             {type = fluid, name = water_purified_angels, amount = 60}
         },
         results = {{type = fluid, name = sodium_cyanide_solution, amount = 60}},
-        main_product = sodium_cyanide_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaCNWp", "NaCNWp", "NaCN", "WpWpWp"})
+        main_product = sodium_cyanide_solution
     },
     {
         localised_name = {"fluid-name." .. sodium_cyanide_solution},

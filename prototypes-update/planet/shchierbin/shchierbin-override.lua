@@ -299,7 +299,7 @@ if mods[shchierbin_mods] then
         {electromagnetic_science_pack, 1}
     }
 
-    data_technology["calcium-processing"].icons = TIMSABA.functions.create_gas_tech_icon("CaCaCa")
+    data_technology[tech_calcium_processing].icons = TIMSABA.functions.create_gas_tech_icon("CaCaCa")
 
     local tech_natural_gas_processing = "natural-gas-processing"
     data_technology[tech_natural_gas_processing].icon = nil

@@ -886,7 +886,8 @@ data:extend
             {type = unlock_recipe, recipe = potassium_hypochlorite_solution},
             {type = unlock_recipe, recipe = potassium_chlorate},
             {type = unlock_recipe, recipe = potassium_chlorate_solution},
-            {type = unlock_recipe, recipe = potassium_permanganate}
+            {type = unlock_recipe, recipe = potassium_permanganate},
+            {type = unlock_recipe, recipe = activated_carbon_2}
         },
         unit =
         {
@@ -903,8 +904,6 @@ data:extend
     },
     -- PHOSPHORUS
     {
-        localised_name = {"technology-name." .. tech_phosphorus_processing_1},
-        localised_description = {"technology-description.phosphorus-processing"},
         type = technology,
         name = tech_phosphorus_processing_1,
         icons = TIMSABA.functions.create_gas_tech_icon("PPP"),

@@ -372,7 +372,7 @@ data_recipe[ammonia_angels].ingredients =
     {type = item, name = catalyst_iron, amount = 1}
 }
 data_recipe[ammonia_angels].results = {{type = fluid, name = ammonia_angels, amount = 60}}
-data_recipe[ammonia_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NNN", "OOO", compressed_air, compressed_air})
+data_recipe[ammonia_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NH3", "NH3", "HHH", "NNN"})
 
 data_fluid[nitrogen_oxide_II_angels].order = c
 TIMSABA.barreling.add_gas(nitrogen_oxide_II_angels)
@@ -771,8 +771,8 @@ data_recipe[sodium_hydroxide_2].results =
     {type = item, name = sodium_hydroxide_angels, amount = 4},
     {type = fluid, name = hydrogen_angels, amount = 30}
 }
-data_recipe[sodium_hydroxide_angels].main_product = sodium_hydroxide_angels
-data_recipe[sodium_hydroxide_angels].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOH", "HHH", "NaNaNa", "WpWpWp"})
+data_recipe[sodium_hydroxide_2].main_product = sodium_hydroxide_angels
+data_recipe[sodium_hydroxide_2].crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"NaOH", "HHH", "NaNaNa", "WpWpWp"})
 
 data_recipe[sodium_hypochlorite_decomposition].categories = {chemistry}
 data_recipe[sodium_hypochlorite_decomposition].subgroup = is_sodium

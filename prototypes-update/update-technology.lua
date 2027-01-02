@@ -2592,8 +2592,6 @@ table.insert(data_technology[tech_bio_processing_red].unit.ingredients, {chemica
 data_technology[tech_bio_processing_blue].prerequisites = {tech_bio_processing_red, tech_titanium_processing, tech_stone_smelting_3}
 table.insert(data_technology[tech_bio_processing_blue].unit.ingredients, {production_science_pack, 1})
 
-table.insert(data_technology["angels-bio-wood-processing-2"].effects, {type = unlock_recipe, recipe = activated_carbon_2})
-
 data_technology["angels-bio-processing-alien-1"].prerequisites = {"angels-bio-refugium-fish-1", tech_bio_processing_green, tech_chlorine_processing_1}
 
 table.insert(data_technology[tech_bio_arboretum_2].effects, {type = unlock_recipe, recipe = bio_arboretum_2})

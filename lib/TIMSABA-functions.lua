@@ -457,7 +457,7 @@ function TIMSABA.functions.get_recipe_tints(layers, opacity)
         if type(entry) == "table" then
             resolved = unify_tint(entry)
         elseif type(entry) == "string" then
-            if entry:match("^#?%x%x%x%x%x%x$") then
+            if entry:match("^#%x%x%x%x%x%x$") then
                 resolved = hex_to_rgb(entry)
             else
                 resolved = get_molecule_average_tint(entry)
@@ -471,18 +471,19 @@ function TIMSABA.functions.get_recipe_tints(layers, opacity)
         end
 
         if resolved then
-        result[LAYER_KEYS[i]] =
-        {
-            r = resolved.r or 0,
-            g = resolved.g or 0,
-            b = resolved.b or 0,
-            a = forced_alpha or resolved.a or default_alpha,
-        }
+            result[LAYER_KEYS[i]] =
+            {
+                r = resolved.r or 0,
+                g = resolved.g or 0,
+                b = resolved.b or 0,
+                a = forced_alpha or resolved.a or default_alpha,
+            }
         end
     end
 
     return result
 end
+
 function TIMSABA.functions.get_element_recipe_tint(element_symbol)
     local element = table_of_chemical_elements[element_symbol]
     if not element or not element[1] then return nil end
