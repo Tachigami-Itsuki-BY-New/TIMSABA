@@ -252,6 +252,7 @@ data_item[barrel].order = b
 data_item[barrel].stack_size = 200
 data_recipe[barrel].subgroup = is_barreling
 data_recipe[barrel].order = b
+data_recipe[barrel].ingredients = {{type = item, name = iron_plate, amount = 2}}
 
 data_item[canister].localised_name = {"item-name.canister"}
 data_item[canister].subgroup = is_barreling
@@ -259,11 +260,7 @@ data_item[canister].order = c
 data_item[canister].stack_size = 200
 data_recipe[canister].subgroup = is_barreling
 data_recipe[canister].order = c
-data_recipe[canister].ingredients =
-{
-    {type = item, name = steel_plate, amount = 1},
-    {type = item, name = plastic, amount = 1}
-}
+data_recipe[canister].ingredients = {{type = item, name = plastic, amount = 2}}
 data_recipe[canister].results[1].amount = 1
 
 data_item[gas_bottle].localised_name = {"item-name.bottle"}

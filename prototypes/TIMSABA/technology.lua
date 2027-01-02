@@ -384,7 +384,7 @@ data:extend
             {type = unlock_recipe, recipe = ammonium_diuranate},
             {type = unlock_recipe, recipe = uranium_oxide_VI},
             {type = unlock_recipe, recipe = uranium_fluoride_IV_2},
-            {type = unlock_recipe, recipe = calcium_sulfate_from_ammonium_sulfate_solution}
+            {type = unlock_recipe, recipe = calcium_sulfate_2}
         },
         unit =
         {
@@ -488,12 +488,7 @@ data:extend
         icon = graphics_thorium_smelting_tech,
         icon_size = 256,
         prerequisites = {tech_metallurgy_4, tech_ore_electro_whinning_cell, tech_ore_refining},
-        effects =
-        {
-            {type = unlock_recipe, recipe = calcium_chloride_solution_from_calcium_oxide},
-            {type = unlock_recipe, recipe = calcium},
-            {type = unlock_recipe, recipe = thorium_oxide_IV_232}
-        },
+        effects = {{type = unlock_recipe, recipe = thorium_oxide_IV_232}},
         research_trigger = {type = craft_item, item = thorium_ore_bob}
     },
     {

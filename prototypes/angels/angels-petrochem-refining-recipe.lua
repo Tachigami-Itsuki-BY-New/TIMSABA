@@ -993,7 +993,7 @@ TIMSABA.functions.create_recipes
         name = nitrous_acid_decomposition,
         categories = {angels_advanced_chemistry},
         subgroup = is_nitrogen_fluids_2,
-        icons = FIVE_R_I(nitrous_acid, hydrogen_chloride_angels, nitrogen_oxide_II_angels, chlorine_angels, steam),
+        icons = THREE_D_I(nitrous_acid, nil, hydrogen_chloride_angels, nitrogen_oxide_II_angels, chlorine_angels, steam),
         order = f_a,
         energy_required = 8, -- 2HNO₂(l) + 2HCl(g) --> 2NO(g) + Cl₂(g) + 2H₂O(g)
         ingredients =
@@ -1077,7 +1077,7 @@ TIMSABA.functions.create_recipes
         subgroup = is_sodium,
         icons = FOUR_R_I(sodium_nitrate_solution, hydrogen_angels, sodium_angels, oxygen_angels),
         order = a_d,
-        -- NaNO₃(aq) --> Na(s) + H₂(g) + O₂(g) + NO₂(g)
+        energy_required = 8, -- NaNO₃(aq) --> Na(s) + H₂(g) + O₂(g) + NO₂(g)
         ingredients =
         {
             {type = fluid, name = sodium_nitrate_solution, amount = 240},
@@ -1741,12 +1741,11 @@ TIMSABA.functions.create_recipes
 })
 
 -- CALCIUM
-calcium_sulfate_from_ammonium_sulfate_solution = "calcium-sulfate-from-ammonium-sulfate-solution"
-calcium_oxide_from_calcium_hydroxide = "calcium-oxide-from-calcium-hydroxide"
-calcium_hydroxide_from_calcium_cyanamide = "calcium-hydroxide-from-calcium-cyanamide"
-calcium_carbonate_from_calcium_cyanamide = "calcium-carbonate-from-calcium-cyanamide"
-calcium_carbonate_from_calcium_hydroxide_solution = "calcium-carbonate-from-calcium-hydroxide-solution"
-calcium_chloride_solution_from_calcium_oxide = "calcium-chloride-solution-from-calcium-oxide"
+calcium_sulfate_2 = "calcium-sulfate-2"
+calcium_oxide_2 = calcium_oxide .. "-2"
+calcium_hydroxide_2 = calcium_hydroxide .. "-2"
+calcium_carbonate_2 = "calcium-carbonate-2"
+calcium_carbonate_3 = "calcium-carbonate-3"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -1770,7 +1769,8 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaSO4", "WpWpWp", "CaO2H2", "H2SO4"})
     },
     {
-        name = calcium_sulfate_from_ammonium_sulfate_solution,
+        localised_name = {"item-name." .. calcium_sulfate_angels},
+        name = calcium_sulfate_2,
         categories = {chemistry},
         subgroup = is_calcium,
         icons = THREE_D_I(ammonium_sulfate_solution, nil, calcium_hydroxide, calcium_sulfate_angels, ammonia_angels, steam),
@@ -1830,20 +1830,21 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO", "CO2", "CaCO3", "CaCO3"})
     },
     {
-        name = calcium_oxide_from_calcium_hydroxide,
+        localised_name = {"item-name." .. calcium_oxide},
+        name = calcium_oxide_2,
         categories = {chemistry},
         subgroup = is_calcium,
-        icons = THREE_R_I(calcium_hydroxide, calcium_oxide, steam),
+        icons = THREE_I(calcium, oxygen_angels, calcium_oxide),
         order = e_a,
-        -- Ca(OH)₂(s) --> CaO(s) + H₂O(g)
-        ingredients = {{type = item, name = calcium_hydroxide, amount = 4}},
-        results =
+        -- 2Ca(s) + O₂(g) --> 2CaO(s)
+        ingredients =
         {
-            {type = item, name = calcium_oxide, amount = 4},
-            {type = fluid, name = steam, amount = 30} -- 60
+            {type = item, name = calcium, amount = 4},
+            {type = fluid, name = oxygen_angels, amount = 30}
         },
+        results = {{type = item, name = calcium_oxide, amount = 4}},
         main_product = calcium_oxide,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO", "StStSt", "CaO2H2", "CaO2H2"})
+        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO", "CaO", "CaCaCa", "OOO"})
     },
     {
         name = calcium_carbide,
@@ -1906,7 +1907,8 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO2H2", "C2H2", "CaC2", "WpWpWp"})
     },
     {
-        name = calcium_hydroxide_from_calcium_cyanamide,
+        localised_name = {"item-name." .. calcium_hydroxide},
+        name = calcium_hydroxide_2,
         categories = {chemistry},
         subgroup = is_calcium,
         icons = TWO_D_I(calcium_cyanamide, water_purified_angels, calcium_hydroxide, urea_solution_angels),
@@ -1926,7 +1928,8 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaO2H2", "N2H4COWp", "CaCN2", "WpWpWp"})
     },
     {
-        name = calcium_carbonate_from_calcium_cyanamide,
+        localised_name = {"item-name." .. calcium_carbonate_angels},
+        name = calcium_carbonate_2,
         categories = {chemistry},
         subgroup = is_calcium,
         icons = TWO_D_I(calcium_cyanamide, carbonic_acid, calcium_carbonate_angels, cyanamide_solution),
@@ -1946,7 +1949,8 @@ TIMSABA.functions.create_recipes
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCO3", "NH2CNWp", "CaCN2", "H2CO3Wp"})
     },
     {
-        name = calcium_carbonate_from_calcium_hydroxide_solution,
+        localised_name = {"item-name." .. calcium_carbonate_angels},
+        name = calcium_carbonate_3,
         categories = {chemistry},
         subgroup = is_calcium,
         icons = TWO_D_I(calcium_hydroxide_solution, carbon_dioxide_angels, calcium_carbonate_angels, water_purified_angels),
@@ -2048,26 +2052,6 @@ TIMSABA.functions.create_recipes
         },
         main_product = calcium_chloride_solution,
         crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2Wp", "WpWpWp", "CaO2H2", "HClWp"})
-    },
-    {
-        name = calcium_chloride_solution_from_calcium_oxide,
-        categories = {chemistry},
-        subgroup = is_calcium_fluid,
-        icons = TWO_D_I(calcium_oxide, hydrochloric_acid_angels, calcium_chloride_solution, water_purified_angels),
-        order = b_a,
-        -- CaO(s) + 2HCl(aq) --> CaCl₂(aq) + 2H₂O(l)
-        ingredients =
-        {
-            {type = item, name = calcium_oxide, amount = 4},
-            {type = fluid, name = hydrochloric_acid_angels, amount = 120}
-        },
-        results =
-        {
-            {type = fluid, name = calcium_chloride_solution, amount = 60},
-            {type = fluid, name = water_purified_angels, amount = 60} -- 120
-        },
-        main_product = calcium_chloride_solution,
-        crafting_machine_tint = TIMSABA.functions.get_recipe_tints({"CaCl2Wp", "WpWpWp", "CaO", "HClWp"})
     },
     {
         name = calcium_hydroxide_solution,

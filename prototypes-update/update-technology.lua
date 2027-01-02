@@ -1649,7 +1649,8 @@ data_technology[tech_aluminium_smelting_1].effects =
     {type = unlock_recipe, recipe = aluminium_oxide},
     {type = unlock_recipe, recipe = aluminium_ingot},
     {type = unlock_recipe, recipe = aluminium_molten_angels},
-    {type = unlock_recipe, recipe = aluminium_plate_angels}
+    {type = unlock_recipe, recipe = aluminium_plate_angels},
+    {type = unlock_recipe, recipe = calcium_oxide_2}
 }
 
 data_technology[tech_aluminium_smelting_2].prerequisites = {tech_ore_processing_2, tech_aluminium_smelting_1, tech_powder_metallurgy_3, tech_nitrogen_processing_2}
@@ -2281,7 +2282,7 @@ table.insert(data_technology[tech_sodium_processing_1].prerequisites, tech_silic
 data_technology[tech_sodium_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("NaNaNa")
 data_technology[tech_sodium_processing_1].effects =
 {
-    {type = unlock_recipe, recipe = sodium_hydroxide_2},
+    {type = unlock_recipe, recipe = sodium_hydroxide_angels},
     --{type = unlock_recipe, recipe = sodium_chloride},
     {type = unlock_recipe, recipe = sodium_chloride_solution},
     {type = unlock_recipe, recipe = sodium_chloride_solution_electrolysis},
@@ -2333,7 +2334,7 @@ data_technology[tech_chlorine_processing_1].effects =
 data_technology[tech_chlorine_processing_2].effects =
 {
     {type = unlock_recipe, recipe = water_saline_electrolysis_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_angels},
+    {type = unlock_recipe, recipe = sodium_hydroxide_2},
     {type = unlock_recipe, recipe = sodium_hydroxide_solution_angels},
     {type = unlock_recipe, recipe = chloromethane_angels},
     {type = unlock_recipe, recipe = allyl_chloride_angels},
@@ -2467,11 +2468,10 @@ data_technology[tech_advanced_chemistry_5].effects =
     {type = unlock_recipe, recipe = bisphenol_a},
     {type = unlock_recipe, recipe = acetone_angels},
     {type = unlock_recipe, recipe = calcium_sulfate_angels},
-    {type = unlock_recipe, recipe = calcium_oxide_from_calcium_hydroxide},
     {type = unlock_recipe, recipe = calcium_cyanamide},
-    {type = unlock_recipe, recipe = calcium_hydroxide_from_calcium_cyanamide},
-    {type = unlock_recipe, recipe = calcium_carbonate_from_calcium_cyanamide},
-    {type = unlock_recipe, recipe = calcium_carbonate_from_calcium_hydroxide_solution},
+    {type = unlock_recipe, recipe = calcium_hydroxide_2},
+    {type = unlock_recipe, recipe = calcium_carbonate_2},
+    {type = unlock_recipe, recipe = calcium_carbonate_3},
     {type = unlock_recipe, recipe = calcium_acetate},
     {type = unlock_recipe, recipe = methane_from_acetylene_gas},
     {type = unlock_recipe, recipe = ethane_from_acetylene_gas},

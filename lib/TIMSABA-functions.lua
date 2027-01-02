@@ -1095,14 +1095,29 @@ end
 function TIMSABA.functions.delete_prototypes(replacements)
     local proto_types =
     {
-        item, capsule, tool, fluid, recipe, technology, resource,
-        ammo, wall, item_entity, ammo_turret, fluid_turret, energy_shield_eq, generator_eq, roboport_eq, land_mine, radar,
-        car, locomotive, wagon_cargo, wagon_fluid, unit,
+        -- 1. Предметы, жидкости, рецепты и технологии
+        item, capsule, tool, repair_tool, fluid, recipe, technology, item_entity,
+
+        -- 2. Модули и маяки
         item_module, beacon,
-        assembling_machine, furnace, mining_drill, reactor, boiler, valve, thruster, asteroid_collector, rocket_silo, solar_panel, burner_generator, fusion_reactor, generator,
-        inserter, heat_pipe, container, logistic_container, logistic_robot, construction_robot, roboport, pipe_to_ground,
-        repair_tool, tile, electric_pole, plant, accumulator, solar_panel,
-        projectile, ammo_category
+
+        -- 3. Производство и добыча
+        assembling_machine, furnace, mining_drill, rocket_silo, asteroid_collector,
+
+        -- 4. Энергетика и тепло
+        reactor, fusion_reactor, boiler, generator, burner_generator, solar_panel, accumulator, electric_pole, heat_pipe,
+
+        -- 5. Логистика, трубы и дроны
+        inserter, container, logistic_container, pipe, pipe_to_ground, valve, logistic_robot, construction_robot, roboport,
+
+        -- 6. Транспорт и космос
+        car, locomotive, wagon_cargo, wagon_fluid, thruster,
+
+        -- 7. Бой, оборона, модули брони и враги
+        ammo, ammo_category, projectile, ammo_turret, fluid_turret, wall, land_mine, radar, energy_shield_eq, generator_eq, roboport_eq, unit,
+
+        -- 8. Окружение и ресурсы
+        resource, plant, tile
     }
     for _, name in ipairs(replacements or {}) do
         for _, proto_type in ipairs(proto_types) do

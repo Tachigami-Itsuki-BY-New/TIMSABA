@@ -260,7 +260,8 @@ data:extend
             {type = unlock_recipe, recipe = holmium_ingot},
             {type = unlock_recipe, recipe = holmium_powder},
             {type = unlock_recipe, recipe = holmium_molten},
-            {type = unlock_recipe, recipe = holmium_plate}
+            {type = unlock_recipe, recipe = holmium_plate},
+            {type = unlock_recipe, recipe = calcium}
         },
         research_trigger = {type = craft_item, item = holmium_ore}
     },

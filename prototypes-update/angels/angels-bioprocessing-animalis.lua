@@ -236,7 +236,7 @@ data_recipe[fish_oil_filtration_1].ingredients[2].amount = 240
 data_recipe[fish_oil_filtration_1].results =
 {
     {type = fluid, name = fish_oil, amount = 240},
-    {type = fluid, name = mineral_oil_angels, amount = 240},
+    {type = fluid, name = mineral_oil_angels, amount = 120},
     {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
     {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }
@@ -249,7 +249,7 @@ data_recipe[fish_oil_filtration_2].ingredients[2].amount = 240
 data_recipe[fish_oil_filtration_2].results =
 {
     {type = fluid, name = fish_oil, amount = 240},
-    {type = fluid, name = mineral_oil_angels, amount = 240},
+    {type = fluid, name = mineral_oil_angels, amount = 120},
     {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
     {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
 }

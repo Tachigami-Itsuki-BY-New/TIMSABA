@@ -47,20 +47,20 @@ TIMSABA.functions.create_recipes
     },
     {
         name = nitrogen_trifluoride_liquefied,
-        categories = {cryogenics},
+        categories = {angels_cooling},
         subgroup = is_aquilo_air,
         icons = TWO_I(nitrogen_trifluoride_gas, nitrogen_trifluoride_liquefied),
         order = d,
-        energy_required = 8, -- NF₃(g) -Coolant-> NF₃(l)
+        -- NF₃(g) --> NF₃(l)
         ingredients =
         {
-            {type = fluid, name = nitrogen_trifluoride_gas, amount = 240},
-            {type = fluid, name = coolant, amount = 240}
+            {type = fluid, name = nitrogen_trifluoride_gas, amount = 60},
+            {type = fluid, name = coolant, amount = 60}
         },
         results =
         {
-            {type = fluid, name = nitrogen_trifluoride_liquefied, amount = 240},
-            {type = fluid, name = coolant_hot, amount = 120} -- 240
+            {type = fluid, name = nitrogen_trifluoride_liquefied, amount = 60},
+            {type = fluid, name = coolant_hot, amount = 30, temperature = 300} -- 60
         },
         main_product = nitrogen_trifluoride_liquefied
     },
@@ -90,6 +90,7 @@ TIMSABA.functions.create_recipes
 -- FLUORINE
 hydrogen_fluoride_gas = "hydrogen-fluoride-gas"
 fluoroketone_2 = fluoroketone .. "-2"
+fluoroketone_3 = fluoroketone .. "-3"
 TIMSABA.functions.create_recipes
 ({
     {
@@ -215,11 +216,41 @@ TIMSABA.functions.create_recipes
         name = fluoroketone_2,
         categories = {cryogenics},
         subgroup = is_aquilo_fluorine,
-        icons = TWO_I(fluoroketone_hot, fluoroketone),
-        order = h_b,
+        icons = TWO_I(fluoroketone_hot, fluoroketone, number_1),
+        order = i_a,
         energy_required = 8, -- C₆F₁₂O(l) --> C₆F₁₂O(l)
-        ingredients = {{type = fluid, name = fluoroketone_hot, amount = 240}},
-        results = {{type = fluid, name = fluoroketone, amount = 240}},
+        ingredients =
+        {
+            {type = fluid, name = fluoroketone_hot, amount = 240},
+            {type = item, name = filter_coal, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = fluoroketone, amount = 240},
+            {type = item, name = filter_coal, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = filter_frame, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
+        main_product = fluoroketone
+    },
+    {
+        localised_name = {"fluid-name." .. fluoroketone},
+        name = fluoroketone_3,
+        categories = {cryogenics},
+        subgroup = is_aquilo_fluorine,
+        icons = TWO_I(fluoroketone_hot, fluoroketone, number_2),
+        order = i_b,
+        energy_required = 8, -- C₆F₁₂O(l) --> C₆F₁₂O(l)
+        ingredients =
+        {
+            {type = fluid, name = fluoroketone_hot, amount = 240},
+            {type = item, name = filter_ceramic, amount = 1}
+        },
+        results =
+        {
+            {type = fluid, name = fluoroketone, amount = 240},
+            {type = item, name = filter_ceramic, amount = 1, shared_probability = {min = 0.0, max = 0.875}},
+            {type = item, name = filter_ceramic_used, amount = 1, shared_probability = {min = 0.875, max = 1.0}}
+        },
         main_product = fluoroketone
     }
 })
