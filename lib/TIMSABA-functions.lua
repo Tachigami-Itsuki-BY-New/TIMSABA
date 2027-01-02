@@ -1125,9 +1125,9 @@ function TIMSABA.functions.delete_prototypes(replacements)
             if data_proto_type then
                 data_proto_type[name] = nil
                 data_proto_type[tiny_ .. name] = nil
-                for i = 25, 2400, 25 do
+                --[[for i = 25, 2400, 25 do
                     data_proto_type[name .. __rigor_module_mod__ .. i] = nil
-                end
+                end]]
                 data_proto_type[harene_infused_ .. name] = nil
             end
         end
@@ -1209,9 +1209,9 @@ function TIMSABA.functions.delete_duplicated_items(replacements)
         data_recipe[repair_tool_ .. name .. _incineration] = nil
         data_recipe[module_ .. name .. _incineration] = nil
         data_recipe[capsule_ .. name .. _incineration] = nil
-        for i = 25, 2400, 25 do
+        --[[for i = 25, 2400, 25 do
             data_recipe[name .. __rigor_module_mod__ .. i] = nil
-        end
+        end]]
         data_recipe[request_ .. name] = nil
     end
 end
@@ -1223,9 +1223,9 @@ function TIMSABA.functions.delete_duplicated_fluids(replacements)
         data_recipe[maraxsis_fluid_void_ .. name] = nil
         data_recipe[name .. _outlet] = nil
         data_recipe[name .. _flaring] = nil
-        for i = 25, 2400, 25 do
+        --[[for i = 25, 2400, 25 do
             data_recipe[name .. __rigor_module_mod__ .. i] = nil
-        end
+        end]]
         data_recipe[request_ .. name] = nil
         data_recipe[fluid_depot_ .. name] = nil
     end

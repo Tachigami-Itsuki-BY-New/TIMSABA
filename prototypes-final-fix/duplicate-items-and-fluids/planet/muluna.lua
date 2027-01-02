@@ -84,21 +84,36 @@ if mods[muluna_mods] then
             machine.fixed_recipe = lunar_regolith
         end
     end
-	data_recipe[regolith_digging].localised_name = {"item-name." .. lunar_regolith}
+	if PlanetsLib and PlanetsLib.enable_ground_diggers and data_recipe[lunar_regolith] then
+		PlanetsLib.enable_ground_diggers("muluna", lunar_regolith,
+		{
+			blacklist =
+			{
+				["seafloor-drill"] = true,
+				["surface-drill"] = true,
+				["bob-steam-mining-drill"] = true
+			}
+		})
+		if PlanetsLib.current_stage ~= "data-final-fixes" and PlanetsLib.generate_ground_diggers then
+			PlanetsLib.generate_ground_diggers()
+		end
+	end
+	data_recipe[regolith_digging] = nil
+	--[[data_recipe[regolith_digging].localised_name = {"item-name." .. lunar_regolith}
 	data_recipe[regolith_digging].enabled = true
 	data_recipe[regolith_digging].energy_required = 1
 	data_recipe[regolith_digging].results = {{type = item, name = lunar_regolith, amount = 1}}
 	data_recipe[regolith_digging].hidden = true
-	data_recipe[regolith_digging].hidden_in_factoriopedia = true
+	data_recipe[regolith_digging].hidden_in_factoriopedia = true]]
 	data_recipe[alumina_crushing] = nil
 	data_recipe[aluminum_crushing] = nil
 	data_recipe[vacuum_heating] = nil
-	for i = 25, 2400, 25 do
-		--data_recipe[regolith_digging .. __rigor_module_mod__ .. i] = nil
+	--[[for i = 25, 2400, 25 do
+		data_recipe[regolith_digging .. __rigor_module_mod__ .. i] = nil
 		data_recipe[alumina_crushing .. __rigor_module_mod__ .. i] = nil
 		data_recipe[aluminum_crushing .. __rigor_module_mod__ .. i] = nil
 		data_recipe[vacuum_heating .. __rigor_module_mod__ .. i] = nil
-	end
+	end]]
 
 	data_recipe[copper_cable .. _recycling].surface_conditions = nil
 	data_recipe[copper_cable .. _recycling .. "-muluna"] = nil
