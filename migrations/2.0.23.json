@@ -1,0 +1,10 @@
+{
+    "recipe":
+    [
+        ["calcium-sulfate-from-ammonium-sulfate-solution", "calcium-sulfate-2"],
+        ["calcium-oxide-from-calcium-hydroxide", "calcium-oxide-2"],
+        ["calcium-hydroxide-from-calcium-cyanamide", "calcium-hydroxide-2"],
+        ["calcium-carbonate-from-calcium-cyanamide", "calcium-carbonate-2"],
+        ["calcium-carbonate-from-calcium-hydroxide-solution", "calcium-carbonate-3"]
+    ]
+}

@@ -81,14 +81,14 @@ data_recipe[electrolyte].categories = {angels_advanced_chemistry}
 data_recipe[electrolyte].subgroup = is_fulgora_recipe
 data_recipe[electrolyte].icons = FOUR_I(nitric_acid_angels, sulfuric_acid_angels, hydrochloric_acid_angels, electrolyte)
 data_recipe[electrolyte].order = c
-data_recipe[electrolyte].energy_required = 4
+data_recipe[electrolyte].energy_required = 8
 data_recipe[electrolyte].ingredients =
 {
-    {type = fluid, name = nitric_acid_angels, amount = 15},
-    {type = fluid, name = sulfuric_acid_angels, amount = 15},
-    {type = fluid, name = hydrochloric_acid_angels, amount = 15}
+    {type = fluid, name = nitric_acid_angels, amount = 240},
+    {type = fluid, name = sulfuric_acid_angels, amount = 240},
+    {type = fluid, name = hydrochloric_acid_angels, amount = 240}
 }
-data_recipe[electrolyte].results[1].amount = 60
+data_recipe[electrolyte].results[1].amount = 240
 data_recipe[electrolyte].allow_quality = false
 
 data_item[electromagnetic_science_pack].subgroup = is_fulgora_recipe

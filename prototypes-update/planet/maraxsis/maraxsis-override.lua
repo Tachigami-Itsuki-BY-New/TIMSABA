@@ -443,7 +443,7 @@ if mods[maraxsis_mods] then
     data_recipe[supercritical_steam_cooling].ingredients =
     {
         {type = fluid, name = supercritical_steam_maraxsis, amount = 60},
-        {type = fluid, name = fluoroketone, amount = 15}
+        {type = fluid, name = fluoroketone, amount = 30}
     }
     data_recipe[supercritical_steam_cooling].results =
     {

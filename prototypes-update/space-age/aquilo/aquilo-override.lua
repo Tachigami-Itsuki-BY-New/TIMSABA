@@ -262,7 +262,7 @@ data_recipe[railgun].ingredients =
     {type = item, name = superconductor, amount = 8},
     {type = item, name = niobium_titanium_cable, amount = 4},
     {type = item, name = quantum_processor, amount = 4},
-    {type = fluid, name = fluoroketone, amount = 15}
+    {type = fluid, name = fluoroketone, amount = 60}
 }
 
 
@@ -281,7 +281,7 @@ data_recipe[railgun_turret].ingredients =
     {type = item, name = superconductor, amount = 64},
     {type = item, name = quantum_processor, amount = 16},
     {type = item, name = carbon_fiber, amount = 32},
-    {type = fluid, name = fluoroketone, amount = 120}
+    {type = fluid, name = fluoroketone, amount = 240}
 }
 
 data_ammo_turret[railgun_turret].subgroup = is_aquilo_war
@@ -411,6 +411,7 @@ data_technology[cryogenic_plant].effects =
     {type = unlock_recipe, recipe = hexafluoropropylene_oxide_gas},
     {type = unlock_recipe, recipe = fluoroketone},
     {type = unlock_recipe, recipe = fluoroketone_2},
+    {type = unlock_recipe, recipe = fluoroketone_3},
     {type = unlock_recipe, recipe = nitrogen_liquid}
 }
 data_technology[cryogenic_plant].research_trigger = {type = craft_item, item = lithium_bob}
