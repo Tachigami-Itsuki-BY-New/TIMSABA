@@ -2282,7 +2282,7 @@ table.insert(data_technology[tech_sodium_processing_1].prerequisites, tech_silic
 data_technology[tech_sodium_processing_1].icons = TIMSABA.functions.create_gas_tech_icon("NaNaNa")
 data_technology[tech_sodium_processing_1].effects =
 {
-    {type = unlock_recipe, recipe = sodium_hydroxide_2},
+    {type = unlock_recipe, recipe = sodium_hydroxide_angels},
     --{type = unlock_recipe, recipe = sodium_chloride},
     {type = unlock_recipe, recipe = sodium_chloride_solution},
     {type = unlock_recipe, recipe = sodium_chloride_solution_electrolysis},
@@ -2334,7 +2334,7 @@ data_technology[tech_chlorine_processing_1].effects =
 data_technology[tech_chlorine_processing_2].effects =
 {
     {type = unlock_recipe, recipe = water_saline_electrolysis_2},
-    {type = unlock_recipe, recipe = sodium_hydroxide_angels},
+    {type = unlock_recipe, recipe = sodium_hydroxide_2},
     {type = unlock_recipe, recipe = sodium_hydroxide_solution_angels},
     {type = unlock_recipe, recipe = chloromethane_angels},
     {type = unlock_recipe, recipe = allyl_chloride_angels},
